@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>自定义按钮控制器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            background: #1a1a1a;
+            font-family: Arial, sans-serif;
+            touch-action: none;
+        }
+
+        .container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        #gamepad {
+            display: block;
+            background: #2a2a2a;
+            touch-action: none;
+        }
+
+        .status {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: white;
+            font-size: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px;
+            border-radius: 3px;
+            z-index: 1000;
+        }
+
+        /* 强制横屏提示 */
+        .rotate-hint {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000;
+            color: white;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 9999;
+        }
+
+        @media (orientation: portrait) {
+            .rotate-hint {
+                display: flex;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="./luna-modal.css">
+    <script src="./luna-modal.js"></script>
+
+    <!-- <script src="./vconsole.min.js"></script>
+    <script>
+        var vConsole = new window.VConsole();
+    </script> -->
+</head>
+
+<body>
+    <div class="rotate-hint">
+        <h2>Please use the device in landscape orientation</h2>
+        <p>🔄</p>
+    </div>
+
+    <div class="container">
+        <canvas id="gamepad"></canvas>
+        <!-- <div id="status" class="status">状态信息</div> -->
+
+        <div id="modal"></div>
+        <div id="menu"></div>
+        <div id="menu-modal"></div>
+        <div id="tips-modal"></div>
+    </div>
+
+    <script>
+        let locale = 'zh'
+        const i18n = {
+            'en': {
+                'Edit': 'Edit',
+                'Menu': 'Menu',
+                'Save': 'Save',
+                'Reset': 'Reset',
+                'Delete': 'Delete',
+                'Exit': 'Exit',
+                'Visible': 'Visibility',
+                'Show': 'Show',
+                'Hide': 'Hide',
+                'Zoom': 'Zoom',
+                'Cancel': 'Cancel',
+                'Confirm': 'Confirm',
+                'TIPS1': '👆Click on an element to set its size and display',
+                'TIPS2': '✋Drag elements to adjust their position'
+            },
+            'zh': {
+                'Edit': '编辑',
+                'Menu': '菜单',
+                'Save': '保存',
+                'Reset': '重置',
+                'Delete': '删除',
+                'Exit': '退出',
+                'Visible': '可见性',
+                'Show': '显示',
+                'Hide': '隐藏',
+                'Zoom': '缩放',
+                'Cancel': '取消',
+                'Confirm': '确定',
+                'TIPS1': '👆点击元素设置元素大小及显示',
+                'TIPS2': '✋拖动元素调整位置'
+            },
+            'zht': {
+                'Edit': '編輯',
+                'Menu': '選單',
+                'Save': '儲存',
+                'Reset': '重置',
+                'Delete': '刪除',
+                'Exit': '退出',
+                'Visible': '可見性',
+                'Show': '顯示',
+                'Hide': '隱藏',
+                'Zoom': '縮放',
+                'Cancel': '取消',
+                'Confirm': '確定',
+                'TIPS1': '👆点击元素设置元素大小及显示',
+                'TIPS2': '✋拖动元素调整位置'
+            }
+        }
+
+        let canvasSettings = {}
+
+        if (window.streamSettings && window.streamSettings.canvasSettings) {
+            canvasSettings = window.streamSettings.canvasSettings
+        }
+
+        const langs = i18n[locale]
+
+        class CustomButtonController {
+            constructor(canvasId) {
+                this.canvas = document.getElementById(canvasId);
+                this.ctx = this.canvas.getContext('2d');
+                // this.status = document.getElementById('status');
+
+                const width = window.innerWidth;
+                const height = window.innerHeight;
+
+                // 按钮配置 - 可以在这里添加更多按钮
+                this.buttonLayout = {
+                    A: {
+                        x: width - 100, y: height - 60, radius: 30,
+                        scale: 100,
+                        offset: 100,
+                        color: '#4CAF50',
+                        pressedColor: '#66BB6A',
+                        label: 'A',
+                        path: 'M100 16.666666666666668c46.025 0 83.33333333333334 37.30833333333334 83.33333333333334 83.33333333333334s-37.30833333333334 83.33333333333334 -83.33333333333334 83.33333333333334S16.666666666666668 146.025 16.666666666666668 100 53.97500000000001 16.666666666666668 100 16.666666666666668m7.800000000000001 47.075c-2.7 -7.208333333333334 -12.900000000000002 -7.208333333333334 -15.600000000000001 0l-25 66.66666666666667a8.333333333333334 8.333333333333334 0 0 0 4.875 10.725l0.925 0.29166666666666674a8.333333333333334 8.333333333333334 0 0 0 9.8 -5.166666666666667L87.025 125.00000000000001h25.95l4.2250000000000005 11.258333333333335a8.333333333333334 8.333333333333334 0 1 0 15.600000000000001 -5.85zM100 90.4 106.72500000000001 108.33333333333334h-13.450000000000001z',
+                        visible: true,
+                        zoom: 1.0
+                    },
+                    B: {
+                        x: width - 55, y: height - 100, radius: 30,
+                        scale: 100,
+                        offset: 100,
+                        color: '#F44336',
+                        pressedColor: '#EF5350',
+                        label: 'B',
+                        path: 'M100 16.666666666666668c46.025 0 83.33333333333334 37.30833333333334 83.33333333333334 83.33333333333334s-37.30833333333334 83.33333333333334 -83.33333333333334 83.33333333333334S16.666666666666668 146.025 16.666666666666668 100 53.97500000000001 16.666666666666668 100 16.666666666666668m8.333333333333334 41.66666666666667h-25a8.333333333333334 8.333333333333334 0 0 0 -8.333333333333334 8.333333333333334v66.66666666666667a8.333333333333334 8.333333333333334 0 0 0 8.333333333333334 8.333333333333334h25a25 25 0 0 0 18.625 -41.66666666666667A25 25 0 0 0 108.33333333333334 58.333333333333336m0 50a8.333333333333334 8.333333333333334 0 0 1 8.333333333333334 8.333333333333334l-0.05833333333333334 0.9750000000000001A8.333333333333334 8.333333333333334 0 0 1 108.33333333333334 125.00000000000001h-16.666666666666668v-16.666666666666668zm0 -33.333333333333336a8.333333333333334 8.333333333333334 0 0 1 0 16.666666666666668h-16.666666666666668V75z',
+                        visible: true,
+                        zoom: 1.0
+                    },
+                    X: {
+                        x: width - 140, y: height - 100, radius: 30,
+                        scale: 100,
+                        offset: 100,
+                        color: '#2196F3',
+                        pressedColor: '#42A5F5',
+                        label: 'X',
+                        path: 'M100 16.666666666666668c46.025 0 83.33333333333334 37.30833333333334 83.33333333333334 83.33333333333334s-37.30833333333334 83.33333333333334 -83.33333333333334 83.33333333333334S16.666666666666668 146.025 16.666666666666668 100 53.97500000000001 16.666666666666668 100 16.666666666666668m30.000000000000004 43.333333333333336a8.333333333333334 8.333333333333334 0 0 0 -11.666666666666666 1.666666666666667L100 86.10833333333333 81.66666666666667 61.66666666666667a8.333333333333334 8.333333333333334 0 1 0 -13.333333333333336 10l21.25 28.333333333333336 -21.25 28.333333333333336a8.333333333333334 8.333333333333334 0 1 0 13.333333333333336 10l18.333333333333336 -24.441666666666666 18.333333333333336 24.441666666666666a8.333333333333334 8.333333333333334 0 0 0 13.333333333333336 -10L110.41666666666667 100l21.25 -28.333333333333336a8.333333333333334 8.333333333333334 0 0 0 -1.666666666666667 -11.666666666666666',
+                        visible: true,
+                        zoom: 1.0
+                    },
+                    Y: {
+                        x: width - 100, y: height - 140, radius: 30,
+                        scale: 100,
+                        offset: 100,
+                        color: '#FF9800',
+                        pressedColor: '#FFA726',
+                        label: 'Y',
+                        path: 'M100 16.666666666666668c46.025 0 83.33333333333334 37.30833333333334 83.33333333333334 83.33333333333334s-37.30833333333334 83.33333333333334 -83.33333333333334 83.33333333333334S16.666666666666668 146.025 16.666666666666668 100 53.97500000000001 16.666666666666668 100 16.666666666666668m30.000000000000004 43.333333333333336a8.333333333333334 8.333333333333334 0 0 0 -11.666666666666666 1.666666666666667L100 86.10833333333333 81.66666666666667 61.66666666666667a8.333333333333334 8.333333333333334 0 1 0 -13.333333333333336 10l23.416666666666668 31.233333333333338 -0.08333333333333334 30.408333333333335A8.333333333333334 8.333333333333334 0 0 0 99.97500000000001 141.66666666666669l0.9750000000000001 -0.05a8.333333333333334 8.333333333333334 0 0 0 7.383333333333334 -8.258333333333335l0.08333333333333334 -30.691666666666666L131.66666666666669 71.66666666666667a8.333333333333334 8.333333333333334 0 0 0 -1.666666666666667 -11.666666666666666',
+                        visible: true,
+                        zoom: 1.0
+                    },
+                    LeftShoulder: {
+                        x: 60, y: 100, width: 50, height: 50,
+                        scale: 512,
+                        offset: 512,
+                        color: '#fff',
+                        pressedColor: '#666',
+                        label: 'LeftShoulder',
+                        path: 'M731.989333 170.666667C336 170.666667 156.330667 315.306667 97.322667 377.344a113.92 113.92 0 0 0-30.677334 68.010667L42.666667 734.634667a114.773333 114.773333 0 0 0 29.354666 86.698666c19.157333 20.821333 44.629333 32 71.978667 32h632.021333c43.136 0 81.962667-29.866667 96-73.344C981.973333 440.021333 981.333333 410.154667 981.333333 398.677333 981.333333 331.178667 793.002667 170.666667 731.989333 170.666667zM280.021333 360.021333h69.333334v283.989334H469.333333v57.344H279.978667z m249.301334 0h105.344c109.482667 0 109.354667 77.482667 109.354666 93.312 0 53.674667-36.522667 69.973333-44.032 73.344 8.661333 2.474667 48 13.994667 48 74.666667 0 33.152-10.837333 100.010667-106.666666 100.010667h-112zM597.333333 417.28v85.333333h36.010667c36.693333 0 41.344-27.648 41.344-41.344 0-43.306667-26.026667-43.946667-40.021333-43.946666z m0 136.021333v90.666667h43.989334c37.845333 0 38.656-37.674667 38.656-43.989333 0-14.506667-2.304-46.677333-35.968-46.677334z',
+                        visible: true,
+                        zoom: 1.0
+                    },
+                    RightShoulder: {
+                        x: width - 60, y: 100, width: 50, height: 50,
+                        scale: 512,
+                        offset: 512,
+                        color: '#fff',
+                        pressedColor: '#666',
+                        label: 'RightShoulder',
+                        path: 'M292.010667 170.666667C230.997333 170.666667 42.666667 331.178667 42.666667 398.677333c0 11.52-0.682667 41.344 109.354666 381.312C165.973333 823.509333 204.8 853.333333 248.021333 853.333333h631.978667c27.306667 0 52.821333-11.178667 72.021333-32A114.773333 114.773333 0 0 0 981.333333 734.677333l-24.021333-289.365333a113.92 113.92 0 0 0-30.634667-67.968C867.669333 315.178667 688 170.666667 292.010667 170.666667zM257.28 360.021333h109.354667c106.837333 0 109.312 87.125333 109.312 103.978667 0 70.997333-41.642667 90.496-49.322667 94.677333l58.666667 139.989334v2.688H411.989333L359.978667 577.28h-33.28v123.989333H257.28z m294.698667 0h105.301333c109.525333 0 109.354667 77.482667 109.354667 93.312 0 53.674667-35.157333 69.973333-42.666667 73.344 8.661333 2.474667 46.634667 13.994667 46.634667 74.666667 0 33.152-9.472 100.010667-105.301334 100.010667h-113.322666zM326.613333 417.28v102.656h38.698667c36.821333 0 41.301333-35.328 41.301333-50.645333 0-7.850667-0.64-52.010667-39.978666-52.010667z m294.698667 0v85.333333h35.968c36.693333 0 40.021333-27.648 40.021333-41.344 0-43.306667-26.026667-43.946667-40.021333-43.946666z m0 136.021333v90.666667h43.946667c37.845333 0 37.376-37.674667 37.376-43.989333 0-14.506667-2.346667-46.677333-36.010667-46.677334z',
+                        visible: true,
+                        zoom: 1.0
+                    },
+                    LeftTrigger: {
+                        x: 60, y: 40, width: 50, height: 50,
+                        scale: 512,
+                        offset: 512,
+                        color: '#fff',
+                        pressedColor: '#666',
+                        label: 'LeftTrigger',
+                        path: 'M85.333333 447.018667C85.333333 555.178667 194.133333 896 447.018667 896H896a42.666667 42.666667 0 0 0 38.186667-61.866667c-1.194667-2.133333-109.866667-220.458667-109.866667-365.482666 0-149.973333 31.36-286.976 31.658667-288.298667A42.837333 42.837333 0 0 0 814.378667 128H182.485333a42.666667 42.666667 0 0 0-40.832 30.293333C139.349333 165.888 85.333333 344.32 85.333333 447.061333zM488.533333 682.666667H298.666667V341.333333h68.821333v284.16h121.002667z m248.96-283.818667H653.226667V682.666667h-69.162667V398.848h-83.029333V341.333333h236.501333z',
+                        visible: true,
+                        zoom: 1.0
+                    },
+                    RightTrigger: {
+                        x: width - 60, y: 40, width: 50, height: 50,
+                        scale: 512,
+                        offset: 512,
+                        color: '#fff',
+                        pressedColor: '#666',
+                        label: 'RightTrigger',
+                        path: 'M209.322667 128a42.368 42.368 0 0 0-41.301334 52.010667c0.298667 1.322667 32 137.984 32 288 0 144.981333-109.653333 364.501333-110.677333 366.677333a42.154667 42.154667 0 0 0 2.645333 41.301333c7.68 12.672 21.162667 20.010667 36.010667 20.010667h449.322667C830.165333 896 938.666667 554.837333 938.666667 446.677333c0-102.656-53.674667-280.490667-56.021334-288A43.605333 43.605333 0 0 0 841.386667 128z m106.666666 213.333333H425.386667c106.837333 0 107.989333 85.845333 107.989333 102.656 0 70.997333-41.685333 91.861333-49.322667 96l59.989334 138.666667V682.666667h-73.344l-52.010667-125.354667H384V682.666667H315.989333z m237.354667 0h237.312v57.344h-83.968V682.666667h-69.333333V398.677333h-84.053334zM384 398.677333v101.333334h40.021333c36.821333 0 41.301333-34.005333 41.301334-49.322667 0-7.850667-0.64-52.053333-39.978667-52.053333z',
+                        visible: true,
+                        zoom: 1.0
+                    },
+                    View: {
+                        x: width / 2 - 80, y: height - 20, radius: 25,
+                        scale: 512,
+                        offset: 512,
+                        color: '#fff',
+                        pressedColor: '#666',
+                        label: 'View',
+                        path: 'M512 85.333333C276.053333 85.333333 85.333333 277.333333 85.333333 512c0 235.648 191.018667 426.666667 426.666667 426.666667s426.666667-191.018667 426.666667-426.666667S747.648 85.333333 512 85.333333zM256 298.666667h384v85.333333H341.333333v213.333333H256V298.666667z m128 128h384v298.666666H384v-298.666666z m85.333333 85.333333v128h213.333334v-128h-213.333334z',
+                        visible: true,
+                        zoom: 1.0
+                    },
+                    Menu: {
+                        x: width / 2 + 80, y: height - 20, radius: 25,
+                        scale: 512,
+                        offset: 512,
+                        color: '#fff',
+                        pressedColor: '#666',
+                        label: 'Menu',
+                        path: 'M512 85.333333C276.352 85.333333 85.333333 276.352 85.333333 512s191.018667 426.666667 426.666667 426.666667 426.666667-191.018667 426.666667-426.666667S747.648 85.333333 512 85.333333zM256 298.666667h512v85.333333H256V298.666667z m0 170.666666h512v85.333334H256v-85.333334z m0 170.666667h512v85.333333H256v-85.333333z',
+                        visible: true,
+                        zoom: 1.0
+                    },
+                    Nexus: {
+                        x: width / 2, y: height - 20, radius: 25,
+                        scale: 80,
+                        offset: 68,
+                        color: '#fff',
+                        pressedColor: '#666',
+                        label: 'Nexus',
+                        path: 'M67.733,0A67.733,67.733 0,0 0,0 67.733,67.733 67.733,46.804 0,0 67.733,135.467 67.733,67.733 0,0 0,135.467 67.733,67.733 67.733,133.241 0,0 67.733,0ZM67.733,19.592 L121.224,67.733L105.177,67.733L105.177,110.526L78.431,110.526L78.431,78.431L57.035,78.431L57.035,110.526L30.29,110.526L30.29,67.733L14.243,67.733Z',
+                        visible: true,
+                        zoom: 1.0
+                    },
+                    LeftThumb: {
+                        x: 230, y: height - 80, radius: 20,
+                        scale: 512,
+                        offset: 512,
+                        color: '#fff',
+                        pressedColor: '#666',
+                        label: 'LeftThumb',
+                        path: 'M427.446857 111.067429l66.56 88.722285c9.325714 12.544 26.331429 12.214857 35.364572 0l66.852571-88.722285c13.824-17.993143 6.4-41.142857-18.029714-41.142858h-133.046857c-23.478857 0-31.817143 22.491429-17.700572 41.142858z m84.224 569.270857c207.981714 0 341.028571-92.269714 341.028572-221.147429 0-128.914286-133.376-221.147429-341.357715-221.147428-207.323429 0-340.370286 92.233143-340.370285 221.147428 0 128.877714 133.046857 221.110857 340.699428 221.110857z m0-64.621715c-162.304 0-271.286857-63.305143-271.286857-156.525714 0-93.257143 108.982857-156.525714 270.994286-156.525714 162.633143 0 271.908571 63.268571 271.908571 156.525714 0 93.220571-108.982857 156.525714-271.616 156.525714z m-42.422857-56.576h97.060571c14.811429 0 24.429714-9.325714 24.429715-23.149714 0-14.116571-9.618286-23.149714-24.429715-23.149714h-69.412571v-135.606857c0-18.651429-10.605714-30.244571-27.648-30.244572-16.713143 0-27.648 11.593143-27.648 30.244572v151.698285c0 18.285714 10.605714 30.208 27.648 30.208z m42.422857 265.508572c83.273143 0 133.741714-38.912 133.741714-105.106286v-10.934857a621.238857 621.238857 0 0 1-133.741714 13.824c-47.908571 0-92.562286-4.827429-133.376-13.824v10.934857c0 66.194286 50.468571 105.106286 133.376 105.106286z',
+                        visible: true,
+                        zoom: 1.0
+                    },
+                    RightThumb: {
+                        x: width - 230, y: height - 80, radius: 20,
+                        scale: 512,
+                        offset: 512,
+                        color: '#fff',
+                        pressedColor: '#666',
+                        label: 'RightThumb',
+                        path: 'M494.006857 199.789714c9.325714 12.544 26.331429 12.214857 35.364572 0l66.852571-88.722285c13.824-17.993143 6.4-41.142857-18.029714-41.142858h-133.046857c-23.478857 0-31.817143 22.491429-17.700572 41.142858l66.56 88.722285z m17.664 480.548572c207.981714 0 341.028571-92.269714 341.028572-221.147429 0-128.914286-133.376-221.147429-341.357715-221.147428-207.323429 0-340.370286 92.233143-340.370285 221.147428 0 128.877714 133.046857 221.110857 340.699428 221.110857z m0-64.621715c-162.304 0-271.286857-63.305143-271.286857-156.525714 0-93.257143 108.982857-156.525714 270.994286-156.525714 162.633143 0 271.908571 63.268571 271.908571 156.525714 0 93.220571-108.982857 156.525714-271.616 156.525714z m-52.370286-59.136c13.824 0 22.491429-9.654857 22.491429-24.758857V487.131429h29.257143l33.718857 54.966857c7.094857 10.971429 12.873143 14.774857 22.198857 14.774857 11.885714 0 21.211429-8.045714 21.211429-19.894857a25.6 25.6 0 0 0-4.827429-15.104l-27.940571-42.422857c23.771429-9.033143 38.217143-30.866286 38.217143-56.576 0-39.862857-28.598857-64.621714-73.581715-64.621715h-59.172571c-15.067429 0-23.771429 9.654857-23.771429 26.331429v147.236571c0 15.433143 8.374857 24.758857 22.198857 24.758857z m22.491429-104.155428v-58.806857h32.768c20.589714 0 33.133714 11.556571 33.133714 29.878857 0 18.322286-12.214857 28.928-33.462857 28.928h-32.438857z m29.878857 372.224c83.273143 0 133.741714-38.912 133.741714-105.106286v-10.934857a621.238857 621.238857 0 0 1-133.741714 13.824c-47.908571 0-92.562286-4.827429-133.376-13.824v10.934857c0 66.194286 50.468571 105.106286 133.376 105.106286z',
+                        visible: true,
+                        zoom: 1.0
+                    },
+                    DPadUp: {
+                        x: 90, y: height - 140, radius: 30,
+                        scale: 512,
+                        offset: 512,
+                        color: '#fff',
+                        pressedColor: '#666',
+                        label: 'DPadUp',
+                        path: 'M512 97.52381c228.912762 0 414.47619 185.563429 414.47619 414.47619s-185.563429 414.47619-414.47619 414.47619S97.52381 740.912762 97.52381 512 283.087238 97.52381 512 97.52381z m0 73.142857C323.486476 170.666667 170.666667 323.486476 170.666667 512s152.81981 341.333333 341.333333 341.333333 341.333333-152.81981 341.333333-341.333333S700.513524 170.666667 512 170.666667z m6.095238 192.097523L740.473905 585.142857l-51.712 51.712-170.666667-170.666667-170.666667 170.666667L295.716571 585.142857l222.378667-222.378667z',
+                        visible: true,
+                        zoom: 1.0
+                    },
+                    DPadDown: {
+                        x: 90, y: height - 60, radius: 30,
+                        scale: 512,
+                        offset: 512,
+                        color: '#fff',
+                        pressedColor: '#666',
+                        label: 'DPadDown',
+                        path: 'M512 926.47619c-228.912762 0-414.47619-185.563429-414.47619-414.47619S283.087238 97.52381 512 97.52381s414.47619 185.563429 414.47619 414.47619-185.563429 414.47619-414.47619 414.47619z m0-73.142857c188.513524 0 341.333333-152.81981 341.333333-341.333333S700.513524 170.666667 512 170.666667 170.666667 323.486476 170.666667 512s152.81981 341.333333 341.333333 341.333333z m-6.095238-192.097523L283.526095 438.857143l51.712-51.712 170.666667 170.666667 170.666667-170.666667L728.283429 438.857143l-222.378667 222.378667z',
+                        visible: true,
+                        zoom: 1.0
+                    },
+                    DPadLeft: {
+                        x: 50, y: height - 100, radius: 30,
+                        scale: 512,
+                        offset: 512,
+                        color: '#fff',
+                        pressedColor: '#666',
+                        label: 'DPadLeft',
+                        path: 'M512 97.52381c228.912762 0 414.47619 185.563429 414.47619 414.47619s-185.563429 414.47619-414.47619 414.47619S97.52381 740.912762 97.52381 512 283.087238 97.52381 512 97.52381z m0 73.142857C323.486476 170.666667 170.666667 323.486476 170.666667 512s152.81981 341.333333 341.333333 341.333333 341.333333-152.81981 341.333333-341.333333S700.513524 170.666667 512 170.666667z m48.761905 118.954666L612.473905 341.333333l-170.666667 170.666667 170.666667 170.666667L560.761905 734.378667 338.383238 512 560.761905 289.621333z',
+                        visible: true,
+                        zoom: 1.0
+                    },
+                    DPadRight: {
+                        x: 130, y: height - 100, radius: 30,
+                        scale: 512,
+                        offset: 512,
+                        color: '#fff',
+                        pressedColor: '#666',
+                        label: 'DPadLeft',
+                        path: 'M512 97.52381c228.912762 0 414.47619 185.563429 414.47619 414.47619s-185.563429 414.47619-414.47619 414.47619S97.52381 740.912762 97.52381 512 283.087238 97.52381 512 97.52381z m0 73.142857C323.486476 170.666667 170.666667 323.486476 170.666667 512s152.81981 341.333333 341.333333 341.333333 341.333333-152.81981 341.333333-341.333333S700.513524 170.666667 512 170.666667z m-48.761905 118.954666L685.616762 512 463.238095 734.378667 411.526095 682.666667l170.666667-170.666667-170.666667-170.666667L463.238095 289.621333z',
+                        visible: true,
+                        zoom: 1.0
+                    }
+                };
+
+                this.defaultLayout = JSON.parse(JSON.stringify(this.buttonLayout));
+
+                // 编辑模式还原按键
+                if (canvasSettings) {
+                    for (const k in this.buttonLayout) {
+                        this.buttonLayout[k] = Object.assign({}, this.buttonLayout[k], canvasSettings[k])
+                    }
+                }
+
+                // 触摸状态管理
+                this.touchStates = new Map(); // touchId -> { type, buttonName, startPos, isDragging }
+                this.dragThreshold = 10; // 拖动阈值（像素）
+                this.longPressThreshold = 500; // 长按阈值（毫秒）
+
+                this.devicePixelRatio = window.devicePixelRatio || 1;
+
+                this.setupCanvas();
+                this.init();
+
+                this.initTips();
+            }
+
+            setupCanvas() {
+                // 设置Canvas为全屏
+                const updateCanvasSize = () => {
+                    const width = window.innerWidth;
+                    const height = window.innerHeight;
+
+                    // 设置Canvas的实际像素尺寸
+                    this.canvas.width = width * this.devicePixelRatio;
+                    this.canvas.height = height * this.devicePixelRatio;
+
+                    // 设置CSS尺寸
+                    this.canvas.style.width = width + 'px';
+                    this.canvas.style.height = height + 'px';
+
+                    // 缩放绘图上下文
+                    this.ctx.scale(this.devicePixelRatio, this.devicePixelRatio);
+
+                    // 设置高质量渲染
+                    this.ctx.imageSmoothingEnabled = true;
+                    this.ctx.imageSmoothingQuality = 'high';
+
+                    // 存储逻辑尺寸
+                    this.logicalWidth = width;
+                    this.logicalHeight = height;
+
+                    this.draw();
+                };
+
+                updateCanvasSize();
+                window.addEventListener('resize', updateCanvasSize);
+                window.addEventListener('orientationchange', () => {
+                    setTimeout(updateCanvasSize, 100);
+                });
+            }
+
+            init() {
+                this.draw();
+                this.addEventListeners();
+                this.initMenu();
+            }
+
+            addEventListeners() {
+                // 触摸事件
+                this.canvas.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    this.handleTouchStart(e);
+                });
+
+                this.canvas.addEventListener('touchmove', (e) => {
+                    e.preventDefault();
+                    this.handleTouchMove(e);
+                });
+
+                this.canvas.addEventListener('touchend', (e) => {
+                    e.preventDefault();
+                    this.handleTouchEnd(e);
+                });
+
+                this.canvas.addEventListener('touchcancel', (e) => {
+                    e.preventDefault();
+                    this.handleTouchCancel(e);
+                });
+
+                // 防止上下文菜单
+                this.canvas.addEventListener('contextmenu', (e) => {
+                    e.preventDefault();
+                });
+            }
+
+            getCanvasPos(clientX, clientY) {
+                const rect = this.canvas.getBoundingClientRect();
+                return {
+                    x: clientX - rect.left,
+                    y: clientY - rect.top
+                };
+            }
+
+            isPointInButton(pos, buttonName) {
+                const button = this.buttonLayout[buttonName];
+                if (!button || !button.visible) return false;
+
+                if (button.radius) {
+                    const distance = Math.sqrt(
+                        Math.pow(pos.x - button.x, 2) + Math.pow(pos.y - button.y, 2)
+                    );
+                    return distance <= button.radius * button.zoom;
+                } else {
+                    return pos.x >= button.x - button.width * button.zoom / 2 &&
+                        pos.x <= button.x + button.width * button.zoom / 2 &&
+                        pos.y >= button.y - button.height * button.zoom / 2 &&
+                        pos.y <= button.y + button.height * button.zoom / 2;
+                }
+
+            }
+
+            findButtonAtPosition(pos) {
+                for (let buttonName in this.buttonLayout) {
+                    if (this.isPointInButton(pos, buttonName)) {
+                        return buttonName;
+                    }
+                }
+                return null;
+            }
+
+            handleTouchStart(e) {
+                for (let touch of e.changedTouches) {
+                    const pos = this.getCanvasPos(touch.clientX, touch.clientY);
+                    const buttonName = this.findButtonAtPosition(pos);
+
+                    if (buttonName) {
+                        const touchState = {
+                            type: 'button',
+                            buttonName: buttonName,
+                            startPos: { ...pos },
+                            currentPos: { ...pos },
+                            isDragging: false,
+                            startTime: Date.now()
+                        };
+
+                        this.touchStates.set(touch.identifier, touchState);
+                        this.draw();
+                    }
+                }
+            }
+
+            handleTouchMove(e) {
+                for (let touch of e.changedTouches) {
+                    const touchState = this.touchStates.get(touch.identifier);
+                    if (!touchState) continue;
+
+                    const pos = this.getCanvasPos(touch.clientX, touch.clientY);
+                    touchState.currentPos = { ...pos };
+
+                    // 检查是否开始拖动
+                    if (!touchState.isDragging) {
+                        const distance = Math.sqrt(
+                            Math.pow(pos.x - touchState.startPos.x, 2) +
+                            Math.pow(pos.y - touchState.startPos.y, 2)
+                        );
+
+                        if (distance > this.dragThreshold) {
+                            touchState.isDragging = true;
+                            this.onButtonDragStart(touchState.buttonName, touchState.startPos);
+                        }
+                    }
+
+                    // 如果正在拖动，更新按钮位置
+                    if (touchState.isDragging) {
+                        this.updateButtonPosition(touchState.buttonName, pos);
+                        this.onButtonDrag(touchState.buttonName, pos);
+                    }
+                }
+
+                this.draw();
+            }
+
+            handleTouchEnd(e) {
+                for (let touch of e.changedTouches) {
+                    const touchState = this.touchStates.get(touch.identifier);
+                    if (!touchState) continue;
+
+                    const touchDuration = Date.now() - touchState.startTime;
+
+                    if (touchState.isDragging) {
+                        // 拖动结束
+                        this.onButtonDragEnd(touchState.buttonName, touchState.currentPos);
+                    } else {
+                        // 点击事件
+                        if (touchDuration < this.longPressThreshold) {
+                            this.onButtonClick(touchState.buttonName, touchState.currentPos);
+                        } else {
+                            this.onButtonLongPress(touchState.buttonName, touchState.currentPos);
+                        }
+                    }
+
+                    this.touchStates.delete(touch.identifier);
+                }
+
+                this.draw();
+            }
+
+            handleTouchCancel(e) {
+                for (let touch of e.changedTouches) {
+                    const touchState = this.touchStates.get(touch.identifier);
+                    if (!touchState) continue;
+
+                    if (touchState.isDragging) {
+                        this.onButtonDragCancel(touchState.buttonName);
+                    }
+
+                    this.touchStates.delete(touch.identifier);
+                }
+
+                this.draw();
+            }
+
+            updateButtonPosition(buttonName, pos) {
+                const button = this.buttonLayout[buttonName];
+                if (button) {
+                    button.x = pos.x;
+                    button.y = pos.y;
+                }
+            }
+
+            getButtonState(buttonName) {
+                for (let touchState of this.touchStates.values()) {
+                    if (touchState.buttonName === buttonName) {
+                        if (touchState.isDragging) return 'dragging';
+                        return 'pressed';
+                    }
+                }
+                return 'normal';
+            }
+
+            draw() {
+                // 清空画布
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+                this.ctx.imageSmoothingEnabled = true;
+                this.ctx.imageSmoothingQuality = 'high';
+
+                // 绘制按钮
+                for (let buttonName in this.buttonLayout) {
+                    const button = this.buttonLayout[buttonName];
+                    if (!button.visible) continue;
+
+                    const state = this.getButtonState(buttonName);
+                    const svgPath = button.path;
+                    this.ctx.save();
+                    const path2D = new Path2D(svgPath);
+                    let scale = 1;
+
+                    if (button.radius) {
+                        this.ctx.beginPath();
+                        this.ctx.arc(button.x, button.y, button.radius * button.zoom, 0, Math.PI * 2);
+
+                        // 显影专用代码
+                        //   this.ctx.fillStyle = 'rgba(255, 255, 255, 0.3)'
+                        //   this.ctx.fill();
+
+                        this.ctx.fillStyle = button.color;
+
+                        scale = (button.radius * button.zoom) / button.scale;
+                        this.ctx.translate(button.x, button.y);
+                        this.ctx.scale(scale, scale);
+                        this.ctx.translate(-button.offset, -button.offset);
+                        this.ctx.fill(path2D);
+                        this.ctx.restore();
+
+                    } else {
+
+                        const rectWidth = button.width * button.zoom;
+                        const rectHeight = button.height * button.zoom;
+
+                        // 显影专用代码
+                        // this.ctx.fillRect(button.x - rectWidth / 2, button.y - rectHeight / 2, button.width, button.height);
+                        // this.ctx.fillStyle = 'rgba(255, 255, 255, 0.3)'
+                        // this.ctx.fill();
+
+
+                        this.ctx.fillStyle = button.color;
+                        const iconSize = Math.min(rectWidth, rectHeight) * 0.6;
+                        scale = iconSize / button.scale;
+
+                        this.ctx.translate(button.x, button.y);
+                        this.ctx.scale(scale, scale);
+                        this.ctx.translate(-button.offset, -button.offset);
+                        this.ctx.fill(path2D);
+                        this.ctx.restore();
+                    }
+
+                    // 如果正在拖动，绘制额外的视觉反馈
+                    if (state === 'dragging') {
+                        this.ctx.save();
+                        this.ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+                        this.ctx.lineWidth = 2;
+                        this.ctx.setLineDash([5, 5]);
+                        this.ctx.beginPath();
+
+                        if (button.radius) {
+                            this.ctx.arc(button.x, button.y, button.radius * button.zoom + 5, 0, Math.PI * 2);
+                        } else {
+                            console.log('123')
+                            const rectWidth = button.width * button.zoom;
+                            const rectHeight = button.height * button.zoom;
+                            this.ctx.rect(
+                                button.x - rectWidth / 2 - 5,
+                                button.y - rectHeight / 2 - 5,
+                                rectWidth + 10,
+                                rectHeight + 10
+                            );
+                        }
+
+                        this.ctx.stroke();
+                        this.ctx.restore();
+                    }
+                }
+
+                // this.updateStatus();
+            }
+
+            updateStatus() {
+                const activeButtons = [];
+                for (let touchState of this.touchStates.values()) {
+                    if (touchState.type === 'button') {
+                        const status = touchState.isDragging ? '拖动中' : '按下';
+                        activeButtons.push(`${touchState.buttonName}(${status})`);
+                    }
+                }
+
+                this.status.textContent = `活跃按钮: ${activeButtons.join(', ')}`;
+            }
+
+            // 按钮点击事件
+            onButtonClick(buttonName, pos) {
+                this.showButtonEditModal(buttonName)
+            }
+
+            // 按钮长按事件
+            onButtonLongPress(buttonName, pos) {
+                console.log(`按钮 ${buttonName} 被长按，位置: ${JSON.stringify(pos)}`);
+                // 这里可以处理长按事件
+            }
+
+            // 按钮拖动开始事件
+            onButtonDragStart(buttonName, startPos) {
+                console.log(`按钮 ${buttonName} 开始拖动，起始位置: ${JSON.stringify(startPos)}`);
+            }
+
+            // 按钮拖动事件
+            onButtonDrag(buttonName, currentPos) {
+                console.log(`按钮 ${buttonName} 正在拖动，当前位置: ${JSON.stringify(currentPos)}`);
+            }
+
+            // 按钮拖动结束事件
+            onButtonDragEnd(buttonName, endPos) {
+                console.log(`按钮 ${buttonName} 拖动结束，结束位置: ${JSON.stringify(endPos)}`);
+            }
+
+            // 按钮拖动取消事件
+            onButtonDragCancel(buttonName) {
+                console.log(`按钮 ${buttonName} 拖动被取消`);
+            }
+
+            showButtonEditModal(buttonName) {
+                const selectedButton = this.buttonLayout[buttonName];
+                if (!selectedButton) {
+                    console.error('按钮不存在:', buttonName);
+                    return;
+                }
+
+                const container = document.getElementById('modal');
+
+                const content = `
+                    <div style="padding: 20px;">
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 10px; font-weight: bold;">${langs.Visible}:</label>
+                            <div style="display: flex; gap: 15px;">
+                                <label style="display: flex; align-items: center; cursor: pointer;">
+                                    <input type="radio" name="visibility" value="show" ${selectedButton.visible ? 'checked' : ''} 
+                                        style="margin-right: 5px; accent-color: #DF6069;">
+                                    ${langs.Show}
+                                </label>
+                                <label style="display: flex; align-items: center; cursor: pointer;">
+                                    <input type="radio" name="visibility" value="hide" ${!selectedButton.visible ? 'checked' : ''} 
+                                        style="margin-right: 5px; accent-color: #DF6069;">
+                                    ${langs.Hide}
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 10px; font-weight: bold;">
+                                ${langs.Zoom}: <span id="zoom-value">${selectedButton.zoom}</span>
+                            </label>
+                            <input type="range" id="zoom-slider" 
+                                min="0.5" max="2.0" step="0.1" 
+                                value="${selectedButton.zoom}"
+                                style="width: 100%; accent-color: #DF6069;">
+                        </div>
+                        
+                        <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                            <button id="modal-cancel" style="padding: 8px 16px; background: #ccc; border: none; border-radius: 4px; cursor: pointer; color: #fff;">
+                                ${langs.Cancel}
+                            </button>
+                            <button id="modal-confirm" style="padding: 8px 16px; background: #DF6069; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                                ${langs.Confirm}
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                const modal = new LunaModal(container, {
+                    title: `${langs.Edit}: ${selectedButton.label || buttonName}`,
+                    content: content,
+                    width: 350
+                });
+
+                modal.show();
+
+                this.setupModalEvents(modal, buttonName, selectedButton);
+            }
+
+            setupModalEvents(modal, buttonName, selectedButton) {
+                setTimeout(() => {
+                    const visibilityRadios = document.querySelectorAll('input[name="visibility"]');
+                    const zoomSlider = document.getElementById('zoom-slider');
+                    const zoomValue = document.getElementById('zoom-value');
+                    const cancelBtn = document.getElementById('modal-cancel');
+                    const confirmBtn = document.getElementById('modal-confirm');
+
+                    const initialValues = {
+                        visible: selectedButton.visible,
+                        zoom: selectedButton.zoom
+                    };
+
+                    let currentValues = { ...initialValues };
+
+                    // 事件监听器
+                    visibilityRadios.forEach(radio => {
+                        radio.addEventListener('change', (e) => {
+                            currentValues.visible = e.target.value === 'show';
+                            this.buttonLayout[buttonName].visible = currentValues.visible;
+                            this.draw();
+                        });
+                    });
+
+                    zoomSlider.addEventListener('input', (e) => {
+                        currentValues.zoom = parseFloat(e.target.value);
+                        zoomValue.textContent = currentValues.zoom;
+                        this.buttonLayout[buttonName].zoom = currentValues.zoom;
+                        this.draw();
+                    });
+
+                    cancelBtn.addEventListener('click', () => {
+                        this.buttonLayout[buttonName].visible = initialValues.visible;
+                        this.buttonLayout[buttonName].zoom = initialValues.zoom;
+                        this.draw();
+                        modal.hide();
+                    });
+
+                    confirmBtn.addEventListener('click', () => {
+                        console.log('保存设置:', { button: buttonName, ...currentValues });
+                        modal.hide();
+                    });
+
+                }, 200);
+            }
+
+            initTips() {
+                const contailer = document.getElementById('tips-modal');
+                const content = `
+                    <div style="padding: 20px 0; text-align: center;">
+                        <p style="padding: 5px;">TIPS1: ${langs.TIPS1}</p>
+                        <p style="padding: 5px;">TIPS2: ${langs.TIPS2}</p>
+                    </div>
+                `;
+                const tipsModal = new LunaModal(contailer, {
+                    title: 'Tips',
+                    content: content,
+                    width: 400
+                });
+
+                tipsModal.show();
+            }
+
+            initMenu() {
+                const container = document.getElementById('menu');
+                const menuModalContainer = document.getElementById('menu-modal');
+                const menuButton = document.createElement('button');
+                menuButton.innerText = langs.Menu;
+                menuButton.style.position = 'fixed';
+                menuButton.style.bottom = '10px';
+                menuButton.style.right = '5px';
+                menuButton.style.padding = '10px 15px';
+                menuButton.style.background = 'rgba(0, 0, 0, 0.5)';
+                menuButton.style.color = 'white';
+                menuButton.style.fontSize = '14px';
+                menuButton.style.border = 'none';
+                menuButton.style.borderRadius = '4px';
+
+                container.appendChild(menuButton);
+
+                menuButton.addEventListener('click', () => {
+                    const menuContent = `
+                    <div style="padding: 20px 0;">
+                        <div style="margin-bottom: 10px;">
+                            <button id="save" style="padding: 8px 16px; width: 100%; background: #5cb85c; border: none; border-radius: 4px; color: #fff;">
+                                ${langs.Save}
+                            </button>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <button id="reset-default" style="padding: 8px 16px; width: 100%; background: #f0ad4e; border: none; border-radius: 4px; color: #fff;">
+                                ${langs.Reset}
+                            </button>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <button id="delete" style="padding: 8px 16px; width: 100%; background: #d9534f; border: none; border-radius: 4px; color: #fff;">
+                                ${langs.Delete}
+                            </button>
+                        </div>
+                        <div style="margin-bottom: 10px;">
+                            <button id="exit" style="padding: 8px 16px; width: 100%; background: #999; border: none; border-radius: 4px; color: #fff;">
+                                ${langs.Exit}
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                    const menuModal = new LunaModal(menuModalContainer, {
+                        title: langs.Menu,
+                        content: menuContent,
+                        width: 300
+                    });
+
+                    menuModal.show();
+
+                    setTimeout(() => {
+                        document.getElementById('save').addEventListener('click', () => {
+                            console.log('保存');
+                            menuModal.hide();
+                            if (window.ReactNativeWebView) {
+                                const cloneLayout = JSON.parse(JSON.stringify(this.buttonLayout))
+                                for (const k in cloneLayout) {
+                                    delete cloneLayout[k].path
+                                    delete cloneLayout[k].color
+                                    delete cloneLayout[k].pressedColor
+                                }
+                                console.log('post message to rn(save)');
+                                window.ReactNativeWebView.postMessage(JSON.stringify({
+                                    type: 'save',
+                                    message: cloneLayout
+                                }));
+                            }
+                        });
+
+                        document.getElementById('reset-default').addEventListener('click', () => {
+                            console.log('恢复默认值');
+                            menuModal.hide();
+                            this.buttonLayout = JSON.parse(JSON.stringify(this.defaultLayout));
+                            this.draw();
+                        });
+
+                        document.getElementById('delete').addEventListener('click', () => {
+                            console.log('删除');
+                            menuModal.hide();
+
+                            if (window.ReactNativeWebView) {
+                                console.log('post message to rn(delete)');
+                                window.ReactNativeWebView.postMessage(JSON.stringify({
+                                    type: 'delete',
+                                    message: 'name'
+                                }));
+                            }
+                        });
+
+                        document.getElementById('exit').addEventListener('click', () => {
+                            console.log('退出');
+                            menuModal.hide();
+
+                            if (window.ReactNativeWebView) {
+                                console.log('post message to rn(exit)');
+                                window.ReactNativeWebView.postMessage(JSON.stringify({
+                                    type: 'exit',
+                                    message: 'name'
+                                }));
+                            }
+                        });
+                    }, 100);
+                });
+            }
+        }
+
+        const controller = new CustomButtonController('gamepad');
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,283 @@
+import React from 'react';
+import {StyleSheet, ScrollView, Alert, View, NativeModules} from 'react-native';
+import {Text} from 'react-native-paper';
+import Spinner from '../components/Spinner';
+import {getSettings, saveSettings, resetSettings} from '../store/settingStore';
+import SettingItem from '../components/SettingItem';
+import {useSelector} from 'react-redux';
+import RNRestart from 'react-native-restart';
+import CookieManager from '@react-native-cookies/cookies';
+import {useTranslation} from 'react-i18next';
+import {debugFactory} from '../utils/debug';
+import {clearStreamToken} from '../store/streamTokenStore';
+import {clearWebToken} from '../store/webTokenStore';
+import {clearXcloudData} from '../store/xcloudStore';
+import {clearConsolesData} from '../store/consolesStore';
+
+import bases from '../common/settings/bases';
+import display from '../common/settings/display';
+// import gamepad from '../common/settings/gamepad';
+import audio from '../common/settings/audio';
+import xhome from '../common/settings/xhome';
+import xcloud from '../common/settings/xcloud';
+import others from '../common/settings/others';
+import pkg from '../../package.json';
+
+const log = debugFactory('SettingsScreen');
+
+function SettingsScreen({navigation}) {
+  const {t, i18n} = useTranslation();
+  const authentication = useSelector(state => state.authentication);
+
+  const webToken = useSelector(state => state.webToken);
+  const reviewData = useSelector(state => state.reviewData);
+
+  const [loading, setLoading] = React.useState(false);
+
+  const currentLanguage = i18n.language;
+
+  const sisuToken = authentication._tokenStore.getSisuToken();
+
+  let isAuthed = false;
+  let user = '';
+
+  if (sisuToken && sisuToken.data && sisuToken.data.AuthorizationToken) {
+    isAuthed = true;
+
+    if (sisuToken.data.AuthorizationToken.DisplayClaims) {
+      try {
+        user = sisuToken.data.AuthorizationToken.DisplayClaims.xui[0].mgt;
+      } catch (e) {}
+    }
+  }
+
+  React.useEffect(() => {
+    log.info('settings page show');
+  }, [navigation]);
+
+  const handleItemPress = async id => {
+    if (id === 'logout') {
+      Alert.alert(t('Warning'), t('Do you want to logout?'), [
+        {
+          text: t('Cancel'),
+          style: 'cancel',
+        },
+        {
+          text: t('Confirm'),
+          style: 'default',
+          onPress: () => {
+            const settings = getSettings();
+            settings.isDemo = false;
+            saveSettings(settings);
+            setLoading(true);
+            clearStreamToken();
+            clearWebToken();
+            clearXcloudData();
+            clearConsolesData();
+            authentication._tokenStore.clear();
+            CookieManager.clearAll();
+            setTimeout(() => {
+              RNRestart.restart();
+            }, 1000);
+          },
+        },
+      ]);
+    } else if (id === 'debug') {
+      navigation.navigate('Debug');
+    } else {
+      navigation.navigate('SettingDetail', {
+        id,
+      });
+    }
+  };
+
+  const handleClearCache = () => {
+    clearXcloudData();
+    clearConsolesData();
+    resetSettings();
+    setTimeout(() => {
+      RNRestart.restart();
+    }, 500);
+  };
+
+  return (
+    <View style={styles.container}>
+      <Spinner loading={loading} text={t('Loading...')} />
+
+      <View>
+        <View style={styles.contentTitle}>
+          <Text variant="titleLarge" style={styles.titleText}>
+            ⚙️ {t('BasesSettings')}
+          </Text>
+        </View>
+
+        {bases.map((meta, idx) => {
+          return (
+            <SettingItem
+              key={meta.name || idx}
+              title={meta.title}
+              description={meta.description}
+              onPress={() => handleItemPress(meta.name)}
+            />
+          );
+        })}
+      </View>
+
+      <ScrollView>
+        <View>
+          <View style={styles.contentTitle}>
+            <Text variant="titleLarge" style={styles.titleText}>
+              🖥️ {t('DisplaySettings')}
+            </Text>
+          </View>
+
+          {display.map((meta, idx) => {
+            return (
+              <SettingItem
+                key={meta.name || idx}
+                title={meta.title}
+                description={meta.description}
+                onPress={() => handleItemPress(meta.name)}
+              />
+            );
+          })}
+        </View>
+
+        <View>
+          <View style={styles.contentTitle}>
+            <Text variant="titleLarge" style={styles.titleText}>
+              🕹️ {t('GamepadSettings')}
+            </Text>
+          </View>
+
+          <SettingItem
+            title={t('Customize virtual buttons')}
+            description={t('Customize buttons of virtual controller')}
+            onPress={() => {
+              navigation.navigate('VirtualGamepadSettings');
+            }}
+          />
+        </View>
+
+        <View>
+          <View style={styles.contentTitle}>
+            <Text variant="titleLarge" style={styles.titleText}>
+              🔊 {t('AudioSettings')}
+            </Text>
+          </View>
+
+          {audio.map((meta, idx) => {
+            return (
+              <SettingItem
+                key={meta.name || idx}
+                title={meta.title}
+                description={meta.description}
+                onPress={() => handleItemPress(meta.name)}
+              />
+            );
+          })}
+        </View>
+
+        <View>
+          <View style={styles.contentTitle}>
+            <Text variant="titleLarge" style={styles.titleText}>
+              ☁️ {t('XcloudSettings')}
+            </Text>
+          </View>
+
+          {xcloud.map((meta, idx) => {
+            return (
+              <SettingItem
+                key={meta.name || idx}
+                title={meta.title}
+                description={meta.description}
+                onPress={() => handleItemPress(meta.name)}
+              />
+            );
+          })}
+        </View>
+
+        <View>
+          <View style={styles.contentTitle}>
+            <Text variant="titleLarge" style={styles.titleText}>
+              🔌 {t('XchomeSettings')}
+            </Text>
+          </View>
+
+          {xhome.map((meta, idx) => {
+            return (
+              <SettingItem
+                key={meta.name || idx}
+                title={meta.title}
+                description={meta.description}
+                onPress={() => handleItemPress(meta.name)}
+              />
+            );
+          })}
+        </View>
+
+        <View>
+          <View style={styles.contentTitle}>
+            <Text variant="titleLarge" style={styles.titleText}>
+              {t('Others')}
+            </Text>
+          </View>
+
+          {others.map((meta, idx) => {
+            return (
+              <SettingItem
+                key={meta.name || idx}
+                title={meta.title}
+                description={meta.description}
+                onPress={() => handleItemPress(meta.name)}
+              />
+            );
+          })}
+
+          <SettingItem
+            title={t('Clear Cache')}
+            description={t('Clear XStreaming Cache Data(Keep login data)')}
+            onPress={() => handleClearCache()}
+          />
+
+          {isAuthed ? (
+            <SettingItem
+              title={t('Logout')}
+              description={`${t('Current user')}: ${user}`}
+              onPress={() => handleItemPress('logout')}
+            />
+          ) : null}
+        </View>
+
+        <View>
+          <Text style={styles.version} variant="titleMedium">
+            Version: v{pkg.version}
+          </Text>
+        </View>
+      </ScrollView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  backdrop: {
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+  },
+  contentTitle: {
+    padding: 15,
+    paddingBottom: 0,
+  },
+  titleText: {
+    color: '#107C10',
+  },
+  version: {
+    paddingTop: 20,
+    paddingBottom: 50,
+    textAlign: 'center',
+  },
+});
+
+export default SettingsScreen;

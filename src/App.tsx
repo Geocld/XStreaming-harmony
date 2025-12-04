@@ -1,0 +1,129 @@
+import React from 'react';
+import {useColorScheme} from 'react-native';
+import {
+  PaperProvider,
+  MD3DarkTheme,
+  MD3LightTheme,
+  adaptNavigationTheme,
+} from 'react-native-paper';
+
+import {createStackNavigator} from '@react-navigation/stack';
+import {
+  NavigationContainer,
+  DarkTheme as NavigationDarkTheme,
+  DefaultTheme as NavigationDefaultTheme,
+} from '@react-navigation/native';
+
+import merge from 'deepmerge';
+import {Provider} from 'react-redux';
+import store from './store';
+
+import customLightTheme from './theme/index';
+import customDarkTheme from './theme/index.dark';
+
+import HomeScreen from './pages/Home';
+import LoginScreen from './pages/Login';
+import StreamScreen from './pages/Stream';
+import SettingsScreen from './pages/Settings';
+import SettingDetailScreen from './pages/SettingDetail';
+import VirtualGamepadSettingsScreen from './pages/VirtualGamepadSettings';
+import CustomGamepadScreen from './pages/CustomGamepad';
+import CloudScreen from './pages/Cloud';
+import TitleDetailScreen from './pages/TitleDetail';
+import SearchScreen from './pages/Search';
+
+// import {useTranslation} from 'react-i18next';
+
+import './i18n';
+
+const RootStack = createStackNavigator();
+
+const {LightTheme, DarkTheme} = adaptNavigationTheme({
+  reactNavigationLight: NavigationDefaultTheme,
+  reactNavigationDark: NavigationDarkTheme,
+});
+
+const paperLightTheme = {
+  ...MD3LightTheme,
+  colors: customLightTheme.colors,
+};
+
+const paperDarkTheme = {
+  ...MD3DarkTheme,
+  colors: customDarkTheme.colors,
+};
+
+const CombinedDarkTheme = merge(paperDarkTheme, DarkTheme);
+
+function App() {
+  let paperTheme = paperDarkTheme;
+  let navigationTheme = CombinedDarkTheme;
+
+  return (
+    <>
+      <Provider store={store}>
+        <PaperProvider theme={paperTheme}>
+          <NavigationContainer theme={navigationTheme}>
+            <RootStack.Navigator>
+              <RootStack.Group>
+                <RootStack.Screen
+                  name="Home"
+                  component={HomeScreen}
+                  options={{headerShown: false}}
+                />
+                <RootStack.Screen
+                  name="Login"
+                  component={LoginScreen}
+                  options={{title: '登录'}}
+                />
+                <RootStack.Screen
+                  name="Cloud"
+                  component={CloudScreen}
+                  options={{title: '云串流'}}
+                />
+                <RootStack.Screen
+                  name="Stream"
+                  component={StreamScreen}
+                  options={{headerShown: false}}
+                />
+                <RootStack.Screen
+                  name="Search"
+                  component={SearchScreen}
+                  options={{title: '搜索'}}
+                />
+                <RootStack.Screen
+                  name="Settings"
+                  component={SettingsScreen}
+                  options={{title: '设置'}}
+                />
+                <RootStack.Screen
+                  name="SettingDetail"
+                  component={SettingDetailScreen}
+                />
+                <RootStack.Screen
+                  name="VirtualGamepadSettings"
+                  component={VirtualGamepadSettingsScreen}
+                  options={{title: '自定义'}}
+                />
+                <RootStack.Screen
+                  name="CustomGamepad"
+                  component={CustomGamepadScreen}
+                  options={{headerShown: false}}
+                />
+              </RootStack.Group>
+
+              <RootStack.Group screenOptions={{presentation: 'modal'}}>
+                <RootStack.Screen
+                  name="TitleDetail"
+                  component={TitleDetailScreen}
+                />
+              </RootStack.Group>
+            </RootStack.Navigator>
+          </NavigationContainer>
+        </PaperProvider>
+      </Provider>
+    </>
+  );
+}
+
+export default App;
