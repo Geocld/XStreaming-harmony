@@ -7,42 +7,11 @@ import MsalToken from '../tokens/msaltoken';
 import StreamingToken from '../tokens/streamingtoken';
 import {getSettings} from '../store/settingStore';
 import {debugFactory} from '../utils/debug';
-// import {RTNXal} from 'rtn-xal';
+import {RTNXal} from 'rtn-xal';
 import uuid from 'react-native-uuid';
 import 'react-native-url-polyfill/auto';
 
 const log = debugFactory('xal/index.js');
-
-const API_URL = 'http://47.101.172.91:3000';
-
-const getKeys = async () => {
-  try {
-    const res = await axios.get(`${API_URL}/api/getKeys`);
-    return res.data;
-  } catch (error) {
-    console.log('xstreaming getKeys error:', error);
-  }
-};
-
-const getCodeChallange = async () => {
-  const res = await axios.get(`${API_URL}/api/getCodeChallange`);
-  return res.data;
-};
-
-const getRandomState = async () => {
-  const res = await axios.get(`${API_URL}/api/getRandomState`);
-  return res.data.state;
-};
-
-const sign = async (url, authorizationToken, payload) => {
-  const res = await axios.post(`${API_URL}/api/sign`, {
-    url,
-    authorizationToken,
-    payload,
-  });
-  return res.data.signature;
-};
-
 export default class Xal {
   keys;
   jwtKeys;
@@ -58,7 +27,9 @@ export default class Xal {
     RedirectUri: 'ms-xal-000000004c20a908://auth',
   };
 
-  constructor() {}
+  constructor() {
+    RTNXal?.initXal();
+  }
 
   getDeviceTokenHack() {
     console.log('getDeviceTokenHack...');
@@ -81,8 +52,8 @@ export default class Xal {
 
   getDeviceToken() {
     return new Promise(async (resolve, reject) => {
-      const keys = await getKeys();
-
+      const keyX = await RTNXal?.getKeyX();
+      const keyY = await RTNXal?.getKeyY();
       const payload = {
         Properties: {
           AuthMethod: 'ProofOfPossession',
@@ -95,8 +66,8 @@ export default class Xal {
             alg: 'ES256',
             kty: 'EC',
             crv: 'P-256',
-            x: keys.jwt.x,
-            y: keys.jwt.y,
+            x: keyX,
+            y: keyY,
           },
         },
         RelyingParty: 'http://auth.xboxlive.com',
@@ -104,11 +75,7 @@ export default class Xal {
       };
 
       const body = JSON.stringify(payload);
-      const signature = await sign(
-        'https://device.auth.xboxlive.com/device/authenticate',
-        '',
-        body,
-      );
+      const signature = await RTNXal?.sign('/device/authenticate', '', body);
       const headers = {
         ...{
           'x-xbl-contract-version': '1',
@@ -117,19 +84,19 @@ export default class Xal {
         Signature: signature,
       };
 
-      console.log('xstreaming getDeviceToken headers:', headers);
-      console.log('xstreaming getDeviceToken body:', body);
+      console.log('xstreamingLog getDeviceToken headers:', headers);
+      console.log('xstreamingLog getDeviceToken body:', body);
 
       axios
         .post('https://device.auth.xboxlive.com/device/authenticate', body, {
           headers,
         })
         .then(res => {
-          console.log('xstreaming [getDeviceToken] res:', res.data);
+          console.log('xstreamingLog [getDeviceToken] res:', res.data);
           resolve(new DeviceToken(res.data));
         })
         .catch(e => {
-          console.log('xstreaming [getDeviceToken] error:', e);
+          console.log('xstreamingLog [getDeviceToken] error:', e);
           reject(e);
         });
     });
@@ -138,7 +105,7 @@ export default class Xal {
   getCodeChallange() {
     return new Promise(async resolve => {
       if (this.codeChallange === undefined) {
-        this.codeChallange = await getCodeChallange();
+        this.codeChallange = await RTNXal?.getCodeChallenge();
       }
 
       resolve(this.codeChallange);
@@ -146,7 +113,7 @@ export default class Xal {
   }
 
   async getRandomState() {
-    const state = (await getRandomState()) || '';
+    const state = (await RTNXal?.getRandomState()) || '';
     return state;
   }
 
@@ -169,11 +136,7 @@ export default class Xal {
       };
 
       const body = JSON.stringify(payload);
-      const signature = await sign(
-        'https://sisu.xboxlive.com/authenticate',
-        '',
-        body,
-      );
+      const signature = await RTNXal?.sign('/authenticate', '', body);
       const headers = {
         ...{
           'x-xbl-contract-version': '1',
@@ -187,15 +150,18 @@ export default class Xal {
           headers,
         })
         .then(res => {
-          console.log('xstreaming doSisuAuthentication data:', res.data);
-          console.log('xstreaming doSisuAuthentication header:', res.headers);
+          console.log('xstreamingLog doSisuAuthentication data:', res.data);
+          console.log(
+            'xstreamingLog doSisuAuthentication header:',
+            res.headers,
+          );
           resolve({
             SessionId: res.headers['x-sessionid'],
             ...res.data,
           });
         })
         .catch(e => {
-          console.log('xstreaming [doSisuAuthentication] error:', e);
+          console.log('xstreamingLog [doSisuAuthentication] error:', e);
           log.error('[doSisuAuthentication] error:', e);
         });
     });
@@ -203,11 +169,11 @@ export default class Xal {
 
   async getRedirectUri() {
     const deviceToken = await this.getDeviceTokenHack();
-    console.log('xstreaming getRedirectUri deviceToken:', deviceToken);
+    console.log('xstreamingLog getRedirectUri deviceToken:', deviceToken);
     const codeChallange = await this.getCodeChallange();
-    console.log('xstreaming getRedirectUri codeChallange:', codeChallange);
+    console.log('xstreamingLog getRedirectUri codeChallange:', codeChallange);
     const state = await this.getRandomState();
-    console.log('xstreaming getRedirectUri state:', state);
+    console.log('xstreamingLog getRedirectUri state:', state);
     const sisuAuth = await this.doSisuAuthentication(
       deviceToken,
       codeChallange,
@@ -223,8 +189,8 @@ export default class Xal {
 
   async authenticateUser(tokenStore, redirectObject, redirectUri) {
     const url = new URL(redirectUri);
-    console.log('xstreaming authenticateUser redirectUri:', redirectUri);
-    console.log('xstreaming authenticateUser url:', url);
+    console.log('xstreamingLog authenticateUser redirectUri:', redirectUri);
+    console.log('xstreamingLog authenticateUser url:', url);
     const error = url.searchParams.get('error');
     if (error) {
       // const error_description = url.searchParams.get('error_description');
@@ -232,11 +198,11 @@ export default class Xal {
     }
 
     const code = url.searchParams.get('code');
-    console.log('xstreaming authenticateUser code:', code);
+    console.log('xstreamingLog authenticateUser code:', code);
     if (code) {
       const state = url.searchParams.get('state');
 
-      console.log('xstreaming authenticateUser state:', state);
+      console.log('xstreamingLog authenticateUser state:', state);
       if (state) {
         return this.authenticateUserUsingCode(
           tokenStore,
@@ -251,22 +217,31 @@ export default class Xal {
   }
 
   async authenticateUserUsingCode(tokenStore, redirectObject, code, state) {
-    console.log('xstreaming [authenticateUserUsingCode] redirectObject:', redirectObject);
-    console.log('xstreaming [authenticateUserUsingCode] code:', code);
-    console.log('xstreaming [authenticateUserUsingCode] state:', state);
+    console.log(
+      'xstreamingLog [authenticateUserUsingCode] redirectObject:',
+      redirectObject,
+    );
+    console.log('xstreamingLog [authenticateUserUsingCode] code:', code);
+    console.log('xstreamingLog [authenticateUserUsingCode] state:', state);
     if (state !== redirectObject.state) {
-      console.log('xstreaming Authentication failed: State mismatch')
+      console.log('xstreamingLog Authentication failed: State mismatch');
       return false;
     }
 
     try {
       const codeChallange = await this.getCodeChallange();
-      console.log('xstreaming [authenticateUserUsingCode] codeChallange:', codeChallange);
+      console.log(
+        'xstreamingLog [authenticateUserUsingCode] codeChallange:',
+        codeChallange,
+      );
       const userToken = await this.exchangeCodeForToken(
         code,
         codeChallange.verifier,
       );
-      console.log('xstreaming [authenticateUserUsingCode] exchangeCodeForToken:', userToken);
+      console.log(
+        'xstreamingLog [authenticateUserUsingCode] exchangeCodeForToken:',
+        userToken,
+      );
 
       tokenStore.setUserToken(userToken);
       tokenStore.save();
@@ -348,8 +323,9 @@ export default class Xal {
       const payload = {
         Properties: {
           SandboxId: 'RETAIL',
-          DeviceToken: sisuToken.data.DeviceToken,
-          TitleToken: sisuToken.data.TitleToken.Token,
+          // 2025.12.5发现服务端不再需要DeviceToken和TitleToken字段
+          // DeviceToken: sisuToken.data.DeviceToken, // FIXME: DeviceToken返回为空？
+          // TitleToken: sisuToken.data.TitleToken.Token,
           UserTokens: [sisuToken.data.UserToken.Token],
         },
         RelyingParty: relyingParty,
@@ -357,11 +333,7 @@ export default class Xal {
       };
 
       const body = JSON.stringify(payload);
-      const signature = await sign(
-        'https://xsts.auth.xboxlive.com/xsts/authorize',
-        '',
-        body,
-      );
+      const signature = await RTNXal?.sign('/xsts/authorize', '', body);
       const headers = {
         ...{
           'x-xbl-contract-version': '1',
@@ -370,18 +342,19 @@ export default class Xal {
         Signature: signature,
       };
 
-      // log.info('[doXstsAuthorization] headers:', headers)
-      // log.info('[doXstsAuthorization] body:', payload)
+      console.log('xstreamingLog [doXstsAuthorization] headers:', headers);
+      console.log('xstreamingLog [doXstsAuthorization] body:', payload);
 
       axios
         .post('https://xsts.auth.xboxlive.com/xsts/authorize', body, {
           headers,
         })
         .then(res => {
-          // log.info('doSisuAuthorization res:', res.data);
+          console.log('xstreamingLog doSisuAuthorization res:', res.data);
           resolve(new XstsToken(res.data));
         })
         .catch(e => {
+          console.log('xstreamingLog doSisuAuthorization error:', e);
           reject(e);
         });
     });
@@ -390,7 +363,8 @@ export default class Xal {
   // 获取sisu授权
   doSisuAuthorization(userToken, deviceToken, SessionId) {
     return new Promise(async (resolve, reject) => {
-      const keys = await getKeys();
+      const keyX = await RTNXal?.getKeyX();
+      const keyY = await RTNXal?.getKeyY();
 
       const payload = {
         AccessToken: 't=' + userToken.data.access_token,
@@ -404,18 +378,14 @@ export default class Xal {
           alg: 'ES256',
           kty: 'EC',
           crv: 'P-256',
-          x: keys.jwt.x,
-          y: keys.jwt.y,
+          x: keyX,
+          y: keyY,
         },
         ...(SessionId ? {SessionId: SessionId} : {}),
       };
 
       const body = JSON.stringify(payload);
-      const signature = await sign(
-        'https://sisu.xboxlive.com/authorize',
-        '',
-        body,
-      );
+      const signature = await RTNXal?.sign('/authorize', '', body);
       const headers = {
         'x-xbl-contract-version': '1',
         'Cache-Control': 'no-store, must-revalidate, no-cache',
@@ -535,6 +505,7 @@ export default class Xal {
   }
 
   getStreamToken(xstsToken, offering) {
+    console.log('xstreamingLog getStreamToken offering:', xstsToken, offering);
     return new Promise((resolve, reject) => {
       const _settings = getSettings();
       const payload = {
@@ -566,17 +537,20 @@ export default class Xal {
           },
         )
         .then(res => {
-          // log.info('[getStreamToken] res:', res.data);
+          console.log('xstreamingLog [getStreamToken] res:', res.data);
           resolve(new StreamingToken(res.data));
         })
         .catch(e => {
+          console.log('xstreamingLog [getStreamToken] error:', e);
           reject(e);
         });
     });
   }
 
+  // 认证入口
   async getStreamingToken(tokenStore) {
     const sisuToken = tokenStore.getSisuToken();
+    console.log('xstreamingLog getStreamingToken sisuToken:', sisuToken);
     if (sisuToken === undefined)
       throw new Error('Sisu token is missing. Please authenticate first');
 
@@ -599,14 +573,17 @@ export default class Xal {
       try {
         this._xcloudToken = await this.getStreamToken(xstsToken, 'xgpuweb');
       } catch (error) {
-        log.error('[getStreamingToken] xgpuweb error:', error);
+        log.error('xstreamingLog [getStreamingToken] xgpuweb error:', error);
         try {
           this._xcloudToken = await this.getStreamToken(
             xstsToken,
             'xgpuwebf2p',
           );
         } catch (e) {
-          log.error('[getStreamingToken] xgpuwebf2p error:', error);
+          log.error(
+            'xstreamingLog [getStreamingToken] xgpuwebf2p error:',
+            error,
+          );
         }
       }
     }

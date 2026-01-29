@@ -7,18 +7,16 @@ export interface CodeChallenge {
   verifier: string
 }
 
-export declare function add(a: number, b: number): number
-
 export declare function createXalManager(): XalManager
 
 export declare class XalManager {
   constructor()
   static init(): void
-  static nextUuid(): string
+  nextUuid(): string
   getKeyX(): string
   getKeyY(): string
   sign(url: string, authorizationToken: string, postData: string): string
-  static getCodeChallenge(): CodeChallenge
-  static getRandomState(): string
+  getCodeChallenge(): CodeChallenge
+  getRandomState(): string
 }
 

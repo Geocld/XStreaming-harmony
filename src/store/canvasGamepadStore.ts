@@ -7,7 +7,11 @@ const STORE_KEY = 'user.canvasGamepad';
 const defaultSettings: any = {};
 
 export const saveSettings = (name: string, params: any) => {
-  log.info('SaveSettings:', name, JSON.stringify(params));
+  console.log(
+    'xstreamingLog canvasGamepad SaveSettings:',
+    name,
+    JSON.stringify(params),
+  );
   let settings: any = storage.getString(STORE_KEY);
 
   if (!settings) {

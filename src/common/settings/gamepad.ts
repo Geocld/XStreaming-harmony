@@ -3,25 +3,25 @@ import i18next from '../../i18n';
 const {t} = i18next;
 
 const gamepad = [
-  {
-    name: 'maping',
-    type: '',
-    title: t('Key mapping'),
-    description: t('Mapping key of gamepad'),
-    data: [],
-  },
-  {
-    name: 'gamepad_kernal',
-    type: 'radio',
-    title: t('Gamepad kernal'),
-    description: t(
-      'Select gamepad kernal, you can not use virtual gamepad in Web kernal',
-    ),
-    data: [
-      {value: 'Native', text: 'Native'},
-      {value: 'Web', text: 'Web'},
-    ],
-  },
+  // {
+  //   name: 'maping',
+  //   type: '',
+  //   title: t('Key mapping'),
+  //   description: t('Mapping key of gamepad'),
+  //   data: [],
+  // },
+  // {
+  //   name: 'gamepad_kernal',
+  //   type: 'radio',
+  //   title: t('Gamepad kernal'),
+  //   description: t(
+  //     'Select gamepad kernal, you can not use virtual gamepad in Web kernal',
+  //   ),
+  //   data: [
+  //     {value: 'Native', text: 'Native'},
+  //     {value: 'Web', text: 'Web'},
+  //   ],
+  // },
   {
     name: 'polling_rate',
     type: 'radio',
@@ -60,21 +60,17 @@ const gamepad = [
     name: 'vibration_mode',
     type: 'radio',
     title: t('Vibration mode'),
-    description: `${t('Native: Use native gamepad kernal to vibrate')}
-${t("Device: Use Phone/Pad's vibrate")}
-${t('Webview: Use Chromium kernal to vibrate')}`,
+    description: '设置震动模式(机身震动/控制器震动)',
     data: [
-      {value: 'Native', text: t('Native')},
-      {value: 'Device', text: t('Device')},
-      {value: 'Webview', text: t('Webview')},
+      {value: 'Device', text: '设备'},
+      {value: 'Native', text: '控制器(仅使用USB驱动时生效)'},
     ],
   },
   {
     name: 'bind_usb_device',
     type: 'radio',
-    title: t('Override native Xbox gamepad support'),
-    description: t('bind_usb_device_description'),
-    tips: t('bind_usb_device_tips'),
+    title: 'USB驱动',
+    description: '对xInput协议控制器使用内置的USB驱动',
     data: [
       {value: false, text: t('Disable')},
       {value: true, text: t('Enable')},
@@ -114,16 +110,6 @@ ${t('Webview: Use Chromium kernal to vibrate')}`,
       "If your joystick's maximum value doesn't reach the expected level, you can set maximum value compensation",
     ),
     data: [],
-  },
-  {
-    name: 'short_trigger',
-    type: 'radio',
-    title: t('Short Trigger'),
-    description: t('ShortTriggerDesc'),
-    data: [
-      {value: false, text: t('Disable')},
-      {value: true, text: t('Enable')},
-    ],
   },
 ];
 

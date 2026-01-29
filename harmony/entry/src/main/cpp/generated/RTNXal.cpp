@@ -14,14 +14,18 @@ using namespace facebook;
 
 RTNXal::RTNXal(const ArkTSTurboModule::Context ctx, const std::string name) : ArkTSTurboModule(ctx, name) {
     methodMap_ = {
-        ARK_ASYNC_METHOD_METADATA(add, 2),
-        ARK_METHOD_METADATA(init, 0),
-        ARK_ASYNC_METHOD_METADATA(nextUUID, 0),
+        ARK_METHOD_METADATA(initBle, 0),
+        ARK_METHOD_METADATA(focus, 0),
+        ARK_METHOD_METADATA(startUsb, 0),
+        ARK_METHOD_METADATA(stopUsb, 0),
+        ARK_METHOD_METADATA(sendCommand, 4),
+        ARK_METHOD_METADATA(initXal, 0),
+        ARK_ASYNC_METHOD_METADATA(nextUuid, 0),
         ARK_ASYNC_METHOD_METADATA(getKeyX, 0),
         ARK_ASYNC_METHOD_METADATA(getKeyY, 0),
         ARK_ASYNC_METHOD_METADATA(sign, 3),
-        ARK_ASYNC_METHOD_METADATA(getCodeChallange, 0),
-        ARK_ASYNC_METHOD_METADATA(randomState, 0),
+        ARK_ASYNC_METHOD_METADATA(getCodeChallenge, 0),
+        ARK_ASYNC_METHOD_METADATA(getRandomState, 0),
     };
 }
 

@@ -17,7 +17,6 @@ import {
   getSettings as getUserSettings,
   saveSettings as saveUserSettings,
 } from '../store/settingStore';
-import {getSettings} from '../store/gamepadStore';
 import {getSettings as getCanvasGpSettings} from '../store/canvasGamepadStore';
 
 function VirtualGamepadSettingsScreen({navigation, route}) {
@@ -32,7 +31,12 @@ function VirtualGamepadSettingsScreen({navigation, route}) {
     navigation.setOptions({
       // eslint-disable-next-line react/no-unstable-nested-components
       headerRight: () => (
-        <Button mode="text" onPress={() => setShowAddModal(true)}>
+        <Button
+          mode="text"
+          onPress={() => {
+            setShowAddModal(true);
+            setName('');
+          }}>
           添加
         </Button>
       ),
@@ -56,7 +60,7 @@ function VirtualGamepadSettingsScreen({navigation, route}) {
   };
 
   const handleEdit = () => {
-    navigation.navigate('CustomGamepad', {name: value});
+    navigation.navigate('CustomGamepad', {name: value, isEdit: true});
   };
 
   const onChangeText = text => setName(text);
@@ -89,7 +93,7 @@ function VirtualGamepadSettingsScreen({navigation, route}) {
                   if (!isError) {
                     setShowAddModal(false);
                     setTimeout(() => {
-                      navigation.navigate('CustomGamepad', {name: value});
+                      navigation.navigate('CustomGamepad', {name});
                     }, 300);
                   }
                 }}>

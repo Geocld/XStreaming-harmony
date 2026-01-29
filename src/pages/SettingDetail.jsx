@@ -14,6 +14,7 @@ import {clearConsolesData} from '../store/consolesStore';
 import bases from '../common/settings/bases';
 import display from '../common/settings/display';
 import gamepad from '../common/settings/gamepad';
+import vgamepad from '../common/settings/vgamepad';
 import audio from '../common/settings/audio';
 import xhome from '../common/settings/xhome';
 import xcloud from '../common/settings/xcloud';
@@ -52,6 +53,7 @@ function SettingDetailScreen({navigation, route}) {
         ...bases,
         ...display,
         ...gamepad,
+        ...vgamepad,
         ...audio,
         ...xhome,
         ...xcloud,
@@ -142,11 +144,6 @@ function SettingDetailScreen({navigation, route}) {
           region.isDefault = false;
         }
       });
-    } else if (currentMetas.name === 'bind_usb_device') {
-      UsbRumbleManager.setBindUsbDevice(value);
-    } else if (currentMetas.name === 'gamepad_kernal') {
-      settings.gamepad_maping = null;
-      settings.native_gamepad_maping = null;
     }
     handleSaveSettings();
     navigation.goBack();
@@ -196,7 +193,7 @@ function SettingDetailScreen({navigation, route}) {
                 onValueChange={val => {
                   setValue2(val);
                 }}
-                minimumTrackTintColor="#DF6069"
+                minimumTrackTintColor="#107C10"
                 maximumTrackTintColor="grey"
               />
             </>
@@ -258,7 +255,7 @@ function SettingDetailScreen({navigation, route}) {
               setValue(parseFloat(val.toFixed(2)));
             }}
             lowerLimit={0.1}
-            minimumTrackTintColor="#DF6069"
+            minimumTrackTintColor="#107C10"
             maximumTrackTintColor="grey"
           />
         </>

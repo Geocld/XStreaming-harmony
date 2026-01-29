@@ -28,11 +28,15 @@ function CustomGamepad({navigation, route}) {
       setTitle(_title);
     }
     const _settings = getSettings();
+    let _setting = {};
     if (route.params?.isEdit) {
       if (_settings[_title]) {
         setSettings(_settings[_title]);
+        _setting = _settings[_title];
       }
     }
+
+    console.log('xstreamingLog CustomGamepad _setting:', _setting);
 
     const _userSettings = getUserSettings();
     setUserSettings(_userSettings);
@@ -40,12 +44,12 @@ function CustomGamepad({navigation, route}) {
     Orientation.lockToLandscape();
 
     setInjectJs(`
-      window.streamSettings = {canvasSettings: ${JSON.stringify(_settings)}};
+      window.streamSettings = {canvasSettings: ${JSON.stringify(_setting)}};
     `);
 
     setTimeout(() => {
       setShowWebview(true);
-    }, 500);
+    }, 2000);
 
     return () => {
       Orientation.unlockAllOrientations();
@@ -55,8 +59,8 @@ function CustomGamepad({navigation, route}) {
   const handleWebviewMessage = event => {
     const data = JSON.parse(event.nativeEvent.data);
     const {type, message} = data;
-    console.log('handleWebviewMessage type:', type);
-    console.log('handleWebviewMessage:', message);
+    console.log('xstreamingLog handleWebviewMessage type:', type);
+    console.log('xstreamingLog handleWebviewMessage message:', message);
     if (type === 'save') {
       saveSettings(title, message);
       navigation.navigate('Settings');

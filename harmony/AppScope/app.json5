@@ -1,9 +1,9 @@
 {
   "app": {
-    "bundleName": "com.geocld.xstreaming",
+    "bundleName": "com.lijiahao.xstreamingoh",
     "vendor": "xstreaming",
-    "versionCode": 1000001,
-    "versionName": "1.0.1",
+    "versionCode": 10000013,
+    "versionName": "1.0.6",
     "icon": "$media:layered_image",
     "label": "$string:app_name"
   }

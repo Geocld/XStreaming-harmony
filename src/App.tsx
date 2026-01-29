@@ -31,6 +31,8 @@ import CustomGamepadScreen from './pages/CustomGamepad';
 import CloudScreen from './pages/Cloud';
 import TitleDetailScreen from './pages/TitleDetail';
 import SearchScreen from './pages/Search';
+import AboutScreen from './pages/About';
+import DebugScreen from './pages/Debug';
 
 // import {useTranslation} from 'react-i18next';
 
@@ -74,7 +76,7 @@ function App() {
                 <RootStack.Screen
                   name="Login"
                   component={LoginScreen}
-                  options={{title: '登录'}}
+                  options={{title: '关联'}}
                 />
                 <RootStack.Screen
                   name="Cloud"
@@ -109,6 +111,16 @@ function App() {
                   name="CustomGamepad"
                   component={CustomGamepadScreen}
                   options={{headerShown: false}}
+                />
+                <RootStack.Screen
+                  name="About"
+                  component={AboutScreen}
+                  options={{title: '关于'}}
+                />
+                <RootStack.Screen
+                  name="Debug"
+                  component={DebugScreen}
+                  options={{title: 'Debug'}}
                 />
               </RootStack.Group>
 

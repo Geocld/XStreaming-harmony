@@ -1,8 +1,10 @@
 import React from 'react';
-import {StyleSheet, ScrollView, Alert, View, NativeModules} from 'react-native';
+import {StyleSheet, ScrollView, Alert, View} from 'react-native';
 import {Text} from 'react-native-paper';
+import axios from 'axios';
+import semver from 'semver';
 import Spinner from '../components/Spinner';
-import {getSettings, saveSettings, resetSettings} from '../store/settingStore';
+import {resetSettings} from '../store/settingStore';
 import SettingItem from '../components/SettingItem';
 import {useSelector} from 'react-redux';
 import RNRestart from 'react-native-restart';
@@ -13,11 +15,14 @@ import {clearStreamToken} from '../store/streamTokenStore';
 import {clearWebToken} from '../store/webTokenStore';
 import {clearXcloudData} from '../store/xcloudStore';
 import {clearConsolesData} from '../store/consolesStore';
+import LinkText from '../components/LinkText';
+import {getSettings} from '../store/settingStore';
 
 import bases from '../common/settings/bases';
 import display from '../common/settings/display';
-// import gamepad from '../common/settings/gamepad';
+import gamepad from '../common/settings/gamepad';
 import audio from '../common/settings/audio';
+import vgamepad from '../common/settings/vgamepad';
 import xhome from '../common/settings/xhome';
 import xcloud from '../common/settings/xcloud';
 import others from '../common/settings/others';
@@ -26,17 +31,22 @@ import pkg from '../../package.json';
 const log = debugFactory('SettingsScreen');
 
 function SettingsScreen({navigation}) {
-  const {t, i18n} = useTranslation();
+  const {t} = useTranslation();
   const authentication = useSelector(state => state.authentication);
 
-  const webToken = useSelector(state => state.webToken);
-  const reviewData = useSelector(state => state.reviewData);
+  const isLogined = useSelector(state => state.isLogined);
+  const redirect = useSelector(state => state.redirect);
+
+  // const webToken = useSelector(state => state.webToken);
+  // const reviewData = useSelector(state => state.reviewData);
 
   const [loading, setLoading] = React.useState(false);
+  const [review, setReview] = React.useState(true);
 
-  const currentLanguage = i18n.language;
-
-  const sisuToken = authentication._tokenStore.getSisuToken();
+  let sisuToken = null;
+  if (authentication) {
+    sisuToken = authentication._tokenStore.getSisuToken();
+  }
 
   let isAuthed = false;
   let user = '';
@@ -53,7 +63,31 @@ function SettingsScreen({navigation}) {
 
   React.useEffect(() => {
     log.info('settings page show');
-  }, [navigation]);
+    axios
+      .get('http://47.101.172.91:3000/api/getVersions', {
+        timeout: 15 * 1000,
+      })
+      .then(res => {
+        console.log('xstreamingLog review data:', res.data);
+        if (res.status === 200) {
+          const {latest} = res.data;
+          const currentVersion = pkg.version;
+          // 当前版本大于记录的release版本，就是处于审核的版本
+          console.log('xstreamingLog version compare:', currentVersion, latest);
+          if (semver.gt(currentVersion, latest)) {
+            console.log('xstreamingLog is in review period');
+            setReview(true);
+          } else {
+            setReview(false);
+          }
+        } else {
+          setReview(false);
+        }
+      })
+      .catch(e => {
+        setReview(false);
+      });
+  }, []);
 
   const handleItemPress = async id => {
     if (id === 'logout') {
@@ -66,9 +100,6 @@ function SettingsScreen({navigation}) {
           text: t('Confirm'),
           style: 'default',
           onPress: () => {
-            const settings = getSettings();
-            settings.isDemo = false;
-            saveSettings(settings);
             setLoading(true);
             clearStreamToken();
             clearWebToken();
@@ -91,6 +122,16 @@ function SettingsScreen({navigation}) {
     }
   };
 
+  const handleShowLogin = () => {
+    const settings = getSettings();
+    // console.log('xstreamingLog settings:', settings);
+    if (review && settings.xhome_bitrate !== 33) {
+      return false;
+    }
+
+    return true;
+  };
+
   const handleClearCache = () => {
     clearXcloudData();
     clearConsolesData();
@@ -100,34 +141,42 @@ function SettingsScreen({navigation}) {
     }, 500);
   };
 
+  const handleLogin = () => {
+    if (redirect) {
+      navigation.navigate('Login', {
+        authUrl: redirect.sisuAuth.MsaOauthRedirect,
+      });
+    }
+  };
+
   return (
     <View style={styles.container}>
       <Spinner loading={loading} text={t('Loading...')} />
-
-      <View>
-        <View style={styles.contentTitle}>
-          <Text variant="titleLarge" style={styles.titleText}>
-            ⚙️ {t('BasesSettings')}
-          </Text>
-        </View>
-
-        {bases.map((meta, idx) => {
-          return (
-            <SettingItem
-              key={meta.name || idx}
-              title={meta.title}
-              description={meta.description}
-              onPress={() => handleItemPress(meta.name)}
-            />
-          );
-        })}
-      </View>
 
       <ScrollView>
         <View>
           <View style={styles.contentTitle}>
             <Text variant="titleLarge" style={styles.titleText}>
-              🖥️ {t('DisplaySettings')}
+              {t('BasesSettings')}
+            </Text>
+          </View>
+
+          {bases.map((meta, idx) => {
+            return (
+              <SettingItem
+                key={meta.name || idx}
+                title={meta.title}
+                description={meta.description}
+                onPress={() => handleItemPress(meta.name)}
+              />
+            );
+          })}
+        </View>
+
+        <View>
+          <View style={styles.contentTitle}>
+            <Text variant="titleLarge" style={styles.titleText}>
+              {t('DisplaySettings')}
             </Text>
           </View>
 
@@ -146,9 +195,31 @@ function SettingsScreen({navigation}) {
         <View>
           <View style={styles.contentTitle}>
             <Text variant="titleLarge" style={styles.titleText}>
-              🕹️ {t('GamepadSettings')}
+              {t('GamepadSettings')}
             </Text>
           </View>
+
+          {gamepad.map((meta, idx) => {
+            return (
+              <SettingItem
+                key={meta.name || idx}
+                title={meta.title}
+                description={meta.description}
+                onPress={() => handleItemPress(meta.name)}
+              />
+            );
+          })}
+
+          {vgamepad.map((meta, idx) => {
+            return (
+              <SettingItem
+                key={meta.name || idx}
+                title={meta.title}
+                description={meta.description}
+                onPress={() => handleItemPress(meta.name)}
+              />
+            );
+          })}
 
           <SettingItem
             title={t('Customize virtual buttons')}
@@ -162,7 +233,7 @@ function SettingsScreen({navigation}) {
         <View>
           <View style={styles.contentTitle}>
             <Text variant="titleLarge" style={styles.titleText}>
-              🔊 {t('AudioSettings')}
+              {t('AudioSettings')}
             </Text>
           </View>
 
@@ -178,43 +249,47 @@ function SettingsScreen({navigation}) {
           })}
         </View>
 
-        <View>
-          <View style={styles.contentTitle}>
-            <Text variant="titleLarge" style={styles.titleText}>
-              ☁️ {t('XcloudSettings')}
-            </Text>
+        {isLogined && (
+          <View>
+            <View style={styles.contentTitle}>
+              <Text variant="titleLarge" style={styles.titleText}>
+                {t('XcloudSettings')}
+              </Text>
+            </View>
+
+            {xcloud.map((meta, idx) => {
+              return (
+                <SettingItem
+                  key={meta.name || idx}
+                  title={meta.title}
+                  description={meta.description}
+                  onPress={() => handleItemPress(meta.name)}
+                />
+              );
+            })}
           </View>
+        )}
 
-          {xcloud.map((meta, idx) => {
-            return (
-              <SettingItem
-                key={meta.name || idx}
-                title={meta.title}
-                description={meta.description}
-                onPress={() => handleItemPress(meta.name)}
-              />
-            );
-          })}
-        </View>
+        {isLogined && (
+          <View>
+            <View style={styles.contentTitle}>
+              <Text variant="titleLarge" style={styles.titleText}>
+                {t('XchomeSettings')}
+              </Text>
+            </View>
 
-        <View>
-          <View style={styles.contentTitle}>
-            <Text variant="titleLarge" style={styles.titleText}>
-              🔌 {t('XchomeSettings')}
-            </Text>
+            {xhome.map((meta, idx) => {
+              return (
+                <SettingItem
+                  key={meta.name || idx}
+                  title={meta.title}
+                  description={meta.description}
+                  onPress={() => handleItemPress(meta.name)}
+                />
+              );
+            })}
           </View>
-
-          {xhome.map((meta, idx) => {
-            return (
-              <SettingItem
-                key={meta.name || idx}
-                title={meta.title}
-                description={meta.description}
-                onPress={() => handleItemPress(meta.name)}
-              />
-            );
-          })}
-        </View>
+        )}
 
         <View>
           <View style={styles.contentTitle}>
@@ -240,6 +315,22 @@ function SettingsScreen({navigation}) {
             onPress={() => handleClearCache()}
           />
 
+          <SettingItem
+            title={'关于'}
+            description={''}
+            onPress={() => {
+              navigation.navigate('About');
+            }}
+          />
+
+          {handleShowLogin() && !isAuthed && (
+            <SettingItem
+              title={'关联微软账号'}
+              description={''}
+              onPress={() => handleLogin()}
+            />
+          )}
+
           {isAuthed ? (
             <SettingItem
               title={t('Logout')}
@@ -247,12 +338,30 @@ function SettingsScreen({navigation}) {
               onPress={() => handleItemPress('logout')}
             />
           ) : null}
+
+          {__DEV__ && (
+            <SettingItem
+              title={'DEBUG'}
+              description={'Enter debug'}
+              onPress={() => handleItemPress('debug')}
+            />
+          )}
         </View>
 
-        <View>
-          <Text style={styles.version} variant="titleMedium">
-            Version: v{pkg.version}
-          </Text>
+        <View
+          // eslint-disable-next-line react-native/no-inline-styles
+          style={{
+            justifyContent: 'center',
+            alignItems: 'center',
+            marginTop: 20,
+            marginBottom: 20,
+          }}>
+          <LinkText
+            url={'https://beian.miit.gov.cn/#/Integrated/index'}
+            // eslint-disable-next-line react-native/no-inline-styles
+            style={{color: '#eee'}}>
+            粤ICP备2025410095号-2A
+          </LinkText>
         </View>
       </ScrollView>
     </View>

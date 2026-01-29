@@ -29,6 +29,7 @@ import {
 } from '../store/consolesStore';
 
 import {debugFactory} from '../utils/debug';
+import axios from 'axios';
 
 const log = debugFactory('HomeScreen');
 
@@ -56,6 +57,8 @@ function HomeScreen({navigation, route}) {
   const webToken = useSelector(state => state.webToken);
   const webTokenRef = React.useRef(null);
 
+  const streamingTokens = useSelector(state => state.streamingTokens);
+
   const _xHomeApiRef = React.useRef(null);
 
   const dispatch = useDispatch();
@@ -66,8 +69,7 @@ function HomeScreen({navigation, route}) {
   const {width} = Dimensions.get('window');
 
   React.useEffect(() => {
-    console.log('xstreaming Page loaded.');
-    // SplashScreen.hide();
+    console.log('xstreamingLog Page loaded.');
 
     const updateLayout = () => {
       const {width: w, height: h} = Dimensions.get('window');
@@ -96,13 +98,13 @@ function HomeScreen({navigation, route}) {
       return;
     } else {
       if (!_authentication.current) {
-        console.log('xstreaming Authentication initial.');
+        console.log('xstreamingLog Authentication initial.');
 
         // Auth completed callback
         const authenticationCompleted = async (_streamingTokens, _webToken) => {
-          console.log('xstreaming Authentication completed');
+          console.log('xstreamingLog Authentication completed');
           webTokenRef.current = _webToken;
-          // console.log('xstreaming AuthenticationCompleted streamingTokens:', streamingTokens);
+          // console.log('xstreamingLog AuthenticationCompleted streamingTokens:', streamingTokens);
           dispatch({
             type: 'SET_STREAMING_TOKEN',
             payload: _streamingTokens,
@@ -193,13 +195,13 @@ function HomeScreen({navigation, route}) {
       }
 
       if (_isFocused.current) {
-        console.log('xstreaming HomeScreen isFocused:', _isFocused.current);
+        console.log('xstreamingLog HomeScreen isFocused:', _isFocused.current);
 
         // Return from Login screen
         if (route.params?.xalUrl) {
           if (!_isLogined.current) {
             console.log(
-              'xstreaming HomeScreen receive xalUrl:',
+              'xstreamingLog HomeScreen receive xalUrl:',
               route.params?.xalUrl,
             );
             setXalUrl(route.params.xalUrl);
@@ -247,17 +249,21 @@ function HomeScreen({navigation, route}) {
                   .getRedirectUri()
                   .then(redirectObj => {
                     setLoading(false);
-                    console.log('xstreaming Redirect:', redirectObj);
+                    console.log('xstreamingLog Redirect:', redirectObj);
                     _redirect.current = redirectObj;
                     dispatch({
                       type: 'SET_REDIRECT',
                       payload: redirectObj,
                     });
-                    setShowLogin(true);
+                    // setShowLogin(true);
+                  })
+                  .catch(e => {
+                    setLoading(false);
                   });
               }
             })
             .catch(e => {
+              setLoading(false);
               Alert.alert(t('Error'), e);
             });
         }
@@ -306,9 +312,9 @@ function HomeScreen({navigation, route}) {
   };
 
   const renderContent = () => {
-    if (loading) {
-      return null;
-    }
+    // if (loading) {
+    //   return null;
+    // }
     if (showLogin) {
       return <View style={styles.centerContainer}>{renderLogin()}</View>;
     } else {
@@ -360,31 +366,20 @@ function HomeScreen({navigation, route}) {
             </View>
 
             <View style={styles.moreItems}>
-              <View
-                style={[
-                  styles.moreItem,
-                  {width: width > 600 ? '15%' : width / 2 - 40},
-                ]}>
-                <HomeItem
-                  title={t('Xcloud')}
-                  icon={'google-controller'}
-                  color={'#FFB900'}
-                  onPress={() => navigation.navigate('Cloud')}
-                />
-              </View>
-
-              {/* <View
-                style={[
-                  styles.moreItem,
-                  {width: width > 600 ? '15%' : width / 2 - 40},
-                ]}>
-                <HomeItem
-                  title={t('Achivements')}
-                  icon={'trophy'}
-                  color={'#E81123'}
-                  onPress={() => navigation.navigate('Achivements')}
-                />
-              </View> */}
+              {isLogined && streamingTokens && streamingTokens.xCloudToken && (
+                <View
+                  style={[
+                    styles.moreItem,
+                    {width: width > 600 ? '15%' : width / 2 - 40},
+                  ]}>
+                  <HomeItem
+                    title={t('Xcloud')}
+                    icon={'google-controller'}
+                    color={'#FFB900'}
+                    onPress={() => navigation.navigate('Cloud')}
+                  />
+                </View>
+              )}
 
               <View
                 style={[
@@ -450,7 +445,7 @@ const styles = StyleSheet.create({
   },
   listContainer: {},
   consoleItem: {
-    padding: 10,
+    padding: 5,
   },
   listItemH: {
     width: '25%',

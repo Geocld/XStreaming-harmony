@@ -16,6 +16,16 @@
       },
       {
         "name": "ohos.permission.ACCELEROMETER"
+      },
+      {
+        "reason": "$string:permission_reason_bluetooth",
+        "usedScene": {
+          "abilities": [
+            "EntryAbility"
+          ],
+          "when": "inuse"
+        },
+        "name": "ohos.permission.ACCESS_BLUETOOTH"
       }
     ],
     "abilities": [
@@ -23,9 +33,9 @@
         "name": "EntryAbility",
         "srcEntry": "./ets/entryability/EntryAbility.ets",
         "description": "$string:EntryAbility_desc",
-        "icon": "$media:layered_image",
-        "label": "$string:EntryAbility_label",
-        "startWindowIcon": "$media:startIcon",
+//        "icon": "$media:icon",
+//        "label": "$string:EntryAbility_label",
+        "startWindowIcon": "$media:icon_startwindow",
         "startWindowBackground": "$color:start_window_background",
         "exported": true,
         "skills": [

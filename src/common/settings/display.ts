@@ -8,7 +8,6 @@ const display = [
     type: 'radio',
     title: t('Resolution'),
     description: t('Set resolution, support 720P/1080P/1080P(HQ)'),
-    tips: t('resolutionTips'),
     data: [
       {value: 720, text: '720P'},
       {value: 1080, text: '1080P'},
@@ -21,9 +20,6 @@ const display = [
     title: t('Video stream format'),
     description: t(
       'Select video stream format, if you want video fullscreen, please select Stretch or Zoom',
-    ),
-    tips: t(
-      'In Native mode, only scaling can be set for the rendering engine.',
     ),
     data: [
       {value: '', text: t('Aspect ratio')},
@@ -70,7 +66,6 @@ const display = [
       {value: '', text: 'Auto'},
       // {value: 'video/AV1', text: 'AV1'},
       // {value: 'video/VP9', text: 'VP9'},
-      // {value: '', text: 'H265'},
       // {value: 'video/VP8', text: 'VP8'},
       {value: 'video/H264-4d', text: 'H264-High'},
       {value: 'video/H264-42e', text: 'H264-Medium'},

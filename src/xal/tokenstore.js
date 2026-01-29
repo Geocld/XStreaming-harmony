@@ -80,7 +80,8 @@ export default class TokenStore {
 
   clear() {
     try {
-      storage.delete(STORE_KEY);
+      console.log('xstreamingLog clear token');
+      storage.setString(STORE_KEY, JSON.stringify({}));
     } catch (e) {
       console.log('clear error: ', e);
     }

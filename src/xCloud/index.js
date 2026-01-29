@@ -16,7 +16,7 @@ export default class XcloudApi {
   }
 
   startSession(consoleId, resolution) {
-    console.log('xstreaming [startSession] consoleId:', consoleId);
+    console.log('xstreamingLog [startSession] consoleId:', consoleId);
     this.isStoped = false;
     let osName = 'android';
 
@@ -113,7 +113,7 @@ export default class XcloudApi {
         .then(res => {
           if (res.status === 200 || res.status === 202) {
             console.log(
-              `xstreaming [startSession] ${this.host}/v5/sessions/${this.type}/play res:`,
+              `xstreamingLog [startSession] ${this.host}/v5/sessions/${this.type}/play res:`,
               res.data,
             );
             const sessionId = res.data.sessionPath.split('/')[3];
@@ -133,7 +133,7 @@ export default class XcloudApi {
                   )
                   .then(result => {
                     console.log(
-                      'xstreaming [startSession] /configuration res:',
+                      'xstreamingLog [startSession] /configuration res:',
                       JSON.stringify(result.data),
                     );
                     resolve(result.data);
@@ -145,7 +145,7 @@ export default class XcloudApi {
           }
         })
         .catch(e => {
-          console.log('xstreaming [startSession] error:', e);
+          console.log('xstreamingLog [startSession] error:', e);
           reject(e);
         });
     });
@@ -162,7 +162,7 @@ export default class XcloudApi {
           },
         })
         .then(res => {
-          console.log('xstreaming [waitState] res:', res.data);
+          console.log('xstreamingLog [waitState] res:', res.data);
           const _state = res.data;
           switch (_state.state) {
             // Streaming ready
@@ -209,13 +209,13 @@ export default class XcloudApi {
               reject('Streaming failed: ' + _state.errorDetails.message);
               break;
             default:
-              console.log('xstreaming unknown state:', _state);
+              console.log('xstreamingLog unknown state:', _state);
               reject('Streaming failed');
               break;
           }
         })
         .catch(e => {
-          console.log('xstreaming [waitState] error:', e);
+          console.log('xstreamingLog [waitState] error:', e);
           reject(e);
         });
     });
@@ -223,7 +223,7 @@ export default class XcloudApi {
 
   // sendSDPOffer
   sendSDPOffer(sdpOffer) {
-    console.log('xstreaming [sendSDPOffer] sdpOffer:', sdpOffer);
+    console.log('xstreamingLog [sendSDPOffer] sdpOffer:', sdpOffer);
     return new Promise((resolve, reject) => {
       const body = JSON.stringify({
         messageType: 'offer',
@@ -282,8 +282,12 @@ export default class XcloudApi {
               },
             )
             .then(res => {
-              console.log('xstreaming [sendSDPOffer] res.data:', res.data);
-              if (res.data.exchangeResponse) {
+              console.log('xstreamingLog [sendSDPOffer] res.data:', res.data);
+              if (res.data && res.data.exchangeResponse) {
+                console.log(
+                  'xstreamingLog [sendSDPOffer] sdp:',
+                  res.data.exchangeResponse,
+                );
                 resolve(res.data);
               } else {
                 const checkInterval = setInterval(() => {
@@ -291,6 +295,7 @@ export default class XcloudApi {
                     clearInterval(checkInterval);
                     return;
                   }
+                  console.log('xstreamingLog [sendSDPOffer] retry get sdp');
                   axios
                     .get(
                       `${this.host}/v5/sessions/${this.type}/${this.sessionId}/sdp`,
@@ -302,13 +307,17 @@ export default class XcloudApi {
                       },
                     )
                     .then(res2 => {
-                      if (res2.data.exchangeResponse) {
+                      console.log(
+                        'xstreamingLog [sendSDPOffer] 重试sdp result:',
+                        res2.data,
+                      );
+                      if (res2.data && res2.data.exchangeResponse) {
                         resolve(res2.data);
                         clearInterval(checkInterval);
                       }
                     })
                     .catch(e => {
-                      console.log('xstreaming [sendSDPOffer] error:', e);
+                      console.log('xstreamingLog [sendSDPOffer] error:', e);
                       reject(e);
                       clearInterval(checkInterval);
                     });
@@ -355,8 +364,8 @@ export default class XcloudApi {
               },
             )
             .then(res => {
-              console.log('xstreaming [sendSChatSdp] res.data:', res.data);
-              if (res.data.exchangeResponse) {
+              console.log('xstreamingLog [sendSChatSdp] res.data:', res.data);
+              if (res.data && res.data.exchangeResponse) {
                 resolve(res.data);
               } else {
                 const checkInterval = setInterval(() => {
@@ -375,13 +384,13 @@ export default class XcloudApi {
                       },
                     )
                     .then(res2 => {
-                      if (res2.data.exchangeResponse) {
+                      if (res2.data && res2.data.exchangeResponse) {
                         resolve(res2.data);
                         clearInterval(checkInterval);
                       }
                     })
                     .catch(e => {
-                      console.log('xstreaming [sendChatSdp] error:', e);
+                      console.log('xstreamingLog [sendChatSdp] error:', e);
                       reject(e);
                       clearInterval(checkInterval);
                     });
@@ -404,9 +413,10 @@ export default class XcloudApi {
         })
         .then(iceResponse => {
           const iceResult = iceResponse.data;
-          console.log('xstreaming [checkIceResponse] res:', iceResult);
+          console.log('xstreamingLog [checkIceResponse] res:', iceResult);
 
-          if (iceResult === '') {
+          if (iceResult === '' || iceResult === null) {
+            // 没有查到，继续查
             setTimeout(() => {
               // Continue check
               this.checkIceResponse()
@@ -518,7 +528,7 @@ export default class XcloudApi {
           }
         })
         .catch(e => {
-          console.log('xstreaming [checkIceResponse] error:', e);
+          console.log('xstreamingLog [checkIceResponse] error:', e);
           reject(e);
         });
     });
@@ -526,7 +536,7 @@ export default class XcloudApi {
 
   sendICECandidates(iceCandidates) {
     console.log(
-      'xstreaming [sendICECandidates] iceCandidates:',
+      'xstreamingLog [sendICECandidates] iceCandidates:',
       JSON.stringify(iceCandidates),
     );
     return new Promise((resolve, reject) => {
@@ -556,7 +566,7 @@ export default class XcloudApi {
             });
         })
         .catch(error => {
-          console.log('xstreaming [sendICECandidates] error:', error);
+          console.log('xstreamingLog [sendICECandidates] error:', error);
           reject(error);
         });
     });
@@ -620,7 +630,7 @@ export default class XcloudApi {
           },
         })
         .then(res => {
-          console.log('xstreaming Stream stop:', res);
+          console.log('xstreamingLog Stream stop:', res);
           resolve(res.data);
         })
         .catch(e => {
@@ -642,7 +652,7 @@ export default class XcloudApi {
           resolve(res.data);
         })
         .catch(e => {
-          console.log('xstreaming getActiveSessions error: ', e);
+          console.log('xstreamingLog getActiveSessions error: ', e);
           resolve([]);
         });
     });
@@ -652,7 +662,7 @@ export default class XcloudApi {
     return new Promise(resolve => {
       let officialTitles = [];
       axios
-        .get('https://cdn.jsdelivr.net/gh/Geocld/XStreaming@main/titles.json', {
+        .get('https://cdn.jsdelivr.net/gh/Geocld/xstreamingLog@main/titles.json', {
           timeout: 30 * 1000,
         })
         .then(res => {
@@ -674,7 +684,7 @@ export default class XcloudApi {
       const v2TitleMap = {};
       if (!Array.isArray(titles)) {
         console.log(
-          'xstreaming [getGamePassProducts] error titles is not a array:',
+          'xstreamingLog [getGamePassProducts] error titles is not a array:',
           titles,
         );
         resolve([]);
@@ -734,7 +744,7 @@ export default class XcloudApi {
         )
         .then(res => {
           console.log(
-            'xstreaming POST catalog.gamepass.com/v3/products success',
+            'xstreamingLog POST catalog.gamepass.com/v3/products success',
           );
           if (res.data && res.data.Products) {
             const products = res.data.Products;
@@ -765,7 +775,7 @@ export default class XcloudApi {
           }
         })
         .catch(e => {
-          console.log('xstreaming getGamePassProducts error:', e);
+          console.log('xstreamingLog getGamePassProducts error:', e);
           // reject(e);
           resolve([]);
         });

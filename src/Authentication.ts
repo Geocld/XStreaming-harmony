@@ -1,6 +1,5 @@
 import Xal from './xal';
 import TokenStore from './xal/tokenstore';
-import {debugFactory} from './utils/debug';
 import StreamingToken from './tokens/streamingtoken';
 import {
   getStreamToken,
@@ -14,9 +13,6 @@ import {
   clearWebToken,
   isWebTokenValid,
 } from './store/webTokenStore';
-
-const log = debugFactory('Authentication.ts');
-
 export default class Authentication {
   _xal: Xal;
   _tokenStore: TokenStore;
@@ -34,13 +30,15 @@ export default class Authentication {
   checkAuthentication() {
     return new Promise(resolve => {
       this._tokenStore.load();
-      console.log('xstreaming [checkAuthentication()] Starting token check...');
       console.log(
-        '[checkAuthentication()]:',
+        'xstreamingLog [checkAuthentication()] Starting token check...',
+      );
+      console.log(
+        'xstreamingLog [checkAuthentication()]:',
         this._tokenStore.hasValidAuthTokens(),
       );
       if (this._tokenStore.hasValidAuthTokens()) {
-        console.log('xstreaming [checkAuthentication()] Tokens are valid.');
+        console.log('xstreamingLog [checkAuthentication()] Tokens are valid.');
         this.startSilentFlow();
 
         resolve(true);
@@ -53,7 +51,9 @@ export default class Authentication {
 
           resolve(true);
         } else {
-          console.log('xstreaming [checkAuthentication()] No tokens are present.');
+          console.log(
+            'xstreamingLog [checkAuthentication()] No tokens are present.',
+          );
           resolve(false);
         }
       }
@@ -61,7 +61,7 @@ export default class Authentication {
   }
 
   startSilentFlow() {
-    console.log('xstreaming [startSilentFlow()] Starting silent flow...');
+    console.log('xstreamingLog [startSilentFlow()] Starting silent flow...');
     this._isAuthenticating = true;
 
     // Get stream token from cache
@@ -132,7 +132,9 @@ export default class Authentication {
             Date.now() - this._tokenStore.getTokenUpdateTime() <
             23 * 60 * 60 * 1000
           ) {
-            console.log('xstreaming [startSilentFlow] skip refreshTokens - branch1');
+            console.log(
+              'xstreamingLog [startSilentFlow] skip refreshTokens - branch1',
+            );
 
             // Get new streaming token
             this._xal
@@ -144,6 +146,14 @@ export default class Authentication {
                   saveWebToken(webToken);
                   this._authenticationCompleted(streamingTokens, webToken);
                 });
+              })
+              .catch(e => {
+                clearStreamToken();
+                clearWebToken();
+                this._tokenStore.clear();
+                this._authenticationFailed(
+                  '[getStreamingToken()] 登录失败，请重新登录:' + e.message,
+                );
               });
           } else {
             this._xal
@@ -155,16 +165,27 @@ export default class Authentication {
                 this._xal
                   .getStreamingToken(this._tokenStore)
                   .then(streamingTokens => {
-                    // console.log('xstreaming streamingTokens:', streamingTokens);
+                    // console.log('xstreamingLog streamingTokens:', streamingTokens);
                     this._xal.getWebToken(this._tokenStore).then(webToken => {
                       saveStreamToken(streamingTokens);
                       saveWebToken(webToken);
                       this._authenticationCompleted(streamingTokens, webToken);
                     });
+                  })
+                  .catch(e => {
+                    clearStreamToken();
+                    clearWebToken();
+                    this._tokenStore.clear();
+                    this._authenticationFailed(
+                      '[getStreamingToken()] 登录失败，请重新登录:' + e.message,
+                    );
                   });
               })
               .catch(e => {
-                console.log('xstreaming [startSilentFlow()] refreshTokens error:', e);
+                console.log(
+                  'xstreamingLog [startSilentFlow()] refreshTokens error:',
+                  e,
+                );
                 // Clear tokenstore if auth fail
                 clearStreamToken();
                 clearWebToken();
@@ -182,33 +203,56 @@ export default class Authentication {
         Date.now() - this._tokenStore.getTokenUpdateTime() <
         23 * 60 * 60 * 1000
       ) {
-        console.log('xstreaming [startSilentFlow] skip refreshTokens');
-        this._xal.getStreamingToken(this._tokenStore).then(streamingTokens => {
-          // console.log('streamingTokens:', JSON.stringify(streamingTokens));
-          this._xal.getWebToken(this._tokenStore).then(webToken => {
-            saveStreamToken(streamingTokens);
-            saveWebToken(webToken);
-            this._authenticationCompleted(streamingTokens, webToken);
+        console.log('xstreamingLog [startSilentFlow] skip refreshTokens');
+        this._xal
+          .getStreamingToken(this._tokenStore)
+          .then(streamingTokens => {
+            // console.log('streamingTokens:', JSON.stringify(streamingTokens));
+            this._xal.getWebToken(this._tokenStore).then(webToken => {
+              saveStreamToken(streamingTokens);
+              saveWebToken(webToken);
+              this._authenticationCompleted(streamingTokens, webToken);
+            });
+          })
+          .catch(e => {
+            clearStreamToken();
+            clearWebToken();
+            this._tokenStore.clear();
+            this._authenticationFailed(
+              '[getStreamingToken()] 登录失败，请重新登录:' + e.message,
+            );
           });
-        });
       } else {
         this._xal
           .refreshTokens(this._tokenStore)
           .then(() => {
-            console.log('xstreaming [startSilentFlow()] Tokens have been refreshed');
+            console.log(
+              'xstreamingLog [startSilentFlow()] Tokens have been refreshed',
+            );
             this._xal
               .getStreamingToken(this._tokenStore)
               .then(streamingTokens => {
-                // console.log('xstreaming streamingTokens:', streamingTokens);
+                // console.log('xstreamingLog streamingTokens:', streamingTokens);
                 this._xal.getWebToken(this._tokenStore).then(webToken => {
                   saveStreamToken(streamingTokens);
                   saveWebToken(webToken);
                   this._authenticationCompleted(streamingTokens, webToken);
                 });
+              })
+              .catch(e => {
+                clearStreamToken();
+                clearWebToken();
+                this._tokenStore.clear();
+                this._authenticationFailed(
+                  '[getStreamingToken()] 登录失败，请重新登录:' + e.message,
+                );
               });
           })
           .catch(e => {
-            console.log('xstreaming [startSilentFlow()] refreshTokens error:', e);
+            console.log(
+              'xstreamingLog [startSilentFlow()] refreshTokens error:',
+              e,
+            );
             // Clear tokenstore if auth fail
             clearStreamToken();
             clearWebToken();
@@ -222,11 +266,14 @@ export default class Authentication {
   }
 
   startAuthflow(redirect: any, redirectUri: any) {
-    console.log('xstreaming startAuthflow');
+    console.log('xstreamingLog startAuthflow');
     this._xal
       .authenticateUser(this._tokenStore, redirect, redirectUri)
       .then(result => {
-        console.log('xstreaming [startAuthFlow()] Authenticated user:', result);
+        console.log(
+          'xstreamingLog [startAuthFlow()] Authenticated user:',
+          result,
+        );
         this.startSilentFlow();
       });
   }

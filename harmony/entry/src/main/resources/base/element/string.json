@@ -9,6 +9,10 @@
       "value": "description"
     },
     {
+      "name": "permission_reason_bluetooth",
+      "value": "连接你的控制器."
+    },
+    {
       "name": "EntryAbility_label",
       "value": "爱斯追鸣"
     }

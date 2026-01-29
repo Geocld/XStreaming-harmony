@@ -34,6 +34,7 @@ export const getConsolesData = (): any => {
 };
 
 export const clearConsolesData = () => {
+  console.log('xstreamingLog clearConsolesData');
   storage.setString(STORE_KEY, JSON.stringify({}));
 };
 

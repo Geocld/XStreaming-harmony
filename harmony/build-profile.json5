@@ -1,11 +1,38 @@
 {
   "app": {
-    "signingConfigs": [],
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "/Users/lijiahao/.ohos/config/default_harmony_PbUwGZX-OgtC9Wv9N6pNPi_cXFabpwzK2NT6IQfVEtE=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001B3DF16348ECD3D1DC08F60F79D15F02EC63A6AC642317D3A65D26538A9F7F30050F4C27F527D470",
+          "profile": "/Users/lijiahao/.ohos/config/default_harmony_PbUwGZX-OgtC9Wv9N6pNPi_cXFabpwzK2NT6IQfVEtE=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/lijiahao/.ohos/config/default_harmony_PbUwGZX-OgtC9Wv9N6pNPi_cXFabpwzK2NT6IQfVEtE=.p12",
+          "storePassword": "0000001BDBE160607BCEA47BF41271196C600C064D9715F5344BACA911AAE3973EF88C2D287416E2A56E6E"
+        }
+      },
+      {
+        "name": "Release",
+        "type": "HarmonyOS",
+        "material": {
+          "storeFile": "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/harmony/publish/xstreamingoh.p12",
+          "storePassword": "0000001D6734A64404C8BAC54EA45AC9E53E58DD30BD98EE0D6F8FDD0A1DBE063EB1ACB4FC1D621BABBE3DA3AB",
+          "keyAlias": "xstreamingoh",
+          "keyPassword": "0000001DD790C435D3CF806EDF126AF3F8FAA3E59C3B194E094B54231FE1AFE8F6726B0444F3F8C2AA4BDB3890",
+          "signAlg": "SHA256withECDSA",
+          "profile": "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/harmony/publish/xstreamingRelease.p7b",
+          "certpath": "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/harmony/publish/xstreaming-publish.cer"
+        }
+      }
+    ],
     "products": [
       {
         "name": "default",
-//        "signingConfig": "default",
-        "signingConfig": "Release", // 如果需要发布测试需要修改为Release
+        "signingConfig": "default",
+        //        "signingConfig": "Release", // 如果需要发布测试需要修改为Release
         "targetSdkVersion": "5.1.1(19)",
         "compatibleSdkVersion": "5.1.1(19)",
         "runtimeOS": "HarmonyOS",

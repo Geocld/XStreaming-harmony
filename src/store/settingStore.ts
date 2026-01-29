@@ -42,6 +42,7 @@ export type Settings = {
   virtual_gamepad_opacity: number;
   virtual_gamepad_joystick: number;
   custom_virtual_gamepad: string;
+  custom_canvas_virtual_gamepad: string;
   gamepad_maping: Record<string, number> | null;
   native_gamepad_maping: Record<string, number> | null;
   polling_rate: number;
@@ -66,6 +67,7 @@ export type Settings = {
   server_credential: string;
   theme: string;
   show_menu: boolean;
+  xal_api_url: string;
   fsr: boolean;
   debug: boolean;
   isDemo: boolean;
@@ -90,7 +92,7 @@ const defaultSettings: Settings = {
   show_performance: false,
   performance_style: true,
   vibration: true,
-  vibration_mode: 'Native',
+  vibration_mode: 'Device',
   bind_usb_device: false,
   rumble_intensity: 3,
   gamepad_kernal: 'Web',
@@ -98,9 +100,10 @@ const defaultSettings: Settings = {
   edge_compensation: 0,
   short_trigger: false,
   video_format: '',
-  show_virtual_gamead: false,
+  show_virtual_gamead: true,
   virtual_gamepad_opacity: 0.7,
   custom_virtual_gamepad: '',
+  custom_canvas_virtual_gamepad: '',
   virtual_gamepad_joystick: 1,
   gamepad_maping: null,
   native_gamepad_maping: null,
@@ -135,6 +138,7 @@ const defaultSettings: Settings = {
   },
   hold_buttons: [],
   theme: 'dark',
+  xal_api_url: '',
   show_menu: false,
   fsr: false,
   debug: false,

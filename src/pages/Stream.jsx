@@ -7,7 +7,7 @@ import {
   ScrollView,
   Dimensions,
   ToastAndroid,
-  Platform,
+  DeviceEventEmitter,
 } from 'react-native';
 import {
   Portal,
@@ -31,6 +31,10 @@ import WebApi from '../web';
 import Spinner from '../components/Spinner';
 // import Display from '../components/Display';
 // import FSRDisplay from '../components/FSRDisplay';
+
+import {BUTTON_FLAGS} from '../common/buttonFlags';
+
+import {RTNXal} from 'rtn-xal';
 
 const log = debugFactory('StreamScreen');
 
@@ -59,6 +63,17 @@ const gpState = {
   LeftThumbYAxis: 0.0,
   RightThumbXAxis: 0.0,
   RightThumbYAxis: 0.0,
+};
+
+const getPressedButtons = combinedValue => {
+  const pressedButtons = [];
+  for (const [button, value] of Object.entries(BUTTON_FLAGS)) {
+    // eslint-disable-next-line no-bitwise
+    if ((combinedValue & value) === value) {
+      pressedButtons.push(button);
+    }
+  }
+  return pressedButtons;
 };
 
 function StreamScreen({navigation, route}) {
@@ -93,22 +108,29 @@ function StreamScreen({navigation, route}) {
   const timer = React.useRef(undefined);
   const isRightstickMoving = React.useRef(false);
   const isConnectedShow = React.useRef(false);
+  const hidGamepadEventListener = React.useRef(null);
+  const bleGamepadEventListener = React.useRef(null);
+  const usbGamepadEventListener = React.useRef(null);
+  const focusTimer = React.useRef(undefined);
 
   React.useEffect(() => {
     const _settings = getSettings();
     setSettings(_settings);
-    console.log('xstreaming Get localSettings:', _settings);
+    console.log('xstreamingLog Get localSettings:', _settings);
+
+    if (_settings.bind_usb_device) {
+      RTNXal?.startUsb();
+    }
 
     // Canvas controllers
     const _canvasControllerSettings = getCanvasSettings();
-    if (
-      _settings.virtual_gamead_type === 1 &&
-      _settings.custom_canvas_virtual_gamepad !== ''
-    ) {
+    let _canvasSettings = {};
+    if (_settings.custom_canvas_virtual_gamepad !== '') {
       const canvasConfigs =
         _canvasControllerSettings[_settings.custom_canvas_virtual_gamepad];
       if (canvasConfigs) {
         setCanvasSettings(canvasConfigs);
+        _canvasSettings = canvasConfigs;
       }
     }
 
@@ -144,6 +166,173 @@ function StreamScreen({navigation, route}) {
       }
     }
 
+    const handleGamepadEvent = params => {
+      if (!params) {
+        return;
+      }
+      const {
+        buttonFlags,
+        leftTrigger,
+        rightTrigger,
+        leftStickX,
+        leftStickY,
+        rightStickX,
+        rightStickY,
+      } = params;
+      // Button
+      if (buttonFlags !== 0) {
+        const keys = getPressedButtons(buttonFlags);
+        setGpState(keys);
+      } else {
+        resetButtonState();
+      }
+
+      // Trigger
+      gpState.LeftTrigger = leftTrigger;
+      gpState.RightTrigger = rightTrigger;
+
+      // Joystick
+      gpState.LeftThumbXAxis = normaliseAxis(leftStickX);
+      gpState.LeftThumbYAxis = normaliseAxis(leftStickY);
+      gpState.RightThumbXAxis = normaliseAxis(rightStickX);
+      gpState.RightThumbYAxis = normaliseAxis(rightStickY);
+    };
+
+    // bleGamepadEventListener.current = DeviceEventEmitter.addListener(
+    //   'BleGamepadReport',
+    //   e => {
+    //     console.log('xstreamingLog BleGamepadReport event:', e);
+    //     let params = e.params;
+    //     params = JSON.parse(params);
+
+    //     let _params = {};
+    //     params.forEach(param => {
+    //       _params[param[0]] = param[1];
+    //     });
+
+    //     const {
+    //       buttonFlags,
+    //       leftTrigger,
+    //       rightTrigger,
+    //       leftStickX,
+    //       leftStickY,
+    //       rightStickX,
+    //       rightStickY,
+    //     } = _params;
+    //     // Button
+    //     if (buttonFlags !== 0) {
+    //       const keys = getPressedButtons(buttonFlags);
+    //       setGpState(keys);
+    //     } else {
+    //       resetButtonState();
+    //     }
+
+    //     // Trigger
+    //     gpState.LeftTrigger = leftTrigger;
+    //     gpState.RightTrigger = rightTrigger;
+
+    //     // Joystick
+    //     gpState.LeftThumbXAxis = normaliseAxis(leftStickX);
+    //     gpState.LeftThumbYAxis = normaliseAxis(leftStickY);
+    //     gpState.RightThumbXAxis = normaliseAxis(rightStickX);
+    //     gpState.RightThumbYAxis = normaliseAxis(rightStickY);
+    //   },
+    // );
+
+    hidGamepadEventListener.current = DeviceEventEmitter.addListener(
+      'HidGamepadReport',
+      e => {
+        console.log('xstreamingLog HidGamepadReport event:', e);
+        handleGamepadEvent(e.params);
+      },
+    );
+
+    usbGamepadEventListener.current = DeviceEventEmitter.addListener(
+      'UsbGamepadReport',
+      e => {
+        if (_settings.bind_usb_device) {
+          console.log('xstreamingLog UsbGamepadReport event:', e);
+          handleGamepadEvent(e.params);
+        }
+      },
+    );
+
+    const resetButtonState = () => {
+      const keys = [
+        'A',
+        'B',
+        'X',
+        'Y',
+        'LeftShoulder',
+        'RightShoulder',
+        'View',
+        'Menu',
+        'LeftThumb',
+        'RightThumb',
+        'DPadUp',
+        'DPadDown',
+        'DPadLeft',
+        'DPadRight',
+        'Nexus',
+      ];
+      keys.forEach(k => {
+        gpState[k] = 0;
+      });
+    };
+
+    const setGpState = combinedKeys => {
+      const keys = [
+        'A',
+        'B',
+        'X',
+        'Y',
+        'LeftShoulder',
+        'RightShoulder',
+        'View',
+        'Menu',
+        'LeftThumb',
+        'RightThumb',
+        'DPadUp',
+        'DPadDown',
+        'DPadLeft',
+        'DPadRight',
+        'Nexus',
+      ];
+      keys.forEach(k => {
+        if (combinedKeys.includes(k)) {
+          gpState[k] = 1;
+        } else {
+          gpState[k] = 0;
+        }
+      });
+    };
+
+    const normaliseAxis = value => {
+      if (_settings.dead_zone) {
+        if (Math.abs(value) < _settings.dead_zone) {
+          return 0;
+        }
+
+        value = value - Math.sign(value) * _settings.dead_zone;
+        value /= 1.0 - _settings.dead_zone;
+
+        // Joystick edge compensation
+        const THRESHOLD = 0.8;
+        const MAX_VALUE = 1;
+        const compensation = _settings.edge_compensation / 100 || 0;
+        if (Math.abs(value) > THRESHOLD) {
+          if (value > 0) {
+            value = Math.min(value + compensation, MAX_VALUE);
+          } else {
+            value = Math.max(value - compensation, -MAX_VALUE);
+          }
+        }
+        return value;
+      } else {
+        return value;
+      }
+    };
+
     navigation.addListener('beforeRemove', e => {
       if (e.data.action.type !== 'GO_BACK') {
         navigation.dispatch(e.data.action);
@@ -152,6 +341,8 @@ function StreamScreen({navigation, route}) {
 
         // Show confirm modal
         setShowModal(true);
+        Vibration.cancel();
+        RTNXal?.sendCommand(0, 0, 0, 0);
       }
     });
 
@@ -161,7 +352,7 @@ function StreamScreen({navigation, route}) {
       setInjectJs(`
         window.streamSettings = {json: ${JSON.stringify({
           settings: _settings,
-          canvasSettings: _canvasControllerSettings,
+          canvasSettings: _canvasSettings,
           streamType: route.params?.streamType,
         })}};
       `);
@@ -176,9 +367,30 @@ function StreamScreen({navigation, route}) {
       }, 800);
     }, 500);
 
+    // 没有使用USB驱动，需要保持焦点保证原生驱动正常工作
+    if (!_settings.bind_usb_device) {
+      focusTimer.current = setInterval(() => {
+        RTNXal?.focus();
+      }, 16);
+    }
+
+    timer.current = setInterval(() => {
+      postData2Webview('gamepad', gpState);
+    }, 1000 / _settings.polling_rate);
+
     return () => {
       Orientation.unlockAllOrientations();
       timer.current && clearInterval(timer.current);
+      focusTimer.current && clearInterval(focusTimer.current);
+      // bleGamepadEventListener.current &&
+      //   bleGamepadEventListener.current.remove();
+      hidGamepadEventListener.current &&
+        hidGamepadEventListener.current.remove();
+      usbGamepadEventListener.current &&
+        usbGamepadEventListener.current.remove();
+      Vibration.cancel();
+      RTNXal?.sendCommand(0, 0, 0, 0);
+      _settings.bind_usb_device && RTNXal?.stopUsb();
     };
   }, [
     route.params?.sessionId,
@@ -341,51 +553,45 @@ function StreamScreen({navigation, route}) {
       }
     }
     if (type === 'xcloudOfferReady') {
-      if (isMock) {
-        setTimeout(() => {
-          postData2Webview('sendSDPOfferEnd', {});
-        }, 2000);
-      } else {
-        console.log('xstreaming receive client offer:', webviewMsg);
-        // sendSdp
-        streamApi
-          .sendSDPOffer(webviewMsg)
-          .then(sdpResponse => {
-            console.log(
-              'xstreaming sdpResponse.exchangeResponse:',
-              sdpResponse,
-            );
-            if (sdpResponse) {
-              const sdpDetails = JSON.parse(sdpResponse.exchangeResponse);
-              postData2Webview('sendSDPOfferEnd', sdpDetails);
-            } else {
-              Alert.alert(
-                t('Warning'),
-                '[sendSDPOffer] 失败: SDP服务器返回为空，请退出重试',
-                [
-                  {
-                    text: t('Confirm'),
-                    style: 'default',
-                    onPress: () => {
-                      handleExit();
-                    },
+      console.log('xstreamingLog receive client offer:', webviewMsg);
+      // sendSdp
+      streamApi
+        .sendSDPOffer(webviewMsg)
+        .then(sdpResponse => {
+          console.log(
+            'xstreamingLog sdpResponse.exchangeResponse:',
+            sdpResponse,
+          );
+          if (sdpResponse) {
+            const sdpDetails = JSON.parse(sdpResponse.exchangeResponse);
+            postData2Webview('sendSDPOfferEnd', sdpDetails);
+          } else {
+            Alert.alert(
+              t('Warning'),
+              '[sendSDPOffer] 失败: SDP服务器返回为空，请退出重试',
+              [
+                {
+                  text: t('Confirm'),
+                  style: 'default',
+                  onPress: () => {
+                    handleExit();
                   },
-                ],
-              );
-            }
-          })
-          .catch(e => {
-            Alert.alert(t('Warning'), '[sendSDPOffer] fail:' + e, [
-              {
-                text: t('Confirm'),
-                style: 'default',
-                onPress: () => {
-                  handleExit();
                 },
+              ],
+            );
+          }
+        })
+        .catch(e => {
+          Alert.alert(t('Warning'), '[sendSDPOffer] fail:' + e, [
+            {
+              text: t('Confirm'),
+              style: 'default',
+              onPress: () => {
+                handleExit();
               },
-            ]);
-          });
-      }
+            },
+          ]);
+        });
     }
     if (type === 'sendICEReady') {
       log.info('sendICEReady');
@@ -440,12 +646,81 @@ function StreamScreen({navigation, route}) {
         },
       ]);
     }
-    if (type === 'deviceVibration') {
+    if (type === 'rumble') {
       const {rumbleData} = webviewMsg;
-      if (rumbleData.strongMagnitude === 0 || rumbleData.weakMagnitude === 0) {
-        Vibration.cancel();
+      if (!settings.vibration) {
+        return;
+      }
+
+      if (settings.vibration_mode === 'Device') {
+        if (
+          rumbleData.strongMagnitude === 0 ||
+          rumbleData.weakMagnitude === 0
+        ) {
+          Vibration.cancel();
+        } else {
+          Vibration.vibrate(rumbleData.duration / 10);
+        }
       } else {
-        Vibration.vibrate(rumbleData.duration / 10);
+        let weakMagnitude = rumbleData.weakMagnitude * 32767;
+        let strongMagnitude = rumbleData.strongMagnitude * 32767;
+        let leftTrigger = rumbleData.leftTrigger * 32767;
+        let rightTrigger = rumbleData.rightTrigger * 32767;
+
+        weakMagnitude = weakMagnitude * 100 * settings.rumble_intensity;
+        strongMagnitude = strongMagnitude * 100 * settings.rumble_intensity;
+
+        if (weakMagnitude > 32767) {
+          weakMagnitude = 32767;
+        }
+        if (strongMagnitude > 32767) {
+          strongMagnitude = 32767;
+        }
+        if (leftTrigger > 32767) {
+          leftTrigger = 32767;
+        }
+        if (rightTrigger > 32767) {
+          rightTrigger = 32767;
+        }
+
+        if (weakMagnitude > 0 || strongMagnitude > 0) {
+          if (leftTrigger > 0 || rightTrigger > 0) {
+            leftTrigger = leftTrigger;
+            rightTrigger = rightTrigger;
+          } else {
+            leftTrigger = 0;
+            rightTrigger = 0;
+          }
+        } else {
+          leftTrigger = 0;
+          rightTrigger = 0;
+        }
+
+        console.log('xstreamingLog rumble data:', {
+          weakMagnitude,
+          strongMagnitude,
+          leftTrigger,
+          rightTrigger,
+        });
+
+        RTNXal?.sendCommand(
+          strongMagnitude,
+          weakMagnitude,
+          leftTrigger,
+          rightTrigger,
+        );
+
+        if (strongMagnitude === 0 && weakMagnitude === 0) {
+          setTimeout(() => {
+            RTNXal?.sendCommand(0, 0, 0, 0);
+          }, 32);
+        }
+
+        if (rumbleData.duration <= 20) {
+          setTimeout(() => {
+            RTNXal?.sendCommand(0, 0, 0, 0);
+          }, 300);
+        }
       }
     }
     if (type === 'performance') {
@@ -486,33 +761,14 @@ function StreamScreen({navigation, route}) {
         }
       }
       // Alway show virtual gamepad
-      if (
-        webviewMsg === CONNECTED &&
-        settings.show_virtual_gamead &&
-        !isConnectedShow.current
-      ) {
-        const customGamepadType = settings.virtual_gamead_type;
-        // Close
-        if (showVirtualGamepad) {
-          // Legacy
-          if (customGamepadType === 1) {
-            postData2Webview('hideGamepad', {});
-          }
-        }
+      if (webviewMsg === CONNECTED && settings.show_virtual_gamead) {
         setShowVirtualGamepad(true);
+        postData2Webview('showGamepad', {});
       }
 
       // Alway show performance
-      if (
-        webviewMsg === CONNECTED &&
-        settings.show_performance &&
-        !isConnectedShow.current
-      ) {
-        if (settings.gamepad_kernal === 'Web') {
-          // handleToggleWebviewPerformance();
-          postData2Webview('showPerformance', {});
-        }
-        setShowPerformance(true);
+      if (webviewMsg === CONNECTED && settings.show_performance) {
+        postData2Webview('showPerformance', {});
       }
     }
     if (type === 'exit') {
@@ -617,7 +873,7 @@ function StreamScreen({navigation, route}) {
           <Card>
             <Card.Content>
               <Text style={{textAlign: 'center'}}>
-                当前版本暂只支持虚拟控制器和部分支持HID协议的有线控制器
+                当前版本暂只支持虚拟控制器和部分支持HID协议的有线控制器(如原装xbx控制器/x5Lite等)
               </Text>
               <Button
                 style={{marginTop: 10}}
@@ -737,7 +993,7 @@ function StreamScreen({navigation, route}) {
                       />
                     )}
 
-                  {connectState === CONNECTED &&
+                  {/* {connectState === CONNECTED &&
                     !isMock &&
                     !settings.isDemo &&
                     route.params?.streamType !== 'cloud' && (
@@ -749,7 +1005,7 @@ function StreamScreen({navigation, route}) {
                           handleCloseModal();
                         }}
                       />
-                    )}
+                    )} */}
 
                   <List.Item
                     title={t('Disconnect')}
@@ -768,15 +1024,17 @@ function StreamScreen({navigation, route}) {
         </Modal>
       </Portal>
 
-      <View style={styles.quickMenu}>
-        <IconButton
-          icon="menu"
-          size={28}
-          onPress={() => {
-            setShowModal(true);
-          }}
-        />
-      </View>
+      {/* {settings.show_menu && (
+        <View style={styles.quickMenu}>
+          <IconButton
+            icon="menu"
+            size={28}
+            onPress={() => {
+              setShowModal(true);
+            }}
+          />
+        </View>
+      )} */}
 
       <View style={{flex: 1}}>
         {showWebview && (
@@ -784,15 +1042,12 @@ function StreamScreen({navigation, route}) {
             ref={instance => {
               webviewRef.current = instance;
             }}
-            // source={{uri: 'http://192.168.0.69:3000/'}}
-            // source={{
-            //   uri: 'https://xstreaming-support.pages.dev/harmony/stream',
-            // }}
             source={{uri: 'resource://rawfile/stream/index.html'}}
             startInLoadingState={true}
             renderLoading={() => <Spinner loading={true} cancelable={true} />}
             originWhitelist={['*']}
             javaScriptEnabled={true}
+            ignoreSilentHardwareSwitch={true}
             cacheEnabled={false}
             setSupportMultipleWindows={false}
             mediaPlaybackRequiresUserAction={false}

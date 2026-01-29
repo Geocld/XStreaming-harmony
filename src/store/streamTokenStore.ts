@@ -27,6 +27,7 @@ export const getStreamToken = (): any => {
 };
 
 export const clearStreamToken = () => {
+  console.log('xstreamingLog clearStreamToken');
   storage.setString(STORE_KEY, JSON.stringify({}));
 };
 
