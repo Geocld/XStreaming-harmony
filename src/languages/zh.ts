@@ -48,6 +48,7 @@ export default {
     Recently: '最近游玩',
     Newest: '新入库',
     Own: '自购库',
+    Stars: '收藏',
     All: '全部',
     Search: '搜索',
     Unlocked: '已解锁',

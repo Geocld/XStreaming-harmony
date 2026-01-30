@@ -9,7 +9,6 @@ import {
   Dimensions,
   SafeAreaView,
 } from 'react-native';
-import {Colors} from 'react-native/Libraries/NewAppScreen';
 import {Button, Text} from 'react-native-paper';
 import Spinner from '../components/Spinner';
 import {useIsFocused} from '@react-navigation/native';
@@ -323,7 +322,7 @@ function HomeScreen({navigation, route}) {
           <ScrollView>
             <View style={[styles.blockTitle]}>
               <Text variant="titleLarge" style={styles.blockTitleText}>
-                {t('Consoles')}
+                XStreaming
               </Text>
             </View>
 
@@ -388,7 +387,7 @@ function HomeScreen({navigation, route}) {
                 ]}>
                 <HomeItem
                   title={t('Settings')}
-                  icon={'cog-outline'}
+                  icon={'ticket'}
                   color={'#0078D7'}
                   onPress={() => navigation.navigate('Settings')}
                 />

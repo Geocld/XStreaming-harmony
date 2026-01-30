@@ -9,8 +9,8 @@ const STORE_KEY = 'user.xcloud';
 //   titles: [],
 //   titleMap: {},
 //   newTitles: [],
-//   orgTitles: [],
 //   recentTitles: [],
+//   starTitles: [],
 //   cacheTime: 1755052925902
 // };
 
@@ -38,7 +38,8 @@ export const getXcloudData = (): any => {
 };
 
 export const clearXcloudData = () => {
-  storage.setString(STORE_KEY, JSON.stringify({}));
+  const starTitles = getXcloudData()?.starTitles || [];
+  storage.setString(STORE_KEY, JSON.stringify({starTitles}));
 };
 
 export const isxCloudDataValid = (data: any) => {
@@ -50,7 +51,6 @@ export const isxCloudDataValid = (data: any) => {
   if (!cacheTime) {
     return false;
   }
-
-  // Cache 15 days
-  return new Date().getTime() - cacheTime < 15 * 24 * 60 * 1000;
+  // Cache 30 days
+  return new Date().getTime() - cacheTime < 30 * 24 * 60 * 1000;
 };

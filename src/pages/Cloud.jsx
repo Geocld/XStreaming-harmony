@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import {Text, SegmentedButtons, Appbar, Chip} from 'react-native-paper';
 import Spinner from '../components/Spinner';
-import {useSelector} from 'react-redux';
+import {useSelector, useDispatch} from 'react-redux';
 import TitleItem from '../components/TitleItem';
 import XcloudApi from '../xCloud';
 import Empty from '../components/Empty';
@@ -22,7 +22,9 @@ import {
 
 function CloudScreen({navigation, route}) {
   const {t, i18n} = useTranslation();
+  const dispatch = useDispatch();
   const streamingTokens = useSelector(state => state.streamingTokens);
+  const starTitles = useSelector(state => state.stars || []);
 
   const currentLanguage = i18n.language;
 
@@ -74,29 +76,12 @@ function CloudScreen({navigation, route}) {
               setTitles(_titles);
 
               const _titleMap = {};
-              const _orgTitles = [];
-
-              const _orgMap = {};
 
               _titles.forEach(item => {
                 _titleMap[item.productId] = item;
-
-                // Get org games
-                if (
-                  !item.XCloudTitleId &&
-                  item.details &&
-                  item.details.programs &&
-                  item.details.programs.indexOf('BYOG') > -1
-                ) {
-                  if (!_orgMap[item.ProductTitle]) {
-                    _orgTitles.push(item);
-                    _orgMap[item.ProductTitle] = true;
-                  }
-                }
               });
 
               setTitlesMap(_titleMap);
-              setOrgTitles(_orgTitles);
 
               // Get new games
               _xCloudApi.getNewTitles().then(newTitleRes => {
@@ -133,11 +118,12 @@ function CloudScreen({navigation, route}) {
                   isFetchGame.current = true;
 
                   // update cache
+                  const cacheData = getXcloudData();
                   saveXcloudData({
+                    ...cacheData,
                     titles: _titles,
                     titleMap: _titleMap,
                     newTitles: _newTitles,
-                    orgTitles: _orgTitles,
                     recentTitles: _recentTitles,
                   });
                 });
@@ -156,7 +142,7 @@ function CloudScreen({navigation, route}) {
           titles: _titles,
           titleMap: _titleMap,
           newTitles: _newTitles,
-          orgTitles: _orgTitles,
+          starTitles: _starTitles,
           recentTitles: _recentTitles,
         } = cacheData;
 
@@ -165,8 +151,12 @@ function CloudScreen({navigation, route}) {
         setTitles(_titles);
         setTitlesMap(_titleMap);
         setNewTitles(_newTitles);
-        setOrgTitles(_orgTitles);
         setRecentTitles(_recentTitles);
+
+        dispatch({
+          type: 'SET_STARS',
+          payload: _starTitles,
+        });
 
         // Update silent
         fetchGames(true);
@@ -192,7 +182,12 @@ function CloudScreen({navigation, route}) {
     return () => {
       subscription?.remove();
     };
-  }, [route.params?.keyword, streamingTokens.xCloudToken, navigation]);
+  }, [
+    route.params?.keyword,
+    streamingTokens.xCloudToken,
+    navigation,
+    dispatch,
+  ]);
 
   const handleViewDetail = titleItem => {
     navigation.navigate('TitleDetail', {titleItem});
@@ -240,8 +235,8 @@ function CloudScreen({navigation, route}) {
 
   /**
    * 0 - recent
-   * 1 - new
-   * 2 - own
+   * 1 - star
+   * 2 - newest
    * 3 - all
    */
   switch (current) {
@@ -249,10 +244,20 @@ function CloudScreen({navigation, route}) {
       currentTitles.current = recentTitles;
       break;
     case 1:
-      currentTitles.current = newTitles;
+      const _starTitles = [];
+      titles.forEach(item => {
+        // Get star games
+        if (
+          starTitles.includes(item.XCloudTitleId) ||
+          starTitles.includes(item.titleId)
+        ) {
+          _starTitles.push(item);
+        }
+      });
+      currentTitles.current = _starTitles;
       break;
     case 2:
-      currentTitles.current = orgTitles;
+      currentTitles.current = newTitles;
       break;
     case 3:
       currentTitles.current = titles;
@@ -291,6 +296,7 @@ function CloudScreen({navigation, route}) {
                   <SegmentedButtons
                     value={current}
                     onValueChange={handleSelectCategories}
+                    style={{marginRight: 10}}
                     buttons={[
                       {
                         value: 0,
@@ -298,11 +304,11 @@ function CloudScreen({navigation, route}) {
                       },
                       {
                         value: 1,
-                        label: t('Newest'),
+                        label: t('Stars'),
                       },
                       {
                         value: 2,
-                        label: t('Own'),
+                        label: t('Newest'),
                       },
                       {value: 3, label: t('All')},
                     ]}
@@ -321,11 +327,7 @@ function CloudScreen({navigation, route}) {
 
             {keyword && (
               <View style={styles.search}>
-                <Chip
-                  icon="cloud-search-outline"
-                  onClose={() => setKeyword('')}>
-                  {keyword}
-                </Chip>
+                <Chip onClose={() => setKeyword('')}>{keyword}</Chip>
               </View>
             )}
 
