@@ -142,10 +142,24 @@ function SettingsScreen({navigation}) {
   };
 
   const handleLogin = () => {
-    if (redirect) {
+    if (redirect && redirect.sisuAuth) {
       navigation.navigate('Login', {
         authUrl: redirect.sisuAuth.MsaOauthRedirect,
       });
+    } else {
+      Alert.alert(
+        t('Warning'),
+        'SisuToken从微软服务器获取失败，请检查网络并重启应用',
+        [
+          {
+            text: '重启应用',
+            style: 'default',
+            onPress: () => {
+              RNRestart.restart();
+            },
+          },
+        ],
+      );
     }
   };
 
