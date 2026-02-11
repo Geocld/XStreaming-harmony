@@ -16,7 +16,7 @@ function AboutScreen() {
         <Image source={{uri: logo}} style={styles.image} />
         <View style={styles.title}>
           <Text variant="titleLarge" style={{color: textColor}}>
-            爱斯追鸣
+            XStreaming
           </Text>
         </View>
         <View style={styles.title}>
@@ -27,7 +27,7 @@ function AboutScreen() {
         <View>
           <LinkText
             url={
-              'https://agreement-drcn.hispace.dbankcloud.cn/index.html?lang=zh&agreementId=1842694361167495040'
+              'https://agreement-drcn.hispace.dbankcloud.cn/index.html?lang=zh&agreementId=1883427269100190016'
             }
             style={{color: textColor}}>
             隐私政策

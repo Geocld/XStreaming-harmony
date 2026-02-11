@@ -17,7 +17,7 @@ import {
 import merge from 'deepmerge';
 import {Provider} from 'react-redux';
 import store from './store';
-
+import {getSettings} from './store/settingStore';
 import customLightTheme from './theme/index';
 import customDarkTheme from './theme/index.dark';
 
@@ -55,11 +55,24 @@ const paperDarkTheme = {
   colors: customDarkTheme.colors,
 };
 
+const CombinedDefaultTheme = merge(paperLightTheme, LightTheme);
 const CombinedDarkTheme = merge(paperDarkTheme, DarkTheme);
 
 function App() {
+  const colorScheme = useColorScheme();
+  const settings = getSettings();
+
   let paperTheme = paperDarkTheme;
   let navigationTheme = CombinedDarkTheme;
+
+  if (settings.theme === 'auto') {
+    paperTheme = colorScheme === 'dark' ? paperDarkTheme : paperLightTheme;
+    navigationTheme =
+      colorScheme === 'dark' ? CombinedDarkTheme : CombinedDefaultTheme;
+  } else if (settings.theme === 'light') {
+    paperTheme = paperLightTheme;
+    navigationTheme = CombinedDefaultTheme;
+  }
 
   return (
     <>
