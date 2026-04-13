@@ -873,7 +873,7 @@ function StreamScreen({navigation, route}) {
           <Card>
             <Card.Content>
               <Text style={{textAlign: 'center'}}>
-                当前版本暂只支持虚拟控制器和部分支持HID协议的有线控制器(如原装xbx控制器/x5Lite等)
+                当前版本暂只支持虚拟控制器和部分支持HID/xinput协议的控制器
               </Text>
               <Button
                 style={{marginTop: 10}}
