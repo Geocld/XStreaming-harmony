@@ -5,8 +5,10 @@ import {
   FlatList,
   Dimensions,
   ActivityIndicator,
+  TouchableOpacity,
 } from 'react-native';
 import {Text, SegmentedButtons, Appbar, Chip} from 'react-native-paper';
+import Svg, {Circle, Path} from 'react-native-svg';
 import Spinner from '../components/Spinner';
 import {useSelector, useDispatch} from 'react-redux';
 import TitleItem from '../components/TitleItem';
@@ -19,6 +21,26 @@ import {
   saveXcloudData,
   isxCloudDataValid,
 } from '../store/xcloudStore';
+
+const SearchIcon = ({color = '#107C10', size = 24}) => (
+  <Svg width={size} height={size} viewBox="0 0 24 24">
+    <Circle
+      cx={10.5}
+      cy={10.5}
+      r={6.5}
+      stroke={color}
+      strokeWidth={2}
+      fill="none"
+    />
+    <Path
+      d="M15.3 15.3L21 21"
+      stroke={color}
+      strokeWidth={2}
+      strokeLinecap="round"
+      fill="none"
+    />
+  </Svg>
+);
 
 function CloudScreen({navigation, route}) {
   const {t, i18n} = useTranslation();
@@ -315,14 +337,18 @@ function CloudScreen({navigation, route}) {
                   />
                 }
               />
-              <Appbar.Action
-                icon="magnify"
+              <TouchableOpacity
+                activeOpacity={0.6}
+                accessibilityRole="button"
+                accessibilityLabel={t('Search')}
+                style={styles.searchAction}
                 onPress={() => {
                   navigation.navigate('Search', {
                     keyword,
                   });
-                }}
-              />
+                }}>
+                <SearchIcon />
+              </TouchableOpacity>
             </Appbar.Header>
 
             {keyword && (
@@ -410,6 +436,12 @@ const styles = StyleSheet.create({
   search: {
     paddingLeft: 10,
     paddingRight: 10,
+  },
+  searchAction: {
+    width: 48,
+    height: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   tutorialText: {
     textAlign: 'center',
