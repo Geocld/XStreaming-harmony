@@ -13,8 +13,12 @@
       "value": "连接你的控制器."
     },
     {
+      "name": "microphone",
+      "value": "访问麦克风."
+    },
+    {
       "name": "EntryAbility_label",
-      "value": "爱斯追鸣"
+      "value": "XStreaming"
     }
   ]
 }

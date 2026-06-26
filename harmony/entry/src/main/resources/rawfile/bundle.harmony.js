@@ -206088,7 +206088,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
 __d(function(global, require, _importDefaultUnused, _importAllUnused, module, exports, _dependencyMapUnused) {
   module.exports = {
   "name": "xstreaming-harmony",
-  "version": "1.0.9",
+  "version": "1.1.0",
   "private": true,
   "scripts": {
     "start": "react-native start",
@@ -206113,6 +206113,7 @@ __d(function(global, require, _importDefaultUnused, _importAllUnused, module, ex
     "@react-native-ohos/react-native-orientation-locker": "^1.7.1-rc.1",
     "@react-native-ohos/react-native-restart": "^0.0.28-rc.1",
     "@react-native-ohos/react-native-splash-screen": "^3.3.1-rc.1",
+    "@react-native-ohos/react-native-webrtc": "^124.0.8-beta.4",
     "@react-navigation/native": "6.1.17",
     "@types/react-native-vector-icons": "6.4.18",
     "axios": "1.13.2",
@@ -207077,25 +207078,53 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _slicedToArray2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/slicedToArray"));
   var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "react"));
   var _reactNative = _$$_REQUIRE(_dependencyMap[3], "react-native");
-  var _Spinner = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "../components/Spinner"));
-  var _TitleItem = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "../components/TitleItem"));
-  var _xCloud = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "../xCloud"));
-  var _Empty = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[7], "../components/Empty"));
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[8], "react/jsx-runtime");
-  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/src/pages/Cloud.jsx"; // import mockData from '../mock/data';
-  function CloudScreen(_ref) {
+  var _reactNativeSvg = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[4], "react-native-svg"));
+  var _Spinner = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "../components/Spinner"));
+  var _TitleItem = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "../components/TitleItem"));
+  var _xCloud = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[7], "../xCloud"));
+  var _Empty = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[8], "../components/Empty"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[9], "react/jsx-runtime");
+  var _this = this,
+    _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/src/pages/Cloud.jsx"; // import mockData from '../mock/data';
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  var SearchIcon = function SearchIcon(_ref) {
+    var _ref$color = _ref.color,
+      color = _ref$color === void 0 ? '#107C10' : _ref$color,
+      _ref$size = _ref.size,
+      size = _ref$size === void 0 ? 24 : _ref$size;
+    return /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNativeSvg.default, {
+      width: size,
+      height: size,
+      viewBox: "0 0 24 24",
+      children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNativeSvg.Circle, {
+        cx: 10.5,
+        cy: 10.5,
+        r: 6.5,
+        stroke: color,
+        strokeWidth: 2,
+        fill: "none"
+      }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNativeSvg.Path, {
+        d: "M15.3 15.3L21 21",
+        stroke: color,
+        strokeWidth: 2,
+        strokeLinecap: "round",
+        fill: "none"
+      })]
+    });
+  };
+  function CloudScreen(_ref2) {
     var _route$params2,
-      _this = this;
-    var navigation = _ref.navigation,
-      route = _ref.route;
-    var _useTranslation = (0, _$$_REQUIRE(_dependencyMap[9], "react-i18next").useTranslation)(),
+      _this2 = this;
+    var navigation = _ref2.navigation,
+      route = _ref2.route;
+    var _useTranslation = (0, _$$_REQUIRE(_dependencyMap[10], "react-i18next").useTranslation)(),
       t = _useTranslation.t,
       i18n = _useTranslation.i18n;
-    var dispatch = (0, _$$_REQUIRE(_dependencyMap[10], "react-redux").useDispatch)();
-    var streamingTokens = (0, _$$_REQUIRE(_dependencyMap[10], "react-redux").useSelector)(function (state) {
+    var dispatch = (0, _$$_REQUIRE(_dependencyMap[11], "react-redux").useDispatch)();
+    var streamingTokens = (0, _$$_REQUIRE(_dependencyMap[11], "react-redux").useSelector)(function (state) {
       return state.streamingTokens;
     });
-    var starTitles = (0, _$$_REQUIRE(_dependencyMap[10], "react-redux").useSelector)(function (state) {
+    var starTitles = (0, _$$_REQUIRE(_dependencyMap[11], "react-redux").useSelector)(function (state) {
       return state.stars || [];
     });
     var currentLanguage = i18n.language;
@@ -207213,8 +207242,8 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
                     isFetchGame.current = true;
 
                     // update cache
-                    var cacheData = (0, _$$_REQUIRE(_dependencyMap[11], "../store/xcloudStore").getXcloudData)();
-                    (0, _$$_REQUIRE(_dependencyMap[11], "../store/xcloudStore").saveXcloudData)(Object.assign({}, cacheData, {
+                    var cacheData = (0, _$$_REQUIRE(_dependencyMap[12], "../store/xcloudStore").getXcloudData)();
+                    (0, _$$_REQUIRE(_dependencyMap[12], "../store/xcloudStore").saveXcloudData)(Object.assign({}, cacheData, {
                       titles: _titles,
                       titleMap: _titleMap,
                       newTitles: _newTitles,
@@ -207229,8 +207258,8 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       };
       if (!isFetchGame.current) {
         // Get xcloud data from cache
-        var cacheData = (0, _$$_REQUIRE(_dependencyMap[11], "../store/xcloudStore").getXcloudData)();
-        if (cacheData && (0, _$$_REQUIRE(_dependencyMap[11], "../store/xcloudStore").isxCloudDataValid)(cacheData)) {
+        var cacheData = (0, _$$_REQUIRE(_dependencyMap[12], "../store/xcloudStore").getXcloudData)();
+        if (cacheData && (0, _$$_REQUIRE(_dependencyMap[12], "../store/xcloudStore").isxCloudDataValid)(cacheData)) {
           console.log('xstreaming Get xcloud data from cache');
           var _titles = cacheData.titles,
             _titleMap = cacheData.titleMap,
@@ -207365,10 +207394,10 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }), !isLimited && /*#__PURE__*/(0, _jsxRuntime.jsx)(_jsxRuntime.Fragment, {
         children: /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
           style: styles.gameContainer,
-          children: [/*#__PURE__*/(0, _jsxRuntime.jsxs)(_$$_REQUIRE(_dependencyMap[12], "react-native-paper").Appbar.Header, {
+          children: [/*#__PURE__*/(0, _jsxRuntime.jsxs)(_$$_REQUIRE(_dependencyMap[13], "react-native-paper").Appbar.Header, {
             statusBarHeight: 0,
-            children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[12], "react-native-paper").Appbar.Content, {
-              title: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[12], "react-native-paper").SegmentedButtons, {
+            children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[13], "react-native-paper").Appbar.Content, {
+              title: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[13], "react-native-paper").SegmentedButtons, {
                 value: current,
                 onValueChange: handleSelectCategories,
                 style: {
@@ -207388,17 +207417,21 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
                   label: t('All')
                 }]
               })
-            }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[12], "react-native-paper").Appbar.Action, {
-              icon: "magnify",
+            }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.TouchableOpacity, {
+              activeOpacity: 0.6,
+              accessibilityRole: "button",
+              accessibilityLabel: t('Search'),
+              style: styles.searchAction,
               onPress: function onPress() {
                 navigation.navigate('Search', {
                   keyword: keyword
                 });
-              }
+              },
+              children: /*#__PURE__*/(0, _jsxRuntime.jsx)(SearchIcon, {})
             })]
           }), keyword && /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
             style: styles.search,
-            children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[12], "react-native-paper").Chip, {
+            children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[13], "react-native-paper").Chip, {
               onClose: function onClose() {
                 return setKeyword('');
               },
@@ -207410,8 +207443,8 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
               data: showTitles,
               numColumns: numColumns,
               contentContainerStyle: styles.listContainer,
-              renderItem: function renderItem(_ref2) {
-                var item = _ref2.item;
+              renderItem: function renderItem(_ref3) {
+                var item = _ref3.item;
                 return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
                   style: numColumns === 2 ? styles.listItemH : styles.listItemV,
                   children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_TitleItem.default, {
@@ -207429,7 +207462,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }), isLimited && /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
         style: styles.container,
         children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
-          children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[12], "react-native-paper").Text, {
+          children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[13], "react-native-paper").Text, {
             style: styles.tips,
             category: "s1",
             children: t('NoXGP')
@@ -207472,6 +207505,12 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       paddingLeft: 10,
       paddingRight: 10
     },
+    searchAction: {
+      width: 48,
+      height: 48,
+      alignItems: 'center',
+      justifyContent: 'center'
+    },
     tutorialText: {
       textAlign: 'center',
       paddingTop: 5,
@@ -207479,7 +207518,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = CloudScreen;
-},1185,[1,24,41,2,596,1186,972,1187,88,617,984,1176,669],"src/pages/Cloud.jsx");
+},1185,[1,24,41,2,524,596,1186,972,1187,88,617,984,1176,669],"src/pages/Cloud.jsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {

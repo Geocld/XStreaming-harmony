@@ -8,6 +8,7 @@
     "@react-native-oh-tpl/slider": "^4.4.3-0.3.4",
     "@react-native-oh-tpl/cookies": "^6.2.1-0.0.8",
     "@react-native-ohos/react-native-restart": "^0.0.28-rc.1",
-    "@react-native-ohos/react-native-orientation-locker": "^1.7.1-rc.1"
+    "@react-native-ohos/react-native-orientation-locker": "^1.7.1-rc.1",
+    "@react-native-ohos/react-native-webrtc": "^124.0.8-beta.4"
   }
 }

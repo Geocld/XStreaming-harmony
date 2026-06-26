@@ -4,6 +4,7 @@ import { GestureHandlerPackage } from '@react-native-oh-tpl/react-native-gesture
 import { SafeAreaViewPackage } from "@react-native-oh-tpl/react-native-safe-area-context/ts";
 import { SvgPackage } from '@react-native-oh-tpl/react-native-svg/ts';
 import {RNMMKVStoragePackage} from '@react-native-oh-tpl/react-native-mmkv-storage';
+import { WebRTCPackage } from '@react-native-ohos/react-native-webrtc';
 import { RNRestartPackage } from '@react-native-ohos/react-native-restart/ts';
 import { RNOrientationLockerPackage } from '@react-native-ohos/react-native-orientation-locker/ts';
 import {CookiesPackage} from '@react-native-oh-tpl/cookies/ts';
@@ -19,6 +20,7 @@ export function createRNPackages(ctx: RNPackageContext): RNPackage[] {
     new RNRestartPackage(ctx),
     new RNOrientationLockerPackage(ctx),
     new CookiesPackage(ctx),
+    new WebRTCPackage(ctx),
     new GeneratedPackage(ctx)
   ];
 }

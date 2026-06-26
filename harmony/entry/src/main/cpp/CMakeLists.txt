@@ -26,6 +26,7 @@ add_subdirectory("${OH_MODULE_DIR}/@react-native-oh-tpl/react-native-svg/src/mai
 add_subdirectory("${OH_MODULE_DIR}/@react-native-oh-tpl/cookies/src/main/cpp" ./rn_cookies)
 add_subdirectory("${OH_MODULE_DIR}/@react-native-ohos/react-native-restart/src/main/cpp" ./restart)
 add_subdirectory("${OH_MODULE_DIR}/@react-native-ohos/react-native-orientation-locker/src/main/cpp" ./orientation-locker)
+add_subdirectory("${OH_MODULE_DIR}/@react-native-ohos/react-native-webrtc/src/main/cpp" ./webrtc)
 add_subdirectory("${OH_MODULE_DIR}/@react-native-oh-tpl/slider/src/main/cpp" ./slider)
 # 手动链接第三方库 第一步 end：
 
@@ -49,4 +50,5 @@ target_link_libraries(rnoh_app PUBLIC rnoh_restart)
 target_link_libraries(rnoh_app PUBLIC rnoh_orientation_locker)
 target_link_libraries(rnoh_app PUBLIC rnoh_slider)
 target_link_libraries(rnoh_app PUBLIC rnoh_cookies)
+target_link_libraries(rnoh_app PUBLIC rnoh_webrtc)
 # 手动链接第三方库 第二步 end：

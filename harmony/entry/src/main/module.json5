@@ -18,6 +18,19 @@
         "name": "ohos.permission.ACCELEROMETER"
       },
       {
+        "name":  "ohos.permission.INTERNET"
+      },
+      {
+        "name": "ohos.permission.MICROPHONE",
+        "reason": "$string:microphone",
+        "usedScene": {
+          "abilities": [
+            "EntryAbility"
+          ],
+          "when": "inuse"
+        }
+      },
+      {
         "reason": "$string:permission_reason_bluetooth",
         "usedScene": {
           "abilities": [

@@ -9,6 +9,7 @@
 #include "OrientationLockerPackage.h"
 #include "SliderPackage.h"
 #include "CookiesPackage.h"
+#include "WebRTCPackage.h"
 
 using namespace rnoh;
 
@@ -24,5 +25,6 @@ std::vector<std::shared_ptr<Package>> PackageProvider::getPackages(Package::Cont
         std::make_shared<SVGPackage>(ctx),
         std::make_shared<SliderPackage>(ctx),
         std::make_shared<CookiesPackage>(ctx),
+        std::make_shared<WebRTCPackage>(ctx)
     };
 }
