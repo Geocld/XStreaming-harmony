@@ -15,8 +15,10 @@
 #include "generated/RTNXal.h"
 #include "generated/RNGestureHandlerButtonComponentDescriptor.h"
 #include "generated/RNGestureHandlerRootViewComponentDescriptor.h"
+#include "generated/NativeVirtualGamepadViewComponentDescriptor.h"
 #include "generated/RNGestureHandlerButtonJSIBinder.h"
 #include "generated/RNGestureHandlerRootViewJSIBinder.h"
+#include "generated/NativeVirtualGamepadViewJSIBinder.h"
 
 namespace rnoh {
 
@@ -46,6 +48,7 @@ class GeneratedEventEmitRequestHandler : public EventEmitRequestHandler {
         std::vector<std::string> supportedComponentNames = {
             "RNGestureHandlerButton",
             "RNGestureHandlerRootView",
+            "NativeVirtualGamepadView",
         };
 
         std::vector<std::string> supportedEventNames = {
@@ -70,6 +73,7 @@ class RNOHGeneratedPackage : public Package {
         return {
             facebook::react::concreteComponentDescriptorProvider<facebook::react::RNGestureHandlerButtonComponentDescriptor>(),
             facebook::react::concreteComponentDescriptorProvider<facebook::react::RNGestureHandlerRootViewComponentDescriptor>(),
+            facebook::react::concreteComponentDescriptorProvider<facebook::react::NativeVirtualGamepadViewComponentDescriptor>(),
         };
     }
 
@@ -77,6 +81,7 @@ class RNOHGeneratedPackage : public Package {
         return {
             {"RNGestureHandlerButton", std::make_shared<RNGestureHandlerButtonJSIBinder>()},
             {"RNGestureHandlerRootView", std::make_shared<RNGestureHandlerRootViewJSIBinder>()},
+            {"NativeVirtualGamepadView", std::make_shared<NativeVirtualGamepadViewJSIBinder>()},
         };
     };
 

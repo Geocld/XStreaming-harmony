@@ -40,6 +40,7 @@ export default {
     'Remote connect': '遠程連接',
     'Search game': '搜索遊戲',
     'Toggle Performance': '顯示/隱藏性能信息',
+    'Toggle Virtual Controller': '顯示/隱藏虛擬控制器',
     'Toggle Virtual Gamepad': '顯示/隱藏虛擬手柄',
     'Press Nexus': '按下西瓜鍵',
     'Long press Nexus': '長按西瓜鍵',

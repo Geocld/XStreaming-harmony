@@ -19,6 +19,11 @@ const PerfPanel: React.FC<Props> = ({performance = {}}) => {
   const isHorizon = settings.performance_style;
 
   React.useEffect(() => {
+    if (!BatteryModule || typeof BatteryModule.getBatteryLevel !== 'function') {
+      setBattery(-1);
+      return;
+    }
+
     const getBattery = () => {
       BatteryModule.getBatteryLevel()
         .then((level: any) => {

@@ -14,6 +14,7 @@ import { AnyThreadRNInstance } from '@rnoh/react-native-openharmony/ts';
 import { WebView, WEB_VIEW } from "@react-native-oh-tpl/react-native-webview"
 import { RNCSlider, SLIDER_TYPE } from "@react-native-oh-tpl/slider"
 import { RTCVideoView } from '@react-native-ohos/react-native-webrtc';
+import { NativeVirtualGamepadView } from '../components/NativeVirtualGamepadView';
 import { common } from '@kit.AbilityKit';
 import { createRNPackages } from '../RNPackagesFactory';
 import { Limelight } from '../core/LimelightConstants';
@@ -43,6 +44,12 @@ export function buildCustomRNComponent(ctx: ComponentBuilderContext) {
          ctx: ctx.rnComponentContext,
          tag: ctx.tag
      })
+  }
+  if (ctx.componentName === NativeVirtualGamepadView.NAME) {
+    NativeVirtualGamepadView({
+      ctx: ctx.rnComponentContext,
+      tag: ctx.tag
+    })
   }
 }
 
@@ -117,7 +124,8 @@ struct Index {
             enableCAPIArchitecture: true, // 该项必须为true，用于开启CAPI
             arkTsComponentNames: [
               WEB_VIEW,
-              SLIDER_TYPE
+              SLIDER_TYPE,
+              NativeVirtualGamepadView.NAME
             ]
           },
           initialProps: { "foo": "bar" } as Record<string, string>,

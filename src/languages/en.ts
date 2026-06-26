@@ -32,6 +32,8 @@ export default {
     PoweredOffSentText: 'Power off command sent',
     'Local connect': 'Local connect',
     'Remote connect': 'Remote connect',
+    'Toggle Performance': 'Show/hide performance information',
+    'Toggle Virtual Controller': 'Show/hide virtual controller',
     'Disconnect and power off': 'Disconnect and power off',
     NoConsoles:
       'No consoles found on your account. If you do have an Xbox console then make sure that remote playing is enabled and that the console is visible in the official Xbox App.',

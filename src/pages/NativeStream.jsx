@@ -1,11 +1,20 @@
 import React from 'react';
-import {Alert, BackHandler, StyleSheet, View} from 'react-native';
-import {Button} from 'react-native-paper';
+import {
+  Alert,
+  BackHandler,
+  DeviceEventEmitter,
+  ScrollView,
+  StyleSheet,
+  View,
+} from 'react-native';
+import {Card, List, Modal, Portal} from 'react-native-paper';
 import {MediaStream, RTCView, RTCRtpReceiver} from 'react-native-webrtc';
 import Orientation from 'react-native-orientation-locker';
 import {useSelector} from 'react-redux';
 import {useTranslation} from 'react-i18next';
 import Spinner from '../components/Spinner';
+import NativeVirtualGamepad from '../components/NativeVirtualGamepad';
+import PerfPanel from '../components/PerfPanel';
 import XcloudApi from '../xCloud';
 import {getSettings} from '../store/settingStore';
 import webRTCClient from '../webrtc';
@@ -18,6 +27,31 @@ const CLOSED = 'closed';
 const FAILED = 'failed';
 const STOP_STREAM_TIMEOUT_MS = 5000;
 const DEFAULT_SUPPORTED_SYSTEM_UIS = [10, 19, 31, 27, 32, -44, 40, 41, -43];
+
+const createGamepadState = () => ({
+  GamepadIndex: 0,
+  A: 0,
+  B: 0,
+  X: 0,
+  Y: 0,
+  LeftShoulder: 0,
+  RightShoulder: 0,
+  LeftTrigger: 0,
+  RightTrigger: 0,
+  View: 0,
+  Menu: 0,
+  LeftThumb: 0,
+  RightThumb: 0,
+  DPadUp: 0,
+  DPadDown: 0,
+  DPadLeft: 0,
+  DPadRight: 0,
+  Nexus: 0,
+  LeftThumbXAxis: 0,
+  LeftThumbYAxis: 0,
+  RightThumbXAxis: 0,
+  RightThumbYAxis: 0,
+});
 
 const handleNoopStreamingMessage = message => {
   if (message?.isTransaction && message?.completion) {
@@ -117,16 +151,28 @@ function NativeStreamScreen({navigation, route}) {
   const [loading, setLoading] = React.useState(true);
   const [loadingText, setLoadingText] = React.useState('');
   const [connectState, setConnectState] = React.useState('');
+  const [showModal, setShowModal] = React.useState(false);
+  const [showVirtualGamepad, setShowVirtualGamepad] = React.useState(false);
+  const [performance, setPerformance] = React.useState({});
+  const [showPerformance, setShowPerformance] = React.useState(false);
+  const [settings, setSettings] = React.useState(
+    route.params?.settings || getSettings(),
+  );
   const isConnectedRef = React.useRef(false);
 
   const webrtcClientRef = React.useRef(null);
   const remoteStreamRef = React.useRef(null);
   const frameTimerRef = React.useRef(null);
   const keyframeTimerRef = React.useRef(null);
+  const performanceTimerRef = React.useRef(null);
   const streamApiRef = React.useRef(null);
   const keepaliveTimerRef = React.useRef(null);
   const exitStartedRef = React.useRef(false);
   const startStartedRef = React.useRef(false);
+
+  const clearGamepadState = React.useCallback(() => {
+    webrtcClientRef.current?.setGamepadState(createGamepadState());
+  }, []);
 
   const cleanup = React.useCallback(async () => {
     if (keepaliveTimerRef.current) {
@@ -141,11 +187,18 @@ function NativeStreamScreen({navigation, route}) {
       clearInterval(keyframeTimerRef.current);
       keyframeTimerRef.current = null;
     }
+    if (performanceTimerRef.current) {
+      clearInterval(performanceTimerRef.current);
+      performanceTimerRef.current = null;
+    }
 
     webrtcClientRef.current?.close();
     webrtcClientRef.current = null;
     remoteStreamRef.current = null;
     isConnectedRef.current = false;
+    setShowVirtualGamepad(false);
+    setShowPerformance(false);
+    setPerformance({});
 
     const streamApi = streamApiRef.current;
     streamApiRef.current = null;
@@ -174,9 +227,10 @@ function NativeStreamScreen({navigation, route}) {
     exitStartedRef.current = true;
     setLoading(true);
     setLoadingText(t('Disconnecting...'));
+    clearGamepadState();
     await cleanup();
     navigation.navigate('Home', {needRefresh: true});
-  }, [cleanup, navigation, t]);
+  }, [cleanup, clearGamepadState, navigation, t]);
 
   const startKeepalive = React.useCallback(streamApi => {
     if (keepaliveTimerRef.current) {
@@ -332,6 +386,12 @@ function NativeStreamScreen({navigation, route}) {
         if (state === CONNECTED) {
           setLoadingText(t(CONNECTED));
           isConnectedRef.current = true;
+          if (settings.show_virtual_gamead) {
+            setShowVirtualGamepad(true);
+          }
+          if (settings.show_performance) {
+            setShowPerformance(true);
+          }
           if (remoteStreamRef.current?.toURL) {
             const streamURL = remoteStreamRef.current.toURL();
             logNativeStream('set remote on connected:', streamURL);
@@ -380,7 +440,13 @@ function NativeStreamScreen({navigation, route}) {
 
       return client;
     },
-    [handleExit, sendFrameMetadata, startKeepalive, startKeyframeRequests, t],
+    [
+      handleExit,
+      sendFrameMetadata,
+      startKeepalive,
+      startKeyframeRequests,
+      t,
+    ],
   );
 
   const startNativeStream = React.useCallback(async () => {
@@ -393,6 +459,7 @@ function NativeStreamScreen({navigation, route}) {
       Orientation.lockToLandscape();
 
       const settings = route.params?.settings || getSettings();
+      setSettings(settings);
       const streamApi = createStreamApi();
       streamApiRef.current = streamApi;
 
@@ -476,22 +543,148 @@ function NativeStreamScreen({navigation, route}) {
   React.useEffect(() => {
     startNativeStream();
 
+    return () => {
+      cleanup();
+    };
+  }, [cleanup, startNativeStream]);
+
+  React.useEffect(() => {
+    const nativeGamepadSubscription = DeviceEventEmitter.addListener(
+      'NativeVirtualGamepadReport',
+      event => {
+        const state = event?.params;
+        if (!state || !webrtcClientRef.current || !showVirtualGamepad) {
+          return;
+        }
+        webrtcClientRef.current.setGamepadState(state);
+      },
+    );
+
+    return () => {
+      nativeGamepadSubscription.remove();
+    };
+  }, [showVirtualGamepad]);
+
+  React.useEffect(() => {
+    const beforeRemoveSubscription = navigation.addListener(
+      'beforeRemove',
+      event => {
+        if (event.data.action.type !== 'GO_BACK') {
+          return;
+        }
+        event.preventDefault();
+        setShowModal(true);
+      },
+    );
+
     const backSubscription = BackHandler.addEventListener(
       'hardwareBackPress',
       () => {
-        handleExit();
+        if (showModal) {
+          setShowModal(false);
+        } else {
+          setShowModal(true);
+        }
         return true;
       },
     );
 
     return () => {
+      beforeRemoveSubscription();
       backSubscription.remove();
-      cleanup();
     };
-  }, [cleanup, handleExit, startNativeStream]);
+  }, [navigation, showModal]);
+
+  React.useEffect(() => {
+    if (showModal) {
+      clearGamepadState();
+    }
+  }, [clearGamepadState, showModal]);
+
+  React.useEffect(() => {
+    if (
+      connectState !== CONNECTED ||
+      !showPerformance ||
+      !webrtcClientRef.current ||
+      typeof webrtcClientRef.current.getStreamState !== 'function'
+    ) {
+      if (performanceTimerRef.current) {
+        clearInterval(performanceTimerRef.current);
+        performanceTimerRef.current = null;
+      }
+      return;
+    }
+
+    const updatePerformance = () => {
+      webrtcClientRef.current
+        ?.getStreamState()
+        .then(result => {
+          setPerformance(result || {});
+        })
+        .catch(error => {
+          log.error('getStreamState failed:', error);
+        });
+    };
+
+    updatePerformance();
+    performanceTimerRef.current = setInterval(updatePerformance, 1000);
+
+    return () => {
+      if (performanceTimerRef.current) {
+        clearInterval(performanceTimerRef.current);
+        performanceTimerRef.current = null;
+      }
+    };
+  }, [connectState, showPerformance]);
+
+  const handleTogglePerformance = React.useCallback(() => {
+    setShowPerformance(!showPerformance);
+    setShowModal(false);
+  }, [showPerformance]);
+
+  const handleToggleVirtualGamepad = React.useCallback(() => {
+    if (showVirtualGamepad) {
+      clearGamepadState();
+    }
+    setShowVirtualGamepad(!showVirtualGamepad);
+    setShowModal(false);
+  }, [clearGamepadState, showVirtualGamepad]);
+
+  const handleDisconnectFromMenu = React.useCallback(() => {
+    setShowModal(false);
+    handleExit();
+  }, [handleExit]);
 
   return (
     <View style={styles.container}>
+      <Portal>
+        <Modal
+          visible={showModal}
+          onDismiss={() => setShowModal(false)}
+          contentContainerStyle={styles.modal}>
+          <Card>
+            <Card.Content>
+              <ScrollView style={styles.modalList}>
+                <List.Section>
+                  <List.Item
+                    title={t('Toggle Performance')}
+                    onPress={handleTogglePerformance}
+                  />
+                  <List.Item
+                    title={t('Toggle Virtual Controller')}
+                    onPress={handleToggleVirtualGamepad}
+                  />
+                  <List.Item
+                    title={t('Disconnect')}
+                    onPress={handleDisconnectFromMenu}
+                  />
+                </List.Section>
+              </ScrollView>
+            </Card.Content>
+          </Card>
+        </Modal>
+      </Portal>
+
       <RTCView
         style={styles.video}
         objectFit="contain"
@@ -502,17 +695,23 @@ function NativeStreamScreen({navigation, route}) {
         }}
       />
 
+      {showPerformance && !showModal ? (
+        <PerfPanel performance={performance} />
+      ) : null}
+
+      {showVirtualGamepad && !showModal ? (
+        <NativeVirtualGamepad
+          style={styles.nativeGamepad}
+          opacity={settings.virtual_gamepad_opacity}
+          joystickMode={settings.virtual_gamepad_joystick}
+        />
+      ) : null}
+
       {loading ? (
         <View style={styles.loadingPanel} pointerEvents="none">
           <Spinner loading={loading} text={loadingText} />
         </View>
       ) : null}
-
-      <View style={styles.actions}>
-        <Button mode="contained" onPress={handleExit}>
-          {t('Exit')}
-        </Button>
-      </View>
     </View>
   );
 }
@@ -526,6 +725,17 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     backgroundColor: '#000',
+  },
+  nativeGamepad: {
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 12,
+  },
+  modal: {
+    marginLeft: '28%',
+    marginRight: '28%',
+  },
+  modalList: {
+    maxHeight: 220,
   },
   loadingPanel: {
     ...StyleSheet.absoluteFillObject,
@@ -541,11 +751,6 @@ const styles = StyleSheet.create({
   stateText: {
     marginTop: 8,
     color: '#999',
-  },
-  actions: {
-    position: 'absolute',
-    top: 24,
-    right: 24,
   },
 });
 
