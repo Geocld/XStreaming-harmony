@@ -44,8 +44,11 @@ function SettingsScreen({navigation}) {
   const [review, setReview] = React.useState(true);
 
   let sisuToken = null;
+  let userToken = null;
   if (authentication) {
+    authentication._tokenStore.load();
     sisuToken = authentication._tokenStore.getSisuToken();
+    userToken = authentication._tokenStore.getUserToken();
   }
 
   let isAuthed = false;
@@ -59,6 +62,9 @@ function SettingsScreen({navigation}) {
         user = sisuToken.data.AuthorizationToken.DisplayClaims.xui[0].mgt;
       } catch (e) {}
     }
+  } else if (userToken && userToken.data) {
+    isAuthed = true;
+    user = userToken.data.user_id || userToken.data.email || '';
   }
 
   React.useEffect(() => {
@@ -142,6 +148,12 @@ function SettingsScreen({navigation}) {
   };
 
   const handleLogin = () => {
+    const settings = getSettings();
+    if (settings.use_msal_login) {
+      navigation.navigate('MsalLogin');
+      return;
+    }
+
     if (redirect && redirect.sisuAuth) {
       navigation.navigate('Login', {
         authUrl: redirect.sisuAuth.MsaOauthRedirect,
@@ -348,7 +360,7 @@ function SettingsScreen({navigation}) {
           {isAuthed ? (
             <SettingItem
               title={t('Logout')}
-              description={`${t('Current user')}: ${user}`}
+              description={user ? `${t('Current user')}: ${user}` : ''}
               onPress={() => handleItemPress('logout')}
             />
           ) : null}

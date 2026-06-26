@@ -23,6 +23,7 @@ import customDarkTheme from './theme/index.dark';
 
 import HomeScreen from './pages/Home';
 import LoginScreen from './pages/Login';
+import MsalLoginScreen from './pages/MsalLogin';
 import StreamScreen from './pages/Stream';
 import SettingsScreen from './pages/Settings';
 import SettingDetailScreen from './pages/SettingDetail';
@@ -90,6 +91,11 @@ function App() {
                   name="Login"
                   component={LoginScreen}
                   options={{title: '关联'}}
+                />
+                <RootStack.Screen
+                  name="MsalLogin"
+                  component={MsalLoginScreen}
+                  options={{title: '授权码登录'}}
                 />
                 <RootStack.Screen
                   name="Cloud"

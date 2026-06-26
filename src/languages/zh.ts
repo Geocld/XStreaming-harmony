@@ -5,6 +5,7 @@ export default {
     Host: '主机',
     Settings: '设置',
     Login: '登录',
+    AuthLogin: '授权码登录',
     About: '关于',
     Profile: '个人信息',
     Feedback: '交流及支持',
@@ -27,6 +28,8 @@ export default {
       '主机串流功能无法正常运行，当你看到这个错误时，不是XStreaming发生了错误，而是主机的串流功能由于某些原因已经无法正常工作，你需要长按电源键或断开电源(断开至少10秒)重启主机修复此问题，具体错误：',
     DisabledStreamingErr:
       '主机端已禁用串流功能。出现此问题可能原因如下：\n1. Xbox主机-设置-设备和连接-远程功能没有启用; \n 2.你可能正在使用中国大陆版Xbox，该版本Xbox无法使用串流功能。',
+    MsalAuthTip: '打开链接，在授权码过期前输入授权码，完成授权后点完成。',
+    MsalAuthTimeout: '授权码已过期，请重新登录',
     'Login has expired or not logged in, please log in again':
       '凭据已失效或未连接，请重新连接',
     AuthFailDesc: '错误:',
@@ -55,6 +58,8 @@ export default {
     Lock: '未解锁',
     'App language': '应用语言',
     'Set language of XStreaming': '设置XStreaming应用语言',
+    useMsalLoginTitle: '授权码关联',
+    useMsalLoginDesc: '关联异常时可尝试开启该选项',
     Resolution: '分辨率',
     'Set resolution, support 720P/1080P/1080P(HQ)':
       '设置串流分辨率，支持720P/1080P/1080P(HQ)切换',
@@ -225,6 +230,7 @@ export default {
     Off: '关',
     Enable: '开',
     Disable: '关',
+    Completed: '完成',
     Current: '当前值',
     NoData: '这里空空如也~',
     score: '分数',

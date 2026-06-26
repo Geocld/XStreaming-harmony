@@ -191,19 +191,36 @@ export default class XcloudApi {
               break;
             case 'ReadyToConnect':
               // Do MSAL Auth
-              this.authentication._xal
-                .getMsalToken(this.authentication._tokenStore)
-                .then(msalToken => {
-                  this.sendMSALAuth(msalToken.data.lpt).then(() => {
-                    this.waitState()
-                      .then(state => {
-                        resolve(state);
-                      })
-                      .catch(error => {
-                        reject(error);
-                      });
-                  });
+              if (!this.authentication) {
+                reject(new Error('Authentication provider is missing'));
+                return;
+              }
+              this.authentication._tokenStore.load();
+              const authMethod =
+                this.authentication._tokenStore.getAuthenticationMethod();
+              let tokenPromise;
+              if (authMethod === 'msal' && this.authentication._msal) {
+                tokenPromise = this.authentication._msal.getMsalToken();
+              } else if (this.authentication._xal) {
+                tokenPromise = this.authentication._xal.getMsalToken(
+                  this.authentication._tokenStore,
+                );
+              } else {
+                reject(new Error('Authentication provider is missing'));
+                return;
+              }
+
+              tokenPromise.then(msalToken => {
+                this.sendMSALAuth(msalToken.data.lpt).then(() => {
+                  this.waitState()
+                    .then(state => {
+                      resolve(state);
+                    })
+                    .catch(error => {
+                      reject(error);
+                    });
                 });
+              });
               break;
             case 'Failed':
               reject('Streaming failed: ' + _state.errorDetails.message);
@@ -662,7 +679,7 @@ export default class XcloudApi {
     return new Promise(resolve => {
       let officialTitles = [];
       axios
-        .get('https://cdn.jsdelivr.net/gh/Geocld/xstreamingLog@main/titles.json', {
+        .get('https://cdn.jsdelivr.net/gh/Geocld/xstreaming@main/titles.json', {
           timeout: 30 * 1000,
         })
         .then(res => {

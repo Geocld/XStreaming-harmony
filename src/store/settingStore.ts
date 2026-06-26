@@ -69,6 +69,7 @@ export type Settings = {
   show_menu: boolean;
   xal_api_url: string;
   fsr: boolean;
+  use_msal_login: boolean;
   debug: boolean;
   isDemo: boolean;
 };
@@ -141,6 +142,7 @@ const defaultSettings: Settings = {
   xal_api_url: '',
   show_menu: false,
   fsr: false,
+  use_msal_login: false,
   debug: false,
   isDemo: false,
 };

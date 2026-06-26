@@ -5,6 +5,7 @@ import {useTranslation} from 'react-i18next';
 import RNRestart from 'react-native-restart';
 import Slider from '@react-native-community/slider';
 import {useSelector} from 'react-redux';
+import CookieManager from '@react-native-cookies/cookies';
 import {getSettings, saveSettings} from '../store/settingStore';
 import {clearStreamToken} from '../store/streamTokenStore';
 import {clearWebToken} from '../store/webTokenStore';
@@ -34,6 +35,7 @@ function SettingDetailScreen({navigation, route}) {
   const regions = React.useRef([]);
   const xgpuRegions = React.useRef([]);
 
+  const authentication = useSelector(state => state.authentication);
   const streamingTokens = useSelector(state => state.streamingTokens);
   regions.current = streamingTokens.xHomeToken?.getRegions() || [];
 
@@ -114,6 +116,16 @@ function SettingDetailScreen({navigation, route}) {
       clearXcloudData();
       clearConsolesData();
       handleSaveSettings();
+      setTimeout(() => {
+        restart();
+      }, 500);
+    } else if (current === 'use_msal_login') {
+      clearStreamToken();
+      clearWebToken();
+      clearXcloudData();
+      clearConsolesData();
+      authentication?._tokenStore?.clear();
+      CookieManager.clearAll();
       setTimeout(() => {
         restart();
       }, 500);

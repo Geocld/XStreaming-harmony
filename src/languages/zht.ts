@@ -6,6 +6,7 @@ export default {
     Settings: '設置',
     More: '更多',
     Login: '登錄',
+    AuthLogin: '授權碼登錄',
     About: '關於',
     Feedback: '交流及支持',
     Version: '版本',
@@ -26,6 +27,8 @@ export default {
       '主機串流功能無法正常運行。當您看到此錯誤時，並非 XStreaming 發生問題，而是主機的串流功能因某些原因已無法正常工作。您需要長按電源鍵或斷開電源(至少10s)以重啟主機來修復此問題。具體錯誤:',
     DisabledStreamingErr:
       '主机端已禁用串流功能。出現此問題可能原因如下：\n1. Xbox主機-設定-裝置和連線-遠端功能沒有啟用;\n2. 你可能正在使用中國大陸版Xbox，該版本Xbox無法使用串流功能。',
+    MsalAuthTip: '打開連結，在授權碼過期前輸入授權碼，完成授權後點完成。',
+    MsalAuthTimeout: '授權碼已過期，請重新登錄',
     'Login has expired or not logged in, please log in again':
       '登錄已失效或未登錄，請重新登錄',
     AuthFailDesc: '认证失败，請重新登錄，错误:',
@@ -55,6 +58,8 @@ export default {
     Lock: '未解鎖',
     'App language': '應用語言',
     'Set language of XStreaming': '設置XStreaming應用語言',
+    useMsalLoginTitle: '授權碼登錄',
+    useMsalLoginDesc: '登錄異常時可嘗試開啟',
     Resolution: '分辨率',
     'Set resolution, support 720P/1080P/1080P(HQ)':
       '設置串流分辨率，支持720P/1080P切換',
@@ -196,6 +201,7 @@ export default {
     Off: '關',
     Enable: '開',
     Disable: '關',
+    Completed: '完成',
     Current: '當前值',
     NoData: '這裡空空如也~',
     score: '分數',

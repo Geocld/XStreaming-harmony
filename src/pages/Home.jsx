@@ -9,7 +9,7 @@ import {
   Dimensions,
   SafeAreaView,
 } from 'react-native';
-import {Button, Text} from 'react-native-paper';
+import {Text} from 'react-native-paper';
 import Spinner from '../components/Spinner';
 import {useIsFocused} from '@react-navigation/native';
 import ConsoleItem from '../components/ConsoleItem';
@@ -19,6 +19,7 @@ import {useSelector, useDispatch} from 'react-redux';
 import {useTranslation} from 'react-i18next';
 import {getSettings, saveSettings} from '../store/settingStore';
 import Authentication from '../Authentication';
+import MsalAuthentication from '../MsalAuthentication';
 import WebApi from '../web';
 import XcloudApi from '../xCloud';
 import {
@@ -31,6 +32,7 @@ import {debugFactory} from '../utils/debug';
 import axios from 'axios';
 
 const log = debugFactory('HomeScreen');
+const MSAL = 'msal';
 
 function HomeScreen({navigation, route}) {
   const {t} = useTranslation();
@@ -42,7 +44,6 @@ function HomeScreen({navigation, route}) {
   const [currentConsoleId, setCurrentConsoleId] = React.useState('');
   const [showUsbWarnModal, setShowUsbWarnShowModal] = React.useState(false);
   const [numColumns, setNumColumns] = React.useState(2);
-  const [showLogin, setShowLogin] = React.useState(false);
 
   const authentication = useSelector(state => state.authentication);
   const _authentication = React.useRef(authentication);
@@ -82,6 +83,86 @@ function HomeScreen({navigation, route}) {
     //   setIsConnected(state.isConnected);
     // });
 
+    // Auth completed callback
+    const authenticationCompleted = async (_streamingTokens, _webToken) => {
+      console.log('xstreamingLog Authentication completed');
+      webTokenRef.current = _webToken;
+      // console.log('xstreamingLog AuthenticationCompleted streamingTokens:', streamingTokens);
+      dispatch({
+        type: 'SET_STREAMING_TOKEN',
+        payload: _streamingTokens,
+      });
+      dispatch({
+        type: 'SET_WEB_TOKEN',
+        payload: _webToken,
+      });
+      dispatch({
+        type: 'SET_LOGIN',
+        payload: true,
+      });
+      _isLogined.current = true;
+
+      setLoading(true);
+      const webApi = new WebApi(_webToken);
+
+      // setLoadingText(t('Fetching user info...'));
+      try {
+        // const _profile = await webApi.getUserProfileV2();
+        // setProfile(_profile);
+        // dispatch({
+        //   type: 'SET_PROFILE',
+        //   payload: _profile,
+        // });
+        setLoadingText(t('Fetching consoles...'));
+
+        const _xHomeApi = new XcloudApi(
+          _streamingTokens.xHomeToken.getDefaultRegion().baseUri,
+          _streamingTokens.xHomeToken.data.gsToken,
+          'home',
+          () => {},
+        );
+        _xHomeApiRef.current = _xHomeApi;
+
+        const cacheData = getConsolesData();
+
+        if (cacheData && isConsolesDataValid(cacheData) && cacheData.consoles) {
+          setConsoles(cacheData.consoles);
+          setLoading(false);
+        }
+
+        let _consoles = await _xHomeApi.getConsoles();
+
+        if (!_consoles.length) {
+          _consoles = await webApi.getConsoles();
+        }
+
+        if (_consoles.length > 0) {
+          setConsoles(_consoles);
+          saveConsolesData({
+            consoles: _consoles,
+          });
+        }
+      } catch (e) {
+        Alert.alert(t('Error'), e);
+      }
+      setLoading(false);
+    };
+
+    // Auth failed callback
+    const authenticationFailed = msg => {
+      setLoading(false);
+      Alert.alert(t('Error'), t('AuthFailDesc') + msg, [
+        {
+          text: t('Confirm'),
+          style: 'default',
+          onPress: () => {
+            // Restart application to relogin
+            // RNRestart.restart();
+          },
+        },
+      ]);
+    };
+
     if (!isConnected) {
       Alert.alert(
         t('Warning'),
@@ -99,94 +180,21 @@ function HomeScreen({navigation, route}) {
       if (!_authentication.current) {
         console.log('xstreamingLog Authentication initial.');
 
-        // Auth completed callback
-        const authenticationCompleted = async (_streamingTokens, _webToken) => {
-          console.log('xstreamingLog Authentication completed');
-          webTokenRef.current = _webToken;
-          // console.log('xstreamingLog AuthenticationCompleted streamingTokens:', streamingTokens);
-          dispatch({
-            type: 'SET_STREAMING_TOKEN',
-            payload: _streamingTokens,
-          });
-          dispatch({
-            type: 'SET_WEB_TOKEN',
-            payload: _webToken,
-          });
-          dispatch({
-            type: 'SET_LOGIN',
-            payload: true,
-          });
-          _isLogined.current = true;
-          setShowLogin(false);
-
-          setLoading(true);
-          const webApi = new WebApi(_webToken);
-
-          // setLoadingText(t('Fetching user info...'));
-          try {
-            // const _profile = await webApi.getUserProfileV2();
-            // setProfile(_profile);
-            // dispatch({
-            //   type: 'SET_PROFILE',
-            //   payload: _profile,
-            // });
-            setLoadingText(t('Fetching consoles...'));
-
-            const _xHomeApi = new XcloudApi(
-              _streamingTokens.xHomeToken.getDefaultRegion().baseUri,
-              _streamingTokens.xHomeToken.data.gsToken,
-              'home',
-              () => {},
-            );
-            _xHomeApiRef.current = _xHomeApi;
-
-            const cacheData = getConsolesData();
-
-            if (
-              cacheData &&
-              isConsolesDataValid(cacheData) &&
-              cacheData.consoles
-            ) {
-              setConsoles(cacheData.consoles);
-              setLoading(false);
-            }
-
-            let _consoles = await _xHomeApi.getConsoles();
-
-            if (!_consoles.length) {
-              _consoles = await webApi.getConsoles();
-            }
-
-            if (_consoles.length > 0) {
-              setConsoles(_consoles);
-              saveConsolesData({
-                consoles: _consoles,
-              });
-            }
-          } catch (e) {
-            Alert.alert(t('Error'), e);
-          }
-          setLoading(false);
-        };
-
-        // Auth failed callback
-        const authenticationFailed = msg => {
-          Alert.alert(t('Error'), t('AuthFailDesc') + msg, [
-            {
-              text: t('Confirm'),
-              style: 'default',
-              onPress: () => {
-                // Restart application to relogin
-                // RNRestart.restart();
-              },
-            },
-          ]);
-        };
-
+        const settings = getSettings();
         _authentication.current = new Authentication(
           authenticationCompleted,
           authenticationFailed,
         );
+        _authentication.current._tokenStore.load();
+        if (
+          settings.use_msal_login ||
+          _authentication.current._tokenStore.getAuthenticationMethod() === MSAL
+        ) {
+          _authentication.current = new MsalAuthentication(
+            authenticationCompleted,
+            authenticationFailed,
+          );
+        }
         dispatch({
           type: 'SET_AUTHENTICATION',
           payload: _authentication.current,
@@ -196,8 +204,30 @@ function HomeScreen({navigation, route}) {
       if (_isFocused.current) {
         console.log('xstreamingLog HomeScreen isFocused:', _isFocused.current);
 
+        // Return from MSAL auth code screen
+        if (route.params?.msalLoginSuccess) {
+          if (!_isLogined.current) {
+            _authentication.current = new MsalAuthentication(
+              authenticationCompleted,
+              authenticationFailed,
+            );
+            dispatch({
+              type: 'SET_AUTHENTICATION',
+              payload: _authentication.current,
+            });
+            setLoading(true);
+            setLoadingText(
+              t('Login successful, refreshing login credentials...'),
+            );
+            _authentication.current.checkAuthentication().then(isAuth => {
+              if (!isAuth) {
+                setLoading(false);
+              }
+            });
+          }
+        }
         // Return from Login screen
-        if (route.params?.xalUrl) {
+        else if (route.params?.xalUrl) {
           if (!_isLogined.current) {
             console.log(
               'xstreamingLog HomeScreen receive xalUrl:',
@@ -208,6 +238,16 @@ function HomeScreen({navigation, route}) {
             setLoadingText(
               t('Login successful, refreshing login credentials...'),
             );
+            if (!_authentication.current?.startAuthflow) {
+              _authentication.current = new Authentication(
+                authenticationCompleted,
+                authenticationFailed,
+              );
+              dispatch({
+                type: 'SET_AUTHENTICATION',
+                payload: _authentication.current,
+              });
+            }
             _authentication.current.startAuthflow(
               _redirect.current,
               route.params.xalUrl,
@@ -239,26 +279,33 @@ function HomeScreen({navigation, route}) {
           _authentication.current
             .checkAuthentication()
             .then(isAuth => {
+              const settings = getSettings();
               dispatch({
                 type: 'SET_AUTHENTICATION',
                 payload: _authentication.current,
               });
               if (!isAuth) {
-                _authentication.current._xal
-                  .getRedirectUri()
-                  .then(redirectObj => {
+                if (settings.use_msal_login) {
+                  setLoading(true);
+                  setTimeout(() => {
                     setLoading(false);
-                    console.log('xstreamingLog Redirect:', redirectObj);
-                    _redirect.current = redirectObj;
-                    dispatch({
-                      type: 'SET_REDIRECT',
-                      payload: redirectObj,
+                  }, 2000);
+                } else {
+                  _authentication.current._xal
+                    .getRedirectUri()
+                    .then(redirectObj => {
+                      setLoading(false);
+                      console.log('xstreamingLog Redirect:', redirectObj);
+                      _redirect.current = redirectObj;
+                      dispatch({
+                        type: 'SET_REDIRECT',
+                        payload: redirectObj,
+                      });
+                    })
+                    .catch(e => {
+                      setLoading(false);
                     });
-                    // setShowLogin(true);
-                  })
-                  .catch(e => {
-                    setLoading(false);
-                  });
+                }
               }
             })
             .catch(e => {
@@ -276,17 +323,12 @@ function HomeScreen({navigation, route}) {
   }, [
     t,
     route.params?.xalUrl,
+    route.params?.msalLoginSuccess,
     route.params?.needRefresh,
     dispatch,
     navigation,
     isConnected,
   ]);
-
-  const handleLogin = () => {
-    navigation.navigate('Login', {
-      authUrl: _redirect.current.sisuAuth.MsaOauthRedirect,
-    });
-  };
 
   const handleStartStream = async sessionId => {
     const settings = getSettings();
@@ -299,104 +341,87 @@ function HomeScreen({navigation, route}) {
     });
   };
 
-  const renderLogin = () => {
-    return (
-      <View>
-        <Text style={styles.title}>{t('NoLogin')}</Text>
-        <Button mode="outlined" onPress={handleLogin}>
-          &nbsp;{t('Login')}&nbsp;
-        </Button>
-      </View>
-    );
-  };
-
   const renderContent = () => {
     // if (loading) {
     //   return null;
     // }
-    if (showLogin) {
-      return <View style={styles.centerContainer}>{renderLogin()}</View>;
-    } else {
-      return (
-        <SafeAreaView style={styles.container}>
-          <ScrollView>
-            <View style={[styles.blockTitle]}>
-              <Text variant="titleLarge" style={styles.blockTitleText}>
-                XStreaming
-              </Text>
+    return (
+      <SafeAreaView style={styles.container}>
+        <ScrollView>
+          <View style={[styles.blockTitle]}>
+            <Text variant="titleLarge" style={styles.blockTitleText}>
+              XStreaming
+            </Text>
+          </View>
+
+          {consoles.length > 0 ? (
+            <View style={styles.consoleList}>
+              <FlatList
+                data={consoles}
+                numColumns={numColumns}
+                key={numColumns}
+                contentContainerStyle={styles.listContainer}
+                scrollEnabled={false}
+                renderItem={({item}) => {
+                  return (
+                    <View
+                      style={[
+                        styles.consoleItem,
+                        numColumns === 4 ? styles.listItemH : styles.listItemV,
+                      ]}>
+                      <ConsoleItem
+                        consoleItem={item}
+                        onPress={() => handleStartStream(item.serverId)}
+                      />
+                    </View>
+                  );
+                }}
+              />
             </View>
-
-            {consoles.length > 0 ? (
-              <View style={styles.consoleList}>
-                <FlatList
-                  data={consoles}
-                  numColumns={numColumns}
-                  key={numColumns}
-                  contentContainerStyle={styles.listContainer}
-                  scrollEnabled={false}
-                  renderItem={({item}) => {
-                    return (
-                      <View
-                        style={[
-                          styles.consoleItem,
-                          numColumns === 4
-                            ? styles.listItemH
-                            : styles.listItemV,
-                        ]}>
-                        <ConsoleItem
-                          consoleItem={item}
-                          onPress={() => handleStartStream(item.serverId)}
-                        />
-                      </View>
-                    );
-                  }}
-                />
-              </View>
-            ) : (
-              <View style={styles.noConsoles}>
-                <Text variant="titleMedium">{t('NoConsoles')}</Text>
-              </View>
-            )}
-
-            <View style={styles.blockTitle}>
-              <Text variant="titleLarge" style={styles.blockTitleText}>
-                {t('More')}
-              </Text>
+          ) : (
+            <View style={styles.noConsoles}>
+              <Text variant="titleMedium">{t('NoConsoles')}</Text>
             </View>
+          )}
 
-            <View style={styles.moreItems}>
-              {isLogined && streamingTokens && streamingTokens.xCloudToken && (
-                <View
-                  style={[
-                    styles.moreItem,
-                    {width: width > 600 ? '15%' : width / 2 - 40},
-                  ]}>
-                  <HomeItem
-                    title={t('Xcloud')}
-                    icon={'google-controller'}
-                    color={'#FFB900'}
-                    onPress={() => navigation.navigate('Cloud')}
-                  />
-                </View>
-              )}
+          <View style={styles.blockTitle}>
+            <Text variant="titleLarge" style={styles.blockTitleText}>
+              {t('More')}
+            </Text>
+          </View>
 
+          <View style={styles.moreItems}>
+            {isLogined && streamingTokens && streamingTokens.xCloudToken && (
               <View
                 style={[
                   styles.moreItem,
                   {width: width > 600 ? '15%' : width / 2 - 40},
                 ]}>
                 <HomeItem
-                  title={t('Settings')}
-                  icon={'ticket'}
-                  color={'#0078D7'}
-                  onPress={() => navigation.navigate('Settings')}
+                  title={t('Xcloud')}
+                  icon={'google-controller'}
+                  color={'#FFB900'}
+                  onPress={() => navigation.navigate('Cloud')}
                 />
               </View>
+            )}
+
+            <View
+              style={[
+                styles.moreItem,
+                {width: width > 600 ? '15%' : width / 2 - 40},
+              ]}>
+              <HomeItem
+                title={t('Settings')}
+                icon={'ticket'}
+                color={'#0078D7'}
+                onPress={() => navigation.navigate('Settings')}
+              />
             </View>
-          </ScrollView>
-        </SafeAreaView>
-      );
-    }
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    );
   };
 
   return (

@@ -4,6 +4,8 @@ export default {
     Xcloud: 'xCloud',
     Host: 'Host',
     Settings: 'Settings',
+    Login: 'Login',
+    AuthLogin: 'Auth code login',
     NoLogin: 'Not logged in, please login',
     'Fetching user info...': 'Fetching user info...',
     'Fetching consoles...': 'Fetching consoles...',
@@ -17,6 +19,9 @@ export default {
       "The host streaming function is not working properly. When you see this error, it does not indicate an issue with XStreaming itself, but rather that the host's streaming functionality has stopped functioning due to certain reasons. You need to press and hold the power button or disconnect the power(at least 10s) supply to restart the host and resolve the issue. Specific error:",
     DisabledStreamingErr:
       'Streaming has been disabled on the client. This issue may be caused by:\n1. Xbox Console - Settings - Devices & connections - Remote features is not enabled;\n2. You may be using the China Mainland version of Xbox, which does not support streaming functionality.',
+    MsalAuthTip:
+      'Open the link, enter the authorization code before it expires, then tap Completed after authorization.',
+    MsalAuthTimeout: 'The authorization code has expired. Please login again.',
     'Login has expired or not logged in, please login again':
       'Login has expired or not logged in, please login again',
     AuthFailDesc: 'Login failed, please login again, error:',
@@ -36,6 +41,8 @@ export default {
     'Recently added': 'Recently added',
     'All Games': 'All Games',
     'Set language of XStreaming': 'Set language of XStreaming',
+    useMsalLoginTitle: 'Auth code login',
+    useMsalLoginDesc: 'Enable this when normal login has issues.',
     Resolution: 'Resolution',
     'Set resolution, support 720P/1080P/1080P(HQ).':
       'Set resolution, support 720P/1080P/1080P(HQ).',
@@ -98,6 +105,9 @@ export default {
     bitrate: 'bitrate',
     On: 'On',
     Off: 'Off',
+    Enable: 'Enable',
+    Disable: 'Disable',
+    Completed: 'Completed',
     Current: 'Current',
     NoData: 'NoData',
     Gamerscore: 'Gamerscore',
