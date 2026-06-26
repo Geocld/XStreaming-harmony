@@ -354,7 +354,7 @@ function HomeScreen({navigation, route}) {
   const handleStartStream = async sessionId => {
     const settings = getSettings();
     navigation.navigate({
-      name: 'Stream',
+      name: settings.render_engine === 'web' ? 'Stream' : 'NativeStream',
       params: {
         sessionId,
         settings,

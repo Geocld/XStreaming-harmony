@@ -45,8 +45,11 @@ function TitleDetail({navigation, route}) {
   };
 
   const handleNavigateStream = () => {
+    const routeName =
+      settings.render_engine === 'web' ? 'Stream' : 'NativeStream';
+
     navigation.navigate({
-      name: 'Stream',
+      name: routeName,
       params: {
         sessionId: titleItem.titleId || titleItem.XCloudTitleId,
         settings,

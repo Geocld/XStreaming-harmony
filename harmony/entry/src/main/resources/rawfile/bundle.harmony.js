@@ -1325,7 +1325,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   _reactNative.AppRegistry.registerComponent(_$$_REQUIRE(_dependencyMap[3], "./app.json").name, function () {
     return _App.default;
   });
-},0,[1,2,517,1446],"index.js");
+},0,[1,2,517,1503],"index.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   function _interopRequireDefault(e) {
     return e && e.__esModule ? e : {
@@ -126860,36 +126860,37 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _Login = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[8], "./pages/Login"));
   var _MsalLogin = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./pages/MsalLogin"));
   var _Stream = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[10], "./pages/Stream"));
-  var _Settings = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[11], "./pages/Settings"));
-  var _SettingDetail = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[12], "./pages/SettingDetail"));
-  var _VirtualGamepadSettings = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[13], "./pages/VirtualGamepadSettings"));
-  var _CustomGamepad = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[14], "./pages/CustomGamepad"));
-  var _Cloud = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[15], "./pages/Cloud"));
-  var _TitleDetail = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[16], "./pages/TitleDetail"));
-  var _Search = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[17], "./pages/Search"));
-  var _About = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[18], "./pages/About"));
-  var _Debug = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[19], "./pages/Debug"));
-  _$$_REQUIRE(_dependencyMap[20], "./i18n");
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[21], "react/jsx-runtime");
+  var _NativeStream = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[11], "./pages/NativeStream"));
+  var _Settings = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[12], "./pages/Settings"));
+  var _SettingDetail = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[13], "./pages/SettingDetail"));
+  var _VirtualGamepadSettings = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[14], "./pages/VirtualGamepadSettings"));
+  var _CustomGamepad = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[15], "./pages/CustomGamepad"));
+  var _Cloud = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[16], "./pages/Cloud"));
+  var _TitleDetail = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[17], "./pages/TitleDetail"));
+  var _Search = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[18], "./pages/Search"));
+  var _About = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[19], "./pages/About"));
+  var _Debug = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[20], "./pages/Debug"));
+  _$$_REQUIRE(_dependencyMap[21], "./i18n");
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[22], "react/jsx-runtime");
   var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/src/App.tsx"; // import {useTranslation} from 'react-i18next';
-  var RootStack = (0, _$$_REQUIRE(_dependencyMap[22], "@react-navigation/stack").createStackNavigator)();
-  var _adaptNavigationTheme = (0, _$$_REQUIRE(_dependencyMap[23], "react-native-paper").adaptNavigationTheme)({
-      reactNavigationLight: _$$_REQUIRE(_dependencyMap[24], "@react-navigation/native").DefaultTheme,
-      reactNavigationDark: _$$_REQUIRE(_dependencyMap[24], "@react-navigation/native").DarkTheme
+  var RootStack = (0, _$$_REQUIRE(_dependencyMap[23], "@react-navigation/stack").createStackNavigator)();
+  var _adaptNavigationTheme = (0, _$$_REQUIRE(_dependencyMap[24], "react-native-paper").adaptNavigationTheme)({
+      reactNavigationLight: _$$_REQUIRE(_dependencyMap[25], "@react-navigation/native").DefaultTheme,
+      reactNavigationDark: _$$_REQUIRE(_dependencyMap[25], "@react-navigation/native").DarkTheme
     }),
     LightTheme = _adaptNavigationTheme.LightTheme,
     DarkTheme = _adaptNavigationTheme.DarkTheme;
-  var paperLightTheme = Object.assign({}, _$$_REQUIRE(_dependencyMap[23], "react-native-paper").MD3LightTheme, {
+  var paperLightTheme = Object.assign({}, _$$_REQUIRE(_dependencyMap[24], "react-native-paper").MD3LightTheme, {
     colors: _index.default.colors
   });
-  var paperDarkTheme = Object.assign({}, _$$_REQUIRE(_dependencyMap[23], "react-native-paper").MD3DarkTheme, {
+  var paperDarkTheme = Object.assign({}, _$$_REQUIRE(_dependencyMap[24], "react-native-paper").MD3DarkTheme, {
     colors: _index2.default.colors
   });
   var CombinedDefaultTheme = (0, _deepmerge.default)(paperLightTheme, LightTheme);
   var CombinedDarkTheme = (0, _deepmerge.default)(paperDarkTheme, DarkTheme);
   function App() {
     var colorScheme = (0, _reactNative.useColorScheme)();
-    var settings = (0, _$$_REQUIRE(_dependencyMap[25], "./store/settingStore").getSettings)();
+    var settings = (0, _$$_REQUIRE(_dependencyMap[26], "./store/settingStore").getSettings)();
     var paperTheme = paperDarkTheme;
     var navigationTheme = CombinedDarkTheme;
     if (settings.theme === 'auto') {
@@ -126900,11 +126901,11 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       navigationTheme = CombinedDefaultTheme;
     }
     return /*#__PURE__*/(0, _jsxRuntime.jsx)(_jsxRuntime.Fragment, {
-      children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[26], "react-redux").Provider, {
+      children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[27], "react-redux").Provider, {
         store: _store.default,
-        children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[23], "react-native-paper").PaperProvider, {
+        children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[24], "react-native-paper").PaperProvider, {
           theme: paperTheme,
-          children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[24], "@react-navigation/native").NavigationContainer, {
+          children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[25], "@react-navigation/native").NavigationContainer, {
             theme: navigationTheme,
             children: /*#__PURE__*/(0, _jsxRuntime.jsxs)(RootStack.Navigator, {
               children: [/*#__PURE__*/(0, _jsxRuntime.jsxs)(RootStack.Group, {
@@ -126935,6 +126936,12 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
                 }), /*#__PURE__*/(0, _jsxRuntime.jsx)(RootStack.Screen, {
                   name: "Stream",
                   component: _Stream.default,
+                  options: {
+                    headerShown: false
+                  }
+                }), /*#__PURE__*/(0, _jsxRuntime.jsx)(RootStack.Screen, {
+                  name: "NativeStream",
+                  component: _NativeStream.default,
                   options: {
                     headerShown: false
                   }
@@ -126994,7 +127001,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   }
   var _default = exports.default = App;
-},517,[1,41,2,518,519,521,522,523,1085,1093,1098,1110,1177,1183,1184,1185,1188,1190,1191,1192,1162,88,1193,669,988,634,984],"src/App.tsx");
+},517,[1,41,2,518,519,521,522,523,1085,1093,1098,1110,1167,1234,1240,1241,1242,1245,1247,1248,1249,1219,88,1250,669,988,634,984],"src/App.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -128081,7 +128088,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       var _ref5 = (0, _asyncToGenerator2.default)(function* (sessionId) {
         var settings = (0, _$$_REQUIRE(_dependencyMap[20], "../store/settingStore").getSettings)();
         navigation.navigate({
-          name: 'Stream',
+          name: settings.render_engine === 'web' ? 'Stream' : 'NativeStream',
           params: {
             sessionId: sessionId,
             settings: settings
@@ -197895,6 +197902,9293 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _slicedToArray2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/slicedToArray"));
   var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "react"));
   var _reactNative = _$$_REQUIRE(_dependencyMap[4], "react-native");
+  var _reactNativeOrientationLocker = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "react-native-orientation-locker"));
+  var _Spinner = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "../components/Spinner"));
+  var _xCloud = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[7], "../xCloud"));
+  var _webrtc = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[8], "../webrtc"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[9], "react/jsx-runtime");
+  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/src/pages/NativeStream.jsx";
+  var log = (0, _$$_REQUIRE(_dependencyMap[10], "../utils/debug").debugFactory)('NativeStreamScreen');
+  var CONNECTED = 'connected';
+  var CLOSED = 'closed';
+  var FAILED = 'failed';
+  var STOP_STREAM_TIMEOUT_MS = 5000;
+  var DEFAULT_SUPPORTED_SYSTEM_UIS = [10, 19, 31, 27, 32, -44, 40, 41, -43];
+  var handleNoopStreamingMessage = function handleNoopStreamingMessage(message) {
+    if (message != null && message.isTransaction && message != null && message.completion) {
+      message.completion.complete({});
+    }
+    return true;
+  };
+  var logNativeStream = function logNativeStream() {
+    var _console;
+    for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+      args[_key] = arguments[_key];
+    }
+    (_console = console).log.apply(_console, ['xstreamingLog [NativeStream]'].concat(args));
+  };
+  var setCodec = function setCodec(sdp, settings) {
+    var codec = settings.codec;
+    var codecArr = codec.split('-');
+    var mimeType = codecArr[0];
+    var profiles = codecArr[1];
+    if (!mimeType || !profiles) {
+      return sdp;
+    }
+    var capabilities = _$$_REQUIRE(_dependencyMap[11], "react-native-webrtc").RTCRtpReceiver.getCapabilities('video');
+    if (capabilities === null) {
+      return sdp;
+    }
+    var codecs = capabilities.codecs;
+    var prefCodecs = [];
+    for (var i = 0; i < codecs.length; i++) {
+      if (codecs[i].mimeType === mimeType) {
+        if (profiles.length > 0) {
+          for (var j = 0; j < profiles.length; j++) {
+            var _codecs$i$sdpFmtpLine;
+            if (((_codecs$i$sdpFmtpLine = codecs[i].sdpFmtpLine) == null ? void 0 : _codecs$i$sdpFmtpLine.indexOf('profile-level-id=' + profiles[j])) !== -1) {
+              prefCodecs.push(codecs[i]);
+            }
+          }
+        } else {
+          prefCodecs.push(codecs[i]);
+        }
+      }
+    }
+    if (prefCodecs.length === 0) {
+      return sdp;
+    }
+    if (mimeType.indexOf('H264') > -1) {
+      var h264Pattern = /a=fmtp:(\d+).*profile-level-id=([0-9a-f]{6})/g;
+      var profilePrefix = profiles[0];
+      var preferredCodecIds = [];
+      var matches = sdp.matchAll(h264Pattern) || [];
+      for (var match of matches) {
+        var id = match[1];
+        var profileId = match[2];
+        if (profileId.startsWith(profilePrefix)) {
+          preferredCodecIds.push(id);
+        }
+      }
+      if (!preferredCodecIds.length) {
+        return sdp;
+      }
+      var lines = sdp.split('\r\n');
+      for (var lineIndex = 0; lineIndex < lines.length; lineIndex++) {
+        var line = lines[lineIndex];
+        if (!line.startsWith('m=video')) {
+          continue;
+        }
+        var tmp = line.trim().split(' ');
+        var ids = tmp.slice(3);
+        ids = ids.filter(function (item) {
+          return !preferredCodecIds.includes(item);
+        });
+        ids = preferredCodecIds.concat(ids);
+        lines[lineIndex] = tmp.slice(0, 3).concat(ids).join(' ');
+        break;
+      }
+      return lines.join('\r\n');
+    }
+    return sdp;
+  };
+  function NativeStreamScreen(_ref) {
+    var _route$params2, _route$params7, _route$params8;
+    var navigation = _ref.navigation,
+      route = _ref.route;
+    var _useTranslation = (0, _$$_REQUIRE(_dependencyMap[12], "react-i18next").useTranslation)(),
+      t = _useTranslation.t;
+    var authentication = (0, _$$_REQUIRE(_dependencyMap[13], "react-redux").useSelector)(function (state) {
+      return state.authentication;
+    });
+    var streamingTokens = (0, _$$_REQUIRE(_dependencyMap[13], "react-redux").useSelector)(function (state) {
+      return state.streamingTokens;
+    });
+    var _React$useState = _react.default.useState(''),
+      _React$useState2 = (0, _slicedToArray2.default)(_React$useState, 2),
+      remote = _React$useState2[0],
+      setRemote = _React$useState2[1];
+    var _React$useState3 = _react.default.useState(true),
+      _React$useState4 = (0, _slicedToArray2.default)(_React$useState3, 2),
+      loading = _React$useState4[0],
+      setLoading = _React$useState4[1];
+    var _React$useState5 = _react.default.useState(''),
+      _React$useState6 = (0, _slicedToArray2.default)(_React$useState5, 2),
+      loadingText = _React$useState6[0],
+      setLoadingText = _React$useState6[1];
+    var _React$useState7 = _react.default.useState(''),
+      _React$useState8 = (0, _slicedToArray2.default)(_React$useState7, 2),
+      connectState = _React$useState8[0],
+      setConnectState = _React$useState8[1];
+    var isConnectedRef = _react.default.useRef(false);
+    var webrtcClientRef = _react.default.useRef(null);
+    var remoteStreamRef = _react.default.useRef(null);
+    var frameTimerRef = _react.default.useRef(null);
+    var keyframeTimerRef = _react.default.useRef(null);
+    var streamApiRef = _react.default.useRef(null);
+    var keepaliveTimerRef = _react.default.useRef(null);
+    var exitStartedRef = _react.default.useRef(false);
+    var startStartedRef = _react.default.useRef(false);
+    var cleanup = _react.default.useCallback(/*#__PURE__*/(0, _asyncToGenerator2.default)(function* () {
+      var _webrtcClientRef$curr;
+      if (keepaliveTimerRef.current) {
+        clearInterval(keepaliveTimerRef.current);
+        keepaliveTimerRef.current = null;
+      }
+      if (frameTimerRef.current) {
+        clearInterval(frameTimerRef.current);
+        frameTimerRef.current = null;
+      }
+      if (keyframeTimerRef.current) {
+        clearInterval(keyframeTimerRef.current);
+        keyframeTimerRef.current = null;
+      }
+      (_webrtcClientRef$curr = webrtcClientRef.current) == null ? void 0 : _webrtcClientRef$curr.close();
+      webrtcClientRef.current = null;
+      remoteStreamRef.current = null;
+      isConnectedRef.current = false;
+      var streamApi = streamApiRef.current;
+      streamApiRef.current = null;
+      if (streamApi) {
+        try {
+          yield Promise.race([streamApi.stopStream(), new Promise(function (_, reject) {
+            setTimeout(function () {
+              reject(new Error('STOP_STREAM_TIMEOUT'));
+            }, STOP_STREAM_TIMEOUT_MS);
+          })]);
+        } catch (error) {
+          log.error('stopStream failed:', error);
+        }
+      }
+      _reactNativeOrientationLocker.default.unlockAllOrientations();
+    }), []);
+    var handleExit = _react.default.useCallback(/*#__PURE__*/(0, _asyncToGenerator2.default)(function* () {
+      if (exitStartedRef.current) {
+        return;
+      }
+      exitStartedRef.current = true;
+      setLoading(true);
+      setLoadingText(t('Disconnecting...'));
+      yield cleanup();
+      navigation.navigate('Home', {
+        needRefresh: true
+      });
+    }), [cleanup, navigation, t]);
+    var startKeepalive = _react.default.useCallback(function (streamApi) {
+      var _streamApi$getKeepali;
+      if (keepaliveTimerRef.current) {
+        return;
+      }
+      var intervalMs = (_streamApi$getKeepali = streamApi.getKeepaliveIntervalMs == null ? void 0 : streamApi.getKeepaliveIntervalMs()) != null ? _streamApi$getKeepali : 20 * 1000;
+      keepaliveTimerRef.current = setInterval(function () {
+        streamApi.sendKeepalive().then(function (result) {
+          log.info('StartStream keepalive:', JSON.stringify(result));
+        }).catch(function (error) {
+          log.error('Failed to send keepalive:', JSON.stringify(error));
+        });
+      }, intervalMs);
+    }, []);
+    var createStreamApi = _react.default.useCallback(function () {
+      var _route$params;
+      var streamType = ((_route$params = route.params) == null ? void 0 : _route$params.streamType) === 'cloud' ? 'cloud' : 'home';
+      var token = streamType === 'cloud' ? streamingTokens.xCloudToken : streamingTokens.xHomeToken;
+      if (!token) {
+        throw new Error(t('Streaming permission check failed'));
+      }
+      return new _xCloud.default(token.getDefaultRegion().baseUri, token.data.gsToken, streamType, authentication);
+    }, [authentication, (_route$params2 = route.params) == null ? void 0 : _route$params2.streamType, streamingTokens.xCloudToken, streamingTokens.xHomeToken, t]);
+    var sendFrameMetadata = _react.default.useCallback(function (client) {
+      var _client$getChannelPro;
+      (_client$getChannelPro = client.getChannelProcessor('input')) == null ? void 0 : _client$getChannelPro.addProcessedFrame({
+        serverDataKey: new Date().getTime(),
+        firstFramePacketArrivalTimeMs: 9954.2,
+        frameSubmittedTimeMs: 9954.2,
+        frameDecodedTimeMs: 10033,
+        frameRenderedTimeMs: 10033,
+        expectedDisplayTime: 10034
+      });
+    }, []);
+    var startKeyframeRequests = _react.default.useCallback(function (client) {
+      if (keyframeTimerRef.current) {
+        return;
+      }
+      var retryCount = 0;
+      var requestKeyframe = function requestKeyframe() {
+        retryCount += 1;
+        logNativeStream('request video keyframe:', {
+          retryCount: retryCount,
+          hasControlChannel: !!client.getChannelProcessor('control')
+        });
+        client.requestVideoKeyframe(false);
+        if (retryCount >= 6 && keyframeTimerRef.current) {
+          clearInterval(keyframeTimerRef.current);
+          keyframeTimerRef.current = null;
+        }
+      };
+      setTimeout(requestKeyframe, 500);
+      keyframeTimerRef.current = setInterval(requestKeyframe, 1500);
+    }, []);
+    var createWebRTCClient = _react.default.useCallback(function (settings, streamApi) {
+      var client = new _webrtc.default();
+      client.init();
+      remoteStreamRef.current = new (_$$_REQUIRE(_dependencyMap[11], "react-native-webrtc").MediaStream)(undefined);
+      client.setPollRate(settings.polling_rate);
+      client.setMaxTouchPoints(settings.native_touch ? 10 : 0);
+      client.setSupportedSystemUis(DEFAULT_SUPPORTED_SYSTEM_UIS);
+      client.setSystemUiHandler(handleNoopStreamingMessage);
+      client.setMessageHandler(handleNoopStreamingMessage);
+      client.setRumbleHandler(function () {});
+      if (settings.coop) {
+        client.setCoop();
+      }
+      client.setTrackHandler(function (event) {
+        var _event$track, _event$track2, _event$track3, _event$track4, _event$streams, _event$streams2, _event$streams2$, _event$streams3, _remoteStreamRef$curr;
+        logNativeStream('track event:', {
+          kind: event == null ? void 0 : (_event$track = event.track) == null ? void 0 : _event$track.kind,
+          id: event == null ? void 0 : (_event$track2 = event.track) == null ? void 0 : _event$track2.id,
+          readyState: event == null ? void 0 : (_event$track3 = event.track) == null ? void 0 : _event$track3.readyState,
+          muted: event == null ? void 0 : (_event$track4 = event.track) == null ? void 0 : _event$track4.muted,
+          streamCount: (event == null ? void 0 : (_event$streams = event.streams) == null ? void 0 : _event$streams.length) || 0,
+          hasStreamUrl: !!(event != null && (_event$streams2 = event.streams) != null && (_event$streams2$ = _event$streams2[0]) != null && _event$streams2$.toURL),
+          connected: isConnectedRef.current
+        });
+        var eventStream = (_event$streams3 = event.streams) == null ? void 0 : _event$streams3[0];
+        if (eventStream != null && eventStream.toURL) {
+          logNativeStream('track event streamURL:', eventStream.toURL());
+        }
+        var track = event.track;
+        if (!remoteStreamRef.current) {
+          remoteStreamRef.current = new (_$$_REQUIRE(_dependencyMap[11], "react-native-webrtc").MediaStream)();
+        }
+        if (track) {
+          remoteStreamRef.current.addTrack(track);
+          logNativeStream('track added to manual stream:', {
+            streamURL: remoteStreamRef.current.toURL == null ? void 0 : remoteStreamRef.current.toURL(),
+            kind: track.kind,
+            id: track.id
+          });
+        }
+        if (isConnectedRef.current && (_remoteStreamRef$curr = remoteStreamRef.current) != null && _remoteStreamRef$curr.toURL) {
+          var streamURL = remoteStreamRef.current.toURL();
+          logNativeStream('set remote from manual MediaStream:', streamURL);
+          setRemote(streamURL);
+          setLoading(false);
+          startKeyframeRequests(client);
+        }
+      });
+      client.setSdpHandler(function (_client, offer) {
+        streamApi.sendChatSdp(offer).then(function (sdpResponse) {
+          var sdpDetails = JSON.parse(sdpResponse.exchangeResponse);
+          client.setRemoteOffer(sdpDetails.sdp);
+        }).catch(function (error) {
+          log.error('ChatSDP Exchange error:', error);
+        });
+      });
+      client.setConnectedHandler(function (state) {
+        var _remoteStreamRef$curr2;
+        logNativeStream('connection state:', state, {
+          hasRemoteStream: !!remoteStreamRef.current,
+          hasRemoteUrl: !!((_remoteStreamRef$curr2 = remoteStreamRef.current) != null && _remoteStreamRef$curr2.toURL)
+        });
+        setConnectState(state);
+        if (state === CONNECTED) {
+          var _remoteStreamRef$curr3;
+          setLoadingText(t(CONNECTED));
+          isConnectedRef.current = true;
+          if ((_remoteStreamRef$curr3 = remoteStreamRef.current) != null && _remoteStreamRef$curr3.toURL) {
+            var streamURL = remoteStreamRef.current.toURL();
+            logNativeStream('set remote on connected:', streamURL);
+            setRemote(streamURL);
+            setLoading(false);
+            startKeyframeRequests(client);
+          } else {
+            logNativeStream('connected but remote stream is not ready');
+          }
+          setTimeout(function () {
+            sendFrameMetadata(client);
+          }, 2000);
+          if (!frameTimerRef.current) {
+            frameTimerRef.current = setInterval(function () {
+              sendFrameMetadata(client);
+            }, 10 * 1000);
+          }
+          startKeepalive(streamApi);
+        } else if (!exitStartedRef.current && state === CLOSED && isConnectedRef.current) {
+          _reactNative.Alert.alert(t('Warning'), t('Streaming is closed'), [{
+            text: t('Confirm'),
+            onPress: handleExit
+          }]);
+        } else if (!exitStartedRef.current && state === FAILED && isConnectedRef.current) {
+          _reactNative.Alert.alert(t('Warning'), t('Reconnected failed'), [{
+            text: t('Confirm'),
+            onPress: handleExit
+          }]);
+        }
+      });
+      return client;
+    }, [handleExit, sendFrameMetadata, startKeepalive, startKeyframeRequests, t]);
+    var startNativeStream = _react.default.useCallback(/*#__PURE__*/(0, _asyncToGenerator2.default)(function* () {
+      if (startStartedRef.current) {
+        return;
+      }
+      startStartedRef.current = true;
+      try {
+        var _route$params3, _route$params4, _route$params5, _route$params6, _offer$sdp, _sdpDetails$sdp;
+        _reactNativeOrientationLocker.default.lockToLandscape();
+        var settings = ((_route$params3 = route.params) == null ? void 0 : _route$params3.settings) || (0, _$$_REQUIRE(_dependencyMap[14], "../store/settingStore").getSettings)();
+        var streamApi = createStreamApi();
+        streamApiRef.current = streamApi;
+        setLoading(true);
+        setLoadingText(t('Connecting...'));
+        logNativeStream('start native stream:', {
+          sessionId: (_route$params4 = route.params) == null ? void 0 : _route$params4.sessionId,
+          streamType: ((_route$params5 = route.params) == null ? void 0 : _route$params5.streamType) || 'home',
+          resolution: settings.resolution
+        });
+        var client = createWebRTCClient(settings, streamApi);
+        webrtcClientRef.current = client;
+        yield streamApi.startSession((_route$params6 = route.params) == null ? void 0 : _route$params6.sessionId, settings.resolution);
+        if (exitStartedRef.current) {
+          return;
+        }
+        logNativeStream('startSession success');
+        setLoadingText(t('Configuration obtained successfully, initiating offer...'));
+        var offer = yield client.createOffer();
+        logNativeStream('local offer created:', {
+          sdpLength: (offer == null ? void 0 : (_offer$sdp = offer.sdp) == null ? void 0 : _offer$sdp.length) || 0,
+          iceCandidates: client.getIceCandidates().length
+        });
+        if (settings.codec) {
+          offer.sdp = setCodec(offer.sdp, settings);
+          logNativeStream('codec preference applied:', settings.codec);
+        }
+        var sdpResponse = yield streamApi.sendSDPOffer(offer);
+        if (exitStartedRef.current) {
+          return;
+        }
+        var sdpDetails = JSON.parse(sdpResponse.exchangeResponse);
+        logNativeStream('remote offer received:', {
+          sdpLength: (sdpDetails == null ? void 0 : (_sdpDetails$sdp = sdpDetails.sdp) == null ? void 0 : _sdpDetails$sdp.length) || 0
+        });
+        setLoadingText(t('Remote offer retrieved successfully...'));
+        yield client.setRemoteOffer(sdpDetails.sdp);
+        logNativeStream('remote offer set');
+        setLoadingText(t('Ready to send ICE...'));
+        if (exitStartedRef.current) {
+          return;
+        }
+        var iceDetails = yield streamApi.sendICECandidates(client.getIceCandidates());
+        logNativeStream('ice exchanged:', {
+          localCandidates: client.getIceCandidates().length,
+          remoteCandidates: Array.isArray(iceDetails) ? iceDetails.length : 0
+        });
+        client.setIceCandidates(iceDetails);
+        setLoadingText(t('Exchange ICE successfully...'));
+      } catch (error) {
+        log.error('Native stream failed:', error);
+        setLoading(false);
+        _reactNative.Alert.alert(t('Warning'), String((error == null ? void 0 : error.message) || error), [{
+          text: t('Confirm'),
+          onPress: handleExit
+        }]);
+      }
+    }), [createWebRTCClient, createStreamApi, handleExit, (_route$params7 = route.params) == null ? void 0 : _route$params7.sessionId, (_route$params8 = route.params) == null ? void 0 : _route$params8.settings, startKeepalive, t]);
+    _react.default.useEffect(function () {
+      startNativeStream();
+      var backSubscription = _reactNative.BackHandler.addEventListener('hardwareBackPress', function () {
+        handleExit();
+        return true;
+      });
+      return function () {
+        backSubscription.remove();
+        cleanup();
+      };
+    }, [cleanup, handleExit, startNativeStream]);
+    return /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
+      style: styles.container,
+      children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[11], "react-native-webrtc").RTCView, {
+        style: styles.video,
+        objectFit: "contain",
+        streamURL: remote,
+        zOrder: 0,
+        onDimensionsChange: function onDimensionsChange(event) {
+          logNativeStream('RTCView dimensionsChange:', event == null ? void 0 : event.nativeEvent);
+        }
+      }), loading ? /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
+        style: styles.loadingPanel,
+        pointerEvents: "none",
+        children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_Spinner.default, {
+          loading: loading,
+          text: loadingText
+        })
+      }) : null, /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
+        style: styles.actions,
+        children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[15], "react-native-paper").Button, {
+          mode: "contained",
+          onPress: handleExit,
+          children: t('Exit')
+        })
+      })]
+    });
+  }
+  var styles = _reactNative.StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: '#000'
+    },
+    video: {
+      width: '100%',
+      height: '100%',
+      backgroundColor: '#000'
+    },
+    loadingPanel: Object.assign({}, _reactNative.StyleSheet.absoluteFillObject, {
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingHorizontal: 24
+    }),
+    loadingText: {
+      marginTop: 16,
+      color: '#fff',
+      textAlign: 'center'
+    },
+    stateText: {
+      marginTop: 8,
+      color: '#999'
+    },
+    actions: {
+      position: 'absolute',
+      top: 24,
+      right: 24
+    }
+  });
+  var _default = exports.default = NativeStreamScreen;
+},1110,[1,83,24,41,2,1099,596,972,1111,88,635,1123,617,984,634,669],"src/pages/NativeStream.jsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _asyncToGenerator2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/asyncToGenerator"));
+  var _slicedToArray2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/slicedToArray"));
+  var _toConsumableArray2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/toConsumableArray"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/createClass"));
+  var sdpTransform = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[6], "sdp-transform"));
+  var _Input = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[7], "./Channel/Input"));
+  var _Control = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[8], "./Channel/Control"));
+  var _Message = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./Channel/Message"));
+  var _Chat = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[10], "./Channel/Chat"));
+  var _Gamepad = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[11], "./Driver/Gamepad"));
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  // import server from '../../server.json';
+
+  globalThis._lastStat = null;
+  var DEFAULT_SUPPORTED_SYSTEM_UIS = [10, 19, 31, 27, 32, -44, 40, 41, -43];
+  var webRTCClient = /*#__PURE__*/function () {
+    function webRTCClient() {
+      (0, _classCallCheck2.default)(this, webRTCClient);
+      this._iceCandidates = [];
+      this._inputDriver = undefined;
+      this._webrtcConfiguration = {
+        iceServers: [{
+          urls: 'stun:worldaz.relay.teams.microsoft.com:3478'
+        }, {
+          urls: 'stun:stun.l.google.com:19302'
+        }, {
+          urls: 'stun:stun1.l.google.com:19302'
+        }, {
+          urls: 'stun:relay1.expressturn.com'
+        }, {
+          urls: 'stun:relay2.expressturn.com'
+        }, {
+          urls: 'stun:stun.kinesisvideo.us-east-1.amazonaws.com:443'
+        }, {
+          urls: 'stun:stun.douyucdn.cn:18000'
+        }]
+      };
+      this._webrtcDataChannelsConfig = {
+        input: {
+          ordered: true,
+          protocol: '1.0'
+        },
+        chat: {
+          protocol: 'chatV1'
+        },
+        control: {
+          protocol: 'controlV1'
+        },
+        message: {
+          protocol: 'messageV1'
+        }
+      };
+      this._webrtcStates = {
+        iceGathering: 'open',
+        iceConnection: 'open',
+        iceCandidates: [],
+        streamConnection: 'open'
+      };
+      this._webrtcDataChannels = {};
+      this._webrtcChannelProcessors = {};
+      this._isResetting = false;
+      this._gamepad_deadzone = 0.2;
+      this._coop = false;
+      this._custom_gamepad_mapping = null;
+      this._gpState = {
+        A: 0,
+        B: 0,
+        X: 0,
+        Y: 0,
+        LeftShoulder: 0,
+        RightShoulder: 0,
+        LeftTrigger: 0,
+        RightTrigger: 0,
+        View: 0,
+        Menu: 0,
+        LeftThumb: 0,
+        RightThumb: 0,
+        DPadUp: 0,
+        DPadDown: 0,
+        DPadLeft: 0,
+        DPadRight: 0,
+        Nexus: 0,
+        LeftThumbXAxis: 0.0,
+        LeftThumbYAxis: 0.0,
+        RightThumbXAxis: 0.0,
+        RightThumbYAxis: 0.0
+      };
+      this._polling_rate = 62.5;
+      this._maxTouchPoints = 0;
+      this._audioLevel = 0;
+      this._audioEnergySnapshot = null;
+      this._hasAudioLevelSample = false;
+      this._hasVideoTrack = false;
+      this._hasAudioTrack = false;
+      this._hasSentInitialVideoKeyframeRequest = false;
+      console.log('xstreaming Player loaded!');
+      this._resetAudioLevelTracking();
+      this._resetVideoTrackState();
+    }
+    return (0, _createClass2.default)(webRTCClient, [{
+      key: "init",
+      value: function init() {
+        var _this = this;
+        var settings = (0, _$$_REQUIRE(_dependencyMap[12], "../store/settingStore").getSettings)();
+        this._resetAudioLevelTracking();
+        this._resetVideoTrackState();
+
+        // Use custom STUN/TURN server
+        if (settings.server_url && settings.server_username && settings.server_credential) {
+          this._webrtcConfiguration.iceServers && this._webrtcConfiguration.iceServers.push({
+            urls: settings.server_url,
+            // @ts-ignore
+            username: settings.server_username,
+            credential: settings.server_credential
+          });
+        } else if (settings.use_inner_turn_server) {
+          // Use inner TURN server
+          var innerServer = (0, _$$_REQUIRE(_dependencyMap[13], "../store/serverStore").getServerData)();
+          if (innerServer && innerServer.url && innerServer.username && innerServer.credential) {
+            this._webrtcConfiguration.iceServers && this._webrtcConfiguration.iceServers.push({
+              urls: innerServer.url,
+              // @ts-ignore
+              username: innerServer.username,
+              credential: innerServer.credential
+            });
+          }
+        }
+        this._webrtcClient = new (_$$_REQUIRE(_dependencyMap[14], "react-native-webrtc").RTCPeerConnection)(this._webrtcConfiguration);
+        this._openDataChannels();
+        this._inputDriver = new _Gamepad.default();
+        this._inputDriver.setApplication(this);
+        this._gatherIce();
+
+        // @ts-ignore
+        this._webrtcClient.ontrack = function (event) {
+          var _event$track;
+          var kind = event == null ? void 0 : (_event$track = event.track) == null ? void 0 : _event$track.kind;
+          if (kind === 'video') {
+            _this._hasVideoTrack = true;
+          } else if (kind === 'audio') {
+            _this._hasAudioTrack = true;
+          }
+          if (_this._hasVideoTrack && _this._hasAudioTrack && !_this._hasSentInitialVideoKeyframeRequest) {
+            _this._hasSentInitialVideoKeyframeRequest = true;
+            _this.requestVideoKeyframe(false);
+          }
+          _this._trackHandler && _this._trackHandler(event);
+        };
+
+        // @ts-ignore
+        this._webrtcClient.onaddstream = function (event) {
+          _this._trackAddHandler && _this._trackAddHandler(event);
+        };
+        this._webrtcClient.addTransceiver('video', {
+          direction: 'recvonly'
+        });
+        this._webrtcClient.addTransceiver('audio', {
+          direction: 'sendrecv'
+        });
+        this._webrtcClient.addEventListener('connectionstatechange', function (_) {
+          var _this$_webrtcClient, _this$_webrtcClient2;
+          console.log('connectionstatechange:', (_this$_webrtcClient = _this._webrtcClient) == null ? void 0 : _this$_webrtcClient.connectionState);
+          _this._connectedHandler((_this$_webrtcClient2 = _this._webrtcClient) == null ? void 0 : _this$_webrtcClient2.connectionState);
+        });
+
+        // this._webrtcClient.addEventListener('iceconnectionstatechange', _ => {
+        //   switch (this._webrtcClient?.iceConnectionState) {
+        //     case 'connected':
+        //     case 'completed':
+        //       console.log(
+        //         'client.current.iceConnectionState:',
+        //         this._webrtcClient?.iceConnectionState,
+        //       );
+        //       this._connectedHandler(this._webrtcClient?.iceConnectionState);
+        //       break;
+        //   }
+        // });
+      }
+    }, {
+      key: "createOffer",
+      value: function createOffer() {
+        var _this2 = this;
+        return new Promise(function (resolve, reject) {
+          if (_this2._webrtcClient === undefined) {
+            reject('webRTC client not started yet. Run .init() first.');
+            return;
+          }
+          _this2._webrtcClient.createOffer({
+            mandatory: {
+              OfferToReceiveAudio: true,
+              OfferToReceiveVideo: true
+            }
+          }).then(function (offer) {
+            var _this2$_webrtcClient;
+            var settings = (0, _$$_REQUIRE(_dependencyMap[12], "../store/settingStore").getSettings)();
+            var stereoAudioEnabled = settings.enable_stereo_audio === true || settings.enable_stereo_audio === 'true';
+            if (stereoAudioEnabled) {
+              offer.sdp = _this2.forceStereoAudio(offer.sdp);
+            }
+            (_this2$_webrtcClient = _this2._webrtcClient) == null ? void 0 : _this2$_webrtcClient.setLocalDescription(offer).then(function () {
+              resolve(offer);
+            });
+          });
+        });
+      }
+    }, {
+      key: "setLocalDescription",
+      value: function setLocalDescription(offer) {
+        var _this3 = this;
+        return new Promise(function (resolve) {
+          var _this3$_webrtcClient;
+          (_this3$_webrtcClient = _this3._webrtcClient) == null ? void 0 : _this3$_webrtcClient.setLocalDescription(offer).then(function () {
+            resolve(offer);
+          }).catch(function (e) {
+            console.log('setLocalDescription error:', e);
+          });
+        });
+      }
+    }, {
+      key: "setRemoteOffer",
+      value: function setRemoteOffer(sdpdata) {
+        var _this4 = this;
+        return new Promise(function (resolve) {
+          var _this4$_webrtcClient;
+          var offerDescription = new (_$$_REQUIRE(_dependencyMap[14], "react-native-webrtc").RTCSessionDescription)({
+            type: 'answer',
+            sdp: sdpdata
+          });
+          (_this4$_webrtcClient = _this4._webrtcClient) == null ? void 0 : _this4$_webrtcClient.setRemoteDescription(offerDescription).then(function () {
+            resolve();
+          });
+        });
+      }
+    }, {
+      key: "getIceCandidates",
+      value: function getIceCandidates() {
+        return this._iceCandidates;
+      }
+    }, {
+      key: "setIceCandidates",
+      value: function setIceCandidates(iceDetails) {
+        for (var candidate in iceDetails) {
+          var _this$_webrtcClient3;
+          if (iceDetails[candidate].candidate === 'a=end-of-candidates') {
+            continue;
+          }
+          var hasInvalidTcpType = iceDetails[candidate].candidate.includes('UDP') && iceDetails[candidate].candidate.includes('tcptype');
+          if (hasInvalidTcpType) {
+            // console.warn('Skipping invalid candidate:', iceDetails[candidate]);
+            continue;
+          }
+          (_this$_webrtcClient3 = this._webrtcClient) == null ? void 0 : _this$_webrtcClient3.addIceCandidate({
+            candidate: iceDetails[candidate].candidate,
+            sdpMid: iceDetails[candidate].sdpMid,
+            sdpMLineIndex: parseFloat(iceDetails[candidate].sdpMLineIndex)
+          });
+        }
+      }
+    }, {
+      key: "close",
+      value: function close() {
+        if (!this._isResetting) {
+          var _this$_webrtcClient4;
+          this._isResetting = true;
+          (_this$_webrtcClient4 = this._webrtcClient) == null ? void 0 : _this$_webrtcClient4.close();
+          this._resetAudioLevelTracking();
+          this._resetVideoTrackState();
+          for (var name in this._webrtcChannelProcessors) {
+            this._webrtcChannelProcessors[name].destroy();
+          }
+          this._webrtcChannelProcessors = {};
+          this._inputDriver.stop();
+        }
+      }
+    }, {
+      key: "_resetVideoTrackState",
+      value: function _resetVideoTrackState() {
+        this._hasVideoTrack = false;
+        this._hasAudioTrack = false;
+        this._hasSentInitialVideoKeyframeRequest = false;
+      }
+    }, {
+      key: "requestVideoKeyframe",
+      value: function requestVideoKeyframe() {
+        var ifrRequested = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
+        var controlChannel = this.getChannelProcessor('control');
+        if (!controlChannel) {
+          return;
+        }
+        if (typeof controlChannel.sendVideoKeyframeRequested === 'function') {
+          controlChannel.sendVideoKeyframeRequested(ifrRequested);
+        }
+      }
+    }, {
+      key: "setTrackHandler",
+      value: function setTrackHandler(listener) {
+        this._trackHandler = listener;
+      }
+    }, {
+      key: "setTrackAddHandler",
+      value: function setTrackAddHandler(listener) {
+        this._trackAddHandler = listener;
+      }
+    }, {
+      key: "setConnectedHandler",
+      value: function setConnectedHandler(listener) {
+        this._connectedHandler = listener;
+      }
+    }, {
+      key: "sdpNegotiationChat",
+      value: function sdpNegotiationChat() {
+        var _this5 = this;
+        this.createOffer().then(function (offer) {
+          _this5._sdpHandler(_this5, offer);
+        });
+      }
+    }, {
+      key: "setSdpHandler",
+      value: function setSdpHandler(listener) {
+        this._sdpHandler = listener;
+      }
+    }, {
+      key: "setCoop",
+      value: function setCoop() {
+        this._coop = true;
+      }
+    }, {
+      key: "_gatherIce",
+      value: function _gatherIce() {
+        var _this$_webrtcClient5,
+          _this6 = this;
+        console.log('_gatherIce _webrtcClient:', this._webrtcClient);
+        (_this$_webrtcClient5 = this._webrtcClient) == null ? void 0 : _this$_webrtcClient5.addEventListener('icecandidate', function (event) {
+          if (event.candidate) {
+            console.log('xstreaming - ICE candidate found:', event.candidate);
+            _this6._iceCandidates.push(event.candidate);
+          }
+        });
+      }
+    }, {
+      key: "_openDataChannels",
+      value: function _openDataChannels() {
+        for (var channel in this._webrtcDataChannelsConfig) {
+          this._openDataChannel(channel, this._webrtcDataChannelsConfig[channel]);
+        }
+      }
+    }, {
+      key: "_openDataChannel",
+      value: function _openDataChannel(name, config) {
+        var _this$_webrtcClient6,
+          _this7 = this;
+        console.log('xCloudPlayer Library.ts - Creating data channel:', name, config);
+        this._webrtcDataChannels[name] = (_this$_webrtcClient6 = this._webrtcClient) == null ? void 0 : _this$_webrtcClient6.createDataChannel(name, config);
+        switch (name) {
+          case 'input':
+            this._webrtcChannelProcessors[name] = new _Input.default('input', this);
+            break;
+          case 'control':
+            this._webrtcChannelProcessors[name] = new _Control.default('control', this);
+            break;
+          case 'chat':
+            this._webrtcChannelProcessors[name] = new _Chat.default('chat', this);
+            break;
+          case 'message':
+            this._webrtcChannelProcessors[name] = new _Message.default('message', this);
+            break;
+        }
+
+        // Setup channel processors
+        this._webrtcDataChannels[name].addEventListener('open', function (event) {
+          // const message = event.data;
+          if (_this7._webrtcChannelProcessors[name] !== undefined && _this7._webrtcChannelProcessors[name].onOpen !== undefined) {
+            _this7._webrtcChannelProcessors[name].onOpen(event);
+          } else {
+            console.log('xCloudPlayer Library.ts - [' + name + '] Got open channel:', event);
+          }
+        });
+        this._webrtcDataChannels[name].addEventListener('message', function (event) {
+          // const message = new Uint8Array(event.data);
+          if (_this7._webrtcChannelProcessors[name] !== undefined && _this7._webrtcChannelProcessors[name].onMessage !== undefined) {
+            _this7._webrtcChannelProcessors[name].onMessage(event);
+          } else {
+            console.log('xCloudPlayer Library.ts - [' + name + '] Received channel message:', event);
+          }
+        });
+        this._webrtcDataChannels[name].addEventListener('closing', function (event) {
+          // const message = event.data;
+          if (_this7._webrtcChannelProcessors[name] !== undefined && _this7._webrtcChannelProcessors[name].onClosing !== undefined) {
+            _this7._webrtcChannelProcessors[name].onClosing(event);
+          } else {
+            console.log('xCloudPlayer Library.ts - [' + name + '] Got closing channel:', event);
+          }
+        });
+        this._webrtcDataChannels[name].addEventListener('close', function (event) {
+          // const message = event.data;
+          if (_this7._webrtcChannelProcessors[name] !== undefined && _this7._webrtcChannelProcessors[name].onClose !== undefined) {
+            _this7._webrtcChannelProcessors[name].onClose(event);
+          } else {
+            console.log('xCloudPlayer Library.ts - [' + name + '] Got close channel:', event);
+          }
+        });
+        this._webrtcDataChannels[name].addEventListener('error', function (event) {
+          // const message = event.data;
+          if (_this7._webrtcChannelProcessors[name] !== undefined && _this7._webrtcChannelProcessors[name].onError !== undefined) {
+            _this7._webrtcChannelProcessors[name].onError(event);
+          } else {
+            console.log('xCloudPlayer Library.ts - [' + name + '] Got error channel:', event);
+          }
+        });
+
+        // Check if we have a video connection
+        if (name === 'input') {
+          this._webrtcChannelProcessors[name].addEventListener('state', function (event) {
+            _this7._webrtcStates.streamConnection = event.state;
+            console.log('xCloudPlayer Library.ts - [' + name + '] Channel state changed to:', event);
+
+            // Connected?
+          });
+        }
+      }
+    }, {
+      key: "getChannel",
+      value: function getChannel(name) {
+        return this._webrtcDataChannels[name];
+      }
+    }, {
+      key: "getDataChannel",
+      value: function getDataChannel(name) {
+        return this._webrtcDataChannels[name];
+      }
+    }, {
+      key: "getChannelProcessor",
+      value: function getChannelProcessor(name) {
+        return this._webrtcChannelProcessors[name];
+      }
+    }, {
+      key: "setGamepadState",
+      value: function setGamepadState(gpState) {
+        this._gpState = gpState;
+      }
+    }, {
+      key: "getAudioVolume",
+      value: function getAudioVolume() {
+        var _this8 = this;
+        return new Promise(function (resolve) {
+          var volume = 0;
+          if (_this8._webrtcClient) {
+            _this8._webrtcClient.getStats().then(function (stats) {
+              stats.forEach(function (stat) {
+                if (stat.type === 'inbound-rtp' && (stat.kind === 'audio' || stat.mediaType === 'audio')) {
+                  var updatedLevel = _this8._updateAudioLevelFromStat(stat);
+                  if (typeof updatedLevel === 'number') {
+                    volume = Math.round(updatedLevel * 100);
+                  } else if (_this8._hasAudioLevelSample) {
+                    volume = Math.round(_this8._audioLevel * 100);
+                  }
+                }
+              });
+              resolve(volume);
+            }).catch(function (error) {
+              console.log('getAudioVolume getStats error:', error);
+              resolve(volume);
+            });
+          } else {
+            resolve(volume);
+          }
+        });
+      }
+    }, {
+      key: "getStreamState",
+      value: function getStreamState() {
+        var _this9 = this;
+        return new Promise(function (resove) {
+          var performances = {
+            resolution: '',
+            rtt: '-1 (-1%)',
+            jit: '-1',
+            fps: 0,
+            pl: '-1 (-1%)',
+            fl: '-1 (-1%)',
+            br: '',
+            decode: ''
+          };
+          if (_this9._webrtcClient) {
+            _this9._webrtcClient.getStats().then(function (stats) {
+              stats.forEach(function (stat) {
+                if (stat.type === 'inbound-rtp' && (stat.kind === 'video' || stat.mediaType === 'video')) {
+                  if (stat.frameWidth && stat.frameHeight) {
+                    performances.resolution = `${stat.frameWidth} X ${stat.frameHeight}`;
+                  }
+
+                  // FPS
+                  performances.fps = stat.framesPerSecond || 0;
+
+                  // Frames Dropped
+                  var framesDropped = stat.framesDropped;
+                  if (framesDropped !== undefined) {
+                    var framesReceived = stat.framesReceived;
+                    var framesDroppedPercentage = (framesDropped * 100 / (framesDropped + framesReceived || 1)).toFixed(2);
+                    performances.fl = `${framesDropped} (${framesDroppedPercentage}%)`;
+                  } else {
+                    performances.fl = '-1 (-1%)';
+                  }
+
+                  // Packets Lost
+                  var packetsLost = stat.packetsLost;
+                  if (packetsLost !== undefined) {
+                    var packetsReceived = stat.packetsReceived;
+                    var packetsLostPercentage = (packetsLost * 100 / (packetsLost + packetsReceived || 1)).toFixed(2);
+                    performances.pl = `${packetsLost} (${packetsLostPercentage}%)`;
+                  } else {
+                    performances.pl = '-1 (-1%)';
+                  }
+                  if (globalThis._lastStat) {
+                    try {
+                      var lastStat = globalThis._lastStat;
+                      // Bitrate
+                      var timeDiff = stat.timestamp - lastStat.timestamp;
+                      if (timeDiff !== 0) {
+                        var bitrate = 8 * (stat.bytesReceived - lastStat.bytesReceived) / timeDiff / 1000;
+                        performances.br = `${bitrate.toFixed(1)} Mbps`;
+                      } else {
+                        performances.br = '--';
+                      }
+
+                      // Jitter
+                      var bufferDelayDiff = stat.jitterBufferDelay - lastStat.jitterBufferDelay;
+                      var emittedCountDiff = stat.jitterBufferEmittedCount - lastStat.jitterBufferEmittedCount;
+                      if (emittedCountDiff > 0) {
+                        performances.jit = `${Math.round(bufferDelayDiff / emittedCountDiff * 1000)}ms`;
+                      } else {
+                        performances.jit = '--';
+                      }
+
+                      // Decode time
+                      // Show decode time is a bug on Chromium based browsers on Android,so just reduce it.
+                      // Refer: https://github.com/redphx/better-xcloud/discussions/113
+                      var totalDecodeTimeDiff = stat.totalDecodeTime - lastStat.totalDecodeTime;
+                      var framesDecodedDiff = stat.framesDecoded - lastStat.framesDecoded;
+                      if (framesDecodedDiff !== 0) {
+                        var currentDecodeTime = totalDecodeTimeDiff / framesDecodedDiff * 1000;
+
+                        // Fix decode time is incorrect in android
+                        if (currentDecodeTime > 20) {
+                          currentDecodeTime -= 20;
+                        }
+                        if (currentDecodeTime > 17) {
+                          currentDecodeTime -= 15;
+                        }
+                        performances.decode = `${currentDecodeTime.toFixed(2)}ms`;
+                      } else {
+                        performances.decode = '--';
+                      }
+                    } catch (e) {
+                      console.log('err:', e);
+                    }
+                  }
+                  globalThis._lastStat = stat;
+                } else if (stat.type === 'candidate-pair' && stat.state === 'succeeded') {
+                  // Round Trip Time
+                  var roundTripTime = typeof stat.currentRoundTripTime !== 'undefined' ? stat.currentRoundTripTime * 1000 : '???';
+                  performances.rtt = `${roundTripTime}ms`;
+                }
+              });
+              resove(performances);
+            }).catch(function (error) {
+              console.log('getStreamState getStats error:', error);
+              resove(performances);
+            });
+          } else {
+            resove(performances);
+          }
+        });
+      }
+    }, {
+      key: "setPollRate",
+      value: function setPollRate(value) {
+        this._polling_rate = value || 62.5;
+      }
+    }, {
+      key: "setMaxTouchPoints",
+      value: function setMaxTouchPoints(value) {
+        var next = Math.max(0, Math.min(255, Math.floor(Number(value) || 0)));
+        this._maxTouchPoints = next;
+      }
+    }, {
+      key: "getMaxTouchPoints",
+      value: function getMaxTouchPoints() {
+        return this._maxTouchPoints;
+      }
+    }, {
+      key: "setRumbleHandler",
+      value: function setRumbleHandler(listener) {
+        this._rumbleHandler = listener;
+      }
+    }, {
+      key: "setSystemUiHandler",
+      value: function setSystemUiHandler(listener) {
+        this._systemUiHandler = listener;
+      }
+    }, {
+      key: "getSystemUiHandler",
+      value: function getSystemUiHandler() {
+        return this._systemUiHandler;
+      }
+    }, {
+      key: "setMessageHandler",
+      value: function setMessageHandler(listener) {
+        this._messageHandler = listener;
+      }
+    }, {
+      key: "getMessageHandler",
+      value: function getMessageHandler() {
+        return this._messageHandler;
+      }
+    }, {
+      key: "setSupportedSystemUis",
+      value: function setSupportedSystemUis(systemUis) {
+        if (!Array.isArray(systemUis)) {
+          this._supportedSystemUis = undefined;
+          return;
+        }
+        this._supportedSystemUis = (0, _toConsumableArray2.default)(systemUis);
+      }
+    }, {
+      key: "getSupportedSystemUis",
+      value: function getSupportedSystemUis() {
+        if (Array.isArray(this._supportedSystemUis)) {
+          return this._supportedSystemUis;
+        }
+        return DEFAULT_SUPPORTED_SYSTEM_UIS;
+      }
+    }, {
+      key: "forceStereoAudio",
+      value: function forceStereoAudio(sdp) {
+        var parsedSDP = sdpTransform.parse(sdp);
+        var audioMedia = parsedSDP.media.find(function (m) {
+          return m.type === 'audio';
+        });
+        if (!audioMedia) {
+          throw Error('no audio media in SDP');
+        }
+        var opusCodec = audioMedia.rtp.find(function (c) {
+          return c.codec === 'opus';
+        });
+        if (!opusCodec) {
+          throw Error('no opus codec in SDP');
+        }
+        var opusFMTP = audioMedia.fmtp.find(function (c) {
+          return c.payload === opusCodec.payload;
+        });
+        if (!opusFMTP) {
+          throw Error('no opus fmtp in SDP');
+        }
+        var opusParams = sdpTransform.parseParams(opusFMTP.config);
+        opusParams.stereo = 1;
+        var newParams = Object.entries(opusParams).map(function (_ref) {
+          var _ref2 = (0, _slicedToArray2.default)(_ref, 2),
+            k = _ref2[0],
+            v = _ref2[1];
+          return `${k}=${v}`;
+        }).join(';');
+        opusFMTP.config = newParams;
+        return sdpTransform.write(parsedSDP);
+      }
+    }, {
+      key: "_resetAudioLevelTracking",
+      value: function _resetAudioLevelTracking() {
+        this._audioEnergySnapshot = null;
+        this._audioLevel = 0;
+        this._hasAudioLevelSample = false;
+      }
+    }, {
+      key: "_updateAudioLevelFromStat",
+      value: function _updateAudioLevelFromStat(stat) {
+        var newLevel;
+        if (typeof stat.audioLevel === 'number') {
+          newLevel = this._clampAudioLevel(stat.audioLevel);
+        } else if (typeof stat.totalAudioEnergy === 'number' && typeof stat.totalSamplesReceived === 'number') {
+          var previousSample = this._audioEnergySnapshot;
+          var nextSample = {
+            totalAudioEnergy: stat.totalAudioEnergy,
+            totalSamplesReceived: stat.totalSamplesReceived
+          };
+          if (previousSample && nextSample.totalSamplesReceived > previousSample.totalSamplesReceived) {
+            var energyDiff = nextSample.totalAudioEnergy - previousSample.totalAudioEnergy;
+            var samplesDiff = nextSample.totalSamplesReceived - previousSample.totalSamplesReceived;
+            if (samplesDiff > 0 && energyDiff >= 0) {
+              var energyPerSample = energyDiff / samplesDiff;
+              newLevel = this._clampAudioLevel(Math.sqrt(energyPerSample));
+            }
+          }
+          this._audioEnergySnapshot = nextSample;
+        }
+        if (typeof newLevel === 'number') {
+          this._audioLevel = newLevel;
+          this._hasAudioLevelSample = true;
+        }
+        return newLevel;
+      }
+    }, {
+      key: "_clampAudioLevel",
+      value: function _clampAudioLevel(value) {
+        if (!Number.isFinite(value)) {
+          return 0;
+        }
+        if (value < 0) {
+          return 0;
+        }
+        if (value > 1) {
+          return 1;
+        }
+        return value;
+      }
+    }, {
+      key: "sampleAudioLevel",
+      value: function () {
+        var _sampleAudioLevel = (0, _asyncToGenerator2.default)(function* () {
+          var _this0 = this;
+          if (!this._webrtcClient) {
+            return 0;
+          }
+          var stats = yield this._webrtcClient.getStats();
+          stats.forEach(function (stat) {
+            if (stat.type === 'inbound-rtp' && (stat.kind === 'audio' || stat.mediaType === 'audio')) {
+              _this0._updateAudioLevelFromStat(stat);
+            }
+          });
+          return this._audioLevel;
+        });
+        function sampleAudioLevel() {
+          return _sampleAudioLevel.apply(this, arguments);
+        }
+        return sampleAudioLevel;
+      }()
+    }, {
+      key: "getAudioLevel",
+      value: function getAudioLevel() {
+        return this._audioLevel;
+      }
+    }]);
+  }();
+  var _default = exports.default = webRTCClient;
+},1111,[1,83,24,6,12,13,1112,1116,1120,1121,1122,1165,634,1166,1123],"src/webrtc/index.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  exports.grammar = _$$_REQUIRE(_dependencyMap[0], "./grammar");
+  exports.write = _$$_REQUIRE(_dependencyMap[1], "./writer");
+  exports.parse = _$$_REQUIRE(_dependencyMap[2], "./parser").parse;
+  exports.parseParams = _$$_REQUIRE(_dependencyMap[2], "./parser").parseParams;
+  exports.parseFmtpConfig = _$$_REQUIRE(_dependencyMap[2], "./parser").parseFmtpConfig; // Alias of parseParams().
+  exports.parsePayloads = _$$_REQUIRE(_dependencyMap[2], "./parser").parsePayloads;
+  exports.parseRemoteCandidates = _$$_REQUIRE(_dependencyMap[2], "./parser").parseRemoteCandidates;
+  exports.parseImageAttributes = _$$_REQUIRE(_dependencyMap[2], "./parser").parseImageAttributes;
+  exports.parseSimulcastStreamList = _$$_REQUIRE(_dependencyMap[2], "./parser").parseSimulcastStreamList;
+},1112,[1113,1114,1115],"node_modules/sdp-transform/lib/index.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var grammar = module.exports = {
+    v: [{
+      name: 'version',
+      reg: /^(\d*)$/
+    }],
+    o: [{
+      // o=- 20518 0 IN IP4 203.0.113.1
+      // NB: sessionId will be a String in most cases because it is huge
+      name: 'origin',
+      reg: /^(\S*) (\d*) (\d*) (\S*) IP(\d) (\S*)/,
+      names: ['username', 'sessionId', 'sessionVersion', 'netType', 'ipVer', 'address'],
+      format: '%s %s %d %s IP%d %s'
+    }],
+    // default parsing of these only (though some of these feel outdated)
+    s: [{
+      name: 'name'
+    }],
+    i: [{
+      name: 'description'
+    }],
+    u: [{
+      name: 'uri'
+    }],
+    e: [{
+      name: 'email'
+    }],
+    p: [{
+      name: 'phone'
+    }],
+    z: [{
+      name: 'timezones'
+    }],
+    // TODO: this one can actually be parsed properly...
+    r: [{
+      name: 'repeats'
+    }],
+    // TODO: this one can also be parsed properly
+    // k: [{}], // outdated thing ignored
+    t: [{
+      // t=0 0
+      name: 'timing',
+      reg: /^(\d*) (\d*)/,
+      names: ['start', 'stop'],
+      format: '%d %d'
+    }],
+    c: [{
+      // c=IN IP4 10.47.197.26
+      name: 'connection',
+      reg: /^IN IP(\d) (\S*)/,
+      names: ['version', 'ip'],
+      format: 'IN IP%d %s'
+    }],
+    b: [{
+      // b=AS:4000
+      push: 'bandwidth',
+      reg: /^(TIAS|AS|CT|RR|RS):(\d*)/,
+      names: ['type', 'limit'],
+      format: '%s:%s'
+    }],
+    m: [{
+      // m=video 51744 RTP/AVP 126 97 98 34 31
+      // NB: special - pushes to session
+      // TODO: rtp/fmtp should be filtered by the payloads found here?
+      reg: /^(\w*) (\d*) ([\w/]*)(?: (.*))?/,
+      names: ['type', 'port', 'protocol', 'payloads'],
+      format: '%s %d %s %s'
+    }],
+    a: [{
+      // a=rtpmap:110 opus/48000/2
+      push: 'rtp',
+      reg: /^rtpmap:(\d*) ([\w\-.]*)(?:\s*\/(\d*)(?:\s*\/(\S*))?)?/,
+      names: ['payload', 'codec', 'rate', 'encoding'],
+      format: function format(o) {
+        return o.encoding ? 'rtpmap:%d %s/%s/%s' : o.rate ? 'rtpmap:%d %s/%s' : 'rtpmap:%d %s';
+      }
+    }, {
+      // a=fmtp:108 profile-level-id=24;object=23;bitrate=64000
+      // a=fmtp:111 minptime=10; useinbandfec=1
+      push: 'fmtp',
+      reg: /^fmtp:(\d*) ([\S| ]*)/,
+      names: ['payload', 'config'],
+      format: 'fmtp:%d %s'
+    }, {
+      // a=control:streamid=0
+      name: 'control',
+      reg: /^control:(.*)/,
+      format: 'control:%s'
+    }, {
+      // a=rtcp:65179 IN IP4 193.84.77.194
+      name: 'rtcp',
+      reg: /^rtcp:(\d*)(?: (\S*) IP(\d) (\S*))?/,
+      names: ['port', 'netType', 'ipVer', 'address'],
+      format: function format(o) {
+        return o.address != null ? 'rtcp:%d %s IP%d %s' : 'rtcp:%d';
+      }
+    }, {
+      // a=rtcp-fb:98 trr-int 100
+      push: 'rtcpFbTrrInt',
+      reg: /^rtcp-fb:(\*|\d*) trr-int (\d*)/,
+      names: ['payload', 'value'],
+      format: 'rtcp-fb:%s trr-int %d'
+    }, {
+      // a=rtcp-fb:98 nack rpsi
+      push: 'rtcpFb',
+      reg: /^rtcp-fb:(\*|\d*) ([\w-_]*)(?: ([\w-_]*))?/,
+      names: ['payload', 'type', 'subtype'],
+      format: function format(o) {
+        return o.subtype != null ? 'rtcp-fb:%s %s %s' : 'rtcp-fb:%s %s';
+      }
+    }, {
+      // a=extmap:2 urn:ietf:params:rtp-hdrext:toffset
+      // a=extmap:1/recvonly URI-gps-string
+      // a=extmap:3 urn:ietf:params:rtp-hdrext:encrypt urn:ietf:params:rtp-hdrext:smpte-tc 25@600/24
+      push: 'ext',
+      reg: /^extmap:(\d+)(?:\/(\w+))?(?: (urn:ietf:params:rtp-hdrext:encrypt))? (\S*)(?: (\S*))?/,
+      names: ['value', 'direction', 'encrypt-uri', 'uri', 'config'],
+      format: function format(o) {
+        return 'extmap:%d' + (o.direction ? '/%s' : '%v') + (o['encrypt-uri'] ? ' %s' : '%v') + ' %s' + (o.config ? ' %s' : '');
+      }
+    }, {
+      // a=extmap-allow-mixed
+      name: 'extmapAllowMixed',
+      reg: /^(extmap-allow-mixed)/
+    }, {
+      // a=crypto:1 AES_CM_128_HMAC_SHA1_80 inline:PS1uQCVeeCFCanVmcjkpPywjNWhcYD0mXXtxaVBR|2^20|1:32
+      push: 'crypto',
+      reg: /^crypto:(\d*) ([\w_]*) (\S*)(?: (\S*))?/,
+      names: ['id', 'suite', 'config', 'sessionConfig'],
+      format: function format(o) {
+        return o.sessionConfig != null ? 'crypto:%d %s %s %s' : 'crypto:%d %s %s';
+      }
+    }, {
+      // a=setup:actpass
+      name: 'setup',
+      reg: /^setup:(\w*)/,
+      format: 'setup:%s'
+    }, {
+      // a=connection:new
+      name: 'connectionType',
+      reg: /^connection:(new|existing)/,
+      format: 'connection:%s'
+    }, {
+      // a=mid:1
+      name: 'mid',
+      reg: /^mid:([^\s]*)/,
+      format: 'mid:%s'
+    }, {
+      // a=msid:0c8b064d-d807-43b4-b434-f92a889d8587 98178685-d409-46e0-8e16-7ef0db0db64a
+      push: 'msid',
+      reg: /^msid:([\w-]+)(?: ([\w-]+))?/,
+      names: ['id', 'appdata'],
+      format: 'msid:%s %s'
+    }, {
+      // a=ptime:20
+      name: 'ptime',
+      reg: /^ptime:(\d*(?:\.\d*)*)/,
+      format: 'ptime:%d'
+    }, {
+      // a=maxptime:60
+      name: 'maxptime',
+      reg: /^maxptime:(\d*(?:\.\d*)*)/,
+      format: 'maxptime:%d'
+    }, {
+      // a=sendrecv
+      name: 'direction',
+      reg: /^(sendrecv|recvonly|sendonly|inactive)/
+    }, {
+      // a=ice-lite
+      name: 'icelite',
+      reg: /^(ice-lite)/
+    }, {
+      // a=ice-ufrag:F7gI
+      name: 'iceUfrag',
+      reg: /^ice-ufrag:(\S*)/,
+      format: 'ice-ufrag:%s'
+    }, {
+      // a=ice-pwd:x9cml/YzichV2+XlhiMu8g
+      name: 'icePwd',
+      reg: /^ice-pwd:(\S*)/,
+      format: 'ice-pwd:%s'
+    }, {
+      // a=fingerprint:SHA-1 00:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE:FF:00:11:22:33
+      name: 'fingerprint',
+      reg: /^fingerprint:(\S*) (\S*)/,
+      names: ['type', 'hash'],
+      format: 'fingerprint:%s %s'
+    }, {
+      // a=candidate:0 1 UDP 2113667327 203.0.113.1 54400 typ host
+      // a=candidate:1162875081 1 udp 2113937151 192.168.34.75 60017 typ host generation 0 network-id 3 network-cost 10
+      // a=candidate:3289912957 2 udp 1845501695 193.84.77.194 60017 typ srflx raddr 192.168.34.75 rport 60017 generation 0 network-id 3 network-cost 10
+      // a=candidate:229815620 1 tcp 1518280447 192.168.150.19 60017 typ host tcptype active generation 0 network-id 3 network-cost 10
+      // a=candidate:3289912957 2 tcp 1845501695 193.84.77.194 60017 typ srflx raddr 192.168.34.75 rport 60017 tcptype passive generation 0 network-id 3 network-cost 10
+      push: 'candidates',
+      reg: /^candidate:(\S*) (\d*) (\S*) (\d*) (\S*) (\d*) typ (\S*)(?: raddr (\S*) rport (\d*))?(?: tcptype (\S*))?(?: generation (\d*))?(?: network-id (\d*))?(?: network-cost (\d*))?/,
+      names: ['foundation', 'component', 'transport', 'priority', 'ip', 'port', 'type', 'raddr', 'rport', 'tcptype', 'generation', 'network-id', 'network-cost'],
+      format: function format(o) {
+        var str = 'candidate:%s %d %s %d %s %d typ %s';
+        str += o.raddr != null ? ' raddr %s rport %d' : '%v%v';
+
+        // NB: candidate has three optional chunks, so %void middles one if it's missing
+        str += o.tcptype != null ? ' tcptype %s' : '%v';
+        if (o.generation != null) {
+          str += ' generation %d';
+        }
+        str += o['network-id'] != null ? ' network-id %d' : '%v';
+        str += o['network-cost'] != null ? ' network-cost %d' : '%v';
+        return str;
+      }
+    }, {
+      // a=end-of-candidates (keep after the candidates line for readability)
+      name: 'endOfCandidates',
+      reg: /^(end-of-candidates)/
+    }, {
+      // a=remote-candidates:1 203.0.113.1 54400 2 203.0.113.1 54401 ...
+      name: 'remoteCandidates',
+      reg: /^remote-candidates:(.*)/,
+      format: 'remote-candidates:%s'
+    }, {
+      // a=ice-options:google-ice
+      name: 'iceOptions',
+      reg: /^ice-options:(\S*)/,
+      format: 'ice-options:%s'
+    }, {
+      // a=ssrc:2566107569 cname:t9YU8M1UxTF8Y1A1
+      push: 'ssrcs',
+      reg: /^ssrc:(\d*) ([\w_-]*)(?::(.*))?/,
+      names: ['id', 'attribute', 'value'],
+      format: function format(o) {
+        var str = 'ssrc:%d';
+        if (o.attribute != null) {
+          str += ' %s';
+          if (o.value != null) {
+            str += ':%s';
+          }
+        }
+        return str;
+      }
+    }, {
+      // a=ssrc-group:FEC 1 2
+      // a=ssrc-group:FEC-FR 3004364195 1080772241
+      push: 'ssrcGroups',
+      // token-char = %x21 / %x23-27 / %x2A-2B / %x2D-2E / %x30-39 / %x41-5A / %x5E-7E
+      reg: /^ssrc-group:([\x21\x23\x24\x25\x26\x27\x2A\x2B\x2D\x2E\w]*) (.*)/,
+      names: ['semantics', 'ssrcs'],
+      format: 'ssrc-group:%s %s'
+    }, {
+      // a=msid-semantic: WMS Jvlam5X3SX1OP6pn20zWogvaKJz5Hjf9OnlV
+      name: 'msidSemantic',
+      reg: /^msid-semantic:\s?(\w*) (\S*)/,
+      names: ['semantic', 'token'],
+      format: 'msid-semantic: %s %s' // space after ':' is not accidental
+    }, {
+      // a=group:BUNDLE audio video
+      push: 'groups',
+      reg: /^group:(\w*) (.*)/,
+      names: ['type', 'mids'],
+      format: 'group:%s %s'
+    }, {
+      // a=rtcp-mux
+      name: 'rtcpMux',
+      reg: /^(rtcp-mux)/
+    }, {
+      // a=rtcp-rsize
+      name: 'rtcpRsize',
+      reg: /^(rtcp-rsize)/
+    }, {
+      // a=sctpmap:5000 webrtc-datachannel 1024
+      name: 'sctpmap',
+      reg: /^sctpmap:([\w_/]*) (\S*)(?: (\S*))?/,
+      names: ['sctpmapNumber', 'app', 'maxMessageSize'],
+      format: function format(o) {
+        return o.maxMessageSize != null ? 'sctpmap:%s %s %s' : 'sctpmap:%s %s';
+      }
+    }, {
+      // a=x-google-flag:conference
+      name: 'xGoogleFlag',
+      reg: /^x-google-flag:([^\s]*)/,
+      format: 'x-google-flag:%s'
+    }, {
+      // a=rid:1 send max-width=1280;max-height=720;max-fps=30;depend=0
+      push: 'rids',
+      reg: /^rid:([\d\w]+) (\w+)(?: ([\S| ]*))?/,
+      names: ['id', 'direction', 'params'],
+      format: function format(o) {
+        return o.params ? 'rid:%s %s %s' : 'rid:%s %s';
+      }
+    }, {
+      // a=imageattr:97 send [x=800,y=640,sar=1.1,q=0.6] [x=480,y=320] recv [x=330,y=250]
+      // a=imageattr:* send [x=800,y=640] recv *
+      // a=imageattr:100 recv [x=320,y=240]
+      push: 'imageattrs',
+      reg: new RegExp(
+      // a=imageattr:97
+      '^imageattr:(\\d+|\\*)' +
+      // send [x=800,y=640,sar=1.1,q=0.6] [x=480,y=320]
+      '[\\s\\t]+(send|recv)[\\s\\t]+(\\*|\\[\\S+\\](?:[\\s\\t]+\\[\\S+\\])*)' +
+      // recv [x=330,y=250]
+      '(?:[\\s\\t]+(recv|send)[\\s\\t]+(\\*|\\[\\S+\\](?:[\\s\\t]+\\[\\S+\\])*))?'),
+      names: ['pt', 'dir1', 'attrs1', 'dir2', 'attrs2'],
+      format: function format(o) {
+        return 'imageattr:%s %s %s' + (o.dir2 ? ' %s %s' : '');
+      }
+    }, {
+      // a=simulcast:send 1,2,3;~4,~5 recv 6;~7,~8
+      // a=simulcast:recv 1;4,5 send 6;7
+      name: 'simulcast',
+      reg: new RegExp(
+      // a=simulcast:
+      '^simulcast:' +
+      // send 1,2,3;~4,~5
+      '(send|recv) ([a-zA-Z0-9\\-_~;,]+)' +
+      // space + recv 6;~7,~8
+      '(?:\\s?(send|recv) ([a-zA-Z0-9\\-_~;,]+))?' +
+      // end
+      '$'),
+      names: ['dir1', 'list1', 'dir2', 'list2'],
+      format: function format(o) {
+        return 'simulcast:%s %s' + (o.dir2 ? ' %s %s' : '');
+      }
+    }, {
+      // old simulcast draft 03 (implemented by Firefox)
+      //   https://tools.ietf.org/html/draft-ietf-mmusic-sdp-simulcast-03
+      // a=simulcast: recv pt=97;98 send pt=97
+      // a=simulcast: send rid=5;6;7 paused=6,7
+      name: 'simulcast_03',
+      reg: /^simulcast:[\s\t]+([\S+\s\t]+)$/,
+      names: ['value'],
+      format: 'simulcast: %s'
+    }, {
+      // a=framerate:25
+      // a=framerate:29.97
+      name: 'framerate',
+      reg: /^framerate:(\d+(?:$|\.\d+))/,
+      format: 'framerate:%s'
+    }, {
+      // RFC4570
+      // a=source-filter: incl IN IP4 239.5.2.31 10.1.15.5
+      name: 'sourceFilter',
+      reg: /^source-filter: *(excl|incl) (\S*) (IP4|IP6|\*) (\S*) (.*)/,
+      names: ['filterMode', 'netType', 'addressTypes', 'destAddress', 'srcList'],
+      format: 'source-filter: %s %s %s %s %s'
+    }, {
+      // a=bundle-only
+      name: 'bundleOnly',
+      reg: /^(bundle-only)/
+    }, {
+      // a=label:1
+      name: 'label',
+      reg: /^label:(.+)/,
+      format: 'label:%s'
+    }, {
+      // RFC version 26 for SCTP over DTLS
+      // https://tools.ietf.org/html/draft-ietf-mmusic-sctp-sdp-26#section-5
+      name: 'sctpPort',
+      reg: /^sctp-port:(\d+)$/,
+      format: 'sctp-port:%s'
+    }, {
+      // RFC version 26 for SCTP over DTLS
+      // https://tools.ietf.org/html/draft-ietf-mmusic-sctp-sdp-26#section-6
+      name: 'maxMessageSize',
+      reg: /^max-message-size:(\d+)$/,
+      format: 'max-message-size:%s'
+    }, {
+      // RFC7273
+      // a=ts-refclk:ptp=IEEE1588-2008:39-A7-94-FF-FE-07-CB-D0:37
+      push: 'tsRefClocks',
+      reg: /^ts-refclk:([^\s=]*)(?:=(\S*))?/,
+      names: ['clksrc', 'clksrcExt'],
+      format: function format(o) {
+        return 'ts-refclk:%s' + (o.clksrcExt != null ? '=%s' : '');
+      }
+    }, {
+      // RFC7273
+      // a=mediaclk:direct=963214424
+      name: 'mediaClk',
+      reg: /^mediaclk:(?:id=(\S*))? *([^\s=]*)(?:=(\S*))?(?: *rate=(\d+)\/(\d+))?/,
+      names: ['id', 'mediaClockName', 'mediaClockValue', 'rateNumerator', 'rateDenominator'],
+      format: function format(o) {
+        var str = 'mediaclk:';
+        str += o.id != null ? 'id=%s %s' : '%v%s';
+        str += o.mediaClockValue != null ? '=%s' : '';
+        str += o.rateNumerator != null ? ' rate=%s' : '';
+        str += o.rateDenominator != null ? '/%s' : '';
+        return str;
+      }
+    }, {
+      // a=keywds:keywords
+      name: 'keywords',
+      reg: /^keywds:(.+)$/,
+      format: 'keywds:%s'
+    }, {
+      // a=content:main
+      name: 'content',
+      reg: /^content:(.+)/,
+      format: 'content:%s'
+    },
+    // BFCP https://tools.ietf.org/html/rfc4583
+    {
+      // a=floorctrl:c-s
+      name: 'bfcpFloorCtrl',
+      reg: /^floorctrl:(c-only|s-only|c-s)/,
+      format: 'floorctrl:%s'
+    }, {
+      // a=confid:1
+      name: 'bfcpConfId',
+      reg: /^confid:(\d+)/,
+      format: 'confid:%s'
+    }, {
+      // a=userid:1
+      name: 'bfcpUserId',
+      reg: /^userid:(\d+)/,
+      format: 'userid:%s'
+    }, {
+      // a=floorid:1
+      name: 'bfcpFloorId',
+      reg: /^floorid:(.+) (?:m-stream|mstrm):(.+)/,
+      names: ['id', 'mStream'],
+      format: 'floorid:%s mstrm:%s'
+    }, {
+      // any a= that we don't understand is kept verbatim on media.invalid
+      push: 'invalid',
+      names: ['value']
+    }]
+  };
+
+  // set sensible defaults to avoid polluting the grammar with boring details
+  Object.keys(grammar).forEach(function (key) {
+    var objs = grammar[key];
+    objs.forEach(function (obj) {
+      if (!obj.reg) {
+        obj.reg = /(.*)/;
+      }
+      if (!obj.format) {
+        obj.format = '%s';
+      }
+    });
+  });
+},1113,[],"node_modules/sdp-transform/lib/grammar.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  // customized util.format - discards excess arguments and can void middle ones
+  var formatRegExp = /%[sdv%]/g;
+  var format = function format(formatStr) {
+    var i = 1;
+    var args = arguments;
+    var len = args.length;
+    return formatStr.replace(formatRegExp, function (x) {
+      if (i >= len) {
+        return x; // missing argument
+      }
+      var arg = args[i];
+      i += 1;
+      switch (x) {
+        case '%%':
+          return '%';
+        case '%s':
+          return String(arg);
+        case '%d':
+          return Number(arg);
+        case '%v':
+          return '';
+      }
+    });
+    // NB: we discard excess arguments - they are typically undefined from makeLine
+  };
+  var makeLine = function makeLine(type, obj, location) {
+    var str = obj.format instanceof Function ? obj.format(obj.push ? location : location[obj.name]) : obj.format;
+    var args = [type + '=' + str];
+    if (obj.names) {
+      for (var i = 0; i < obj.names.length; i += 1) {
+        var n = obj.names[i];
+        if (obj.name) {
+          args.push(location[obj.name][n]);
+        } else {
+          // for mLine and push attributes
+          args.push(location[obj.names[i]]);
+        }
+      }
+    } else {
+      args.push(location[obj.name]);
+    }
+    return format.apply(null, args);
+  };
+
+  // RFC specified order
+  // TODO: extend this with all the rest
+  var defaultOuterOrder = ['v', 'o', 's', 'i', 'u', 'e', 'p', 'c', 'b', 't', 'r', 'z', 'a'];
+  var defaultInnerOrder = ['i', 'c', 'b', 'a'];
+  module.exports = function (session, opts) {
+    opts = opts || {};
+    // ensure certain properties exist
+    if (session.version == null) {
+      session.version = 0; // 'v=0' must be there (only defined version atm)
+    }
+    if (session.name == null) {
+      session.name = ' '; // 's= ' must be there if no meaningful name set
+    }
+    session.media.forEach(function (mLine) {
+      if (mLine.payloads == null) {
+        mLine.payloads = '';
+      }
+    });
+    var outerOrder = opts.outerOrder || defaultOuterOrder;
+    var innerOrder = opts.innerOrder || defaultInnerOrder;
+    var sdp = [];
+
+    // loop through outerOrder for matching properties on session
+    outerOrder.forEach(function (type) {
+      _$$_REQUIRE(_dependencyMap[0], "./grammar")[type].forEach(function (obj) {
+        if (obj.name in session && session[obj.name] != null) {
+          sdp.push(makeLine(type, obj, session));
+        } else if (obj.push in session && session[obj.push] != null) {
+          session[obj.push].forEach(function (el) {
+            sdp.push(makeLine(type, obj, el));
+          });
+        }
+      });
+    });
+
+    // then for each media line, follow the innerOrder
+    session.media.forEach(function (mLine) {
+      sdp.push(makeLine('m', _$$_REQUIRE(_dependencyMap[0], "./grammar").m[0], mLine));
+      innerOrder.forEach(function (type) {
+        _$$_REQUIRE(_dependencyMap[0], "./grammar")[type].forEach(function (obj) {
+          if (obj.name in mLine && mLine[obj.name] != null) {
+            sdp.push(makeLine(type, obj, mLine));
+          } else if (obj.push in mLine && mLine[obj.push] != null) {
+            mLine[obj.push].forEach(function (el) {
+              sdp.push(makeLine(type, obj, el));
+            });
+          }
+        });
+      });
+    });
+    return sdp.join('\r\n') + '\r\n';
+  };
+},1114,[1113],"node_modules/sdp-transform/lib/writer.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var toIntIfInt = function toIntIfInt(v) {
+    return String(Number(v)) === v ? Number(v) : v;
+  };
+  var attachProperties = function attachProperties(match, location, names, rawName) {
+    if (rawName && !names) {
+      location[rawName] = toIntIfInt(match[1]);
+    } else {
+      for (var i = 0; i < names.length; i += 1) {
+        if (match[i + 1] != null) {
+          location[names[i]] = toIntIfInt(match[i + 1]);
+        }
+      }
+    }
+  };
+  var parseReg = function parseReg(obj, location, content) {
+    var needsBlank = obj.name && obj.names;
+    if (obj.push && !location[obj.push]) {
+      location[obj.push] = [];
+    } else if (needsBlank && !location[obj.name]) {
+      location[obj.name] = {};
+    }
+    var keyLocation = obj.push ? {} :
+    // blank object that will be pushed
+    needsBlank ? location[obj.name] : location; // otherwise, named location or root
+
+    attachProperties(content.match(obj.reg), keyLocation, obj.names, obj.name);
+    if (obj.push) {
+      location[obj.push].push(keyLocation);
+    }
+  };
+  var validLine = RegExp.prototype.test.bind(/^([a-z])=(.*)/);
+  exports.parse = function (sdp) {
+    var session = {},
+      media = [],
+      location = session; // points at where properties go under (one of the above)
+
+    // parse lines we understand
+    sdp.split(/(\r\n|\r|\n)/).filter(validLine).forEach(function (l) {
+      var type = l[0];
+      var content = l.slice(2);
+      if (type === 'm') {
+        media.push({
+          rtp: [],
+          fmtp: []
+        });
+        location = media[media.length - 1]; // point at latest media line
+      }
+      for (var j = 0; j < (_$$_REQUIRE(_dependencyMap[0], "./grammar")[type] || []).length; j += 1) {
+        var obj = _$$_REQUIRE(_dependencyMap[0], "./grammar")[type][j];
+        if (obj.reg.test(content)) {
+          return parseReg(obj, location, content);
+        }
+      }
+    });
+    session.media = media; // link it up
+    return session;
+  };
+  var paramReducer = function paramReducer(acc, expr) {
+    var s = expr.split(/=(.+)/, 2);
+    if (s.length === 2) {
+      acc[s[0]] = toIntIfInt(s[1]);
+    } else if (s.length === 1 && expr.length > 1) {
+      acc[s[0]] = undefined;
+    }
+    return acc;
+  };
+  exports.parseParams = function (str) {
+    return str.split(/;\s?/).reduce(paramReducer, {});
+  };
+
+  // For backward compatibility - alias will be removed in 3.0.0
+  exports.parseFmtpConfig = exports.parseParams;
+  exports.parsePayloads = function (str) {
+    return str.toString().split(' ').map(Number);
+  };
+  exports.parseRemoteCandidates = function (str) {
+    var candidates = [];
+    var parts = str.split(' ').map(toIntIfInt);
+    for (var i = 0; i < parts.length; i += 3) {
+      candidates.push({
+        component: parts[i],
+        ip: parts[i + 1],
+        port: parts[i + 2]
+      });
+    }
+    return candidates;
+  };
+  exports.parseImageAttributes = function (str) {
+    return str.split(' ').map(function (item) {
+      return item.substring(1, item.length - 1).split(',').reduce(paramReducer, {});
+    });
+  };
+  exports.parseSimulcastStreamList = function (str) {
+    return str.split(';').map(function (stream) {
+      return stream.split(',').map(function (format) {
+        var scid,
+          paused = false;
+        if (format[0] !== '~') {
+          scid = toIntIfInt(format);
+        } else {
+          scid = toIntIfInt(format.substring(1, format.length));
+          paused = true;
+        }
+        return {
+          scid: scid,
+          paused: paused
+        };
+      });
+    });
+  };
+},1115,[1113],"node_modules/sdp-transform/lib/parser.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/getPrototypeOf"));
+  var _get2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/get"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
+  var _Base = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[7], "./Base"));
+  var _Packet = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[8], "../Packet"));
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  function _superPropGet(t, o, e, r) { var p = (0, _get2.default)((0, _getPrototypeOf2.default)(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+  var InputChannel = exports.default = /*#__PURE__*/function (_BaseChannel) {
+    function InputChannel(channelName, client) {
+      var _this;
+      (0, _classCallCheck2.default)(this, InputChannel);
+      _this = _callSuper(this, InputChannel, [channelName, client]);
+      _this._inputSequenceNum = 0;
+      _this._reportTypes = {
+        None: 0,
+        Metadata: 1,
+        Gamepad: 2,
+        Pointer: 4,
+        ClientMetadata: 8,
+        ServerMetadata: 16,
+        Mouse: 32,
+        Keyboard: 64,
+        Vibration: 128,
+        Sendor: 256
+      };
+      _this._frameMetadataQueue = [];
+      _this._gamepadFrames = [];
+      _this._pointerFrames = [];
+      _this._serverHeight = 1080;
+      _this._serverWidth = 1920;
+      _this._rumbleInterval = {
+        0: undefined,
+        1: undefined,
+        2: undefined,
+        3: undefined
+      };
+      _this._rumbleEnabled = true;
+      return _this;
+    }
+    (0, _inherits2.default)(InputChannel, _BaseChannel);
+    return (0, _createClass2.default)(InputChannel, [{
+      key: "onOpen",
+      value: function onOpen(event) {
+        _superPropGet(InputChannel, "onOpen", this, 3)([event]);
+      }
+    }, {
+      key: "start",
+      value: function start() {
+        var _this$getClient$getMa,
+          _this$getClient$getMa2,
+          _this$getClient,
+          _this2 = this;
+        var Packet = new _Packet.default(this._inputSequenceNum);
+        var maxTouchPoints = (_this$getClient$getMa = (_this$getClient$getMa2 = (_this$getClient = this.getClient()).getMaxTouchPoints) == null ? void 0 : _this$getClient$getMa2.call(_this$getClient)) != null ? _this$getClient$getMa : 0;
+        Packet.setMetadata(maxTouchPoints);
+        this.send(Packet.toBuffer());
+        this.getClient()._inputDriver.run();
+        var pollRate = this.getClient()._polling_rate || 62.5;
+        this._inputInterval = setInterval(function () {
+          var metadataQueue = _this2.getMetadataQueue();
+          var gamepadQueue = _this2.getGamepadQueue();
+          var pointerQueue = _this2.getPointerQueue();
+          if (metadataQueue.length !== 0 || gamepadQueue.length !== 0 || pointerQueue.length !== 0) {
+            _this2._inputSequenceNum++;
+            var packet = new _Packet.default(_this2._inputSequenceNum);
+            packet.setData(metadataQueue, gamepadQueue, pointerQueue, _this2._serverWidth, _this2._serverHeight);
+            _this2.send(packet.toBuffer());
+          }
+        }, 1000 / pollRate); // 16 ms = 1 frame (1000/60)
+      }
+    }, {
+      key: "onMessage",
+      value: function onMessage(event) {
+        console.log('Channel/Input.ts - [' + this._channelName + '] onMessage:', event);
+        var dataView = new DataView(event.data);
+        var i = 0;
+        var reportType = dataView.getUint16(i, true);
+        i += 2;
+        if (reportType & this._reportTypes.ServerMetadata) {
+          if (dataView.byteLength >= i + 8) {
+            this._serverHeight = dataView.getUint32(i, true);
+            this._serverWidth = dataView.getUint32(i + 4, true);
+          }
+          i += 8;
+        }
+        if (reportType & this._reportTypes.Vibration) {
+          if (dataView.byteLength < i + 10) {
+            return;
+          }
+          dataView.getUint8(i); // rumbleType: 0 = FourMotorRumble
+          i += 1;
+          dataView.getUint8(i); // gamepadIndex
+          i += 1;
+          var leftMotorPercent = dataView.getUint8(i) / 100;
+          var rightMotorPercent = dataView.getUint8(i + 1) / 100;
+          var leftTriggerMotorPercent = dataView.getUint8(i + 2) / 100;
+          var rightTriggerMotorPercent = dataView.getUint8(i + 3) / 100;
+          var durationMs = dataView.getUint16(i + 4, true);
+          var delayMs = dataView.getUint16(i + 6, true);
+          var repeat = dataView.getUint8(i + 8);
+          var rumbleData = {
+            startDelay: 0,
+            duration: durationMs,
+            weakMagnitude: rightMotorPercent,
+            strongMagnitude: leftMotorPercent,
+            leftTrigger: leftTriggerMotorPercent,
+            rightTrigger: rightTriggerMotorPercent,
+            delayMs: delayMs,
+            repeat: repeat
+          };
+          this._client._rumbleHandler(rumbleData);
+        }
+      }
+    }, {
+      key: "onClose",
+      value: function onClose(event) {
+        clearInterval(this._inputInterval);
+        _superPropGet(InputChannel, "onClose", this, 3)([event]);
+        console.log('Channel/Input.ts - [' + this._channelName + '] onClose:', event);
+      }
+    }, {
+      key: "getGamepadQueue",
+      value: function getGamepadQueue() {
+        var size = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 30;
+        return this._gamepadFrames.splice(0, size - 1);
+      }
+    }, {
+      key: "getGamepadQueueLength",
+      value: function getGamepadQueueLength() {
+        return this._gamepadFrames.length;
+      }
+    }, {
+      key: "getPointerQueue",
+      value: function getPointerQueue() {
+        var size = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 30;
+        return this._pointerFrames.splice(0, size - 1);
+      }
+    }, {
+      key: "getPointerQueueLength",
+      value: function getPointerQueueLength() {
+        return this._pointerFrames.length;
+      }
+    }, {
+      key: "queueGamepadState",
+      value: function queueGamepadState(input) {
+        if (input !== null) {
+          return this._gamepadFrames.push(input);
+        }
+      }
+    }, {
+      key: "queueGamepadStates",
+      value: function queueGamepadStates(inputs) {
+        for (var input in inputs) {
+          this.queueGamepadState(inputs[input]);
+        }
+      }
+    }, {
+      key: "queuePointerInput",
+      value: function queuePointerInput(events) {
+        if (!Array.isArray(events) || events.length === 0) {
+          return;
+        }
+        this._pointerFrames.push({
+          events: events
+        });
+      }
+    }, {
+      key: "_convertToInt16",
+      value: function _convertToInt16(e) {
+        var int = new Int16Array(1);
+        return int[0] = e, int[0];
+      }
+    }, {
+      key: "_convertToUInt16",
+      value: function _convertToUInt16(e) {
+        var int = new Uint16Array(1);
+        return int[0] = e, int[0];
+      }
+    }, {
+      key: "pressButtonStart",
+      value: function pressButtonStart(button) {
+        this._client._inputDriver.pressButtonStart(button);
+      }
+    }, {
+      key: "pressButtonEnd",
+      value: function pressButtonEnd(button) {
+        this._client._inputDriver.pressButtonEnd(button);
+      }
+    }, {
+      key: "moveLeftStick",
+      value: function moveLeftStick(x, y) {
+        this._client._inputDriver.moveLeftStick(x, y);
+      }
+    }, {
+      key: "moveRightStick",
+      value: function moveRightStick(x, y) {
+        this._client._inputDriver.moveRightStick(x, y);
+      }
+    }, {
+      key: "destroy",
+      value: function destroy() {
+        clearInterval(this._inputInterval);
+        _superPropGet(InputChannel, "destroy", this, 3)([]);
+      }
+    }, {
+      key: "addProcessedFrame",
+      value: function addProcessedFrame(frame) {
+        frame.frameRenderedTimeMs = performance.now();
+        this._frameMetadataQueue.push(frame);
+      }
+    }, {
+      key: "getMetadataQueue",
+      value: function getMetadataQueue() {
+        var size = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 30;
+        return this._frameMetadataQueue.splice(0, size - 1);
+      }
+    }, {
+      key: "getMetadataQueueLength",
+      value: function getMetadataQueueLength() {
+        return this._frameMetadataQueue.length;
+      }
+    }]);
+  }(_Base.default);
+},1116,[1,12,13,49,51,132,52,1117,1119],"src/webrtc/Channel/Input.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass"));
+  _$$_REQUIRE(_dependencyMap[3], "fast-text-encoding");
+  // import 'text-encoding-polyfill';
+  var BaseChannel = exports.default = /*#__PURE__*/function () {
+    function BaseChannel(channelName, client) {
+      (0, _classCallCheck2.default)(this, BaseChannel);
+      this._events = {
+        state: []
+      };
+      this._channelName = channelName;
+      this._client = client;
+      this._state = 'new';
+      this._keyframeInterval = null;
+    }
+
+    // Events
+    return (0, _createClass2.default)(BaseChannel, [{
+      key: "onOpen",
+      value: function onOpen(event) {
+        console.log('Channels/Base.ts - [' + this._channelName + '] onOpen:', event);
+        this.setState('connected');
+      }
+
+      // onMessage(event) {
+      //     console.log('xSDK channel/base.js - ['+this._channelName+'] onMessage:', event)
+      // }
+    }, {
+      key: "onClosing",
+      value: function onClosing(event) {
+        console.log('xCloudPlayer Channel/Base.ts - [' + this._channelName + '] onClosing:', event);
+        this.setState('closing');
+      }
+    }, {
+      key: "onClose",
+      value: function onClose(event) {
+        console.log('xCloudPlayer Channel/Base.ts - [' + this._channelName + '] onClose:', event);
+        this.setState('closed');
+      }
+    }, {
+      key: "destroy",
+      value: function destroy() {
+        // Called when we want to destroy the channel.
+      }
+    }, {
+      key: "setState",
+      value: function setState(state) {
+        this._state = state;
+      }
+
+      // Channel functions
+    }, {
+      key: "send",
+      value: function send(data, options) {
+        var channel = this.getClient().getChannel(this._channelName);
+        var suppressClosedWarning = (options == null ? void 0 : options.suppressClosedWarning) === true;
+
+        // Encode to ArrayBuffer if not ArrayBuffer
+        if ((channel == null ? void 0 : channel.readyState) === 'open') {
+          if (this._channelName !== 'input') {
+            console.log('Channel/Base.ts - [' + this._channelName + '] Sending message:', data);
+          }
+          if (typeof data === 'string') {
+            data = new TextEncoder().encode(data);
+            // if (this._channelName !== 'input') {
+            //   console.log(
+            //     'Channel/Base.ts - [' +
+            //       this._channelName +
+            //       '] Sending encode data:',
+            //     data,
+            //   );
+            // }
+          }
+          if (channel.readyState === 'open') {
+            channel.send(data);
+            return true;
+          }
+        } else {
+          if (!suppressClosedWarning) {
+            console.warn('xCloudPlayer Channel/Base.ts - [' + this._channelName + '] Channel is closed. Failed to send packet:', data);
+          }
+        }
+        return false;
+      }
+
+      // Base functions
+    }, {
+      key: "getClient",
+      value: function getClient() {
+        return this._client;
+      }
+    }, {
+      key: "addEventListener",
+      value: function addEventListener(name, callback) {
+        this._events[name].push(callback);
+      }
+    }, {
+      key: "emitEvent",
+      value: function emitEvent(name, event) {
+        for (var callback in this._events[name]) {
+          this._events[name][callback](event);
+        }
+      }
+    }]);
+  }();
+},1117,[1,12,13,1118],"src/webrtc/Channel/Base.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  (function (scope) {
+    'use strict';
+
+    function B(r, e) {
+      var f;
+      return r instanceof Buffer ? f = r : f = Buffer.from(r.buffer, r.byteOffset, r.byteLength), f.toString(e);
+    }
+    var w = function w(r) {
+      return Buffer.from(r);
+    };
+    function h(r) {
+      for (var e = 0, f = Math.min(256 * 256, r.length + 1), n = new Uint16Array(f), i = [], o = 0;;) {
+        var t = e < r.length;
+        if (!t || o >= f - 1) {
+          var s = n.subarray(0, o),
+            m = s;
+          if (i.push(String.fromCharCode.apply(null, m)), !t) return i.join("");
+          r = r.subarray(e), e = 0, o = 0;
+        }
+        var a = r[e++];
+        if ((a & 128) === 0) n[o++] = a;else if ((a & 224) === 192) {
+          var d = r[e++] & 63;
+          n[o++] = (a & 31) << 6 | d;
+        } else if ((a & 240) === 224) {
+          var d = r[e++] & 63,
+            l = r[e++] & 63;
+          n[o++] = (a & 31) << 12 | d << 6 | l;
+        } else if ((a & 248) === 240) {
+          var d = r[e++] & 63,
+            l = r[e++] & 63,
+            R = r[e++] & 63,
+            c = (a & 7) << 18 | d << 12 | l << 6 | R;
+          c > 65535 && (c -= 65536, n[o++] = c >>> 10 & 1023 | 55296, c = 56320 | c & 1023), n[o++] = c;
+        }
+      }
+    }
+    function F(r) {
+      for (var e = 0, f = r.length, n = 0, i = Math.max(32, f + (f >>> 1) + 7), o = new Uint8Array(i >>> 3 << 3); e < f;) {
+        var t = r.charCodeAt(e++);
+        if (t >= 55296 && t <= 56319) {
+          if (e < f) {
+            var s = r.charCodeAt(e);
+            (s & 64512) === 56320 && (++e, t = ((t & 1023) << 10) + (s & 1023) + 65536);
+          }
+          if (t >= 55296 && t <= 56319) continue;
+        }
+        if (n + 4 > o.length) {
+          i += 8, i *= 1 + e / r.length * 2, i = i >>> 3 << 3;
+          var m = new Uint8Array(i);
+          m.set(o), o = m;
+        }
+        if ((t & 4294967168) === 0) {
+          o[n++] = t;
+          continue;
+        } else if ((t & 4294965248) === 0) o[n++] = t >>> 6 & 31 | 192;else if ((t & 4294901760) === 0) o[n++] = t >>> 12 & 15 | 224, o[n++] = t >>> 6 & 63 | 128;else if ((t & 4292870144) === 0) o[n++] = t >>> 18 & 7 | 240, o[n++] = t >>> 12 & 63 | 128, o[n++] = t >>> 6 & 63 | 128;else continue;
+        o[n++] = t & 63 | 128;
+      }
+      return o.slice ? o.slice(0, n) : o.subarray(0, n);
+    }
+    var u = "Failed to ",
+      p = function p(r, e, f) {
+        if (r) throw new Error("".concat(u).concat(e, ": the '").concat(f, "' option is unsupported."));
+      };
+    var x = typeof Buffer == "function" && Buffer.from;
+    var A = x ? w : F;
+    function v() {
+      this.encoding = "utf-8";
+    }
+    v.prototype.encode = function (r, e) {
+      return p(e && e.stream, "encode", "stream"), A(r);
+    };
+    function U(r) {
+      var e;
+      try {
+        var f = new Blob([r], {
+          type: "text/plain;charset=UTF-8"
+        });
+        e = URL.createObjectURL(f);
+        var n = new XMLHttpRequest();
+        return n.open("GET", e, !1), n.send(), n.responseText;
+      } finally {
+        e && URL.revokeObjectURL(e);
+      }
+    }
+    var O = !x && typeof Blob == "function" && typeof URL == "function" && typeof URL.createObjectURL == "function",
+      S = ["utf-8", "utf8", "unicode-1-1-utf-8"],
+      T = h;
+    x ? T = B : O && (T = function T(r) {
+      try {
+        return U(r);
+      } catch (e) {
+        return h(r);
+      }
+    });
+    var y = "construct 'TextDecoder'",
+      E = "".concat(u, " ").concat(y, ": the ");
+    function g(r, e) {
+      p(e && e.fatal, y, "fatal"), r = r || "utf-8";
+      var f;
+      if (x ? f = Buffer.isEncoding(r) : f = S.indexOf(r.toLowerCase()) !== -1, !f) throw new RangeError("".concat(E, " encoding label provided ('").concat(r, "') is invalid."));
+      this.encoding = r, this.fatal = !1, this.ignoreBOM = !1;
+    }
+    g.prototype.decode = function (r, e) {
+      p(e && e.stream, "decode", "stream");
+      var f;
+      return r instanceof Uint8Array ? f = r : r.buffer instanceof ArrayBuffer ? f = new Uint8Array(r.buffer) : f = new Uint8Array(r), T(f, this.encoding);
+    };
+    scope.TextEncoder = scope.TextEncoder || v;
+    scope.TextDecoder = scope.TextDecoder || g;
+  })(typeof window !== 'undefined' ? window : typeof global !== 'undefined' ? global : this);
+},1118,[],"node_modules/fast-text-encoding/text.min.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass"));
+  var ReportTypes = /*#__PURE__*/function (ReportTypes) {
+    ReportTypes[ReportTypes["None"] = 0] = "None";
+    ReportTypes[ReportTypes["Metadata"] = 1] = "Metadata";
+    ReportTypes[ReportTypes["Gamepad"] = 2] = "Gamepad";
+    ReportTypes[ReportTypes["Pointer"] = 4] = "Pointer";
+    ReportTypes[ReportTypes["ClientMetadata"] = 8] = "ClientMetadata";
+    ReportTypes[ReportTypes["ServerMetadata"] = 16] = "ServerMetadata";
+    ReportTypes[ReportTypes["Mouse"] = 32] = "Mouse";
+    ReportTypes[ReportTypes["Keyboard"] = 64] = "Keyboard";
+    ReportTypes[ReportTypes["Vibration"] = 128] = "Vibration";
+    ReportTypes[ReportTypes["Sensor"] = 256] = "Sensor";
+    return ReportTypes;
+  }(ReportTypes || {});
+  var GamepadInputPhysicality = /*#__PURE__*/function (GamepadInputPhysicality) {
+    GamepadInputPhysicality[GamepadInputPhysicality["None"] = 0] = "None";
+    GamepadInputPhysicality[GamepadInputPhysicality["DPadUp"] = 1] = "DPadUp";
+    GamepadInputPhysicality[GamepadInputPhysicality["DPadDown"] = 2] = "DPadDown";
+    GamepadInputPhysicality[GamepadInputPhysicality["DPadLeft"] = 4] = "DPadLeft";
+    GamepadInputPhysicality[GamepadInputPhysicality["DPadRight"] = 8] = "DPadRight";
+    GamepadInputPhysicality[GamepadInputPhysicality["Menu"] = 16] = "Menu";
+    GamepadInputPhysicality[GamepadInputPhysicality["View"] = 32] = "View";
+    GamepadInputPhysicality[GamepadInputPhysicality["LeftThumb"] = 64] = "LeftThumb";
+    GamepadInputPhysicality[GamepadInputPhysicality["RightThumb"] = 128] = "RightThumb";
+    GamepadInputPhysicality[GamepadInputPhysicality["LeftShoulder"] = 256] = "LeftShoulder";
+    GamepadInputPhysicality[GamepadInputPhysicality["RightShoulder"] = 512] = "RightShoulder";
+    GamepadInputPhysicality[GamepadInputPhysicality["Nexus"] = 1024] = "Nexus";
+    GamepadInputPhysicality[GamepadInputPhysicality["Misc"] = 2048] = "Misc";
+    GamepadInputPhysicality[GamepadInputPhysicality["A"] = 4096] = "A";
+    GamepadInputPhysicality[GamepadInputPhysicality["B"] = 8192] = "B";
+    GamepadInputPhysicality[GamepadInputPhysicality["X"] = 16384] = "X";
+    GamepadInputPhysicality[GamepadInputPhysicality["Y"] = 32768] = "Y";
+    GamepadInputPhysicality[GamepadInputPhysicality["LeftTrigger"] = 65536] = "LeftTrigger";
+    GamepadInputPhysicality[GamepadInputPhysicality["RightTrigger"] = 131072] = "RightTrigger";
+    GamepadInputPhysicality[GamepadInputPhysicality["LeftThumbXAxis"] = 262144] = "LeftThumbXAxis";
+    GamepadInputPhysicality[GamepadInputPhysicality["LeftThumbYAxis"] = 524288] = "LeftThumbYAxis";
+    GamepadInputPhysicality[GamepadInputPhysicality["RightThumbXAxis"] = 1048576] = "RightThumbXAxis";
+    GamepadInputPhysicality[GamepadInputPhysicality["RightThumbYAxis"] = 2097152] = "RightThumbYAxis";
+    return GamepadInputPhysicality;
+  }(GamepadInputPhysicality || {});
+  var TouchType = /*#__PURE__*/function (TouchType) {
+    TouchType[TouchType["Unknown"] = 0] = "Unknown";
+    TouchType[TouchType["PointerDown"] = 1] = "PointerDown";
+    TouchType[TouchType["PointerUp"] = 2] = "PointerUp";
+    TouchType[TouchType["PointerMove"] = 3] = "PointerMove";
+    return TouchType;
+  }(TouchType || {});
+  var InputPacket = exports.default = /*#__PURE__*/function () {
+    function InputPacket(sequence) {
+      (0, _classCallCheck2.default)(this, InputPacket);
+      this._reportType = ReportTypes.None;
+      this._totalSize = -1;
+      this._sequence = -1;
+      this._metadataFrames = [];
+      this._gamepadFrames = [];
+      this._pointerFrames = [];
+      this._serverWidth = 1920;
+      this._serverHeight = 1080;
+      this._maxTouchpoints = 0;
+      this._sequence = sequence;
+    }
+    return (0, _createClass2.default)(InputPacket, [{
+      key: "setMetadata",
+      value: function setMetadata() {
+        var maxTouchpoints = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 0;
+        this._reportType = ReportTypes.ClientMetadata;
+        this._totalSize = 15;
+        this._maxTouchpoints = maxTouchpoints;
+      }
+    }, {
+      key: "setData",
+      value: function setData(metadataQueue, gamepadQueue) {
+        var pointerQueue = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : [];
+        var serverWidth = arguments.length > 3 && arguments[3] !== undefined ? arguments[3] : 1920;
+        var serverHeight = arguments.length > 4 && arguments[4] !== undefined ? arguments[4] : 1080;
+        var size = 14;
+        if (metadataQueue.length > 0) {
+          this._reportType |= ReportTypes.Metadata;
+          size = size + this._calculateMetadataSize(metadataQueue);
+          this._metadataFrames = metadataQueue;
+        }
+        if (gamepadQueue.length > 0) {
+          this._reportType |= ReportTypes.Gamepad;
+          size = size + this._calculateGamepadSize(gamepadQueue);
+          this._gamepadFrames = gamepadQueue;
+        }
+        if (pointerQueue.length > 0) {
+          this._reportType |= ReportTypes.Pointer;
+          size = size + this._calculatePointerSize(pointerQueue);
+          this._pointerFrames = pointerQueue;
+        }
+        this._serverWidth = Math.max(1, Math.floor(serverWidth || 1920));
+        this._serverHeight = Math.max(1, Math.floor(serverHeight || 1080));
+        this._totalSize = size;
+      }
+    }, {
+      key: "_calculateMetadataSize",
+      value: function _calculateMetadataSize(frames) {
+        return 1 + 7 * 4 * frames.length;
+      }
+    }, {
+      key: "_calculateGamepadSize",
+      value: function _calculateGamepadSize(frames) {
+        return 1 + 23 * frames.length;
+      }
+    }, {
+      key: "_calculatePointerSize",
+      value: function _calculatePointerSize(frames) {
+        var size = 1;
+        for (var frame of frames) {
+          var _frame$events;
+          var count = (frame == null ? void 0 : (_frame$events = frame.events) == null ? void 0 : _frame$events.length) || 0;
+          size += 1 + 20 * count;
+        }
+        return size;
+      }
+    }, {
+      key: "_writeMetadataData",
+      value: function _writeMetadataData(packet, offset, frames) {
+        packet.setUint8(offset, frames.length);
+        offset++;
+        if (frames.length >= 30) {
+          console.warn('metadataQueue is bigger then 30. This might impact reliability!');
+        }
+        for (; frames.length > 0;) {
+          // this._metadataFps.count()
+          var frame = frames.shift();
+          var firstFramePacketArrivalTimeMs = frame.firstFramePacketArrivalTimeMs;
+          var frameSubmittedTimeMs = frame.frameSubmittedTimeMs;
+          var frameDecodedTimeMs = frame.frameDecodedTimeMs;
+          var frameRenderedTimeMs = frame.frameRenderedTimeMs;
+          var framePacketTime = performance.now();
+          var frameDateNow = performance.now();
+          packet.setUint32(offset, frame.serverDataKey, true);
+          packet.setUint32(offset + 4, firstFramePacketArrivalTimeMs, true);
+          packet.setUint32(offset + 8, frameSubmittedTimeMs, true);
+          packet.setUint32(offset + 12, frameDecodedTimeMs, true);
+          packet.setUint32(offset + 16, frameRenderedTimeMs, true);
+          packet.setUint32(offset + 20, framePacketTime, true);
+          packet.setUint32(offset + 24, frameDateNow, true);
+          offset += 28;
+        }
+        return offset;
+      }
+    }, {
+      key: "_writeGamepadData",
+      value: function _writeGamepadData(packet, offset, frames) {
+        packet.setUint8(offset, frames.length);
+        offset++;
+        if (frames.length >= 30) {
+          console.warn('gamepadQueue is bigger then 30. This might impact reliability!');
+        }
+        for (; frames.length > 0;) {
+          // this._inputFps.count()
+          var shift = frames.shift();
+          if (shift !== undefined) {
+            var input = shift;
+            packet.setUint8(offset, input.GamepadIndex);
+            offset++;
+            var buttonMask = 0;
+            if (input.Nexus > 0) {
+              buttonMask |= 2;
+            }
+            if (input.Menu > 0) {
+              buttonMask |= 4;
+            }
+            if (input.View > 0) {
+              buttonMask |= 8;
+            }
+            if (input.A > 0) {
+              buttonMask |= 16;
+            }
+            if (input.B > 0) {
+              buttonMask |= 32;
+            }
+            if (input.X > 0) {
+              buttonMask |= 64;
+            }
+            if (input.Y > 0) {
+              buttonMask |= 128;
+            }
+            if (input.DPadUp > 0) {
+              buttonMask |= 256;
+            }
+            if (input.DPadDown > 0) {
+              buttonMask |= 512;
+            }
+            if (input.DPadLeft > 0) {
+              buttonMask |= 1024;
+            }
+            if (input.DPadRight > 0) {
+              buttonMask |= 2048;
+            }
+            if (input.LeftShoulder > 0) {
+              buttonMask |= 4096;
+            }
+            if (input.RightShoulder > 0) {
+              buttonMask |= 8192;
+            }
+            if (input.LeftThumb > 0) {
+              buttonMask |= 16384;
+            }
+            if (input.RightThumb > 0) {
+              buttonMask |= 32768;
+            }
+            packet.setUint16(offset, buttonMask, true);
+            packet.setInt16(offset + 2, this._normalizeAxisValue(input.LeftThumbXAxis), true); // LeftThumbXAxis
+            packet.setInt16(offset + 4, this._normalizeAxisValue(-input.LeftThumbYAxis), true); // LeftThumbYAxis
+            packet.setInt16(offset + 6, this._normalizeAxisValue(input.RightThumbXAxis), true); // RightThumbXAxis
+            packet.setInt16(offset + 8, this._normalizeAxisValue(-input.RightThumbYAxis), true); // RightThumbYAxis
+            packet.setUint16(offset + 10, this._normalizeTriggerValue(input.LeftTrigger), true); // LeftTrigger
+            packet.setUint16(offset + 12, this._normalizeTriggerValue(input.RightTrigger), true); // RightTrigger
+
+            var inputWithPhysicality = input;
+            var physicalPhysicality = Number.isFinite(inputWithPhysicality.PhysicalPhysicality) ? inputWithPhysicality.PhysicalPhysicality : this._calculateGamepadPhysicality(input);
+            var virtualPhysicality = Number.isFinite(inputWithPhysicality.VirtualPhysicality) ? inputWithPhysicality.VirtualPhysicality : 0;
+            packet.setUint32(offset + 14, physicalPhysicality, true); // PhysicalPhysicality
+            packet.setUint32(offset + 18, virtualPhysicality, true); // VirtualPhysicality
+            offset += 22;
+          }
+        }
+        return offset;
+      }
+    }, {
+      key: "_writePointerData",
+      value: function _writePointerData(packet, offset, frames) {
+        packet.setUint8(offset, frames.length);
+        offset++;
+        for (var frame of frames) {
+          var events = (frame == null ? void 0 : frame.events) || [];
+          packet.setUint8(offset, events.length);
+          offset++;
+          for (var event of events) {
+            offset = this._writeSinglePointerEvent(packet, offset, event);
+          }
+        }
+        return offset;
+      }
+    }, {
+      key: "_writeSinglePointerEvent",
+      value: function _writeSinglePointerEvent(packet, offset, event) {
+        var clientWidth = Math.max(1, Number(event.clientWidth || 1));
+        var clientHeight = Math.max(1, Number(event.clientHeight || 1));
+        var normalizedHeight = this._clampUint16(Number(event.height || 0) * this._serverHeight / clientHeight);
+        var normalizedWidth = this._clampUint16(Number(event.width || 0) * this._serverWidth / clientWidth);
+        var pressure = this._clampUint8(Number(event.pressure || 0) * 255);
+        var twist = this._clampUint16(Number(event.twist || 0));
+        var pointerId = this._clampUint32(Number(event.pointerId || 0));
+        var normalizedX = this._clampUint32(Number(event.x || 0) * this._serverWidth / clientWidth);
+        var normalizedY = this._clampUint32(Number(event.y || 0) * this._serverHeight / clientHeight);
+        packet.setUint16(offset, normalizedHeight, true);
+        packet.setUint16(offset + 2, normalizedWidth, true);
+        packet.setUint8(offset + 4, pressure);
+        packet.setUint16(offset + 5, twist, true);
+        packet.setUint32(offset + 7, pointerId, true);
+        packet.setUint32(offset + 11, normalizedX, true);
+        packet.setUint32(offset + 15, normalizedY, true);
+        packet.setUint8(offset + 19, this._mapPointerType(event.type));
+        return offset + 20;
+      }
+    }, {
+      key: "_mapPointerType",
+      value: function _mapPointerType(type) {
+        if (type === 'pointerdown') {
+          return TouchType.PointerDown;
+        }
+        if (type === 'pointerup') {
+          return TouchType.PointerUp;
+        }
+        if (type === 'pointermove') {
+          return TouchType.PointerMove;
+        }
+        return TouchType.Unknown;
+      }
+    }, {
+      key: "toBuffer",
+      value: function toBuffer() {
+        var metadataAlloc = new Uint8Array(this._totalSize);
+        var packet = new DataView(metadataAlloc.buffer);
+        packet.setUint16(0, this._reportType, true);
+        packet.setUint32(2, this._sequence, true);
+        packet.setFloat64(6, performance.now(), true);
+        var offset = 14;
+        if (this._metadataFrames.length > 0) {
+          offset = this._writeMetadataData(packet, offset, this._metadataFrames);
+        }
+        if (this._gamepadFrames.length > 0) {
+          offset = this._writeGamepadData(packet, offset, this._gamepadFrames);
+        }
+        if (this._pointerFrames.length > 0) {
+          offset = this._writePointerData(packet, offset, this._pointerFrames);
+        }
+        if (this._reportType === ReportTypes.ClientMetadata) {
+          packet.setUint8(offset, this._maxTouchpoints);
+          offset++;
+        }
+        return packet;
+      }
+    }, {
+      key: "_normalizeTriggerValue",
+      value: function _normalizeTriggerValue(e) {
+        if (e < 0) {
+          return this._convertToUInt16(0);
+        }
+        var t = 65535 * e,
+          a = t > 65535 ? 65535 : t;
+        return this._convertToUInt16(a);
+      }
+    }, {
+      key: "_normalizeAxisValue",
+      value: function _normalizeAxisValue(e) {
+        var t = this._convertToInt16(32767),
+          a = this._convertToInt16(-32767),
+          n = e * t;
+        return n > t ? t : n < a ? a : this._convertToInt16(n);
+      }
+    }, {
+      key: "_convertToInt16",
+      value: function _convertToInt16(e) {
+        var int = new Int16Array(1);
+        return int[0] = e, int[0];
+      }
+    }, {
+      key: "_convertToUInt16",
+      value: function _convertToUInt16(e) {
+        var int = new Uint16Array(1);
+        return int[0] = e, int[0];
+      }
+    }, {
+      key: "_clampUint8",
+      value: function _clampUint8(value) {
+        if (!Number.isFinite(value)) {
+          return 0;
+        }
+        return Math.max(0, Math.min(255, Math.round(value)));
+      }
+    }, {
+      key: "_clampUint16",
+      value: function _clampUint16(value) {
+        if (!Number.isFinite(value)) {
+          return 0;
+        }
+        return Math.max(0, Math.min(65535, Math.round(value)));
+      }
+    }, {
+      key: "_clampUint32",
+      value: function _clampUint32(value) {
+        if (!Number.isFinite(value)) {
+          return 0;
+        }
+        return Math.max(0, Math.min(4294967295, Math.round(value)));
+      }
+    }, {
+      key: "_calculateGamepadPhysicality",
+      value: function _calculateGamepadPhysicality(input) {
+        var thumbstickDeadzone = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
+        var physicality = GamepadInputPhysicality.None;
+        if (input.DPadUp) {
+          physicality |= GamepadInputPhysicality.DPadUp;
+        }
+        if (input.DPadDown) {
+          physicality |= GamepadInputPhysicality.DPadDown;
+        }
+        if (input.DPadLeft) {
+          physicality |= GamepadInputPhysicality.DPadLeft;
+        }
+        if (input.DPadRight) {
+          physicality |= GamepadInputPhysicality.DPadRight;
+        }
+        if (input.Menu) {
+          physicality |= GamepadInputPhysicality.Menu;
+        }
+        if (input.View) {
+          physicality |= GamepadInputPhysicality.View;
+        }
+        if (input.LeftThumb) {
+          physicality |= GamepadInputPhysicality.LeftThumb;
+        }
+        if (input.RightThumb) {
+          physicality |= GamepadInputPhysicality.RightThumb;
+        }
+        if (input.LeftShoulder) {
+          physicality |= GamepadInputPhysicality.LeftShoulder;
+        }
+        if (input.RightShoulder) {
+          physicality |= GamepadInputPhysicality.RightShoulder;
+        }
+        if (input.Nexus) {
+          physicality |= GamepadInputPhysicality.Nexus;
+        }
+        if (input.A) {
+          physicality |= GamepadInputPhysicality.A;
+        }
+        if (input.B) {
+          physicality |= GamepadInputPhysicality.B;
+        }
+        if (input.X) {
+          physicality |= GamepadInputPhysicality.X;
+        }
+        if (input.Y) {
+          physicality |= GamepadInputPhysicality.Y;
+        }
+        if (input.LeftTrigger) {
+          physicality |= GamepadInputPhysicality.LeftTrigger;
+        }
+        if (input.RightTrigger) {
+          physicality |= GamepadInputPhysicality.RightTrigger;
+        }
+        var distanceToOrigin = Math.hypot(input.LeftThumbXAxis || 0, input.LeftThumbYAxis || 0);
+        var isThumbstickIdle = distanceToOrigin <= thumbstickDeadzone;
+        if (!isThumbstickIdle) {
+          physicality |= GamepadInputPhysicality.LeftThumbXAxis;
+          physicality |= GamepadInputPhysicality.LeftThumbYAxis;
+        }
+        distanceToOrigin = Math.hypot(input.RightThumbXAxis || 0, input.RightThumbYAxis || 0);
+        isThumbstickIdle = distanceToOrigin <= thumbstickDeadzone;
+        if (!isThumbstickIdle) {
+          physicality |= GamepadInputPhysicality.RightThumbXAxis;
+          physicality |= GamepadInputPhysicality.RightThumbYAxis;
+        }
+        return physicality;
+      }
+    }]);
+  }();
+},1119,[1,12,13],"src/webrtc/Packet/index.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/getPrototypeOf"));
+  var _get2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/get"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
+  var _Base = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[7], "./Base"));
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  function _superPropGet(t, o, e, r) { var p = (0, _get2.default)((0, _getPrototypeOf2.default)(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+  var ControlChannel = exports.default = /*#__PURE__*/function (_BaseChannel) {
+    function ControlChannel() {
+      var _this;
+      (0, _classCallCheck2.default)(this, ControlChannel);
+      for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+        args[_key] = arguments[_key];
+      }
+      _this = _callSuper(this, ControlChannel, [].concat(args));
+      _this._gamepadSyncTimeout = null;
+      return _this;
+    }
+    (0, _inherits2.default)(ControlChannel, _BaseChannel);
+    return (0, _createClass2.default)(ControlChannel, [{
+      key: "onOpen",
+      value: function onOpen(event) {
+        _superPropGet(ControlChannel, "onOpen", this, 3)([event]);
+        // console.log(
+        //   'Channel/Control.ts - [' + this._channelName + '] onOpen:',
+        //   event,
+        // );
+      }
+    }, {
+      key: "start",
+      value: function start() {
+        var _this2 = this;
+        if (this._gamepadSyncTimeout) {
+          clearTimeout(this._gamepadSyncTimeout);
+          this._gamepadSyncTimeout = null;
+        }
+        this._sendControlMessage({
+          message: 'authorizationRequest',
+          accessKey: '4BDB3609-C1F1-4195-9B37-FEFF45DA8B8E'
+        });
+        this._client._inputDriver.start();
+        this.sendGamepadRemoved(0);
+        if (this._client._coop) {
+          this.sendGamepadRemoved(1);
+        }
+        this._gamepadSyncTimeout = setTimeout(function () {
+          _this2.sendGamepadAdded(0);
+          if (_this2._client._coop) {
+            _this2.sendGamepadAdded(1);
+          }
+        }, 500);
+      }
+    }, {
+      key: "sendVideoKeyframeRequested",
+      value: function sendVideoKeyframeRequested() {
+        var ifrRequested = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : false;
+        this._sendControlMessage({
+          message: 'videoKeyframeRequested',
+          ifrRequested: ifrRequested
+        });
+      }
+    }, {
+      key: "sendGamepadAdded",
+      value: function sendGamepadAdded(gamepadIndex) {
+        this._sendControlMessage({
+          message: 'gamepadChanged',
+          gamepadIndex: gamepadIndex,
+          wasAdded: true
+        });
+      }
+    }, {
+      key: "sendGamepadRemoved",
+      value: function sendGamepadRemoved(gamepadIndex) {
+        this._sendControlMessage({
+          message: 'gamepadChanged',
+          gamepadIndex: gamepadIndex,
+          wasAdded: false
+        });
+      }
+    }, {
+      key: "onMessage",
+      value: function onMessage(event) {
+        console.log('Channel/Control.ts - [' + this._channelName + '] onMessage:', event);
+        var jsonMessage = JSON.parse(event.data);
+        console.log('Channel/Control.ts - Received json:', jsonMessage);
+      }
+    }, {
+      key: "onClose",
+      value: function onClose(event) {
+        _superPropGet(ControlChannel, "onClose", this, 3)([event]);
+        if (this._gamepadSyncTimeout) {
+          clearTimeout(this._gamepadSyncTimeout);
+          this._gamepadSyncTimeout = null;
+        }
+        this.sendGamepadRemoved(0);
+        if (this._client._coop) {
+          this.sendGamepadRemoved(1);
+        }
+      }
+    }, {
+      key: "destroy",
+      value: function destroy() {
+        if (this._gamepadSyncTimeout) {
+          clearTimeout(this._gamepadSyncTimeout);
+          this._gamepadSyncTimeout = null;
+        }
+        this.sendGamepadRemoved(0);
+        if (this._client._coop) {
+          this.sendGamepadRemoved(1);
+        }
+        _superPropGet(ControlChannel, "destroy", this, 3)([]);
+      }
+    }, {
+      key: "_sendControlMessage",
+      value: function _sendControlMessage(data) {
+        var channel = this.getClient().getChannel(this._channelName);
+        if (!channel || channel.readyState !== 'open') {
+          return;
+        }
+        this.send(JSON.stringify(data));
+      }
+    }]);
+  }(_Base.default);
+},1120,[1,12,13,49,51,132,52,1117],"src/webrtc/Channel/Control.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _toConsumableArray2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/toConsumableArray"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
+  var _get2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/get"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/inherits"));
+  var _reactNativeUuid = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[8], "react-native-uuid"));
+  var _Base = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./Base"));
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  function _superPropGet(t, o, e, r) { var p = (0, _get2.default)((0, _getPrototypeOf2.default)(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+  var HANDSHAKE_VERSION = 'messageV1';
+  var SYSTEM_UI_SCOPE = '/streaming/systemUi/messages/';
+  var DEFAULT_SUPPORTED_SYSTEM_UIS = [10, 19, 31, 27, 32, -44, 40, 41, -43];
+  var MessageChannel = exports.default = /*#__PURE__*/function (_BaseChannel) {
+    function MessageChannel() {
+      var _this;
+      (0, _classCallCheck2.default)(this, MessageChannel);
+      for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+        args[_key] = arguments[_key];
+      }
+      _this = _callSuper(this, MessageChannel, [].concat(args));
+      _this._handshakeReady = false;
+      _this._cvPrefix = String(_reactNativeUuid.default.v4()).replace(/-/g, '');
+      _this._cvCounter = 0;
+      _this._messageQueue = [];
+      _this._openTransactions = new Map();
+      _this._incomingTransactionCancellationCallbacks = new Map();
+      _this._clientInstallId = String(_reactNativeUuid.default.v4());
+      return _this;
+    }
+    (0, _inherits2.default)(MessageChannel, _BaseChannel);
+    return (0, _createClass2.default)(MessageChannel, [{
+      key: "onOpen",
+      value: function onOpen(event) {
+        _superPropGet(MessageChannel, "onOpen", this, 3)([event]);
+        console.log('Channel/Message.ts - [' + this._channelName + '] onOpen:', event);
+        var handshake = JSON.stringify({
+          type: 'Handshake',
+          version: HANDSHAKE_VERSION,
+          id: this._newId(),
+          cv: this._nextCv()
+        });
+        this.send(handshake);
+      }
+    }, {
+      key: "onMessage",
+      value: function onMessage(event) {
+        var message = this._parseIncomingMessage(event);
+        if (!message) {
+          return;
+        }
+        switch (message.type) {
+          case 'HandshakeAck':
+            this._onHandshakeAck(message);
+            break;
+          case 'Message':
+            this._onFireAndForget(message);
+            break;
+          case 'TransactionStart':
+            this._onTransactionStart(message);
+            break;
+          case 'TransactionComplete':
+            this._onTransactionComplete(message);
+            break;
+          case 'SenderCancel':
+            this._onSenderCancel(message);
+            break;
+          case 'ReceiverCancel':
+            this._onReceiverCancel(message);
+            break;
+          case 'Unhandled':
+            this._onUnhandled(message);
+            break;
+          case 'Error':
+            this._onError(message);
+            break;
+          default:
+            console.log('Channel/Message.ts - Unknown message type:', message);
+            break;
+        }
+      }
+    }, {
+      key: "onClose",
+      value: function onClose(event) {
+        this._resetRuntimeState();
+        _superPropGet(MessageChannel, "onClose", this, 3)([event]);
+      }
+    }, {
+      key: "destroy",
+      value: function destroy() {
+        this._resetRuntimeState();
+        _superPropGet(MessageChannel, "destroy", this, 3)([]);
+      }
+    }, {
+      key: "sendMessage",
+      value: function sendMessage(path, data) {
+        if (!this._handshakeReady) {
+          this._messageQueue.push({
+            target: path,
+            data: data
+          });
+          return;
+        }
+        this.send(JSON.stringify({
+          type: 'Message',
+          content: this._stringifyContent(data),
+          id: this._newId(),
+          target: path,
+          cv: this._nextCv()
+        }));
+      }
+    }, {
+      key: "sendTransaction",
+      value: function sendTransaction(path, data) {
+        var _this2 = this;
+        return new Promise(function (resolve, reject) {
+          if (!_this2._handshakeReady) {
+            reject({
+              message: `message channel not ready to send target: ${path}`
+            });
+            return;
+          }
+          var id = _this2._newId();
+          _this2._openTransactions.set(id, {
+            resolve: resolve,
+            reject: reject,
+            target: path
+          });
+          try {
+            _this2.send(JSON.stringify({
+              type: 'TransactionStart',
+              content: _this2._stringifyContent(data),
+              id: id,
+              target: path,
+              cv: _this2._nextCv()
+            }));
+          } catch (error) {
+            _this2._openTransactions.delete(id);
+            reject(error);
+          }
+        });
+      }
+    }, {
+      key: "generateMessage",
+      value: function generateMessage(path, data) {
+        return {
+          type: 'Message',
+          content: this._stringifyContent(data),
+          id: this._newId(),
+          target: path,
+          cv: this._nextCv()
+        };
+      }
+    }, {
+      key: "_onHandshakeAck",
+      value: function _onHandshakeAck(message) {
+        var _this$getClient$getMa, _this$getClient$getMa2, _this$getClient;
+        if (message.version !== HANDSHAKE_VERSION) {
+          console.warn(`Channel/Message.ts - Handshake version mismatch. expected=${HANDSHAKE_VERSION}, actual=${message.version}`);
+          return;
+        }
+        if (this._handshakeReady) {
+          return;
+        }
+        this._handshakeReady = true;
+        console.log('Message.ts Handshake has been acked.');
+        this.getClient().getChannelProcessor('control').start();
+        this.getClient().getChannelProcessor('input').start();
+        this.sendMessage('/streaming/systemUi/configuration', {
+          version: [0, 2, 0],
+          systemUis: this._getSupportedSystemUis()
+        });
+        this.sendMessage('/streaming/properties/clientappinstallidchanged', {
+          clientAppInstallId: this._clientInstallId
+        });
+        this.sendMessage('/streaming/characteristics/orientationchanged', {
+          orientation: 0
+        });
+        this.sendMessage('/streaming/characteristics/touchinputenabledchanged', {
+          touchInputEnabled: ((_this$getClient$getMa = (_this$getClient$getMa2 = (_this$getClient = this.getClient()).getMaxTouchPoints) == null ? void 0 : _this$getClient$getMa2.call(_this$getClient)) != null ? _this$getClient$getMa : 0) > 0
+        });
+        this.sendMessage('/streaming/characteristics/clientdevicecapabilities', {});
+        this.sendMessage('/streaming/characteristics/dimensionschanged', {
+          horizontal: 1920,
+          vertical: 1080,
+          preferredWidth: 1920,
+          preferredHeight: 1080,
+          safeAreaLeft: 0,
+          safeAreaTop: 0,
+          safeAreaRight: 1920,
+          safeAreaBottom: 1080,
+          supportsCustomResolution: true
+        });
+        this._drainQueue();
+      }
+    }, {
+      key: "_onFireAndForget",
+      value: function _onFireAndForget(message) {
+        var handled = this._dispatchIncomingTarget({
+          target: message.target,
+          id: message.id,
+          content: message.content,
+          isTransaction: false
+        });
+        if (!handled) {
+          this._sendUnhandled(message);
+        }
+      }
+    }, {
+      key: "_onTransactionStart",
+      value: function _onTransactionStart(message) {
+        var _this3 = this;
+        var localCv = this._incrementCv(message.cv);
+        var isActive = true;
+        this._incomingTransactionCancellationCallbacks.set(message.id, undefined);
+        var completion = {
+          cancel: function cancel(reason) {
+            if (!isActive) {
+              return;
+            }
+            isActive = false;
+            localCv = _this3._incrementCv(localCv);
+            _this3.send(JSON.stringify({
+              type: 'ReceiverCancel',
+              id: message.id,
+              content: reason ? _this3._stringifyContent(reason) : undefined,
+              cv: localCv
+            }), {
+              suppressClosedWarning: true
+            });
+            _this3._incomingTransactionCancellationCallbacks.delete(message.id);
+          },
+          complete: function complete(content) {
+            if (!isActive) {
+              return;
+            }
+            isActive = false;
+            localCv = _this3._incrementCv(localCv);
+            _this3.send(JSON.stringify({
+              type: 'TransactionComplete',
+              content: _this3._stringifyContent(content),
+              id: message.id,
+              cv: localCv
+            }), {
+              suppressClosedWarning: true
+            });
+            _this3._incomingTransactionCancellationCallbacks.delete(message.id);
+          },
+          setOnRemoteCancellation: function setOnRemoteCancellation(callback) {
+            _this3._incomingTransactionCancellationCallbacks.set(message.id, callback);
+          }
+        };
+        try {
+          var handled = this._dispatchIncomingTarget({
+            target: message.target,
+            id: message.id,
+            content: message.content,
+            isTransaction: true,
+            completion: completion
+          });
+          if (!handled) {
+            this._incomingTransactionCancellationCallbacks.delete(message.id);
+            this._sendUnhandled(message);
+          }
+        } catch (error) {
+          this._incomingTransactionCancellationCallbacks.delete(message.id);
+          this._sendError(message.id, error, localCv);
+        }
+      }
+    }, {
+      key: "_onTransactionComplete",
+      value: function _onTransactionComplete(message) {
+        var pending = this._openTransactions.get(message.id);
+        if (!pending) {
+          console.warn(`Channel/Message.ts - Received TransactionComplete for unknown id: ${message.id}`);
+          return;
+        }
+        pending.resolve(message.content);
+        this._openTransactions.delete(message.id);
+      }
+    }, {
+      key: "_onSenderCancel",
+      value: function _onSenderCancel(message) {
+        var callback = this._incomingTransactionCancellationCallbacks.get(message.id);
+        callback == null ? void 0 : callback();
+        this._incomingTransactionCancellationCallbacks.delete(message.id);
+      }
+    }, {
+      key: "_onReceiverCancel",
+      value: function _onReceiverCancel(message) {
+        var pending = this._openTransactions.get(message.id);
+        if (!pending) {
+          return;
+        }
+        pending.reject({
+          message: 'Transaction cancelled by receiver',
+          reason: message.content
+        });
+        this._openTransactions.delete(message.id);
+      }
+    }, {
+      key: "_onUnhandled",
+      value: function _onUnhandled(message) {
+        var pending = this._openTransactions.get(message.id);
+        if (pending) {
+          pending.reject({
+            message: `No handler found for target: ${message.target}`
+          });
+          this._openTransactions.delete(message.id);
+          return;
+        }
+        console.warn(`Channel/Message.ts - Unhandled message for target: ${message.target}`);
+      }
+    }, {
+      key: "_onError",
+      value: function _onError(message) {
+        var pending = this._openTransactions.get(message.id);
+        if (pending) {
+          pending.reject({
+            message: 'Remote side returned an error',
+            reason: message.content
+          });
+          this._openTransactions.delete(message.id);
+          return;
+        }
+        console.warn('Channel/Message.ts - Remote error:', message.content);
+      }
+    }, {
+      key: "_dispatchIncomingTarget",
+      value: function _dispatchIncomingTarget(_ref) {
+        var _this$getClient$getMe, _this$getClient2;
+        var target = _ref.target,
+          id = _ref.id,
+          content = _ref.content,
+          isTransaction = _ref.isTransaction,
+          completion = _ref.completion;
+        var parsedPayload = this._parseContent(content);
+        var handlerPayload = {
+          id: id,
+          target: target,
+          content: content,
+          payload: parsedPayload,
+          isTransaction: isTransaction,
+          completion: completion
+        };
+        var genericMessageHandler = (_this$getClient$getMe = (_this$getClient2 = this.getClient()).getMessageHandler) == null ? void 0 : _this$getClient$getMe.call(_this$getClient2);
+        if (target.startsWith(SYSTEM_UI_SCOPE)) {
+          var _this$getClient$getSy, _this$getClient3;
+          var systemUiHandler = (_this$getClient$getSy = (_this$getClient3 = this.getClient()).getSystemUiHandler) == null ? void 0 : _this$getClient$getSy.call(_this$getClient3);
+          if (!systemUiHandler) {
+            return false;
+          }
+          var _handled = systemUiHandler(handlerPayload);
+          return _handled !== false;
+        }
+        if (!genericMessageHandler) {
+          return false;
+        }
+        var handled = genericMessageHandler(handlerPayload);
+        return handled !== false;
+      }
+    }, {
+      key: "_sendUnhandled",
+      value: function _sendUnhandled(message) {
+        this.send(JSON.stringify({
+          type: 'Unhandled',
+          id: message.id,
+          target: message.target,
+          cv: this._incrementCv(message.cv)
+        }));
+      }
+    }, {
+      key: "_sendError",
+      value: function _sendError(id, error, cv) {
+        try {
+          this.send(JSON.stringify({
+            type: 'Error',
+            id: id,
+            content: this._stringifyContent(error),
+            cv: cv
+          }));
+        } catch (sendError) {
+          console.warn('Channel/Message.ts - Failed to send Error message:', sendError);
+        }
+      }
+    }, {
+      key: "_getSupportedSystemUis",
+      value: function _getSupportedSystemUis() {
+        var _this$getClient$getSu, _this$getClient4;
+        var supportedSystemUis = (_this$getClient$getSu = (_this$getClient4 = this.getClient()).getSupportedSystemUis) == null ? void 0 : _this$getClient$getSu.call(_this$getClient4);
+        if (Array.isArray(supportedSystemUis)) {
+          return supportedSystemUis;
+        }
+        return DEFAULT_SUPPORTED_SYSTEM_UIS;
+      }
+    }, {
+      key: "_drainQueue",
+      value: function _drainQueue() {
+        var _this4 = this;
+        if (!this._messageQueue.length) {
+          return;
+        }
+        var queue = (0, _toConsumableArray2.default)(this._messageQueue);
+        this._messageQueue = [];
+        queue.forEach(function (item) {
+          _this4.sendMessage(item.target, item.data);
+        });
+      }
+    }, {
+      key: "_resetRuntimeState",
+      value: function _resetRuntimeState() {
+        var _this5 = this;
+        this._handshakeReady = false;
+        this._messageQueue = [];
+        this._openTransactions.forEach(function (pending, id) {
+          pending.reject({
+            message: 'message channel closed'
+          });
+          try {
+            _this5.send(JSON.stringify({
+              type: 'SenderCancel',
+              id: id,
+              content: 'channel closing',
+              cv: _this5._nextCv()
+            }), {
+              suppressClosedWarning: true
+            });
+          } catch (error) {
+            console.warn('Channel/Message.ts - SenderCancel failed:', error);
+          }
+        });
+        this._openTransactions.clear();
+        this._incomingTransactionCancellationCallbacks.forEach(function (_callback, id) {
+          try {
+            _this5.send(JSON.stringify({
+              type: 'ReceiverCancel',
+              id: id,
+              content: 'channel closing',
+              cv: _this5._nextCv()
+            }), {
+              suppressClosedWarning: true
+            });
+          } catch (error) {
+            console.warn('Channel/Message.ts - ReceiverCancel failed:', error);
+          }
+        });
+        this._incomingTransactionCancellationCallbacks.clear();
+      }
+    }, {
+      key: "_parseIncomingMessage",
+      value: function _parseIncomingMessage(event) {
+        var raw = this._decodeRawData(event == null ? void 0 : event.data);
+        if (!raw) {
+          return null;
+        }
+        try {
+          var nullChar = String.fromCharCode(0);
+          var cleanData = raw.split(nullChar).join('').trim();
+          if (!cleanData) {
+            return null;
+          }
+          var parsedMessage = JSON.parse(cleanData);
+          return parsedMessage;
+        } catch (error) {
+          console.warn('Channel/Message.ts - Invalid json message:', raw, error);
+          return null;
+        }
+      }
+    }, {
+      key: "_decodeRawData",
+      value: function _decodeRawData(data) {
+        if (typeof data === 'string') {
+          return data;
+        }
+        if (data instanceof ArrayBuffer) {
+          return new TextDecoder().decode(new Uint8Array(data));
+        }
+        if (ArrayBuffer.isView(data)) {
+          return new TextDecoder().decode(data);
+        }
+        if (typeof data === 'object' && data !== null) {
+          return JSON.stringify(data);
+        }
+        return '';
+      }
+    }, {
+      key: "_parseContent",
+      value: function _parseContent(content) {
+        if (typeof content !== 'string') {
+          return content;
+        }
+        try {
+          return JSON.parse(content);
+        } catch (error) {
+          return content;
+        }
+      }
+    }, {
+      key: "_stringifyContent",
+      value: function _stringifyContent(content) {
+        if (typeof content === 'string') {
+          return content;
+        }
+        return JSON.stringify(content != null ? content : {});
+      }
+    }, {
+      key: "_newId",
+      value: function _newId() {
+        return String(_reactNativeUuid.default.v4());
+      }
+    }, {
+      key: "_nextCv",
+      value: function _nextCv() {
+        this._cvCounter += 1;
+        return `${this._cvPrefix}.${this._cvCounter}`;
+      }
+    }, {
+      key: "_incrementCv",
+      value: function _incrementCv(cv) {
+        if (!cv || typeof cv !== 'string') {
+          return this._nextCv();
+        }
+        var parts = cv.split('.');
+        var last = Number(parts[parts.length - 1]);
+        if (Number.isFinite(last)) {
+          parts[parts.length - 1] = String(last + 1);
+          return parts.join('.');
+        }
+        return `${cv}.1`;
+      }
+    }]);
+  }(_Base.default);
+},1121,[1,6,12,13,49,51,132,52,927,1117],"src/webrtc/Channel/Message.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _slicedToArray2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/slicedToArray"));
+  var _asyncToGenerator2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/asyncToGenerator"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/getPrototypeOf"));
+  var _get2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/get"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[8], "@babel/runtime/helpers/inherits"));
+  var _Base = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./Base"));
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  function _superPropGet(t, o, e, r) { var p = (0, _get2.default)((0, _getPrototypeOf2.default)(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+  var ChatChannel = exports.default = /*#__PURE__*/function (_BaseChannel) {
+    function ChatChannel() {
+      var _this;
+      (0, _classCallCheck2.default)(this, ChatChannel);
+      for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+        args[_key] = arguments[_key];
+      }
+      _this = _callSuper(this, ChatChannel, [].concat(args));
+      _this.isCapturing = false;
+      _this.isPaused = true;
+      _this.micStream = null;
+      return _this;
+    }
+    (0, _inherits2.default)(ChatChannel, _BaseChannel);
+    return (0, _createClass2.default)(ChatChannel, [{
+      key: "getMicStream",
+      value: function () {
+        var _getMicStream = (0, _asyncToGenerator2.default)(function* () {
+          return _$$_REQUIRE(_dependencyMap[10], "react-native-webrtc").mediaDevices.getUserMedia({
+            audio: true,
+            video: false
+          });
+        });
+        function getMicStream() {
+          return _getMicStream.apply(this, arguments);
+        }
+        return getMicStream;
+      }()
+    }, {
+      key: "getAudioSender",
+      value: function getAudioSender() {
+        var peer = this._client._webrtcClient;
+        if (!peer) {
+          return null;
+        }
+        var transceivers = (peer.getTransceivers == null ? void 0 : peer.getTransceivers()) || [];
+        for (var transceiver of transceivers) {
+          var _transceiver$receiver, _transceiver$receiver2, _transceiver$sender, _transceiver$sender$t;
+          var receiverKind = transceiver == null ? void 0 : (_transceiver$receiver = transceiver.receiver) == null ? void 0 : (_transceiver$receiver2 = _transceiver$receiver.track) == null ? void 0 : _transceiver$receiver2.kind;
+          var senderKind = transceiver == null ? void 0 : (_transceiver$sender = transceiver.sender) == null ? void 0 : (_transceiver$sender$t = _transceiver$sender.track) == null ? void 0 : _transceiver$sender$t.kind;
+          if (receiverKind === 'audio' || senderKind === 'audio') {
+            return transceiver.sender;
+          }
+        }
+        var senders = (peer.getSenders == null ? void 0 : peer.getSenders()) || [];
+        return senders.find(function (sender) {
+          var _sender$track;
+          return (sender == null ? void 0 : (_sender$track = sender.track) == null ? void 0 : _sender$track.kind) === 'audio';
+        }) || null;
+      }
+    }, {
+      key: "stopLocalMicStream",
+      value: function stopLocalMicStream() {
+        if (!this.micStream) {
+          return;
+        }
+        this.micStream.getTracks().forEach(function (track) {
+          return track.stop == null ? void 0 : track.stop();
+        });
+        this.micStream = null;
+      }
+    }, {
+      key: "onOpen",
+      value: function onOpen(event) {
+        _superPropGet(ChatChannel, "onOpen", this, 3)([event]);
+        // console.log(
+        //   'Channel/Control.ts - [' + this._channelName + '] onOpen:',
+        //   event,
+        // );
+      }
+    }, {
+      key: "start",
+      value: function start() {
+        // Do nothing
+      }
+    }, {
+      key: "onMessage",
+      value: function onMessage(event) {
+        console.log('Channel/Chat.ts - [' + this._channelName + '] onMessage:', event);
+        var jsonMessage = JSON.parse(event.data);
+        console.log('Channel/Chat.ts - Received json:', jsonMessage);
+      }
+    }, {
+      key: "onClose",
+      value: function onClose(event) {
+        _superPropGet(ChatChannel, "onClose", this, 3)([event]);
+        // console.log('Channel/Control.ts - ['+this._channelName+'] onClose:', event)
+      }
+    }, {
+      key: "startMic",
+      value: function () {
+        var _startMic = (0, _asyncToGenerator2.default)(function* () {
+          console.log('Channel/Chat.ts - Enabling Microphone');
+          if (this.isCapturing === true && this.micStream) {
+            this.isPaused = false;
+            return true;
+          }
+          try {
+            var _audioTrack$label;
+            console.log('Start chat...');
+            var stream = yield this.getMicStream();
+            var audioTracks = stream.getAudioTracks();
+            if (audioTracks.length === 0) {
+              console.log('Channel/Chat.ts - No Audio device:', audioTracks);
+              stream.getTracks().forEach(function (track) {
+                return track.stop == null ? void 0 : track.stop();
+              });
+              this.micStream = null;
+              this.isCapturing = false;
+              this.isPaused = true;
+              return false;
+            }
+            var _audioTracks = (0, _slicedToArray2.default)(audioTracks, 1),
+              audioTrack = _audioTracks[0];
+            audioTrack.enabled = true;
+            console.log(`Channel/Chat.ts - Using Audio device: ${(_audioTrack$label = audioTrack == null ? void 0 : audioTrack.label) != null ? _audioTrack$label : ''}`);
+            var sender = this.getAudioSender();
+            if (sender) {
+              yield sender.replaceTrack(audioTrack);
+            } else {
+              var _this$_client$_webrtc;
+              (_this$_client$_webrtc = this._client._webrtcClient) == null ? void 0 : _this$_client$_webrtc.addTrack(audioTrack, stream);
+            }
+            this._client.sdpNegotiationChat();
+            this.micStream = stream;
+            this.isCapturing = true;
+            this.isPaused = false;
+            return true;
+          } catch (err) {
+            console.log(err);
+            console.log('Channel/Chat.ts - getUserMedia error:' + err);
+            this.stopLocalMicStream();
+            this.isCapturing = false;
+            this.isPaused = true;
+            return false;
+          }
+        });
+        function startMic() {
+          return _startMic.apply(this, arguments);
+        }
+        return startMic;
+      }()
+    }, {
+      key: "stopMic",
+      value: function stopMic() {
+        console.log('Channel/Chat.ts - Disabling Microphone');
+        var sender = this.getAudioSender();
+        if (sender) {
+          sender.replaceTrack(null).catch(function (error) {
+            console.log('Channel/Chat.ts - replaceTrack(null) error:', error);
+          });
+        }
+        this.stopLocalMicStream();
+        this.isCapturing = false;
+        this.isPaused = true;
+      }
+    }]);
+  }(_Base.default);
+},1122,[1,24,83,12,13,49,51,132,52,1117,1123],"src/webrtc/Channel/Chat.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  /**
+   * Copyright (c) 2024 Huawei Device Co., Ltd.
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *     http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   */
+  module.exports = _$$_REQUIRE(_dependencyMap[0], "./src/index");
+},1123,[1124],"node_modules/@react-native-ohos/react-native-webrtc/index.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(exports, "MediaStream", {
+    enumerable: true,
+    get: function get() {
+      return _MediaStream.default;
+    }
+  });
+  Object.defineProperty(exports, "MediaStreamTrack", {
+    enumerable: true,
+    get: function get() {
+      return _MediaStreamTrack.default;
+    }
+  });
+  Object.defineProperty(exports, "RTCAudioSession", {
+    enumerable: true,
+    get: function get() {
+      return _RTCAudioSession.default;
+    }
+  });
+  Object.defineProperty(exports, "RTCErrorEvent", {
+    enumerable: true,
+    get: function get() {
+      return _RTCErrorEvent.default;
+    }
+  });
+  Object.defineProperty(exports, "RTCIceCandidate", {
+    enumerable: true,
+    get: function get() {
+      return _RTCIceCandidate.default;
+    }
+  });
+  Object.defineProperty(exports, "RTCPIPView", {
+    enumerable: true,
+    get: function get() {
+      return _RTCPIPView.default;
+    }
+  });
+  Object.defineProperty(exports, "RTCPeerConnection", {
+    enumerable: true,
+    get: function get() {
+      return _RTCPeerConnection.default;
+    }
+  });
+  Object.defineProperty(exports, "RTCRtpReceiver", {
+    enumerable: true,
+    get: function get() {
+      return _RTCRtpReceiver.default;
+    }
+  });
+  Object.defineProperty(exports, "RTCRtpSender", {
+    enumerable: true,
+    get: function get() {
+      return _RTCRtpSender.default;
+    }
+  });
+  Object.defineProperty(exports, "RTCRtpTransceiver", {
+    enumerable: true,
+    get: function get() {
+      return _RTCRtpTransceiver.default;
+    }
+  });
+  Object.defineProperty(exports, "RTCSessionDescription", {
+    enumerable: true,
+    get: function get() {
+      return _RTCSessionDescription.default;
+    }
+  });
+  Object.defineProperty(exports, "RTCView", {
+    enumerable: true,
+    get: function get() {
+      return _RTCView.default;
+    }
+  });
+  Object.defineProperty(exports, "ScreenCapturePickerView", {
+    enumerable: true,
+    get: function get() {
+      return _ScreenCapturePickerView.default;
+    }
+  });
+  Object.defineProperty(exports, "mediaDevices", {
+    enumerable: true,
+    get: function get() {
+      return _MediaDevices.default;
+    }
+  });
+  Object.defineProperty(exports, "permissions", {
+    enumerable: true,
+    get: function get() {
+      return _Permissions.default;
+    }
+  });
+  exports.registerGlobals = registerGlobals;
+  Object.defineProperty(exports, "startIOSPIP", {
+    enumerable: true,
+    get: function get() {
+      return _RTCPIPView.startIOSPIP;
+    }
+  });
+  Object.defineProperty(exports, "stopIOSPIP", {
+    enumerable: true,
+    get: function get() {
+      return _RTCPIPView.stopIOSPIP;
+    }
+  });
+  var _reactNative = _$$_REQUIRE(_dependencyMap[1], "react-native");
+  var _Logger = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "./Logger"));
+  var _MediaDevices = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "./MediaDevices"));
+  var _MediaStream = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "./MediaStream"));
+  var _MediaStreamTrack = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "./MediaStreamTrack"));
+  var _MediaStreamTrackEvent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "./MediaStreamTrackEvent"));
+  var _Permissions = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[7], "./Permissions"));
+  var _RTCAudioSession = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[8], "./RTCAudioSession"));
+  var _RTCErrorEvent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./RTCErrorEvent"));
+  var _RTCIceCandidate = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[10], "./RTCIceCandidate"));
+  var _RTCPIPView = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[11], "./RTCPIPView"));
+  var _RTCPeerConnection = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[12], "./RTCPeerConnection"));
+  var _RTCRtpReceiver = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[13], "./RTCRtpReceiver"));
+  var _RTCRtpSender = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[14], "./RTCRtpSender"));
+  var _RTCRtpTransceiver = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[15], "./RTCRtpTransceiver"));
+  var _RTCSessionDescription = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[16], "./RTCSessionDescription"));
+  var _RTCView = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[17], "./RTCView"));
+  var _ScreenCapturePickerView = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[18], "./ScreenCapturePickerView"));
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  /**
+   * Copyright (C) 2026 Huawei Device Co., Ltd.
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *     http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   */
+
+  var WebRTCModule = _reactNative.TurboModuleRegistry.get('WebRTCModule') || _reactNative.NativeModules.WebRTCModule;
+  if (WebRTCModule == null) {
+    throw new Error(`WebRTC native module not found.\n${_reactNative.Platform.OS === 'harmony' ? 'Make sure you have registered GeneratedPackage in RNPackagesFactory.ets and rebuilt the project.' : _reactNative.Platform.OS === 'ios' ? 'Try executing the "pod install" command inside your projects ios folder.' : 'Try executing the "npm install" command inside your projects folder.'}`);
+  }
+  _Logger.default.enable(`${_Logger.default.ROOT_PREFIX}:*`);
+
+  // Add listeners for the native events early, since they are added asynchronously.
+  (0, _$$_REQUIRE(_dependencyMap[19], "./EventEmitter").setupNativeEvents)();
+  function registerGlobals() {
+    // Should not happen. React Native has a global navigator object.
+    if (typeof global.navigator !== 'object') {
+      throw new Error('navigator is not an object');
+    }
+    if (!global.navigator.mediaDevices) {
+      global.navigator.mediaDevices = {};
+    }
+    global.navigator.mediaDevices.getUserMedia = _MediaDevices.default.getUserMedia.bind(_MediaDevices.default);
+    global.navigator.mediaDevices.getDisplayMedia = _MediaDevices.default.getDisplayMedia.bind(_MediaDevices.default);
+    global.navigator.mediaDevices.enumerateDevices = _MediaDevices.default.enumerateDevices.bind(_MediaDevices.default);
+    global.RTCIceCandidate = _RTCIceCandidate.default;
+    global.RTCPeerConnection = _RTCPeerConnection.default;
+    global.RTCRtpReceiver = _RTCRtpReceiver.default;
+    global.RTCRtpSender = _RTCRtpReceiver.default;
+    global.RTCSessionDescription = _RTCSessionDescription.default;
+    global.MediaStream = _MediaStream.default;
+    global.MediaStreamTrack = _MediaStreamTrack.default;
+    global.MediaStreamTrackEvent = _MediaStreamTrackEvent.default;
+    global.RTCRtpTransceiver = _RTCRtpTransceiver.default;
+    global.RTCRtpReceiver = _RTCRtpReceiver.default;
+    global.RTCRtpSender = _RTCRtpSender.default;
+    global.RTCErrorEvent = _RTCErrorEvent.default;
+  }
+},1124,[1,2,1125,1129,1131,1132,1137,1140,1141,1142,1143,1144,1147,1157,1160,1161,1162,1145,1164,1135],"node_modules/@react-native-ohos/react-native-webrtc/src/index.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass"));
+  var _debug = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "debug"));
+  /**
+   * Copyright (C) 2026 Huawei Device Co., Ltd.
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *     http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   */
+  var Logger = exports.default = /*#__PURE__*/function () {
+    function Logger(prefix) {
+      (0, _classCallCheck2.default)(this, Logger);
+      var _prefix = `${Logger.ROOT_PREFIX}:${prefix}`;
+      this._debug = (0, _debug.default)(`${_prefix}:DEBUG`);
+      this._info = (0, _debug.default)(`${_prefix}:INFO`);
+      this._warn = (0, _debug.default)(`${_prefix}:WARN`);
+      this._error = (0, _debug.default)(`${_prefix}:ERROR`);
+      var log = console.log.bind(console);
+      this._debug.log = log;
+      this._info.log = log;
+      this._warn.log = log;
+      this._error.log = log;
+    }
+    return (0, _createClass2.default)(Logger, [{
+      key: "debug",
+      value: function debug(msg) {
+        this._debug(msg);
+      }
+    }, {
+      key: "info",
+      value: function info(msg) {
+        this._info(msg);
+      }
+    }, {
+      key: "warn",
+      value: function warn(msg) {
+        this._warn(msg);
+      }
+    }, {
+      key: "error",
+      value: function error(msg, err) {
+        var _err$stack;
+        var trace = (_err$stack = err == null ? void 0 : err.stack) != null ? _err$stack : 'N/A';
+        this._error(`${msg} Trace: ${trace}`);
+      }
+    }], [{
+      key: "enable",
+      value: function enable(ns) {
+        _debug.default.enable(ns);
+      }
+    }]);
+  }();
+  Logger.ROOT_PREFIX = 'rn-webrtc';
+},1125,[1,12,13,1126],"node_modules/@react-native-ohos/react-native-webrtc/src/Logger.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  /* eslint-env browser */
+
+  /**
+   * This is the web browser implementation of `debug()`.
+   */
+
+  exports.formatArgs = formatArgs;
+  exports.save = save;
+  exports.load = load;
+  exports.useColors = useColors;
+  exports.storage = localstorage();
+  exports.destroy = function () {
+    var warned = false;
+    return function () {
+      if (!warned) {
+        warned = true;
+        console.warn('Instance method `debug.destroy()` is deprecated and no longer does anything. It will be removed in the next major version of `debug`.');
+      }
+    };
+  }();
+
+  /**
+   * Colors.
+   */
+
+  exports.colors = ['#0000CC', '#0000FF', '#0033CC', '#0033FF', '#0066CC', '#0066FF', '#0099CC', '#0099FF', '#00CC00', '#00CC33', '#00CC66', '#00CC99', '#00CCCC', '#00CCFF', '#3300CC', '#3300FF', '#3333CC', '#3333FF', '#3366CC', '#3366FF', '#3399CC', '#3399FF', '#33CC00', '#33CC33', '#33CC66', '#33CC99', '#33CCCC', '#33CCFF', '#6600CC', '#6600FF', '#6633CC', '#6633FF', '#66CC00', '#66CC33', '#9900CC', '#9900FF', '#9933CC', '#9933FF', '#99CC00', '#99CC33', '#CC0000', '#CC0033', '#CC0066', '#CC0099', '#CC00CC', '#CC00FF', '#CC3300', '#CC3333', '#CC3366', '#CC3399', '#CC33CC', '#CC33FF', '#CC6600', '#CC6633', '#CC9900', '#CC9933', '#CCCC00', '#CCCC33', '#FF0000', '#FF0033', '#FF0066', '#FF0099', '#FF00CC', '#FF00FF', '#FF3300', '#FF3333', '#FF3366', '#FF3399', '#FF33CC', '#FF33FF', '#FF6600', '#FF6633', '#FF9900', '#FF9933', '#FFCC00', '#FFCC33'];
+
+  /**
+   * Currently only WebKit-based Web Inspectors, Firefox >= v31,
+   * and the Firebug extension (any Firefox version) are known
+   * to support "%c" CSS customizations.
+   *
+   * TODO: add a `localStorage` variable to explicitly enable/disable colors
+   */
+
+  // eslint-disable-next-line complexity
+  function useColors() {
+    // NB: In an Electron preload script, document will be defined but not fully
+    // initialized. Since we know we're in Chrome, we'll just detect this case
+    // explicitly
+    if (typeof window !== 'undefined' && window.process && (window.process.type === 'renderer' || window.process.__nwjs)) {
+      return true;
+    }
+
+    // Internet Explorer and Edge do not support colors.
+    if (typeof navigator !== 'undefined' && navigator.userAgent && navigator.userAgent.toLowerCase().match(/(edge|trident)\/(\d+)/)) {
+      return false;
+    }
+
+    // Is webkit? http://stackoverflow.com/a/16459606/376773
+    // document is undefined in react-native: https://github.com/facebook/react-native/pull/1632
+    return typeof document !== 'undefined' && document.documentElement && document.documentElement.style && document.documentElement.style.WebkitAppearance ||
+    // Is firebug? http://stackoverflow.com/a/398120/376773
+    typeof window !== 'undefined' && window.console && (window.console.firebug || window.console.exception && window.console.table) ||
+    // Is firefox >= v31?
+    // https://developer.mozilla.org/en-US/docs/Tools/Web_Console#Styling_messages
+    typeof navigator !== 'undefined' && navigator.userAgent && navigator.userAgent.toLowerCase().match(/firefox\/(\d+)/) && parseInt(RegExp.$1, 10) >= 31 ||
+    // Double check webkit in userAgent just in case we are in a worker
+    typeof navigator !== 'undefined' && navigator.userAgent && navigator.userAgent.toLowerCase().match(/applewebkit\/(\d+)/);
+  }
+
+  /**
+   * Colorize log arguments if enabled.
+   *
+   * @api public
+   */
+
+  function formatArgs(args) {
+    args[0] = (this.useColors ? '%c' : '') + this.namespace + (this.useColors ? ' %c' : ' ') + args[0] + (this.useColors ? '%c ' : ' ') + '+' + module.exports.humanize(this.diff);
+    if (!this.useColors) {
+      return;
+    }
+    var c = 'color: ' + this.color;
+    args.splice(1, 0, c, 'color: inherit');
+
+    // The final "%c" is somewhat tricky, because there could be other
+    // arguments passed either before or after the %c, so we need to
+    // figure out the correct index to insert the CSS into
+    var index = 0;
+    var lastC = 0;
+    args[0].replace(/%[a-zA-Z%]/g, function (match) {
+      if (match === '%%') {
+        return;
+      }
+      index++;
+      if (match === '%c') {
+        // We only are interested in the *last* %c
+        // (the user may have provided their own)
+        lastC = index;
+      }
+    });
+    args.splice(lastC, 0, c);
+  }
+
+  /**
+   * Invokes `console.debug()` when available.
+   * No-op when `console.debug` is not a "function".
+   * If `console.debug` is not available, falls back
+   * to `console.log`.
+   *
+   * @api public
+   */
+  exports.log = console.debug || console.log || function () {};
+
+  /**
+   * Save `namespaces`.
+   *
+   * @param {String} namespaces
+   * @api private
+   */
+  function save(namespaces) {
+    try {
+      if (namespaces) {
+        exports.storage.setItem('debug', namespaces);
+      } else {
+        exports.storage.removeItem('debug');
+      }
+    } catch (error) {
+      // Swallow
+      // XXX (@Qix-) should we be logging these?
+    }
+  }
+
+  /**
+   * Load `namespaces`.
+   *
+   * @return {String} returns the previously persisted debug modes
+   * @api private
+   */
+  function load() {
+    var r;
+    try {
+      r = exports.storage.getItem('debug');
+    } catch (error) {
+      // Swallow
+      // XXX (@Qix-) should we be logging these?
+    }
+
+    // If debug isn't set in LS, and we're in Electron, try to load $DEBUG
+    if (!r && typeof process !== 'undefined' && 'env' in process) {
+      r = process.env.DEBUG;
+    }
+    return r;
+  }
+
+  /**
+   * Localstorage attempts to return the localstorage.
+   *
+   * This is necessary because safari throws
+   * when a user disables cookies/localstorage
+   * and you attempt to access it.
+   *
+   * @return {LocalStorage}
+   * @api private
+   */
+
+  function localstorage() {
+    try {
+      // TVMLKit (Apple TV JS Runtime) does not have a window object, just localStorage in the global context
+      // The Browser also has localStorage in the global context.
+      return localStorage;
+    } catch (error) {
+      // Swallow
+      // XXX (@Qix-) should we be logging these?
+    }
+  }
+  module.exports = _$$_REQUIRE(_dependencyMap[0], "./common")(exports);
+  var formatters = module.exports.formatters;
+
+  /**
+   * Map %j to `JSON.stringify()`, since no Web Inspectors do that by default.
+   */
+
+  formatters.j = function (v) {
+    try {
+      return JSON.stringify(v);
+    } catch (error) {
+      return '[UnexpectedJSONParseError]: ' + error.message;
+    }
+  };
+},1126,[1127],"node_modules/@react-native-ohos/react-native-webrtc/node_modules/debug/src/browser.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _toConsumableArray = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/toConsumableArray");
+  /**
+   * This is the common logic for both the Node.js and web browser
+   * implementations of `debug()`.
+   */
+
+  function setup(env) {
+    createDebug.debug = createDebug;
+    createDebug.default = createDebug;
+    createDebug.coerce = coerce;
+    createDebug.disable = disable;
+    createDebug.enable = enable;
+    createDebug.enabled = enabled;
+    createDebug.humanize = _$$_REQUIRE(_dependencyMap[1], "ms");
+    createDebug.destroy = destroy;
+    Object.keys(env).forEach(function (key) {
+      createDebug[key] = env[key];
+    });
+
+    /**
+    * The currently active debug mode names, and names to skip.
+    */
+
+    createDebug.names = [];
+    createDebug.skips = [];
+
+    /**
+    * Map of special "%n" handling functions, for the debug "format" argument.
+    *
+    * Valid key names are a single, lower or upper-case letter, i.e. "n" and "N".
+    */
+    createDebug.formatters = {};
+
+    /**
+    * Selects a color for a debug namespace
+    * @param {String} namespace The namespace string for the debug instance to be colored
+    * @return {Number|String} An ANSI color code for the given namespace
+    * @api private
+    */
+    function selectColor(namespace) {
+      var hash = 0;
+      for (var i = 0; i < namespace.length; i++) {
+        hash = (hash << 5) - hash + namespace.charCodeAt(i);
+        hash |= 0; // Convert to 32bit integer
+      }
+      return createDebug.colors[Math.abs(hash) % createDebug.colors.length];
+    }
+    createDebug.selectColor = selectColor;
+
+    /**
+    * Create a debugger with the given `namespace`.
+    *
+    * @param {String} namespace
+    * @return {Function}
+    * @api public
+    */
+    function createDebug(namespace) {
+      var prevTime;
+      var enableOverride = null;
+      var namespacesCache;
+      var enabledCache;
+      function debug() {
+        for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+          args[_key] = arguments[_key];
+        }
+        // Disabled?
+        if (!debug.enabled) {
+          return;
+        }
+        var self = debug;
+
+        // Set `diff` timestamp
+        var curr = Number(new Date());
+        var ms = curr - (prevTime || curr);
+        self.diff = ms;
+        self.prev = prevTime;
+        self.curr = curr;
+        prevTime = curr;
+        args[0] = createDebug.coerce(args[0]);
+        if (typeof args[0] !== 'string') {
+          // Anything else let's inspect with %O
+          args.unshift('%O');
+        }
+
+        // Apply any `formatters` transformations
+        var index = 0;
+        args[0] = args[0].replace(/%([a-zA-Z%])/g, function (match, format) {
+          // If we encounter an escaped % then don't increase the array index
+          if (match === '%%') {
+            return '%';
+          }
+          index++;
+          var formatter = createDebug.formatters[format];
+          if (typeof formatter === 'function') {
+            var val = args[index];
+            match = formatter.call(self, val);
+
+            // Now we need to remove `args[index]` since it's inlined in the `format`
+            args.splice(index, 1);
+            index--;
+          }
+          return match;
+        });
+
+        // Apply env-specific formatting (colors, etc.)
+        createDebug.formatArgs.call(self, args);
+        var logFn = self.log || createDebug.log;
+        logFn.apply(self, args);
+      }
+      debug.namespace = namespace;
+      debug.useColors = createDebug.useColors();
+      debug.color = createDebug.selectColor(namespace);
+      debug.extend = extend;
+      debug.destroy = createDebug.destroy; // XXX Temporary. Will be removed in the next major release.
+
+      Object.defineProperty(debug, 'enabled', {
+        enumerable: true,
+        configurable: false,
+        get: function get() {
+          if (enableOverride !== null) {
+            return enableOverride;
+          }
+          if (namespacesCache !== createDebug.namespaces) {
+            namespacesCache = createDebug.namespaces;
+            enabledCache = createDebug.enabled(namespace);
+          }
+          return enabledCache;
+        },
+        set: function set(v) {
+          enableOverride = v;
+        }
+      });
+
+      // Env-specific initialization logic for debug instances
+      if (typeof createDebug.init === 'function') {
+        createDebug.init(debug);
+      }
+      return debug;
+    }
+    function extend(namespace, delimiter) {
+      var newDebug = createDebug(this.namespace + (typeof delimiter === 'undefined' ? ':' : delimiter) + namespace);
+      newDebug.log = this.log;
+      return newDebug;
+    }
+
+    /**
+    * Enables a debug mode by namespaces. This can include modes
+    * separated by a colon and wildcards.
+    *
+    * @param {String} namespaces
+    * @api public
+    */
+    function enable(namespaces) {
+      createDebug.save(namespaces);
+      createDebug.namespaces = namespaces;
+      createDebug.names = [];
+      createDebug.skips = [];
+      var i;
+      var split = (typeof namespaces === 'string' ? namespaces : '').split(/[\s,]+/);
+      var len = split.length;
+      for (i = 0; i < len; i++) {
+        if (!split[i]) {
+          // ignore empty strings
+          continue;
+        }
+        namespaces = split[i].replace(/\*/g, '.*?');
+        if (namespaces[0] === '-') {
+          createDebug.skips.push(new RegExp('^' + namespaces.slice(1) + '$'));
+        } else {
+          createDebug.names.push(new RegExp('^' + namespaces + '$'));
+        }
+      }
+    }
+
+    /**
+    * Disable debug output.
+    *
+    * @return {String} namespaces
+    * @api public
+    */
+    function disable() {
+      var namespaces = [].concat(_toConsumableArray(createDebug.names.map(toNamespace)), _toConsumableArray(createDebug.skips.map(toNamespace).map(function (namespace) {
+        return '-' + namespace;
+      }))).join(',');
+      createDebug.enable('');
+      return namespaces;
+    }
+
+    /**
+    * Returns true if the given mode name is enabled, false otherwise.
+    *
+    * @param {String} name
+    * @return {Boolean}
+    * @api public
+    */
+    function enabled(name) {
+      if (name[name.length - 1] === '*') {
+        return true;
+      }
+      var i;
+      var len;
+      for (i = 0, len = createDebug.skips.length; i < len; i++) {
+        if (createDebug.skips[i].test(name)) {
+          return false;
+        }
+      }
+      for (i = 0, len = createDebug.names.length; i < len; i++) {
+        if (createDebug.names[i].test(name)) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    /**
+    * Convert regexp to namespace
+    *
+    * @param {RegExp} regxep
+    * @return {String} namespace
+    * @api private
+    */
+    function toNamespace(regexp) {
+      return regexp.toString().substring(2, regexp.toString().length - 2).replace(/\.\*\?$/, '*');
+    }
+
+    /**
+    * Coerce `val`.
+    *
+    * @param {Mixed} val
+    * @return {Mixed}
+    * @api private
+    */
+    function coerce(val) {
+      if (val instanceof Error) {
+        return val.stack || val.message;
+      }
+      return val;
+    }
+
+    /**
+    * XXX DO NOT USE. This is a temporary stub function.
+    * XXX It WILL be removed in the next major release.
+    */
+    function destroy() {
+      console.warn('Instance method `debug.destroy()` is deprecated and no longer does anything. It will be removed in the next major version of `debug`.');
+    }
+    createDebug.enable(createDebug.load());
+    return createDebug;
+  }
+  module.exports = setup;
+},1127,[6,1128],"node_modules/@react-native-ohos/react-native-webrtc/node_modules/debug/src/common.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  /**
+   * Helpers.
+   */
+
+  var s = 1000;
+  var m = s * 60;
+  var h = m * 60;
+  var d = h * 24;
+  var w = d * 7;
+  var y = d * 365.25;
+
+  /**
+   * Parse or format the given `val`.
+   *
+   * Options:
+   *
+   *  - `long` verbose formatting [false]
+   *
+   * @param {String|Number} val
+   * @param {Object} [options]
+   * @throws {Error} throw an error if val is not a non-empty string or a number
+   * @return {String|Number}
+   * @api public
+   */
+
+  module.exports = function (val, options) {
+    options = options || {};
+    var type = typeof val;
+    if (type === 'string' && val.length > 0) {
+      return parse(val);
+    } else if (type === 'number' && isFinite(val)) {
+      return options.long ? fmtLong(val) : fmtShort(val);
+    }
+    throw new Error('val is not a non-empty string or a valid number. val=' + JSON.stringify(val));
+  };
+
+  /**
+   * Parse the given `str` and return milliseconds.
+   *
+   * @param {String} str
+   * @return {Number}
+   * @api private
+   */
+
+  function parse(str) {
+    str = String(str);
+    if (str.length > 100) {
+      return;
+    }
+    var match = /^(-?(?:\d+)?\.?\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|w|years?|yrs?|y)?$/i.exec(str);
+    if (!match) {
+      return;
+    }
+    var n = parseFloat(match[1]);
+    var type = (match[2] || 'ms').toLowerCase();
+    switch (type) {
+      case 'years':
+      case 'year':
+      case 'yrs':
+      case 'yr':
+      case 'y':
+        return n * y;
+      case 'weeks':
+      case 'week':
+      case 'w':
+        return n * w;
+      case 'days':
+      case 'day':
+      case 'd':
+        return n * d;
+      case 'hours':
+      case 'hour':
+      case 'hrs':
+      case 'hr':
+      case 'h':
+        return n * h;
+      case 'minutes':
+      case 'minute':
+      case 'mins':
+      case 'min':
+      case 'm':
+        return n * m;
+      case 'seconds':
+      case 'second':
+      case 'secs':
+      case 'sec':
+      case 's':
+        return n * s;
+      case 'milliseconds':
+      case 'millisecond':
+      case 'msecs':
+      case 'msec':
+      case 'ms':
+        return n;
+      default:
+        return undefined;
+    }
+  }
+
+  /**
+   * Short format for `ms`.
+   *
+   * @param {Number} ms
+   * @return {String}
+   * @api private
+   */
+
+  function fmtShort(ms) {
+    var msAbs = Math.abs(ms);
+    if (msAbs >= d) {
+      return Math.round(ms / d) + 'd';
+    }
+    if (msAbs >= h) {
+      return Math.round(ms / h) + 'h';
+    }
+    if (msAbs >= m) {
+      return Math.round(ms / m) + 'm';
+    }
+    if (msAbs >= s) {
+      return Math.round(ms / s) + 's';
+    }
+    return ms + 'ms';
+  }
+
+  /**
+   * Long format for `ms`.
+   *
+   * @param {Number} ms
+   * @return {String}
+   * @api private
+   */
+
+  function fmtLong(ms) {
+    var msAbs = Math.abs(ms);
+    if (msAbs >= d) {
+      return plural(ms, msAbs, d, 'day');
+    }
+    if (msAbs >= h) {
+      return plural(ms, msAbs, h, 'hour');
+    }
+    if (msAbs >= m) {
+      return plural(ms, msAbs, m, 'minute');
+    }
+    if (msAbs >= s) {
+      return plural(ms, msAbs, s, 'second');
+    }
+    return ms + ' ms';
+  }
+
+  /**
+   * Pluralization helper.
+   */
+
+  function plural(ms, msAbs, n, name) {
+    var isPlural = msAbs >= n * 1.5;
+    return Math.round(ms / n) + ' ' + name + (isPlural ? 's' : '');
+  }
+},1128,[],"node_modules/@react-native-ohos/react-native-webrtc/node_modules/ms/index.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _asyncToGenerator2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/asyncToGenerator"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[7], "react-native");
+  var _getDisplayMedia3 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[8], "./getDisplayMedia"));
+  var _getUserMedia2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./getUserMedia"));
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); } /**
+ * Copyright (C) 2026 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+  var WebRTCModule = _reactNative.TurboModuleRegistry.get('WebRTCModule') || _reactNative.NativeModules.WebRTCModule;
+  var MediaDevices = /*#__PURE__*/function (_EventTarget) {
+    function MediaDevices() {
+      var _this;
+      (0, _classCallCheck2.default)(this, MediaDevices);
+      _this = _callSuper(this, MediaDevices);
+      _this.currentStream = null;
+      _this.displayMediaInFlight = null;
+      (0, _$$_REQUIRE(_dependencyMap[10], "./EventEmitter").addListener)(_this, 'mediaDevicesChanged', function () {
+        _this.dispatchEvent(new (_$$_REQUIRE(_dependencyMap[11], "event-target-shim/index").Event)('devicechange'));
+      });
+      return _this;
+    }
+
+    /**
+     * W3C "Media Capture and Streams" compatible {@code enumerateDevices}
+     * implementation.
+     */
+    (0, _inherits2.default)(MediaDevices, _EventTarget);
+    return (0, _createClass2.default)(MediaDevices, [{
+      key: "enumerateDevices",
+      value: function enumerateDevices() {
+        return new Promise(function (resolve) {
+          return WebRTCModule.enumerateDevices(resolve);
+        });
+      }
+
+      /**
+       * Enhanced getDisplayMedia with resource cleanup and permission reset.
+       * @returns {Promise}
+       */
+    }, {
+      key: "getDisplayMedia",
+      value: (function () {
+        var _getDisplayMedia2 = (0, _asyncToGenerator2.default)(function* () {
+          var _this2 = this;
+          // Keep a single in-flight request to avoid overlapping system auth dialogs.
+          if (this.displayMediaInFlight) {
+            return this.displayMediaInFlight;
+          }
+          this.displayMediaInFlight = (0, _asyncToGenerator2.default)(function* () {
+            // Stop and release existing stream before requesting a new one.
+            if (_this2.currentStream) {
+              var oldStream = _this2.currentStream;
+              _this2.currentStream = null;
+              oldStream.getTracks().forEach(function (track) {
+                return track.stop();
+              });
+              oldStream.release == null ? void 0 : oldStream.release();
+
+              // Give native side a short window to finish release callbacks.
+              yield new Promise(function (resolve) {
+                return setTimeout(resolve, 120);
+              });
+            }
+            try {
+              var stream = yield (0, _getDisplayMedia3.default)();
+              _this2.currentStream = stream;
+              return stream;
+            } catch (error) {
+              console.error('Error during screen sharing:', error);
+              throw error;
+            } finally {
+              _this2.displayMediaInFlight = null;
+            }
+          })();
+          return this.displayMediaInFlight;
+        });
+        function getDisplayMedia() {
+          return _getDisplayMedia2.apply(this, arguments);
+        }
+        return getDisplayMedia;
+      }()
+      /**
+       * W3C "Media Capture and Streams" compatible {@code getUserMedia}
+       * implementation.
+       * See: https://www.w3.org/TR/mediacapture-streams/#dom-mediadevices-enumeratedevices
+       *
+       * @param {*} constraints
+       * @returns {Promise}
+       */
+      )
+    }, {
+      key: "getUserMedia",
+      value: function getUserMedia(constraints) {
+        return (0, _getUserMedia2.default)(constraints);
+      }
+    }]);
+  }(_$$_REQUIRE(_dependencyMap[11], "event-target-shim/index").EventTarget);
+  /**
+   * Define the `onxxx` event handlers.
+   */
+  var proto = MediaDevices.prototype;
+  (0, _$$_REQUIRE(_dependencyMap[11], "event-target-shim/index").defineEventAttribute)(proto, 'devicechange');
+  var _default = exports.default = new MediaDevices();
+},1129,[1,83,12,13,49,51,52,2,1130,1139,1135,1133],"node_modules/@react-native-ohos/react-native-webrtc/src/MediaDevices.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = getDisplayMedia;
+  var _reactNative = _$$_REQUIRE(_dependencyMap[1], "react-native");
+  var _MediaStream = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "./MediaStream"));
+  var _MediaStreamError = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "./MediaStreamError"));
+  var isRequesting = false;
+  function getDisplayMedia() {
+    if (isRequesting) {
+      return Promise.reject(new Error('Already requesting display media'));
+    }
+    isRequesting = true;
+    var WebRTCModule = _reactNative.TurboModuleRegistry.get('WebRTCModule') || _reactNative.NativeModules.WebRTCModule;
+    return new Promise(function (resolve, reject) {
+      WebRTCModule.getDisplayMedia().then(function (data) {
+        isRequesting = false;
+        var streamId = data.streamId,
+          track = data.track;
+        var info = {
+          streamId: streamId,
+          streamReactTag: streamId,
+          tracks: [track]
+        };
+        var stream = new _MediaStream.default(info);
+        resolve(stream);
+      }, function (error) {
+        isRequesting = false;
+        reject(new _MediaStreamError.default(error));
+      });
+    });
+  }
+},1130,[1,2,1131,1138],"node_modules/@react-native-ohos/react-native-webrtc/src/getDisplayMedia.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _toConsumableArray2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/toConsumableArray"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[7], "react-native");
+  var _MediaStreamTrack = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[8], "./MediaStreamTrack"));
+  var _MediaStreamTrackEvent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./MediaStreamTrackEvent"));
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); } /**
+ * Copyright (C) 2026 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+  var WebRTCModule = _reactNative.TurboModuleRegistry.get('WebRTCModule') || _reactNative.NativeModules.WebRTCModule;
+  var MediaStream = exports.default = /*#__PURE__*/function (_EventTarget) {
+    /**
+     * The identifier of this MediaStream unique within the associated
+     * WebRTCModule instance. As the id of a remote MediaStream instance is unique
+     * only within the associated RTCPeerConnection, it is not sufficiently unique
+     * to identify this MediaStream across multiple RTCPeerConnections and to
+     * unambiguously differentiate it from a local MediaStream instance not added
+     * to an RTCPeerConnection.
+     */
+
+    /**
+     * A MediaStream can be constructed in several ways, depending on the parameters
+     * that are passed here.
+     *
+     * - undefined: just a new stream, with no tracks.
+     * - MediaStream instance: a new stream, with a copy of the tracks of the passed stream.
+     * - Array of MediaStreamTrack: a new stream with a copy of the tracks in the array.
+     * - object: a new stream instance, represented by the passed info object, this is always
+     *   done internally, when the stream is first created in native and the JS wrapper is
+     *   built afterwards.
+     */
+    function MediaStream(arg) {
+      var _this;
+      (0, _classCallCheck2.default)(this, MediaStream);
+      _this = _callSuper(this, MediaStream);
+
+      // Assign a UUID to start with. It will get overridden for remote streams.
+      _this._tracks = [];
+      _this._id = (0, _$$_REQUIRE(_dependencyMap[10], "./RTCUtil").uniqueID)();
+
+      // Local MediaStreams are created by WebRTCModule to have their id and
+      // reactTag equal because WebRTCModule follows the respective standard's
+      // recommendation for id generation i.e. uses UUID which is unique enough
+      // for the purposes of reactTag.
+      _this._reactTag = _this._id;
+      if (typeof arg === 'undefined') {
+        WebRTCModule.mediaStreamCreate(_this.id);
+      } else if (arg instanceof MediaStream) {
+        WebRTCModule.mediaStreamCreate(_this.id);
+        for (var track of arg.getTracks()) {
+          _this.addTrack(track);
+        }
+      } else if (Array.isArray(arg)) {
+        WebRTCModule.mediaStreamCreate(_this.id);
+        for (var _track of arg) {
+          _this.addTrack(_track);
+        }
+      } else if (typeof arg === 'object' && arg.streamId && arg.streamReactTag && arg.tracks) {
+        _this._id = arg.streamId;
+        _this._reactTag = arg.streamReactTag;
+        for (var trackInfo of arg.tracks) {
+          // We are not using addTrack here because the track is already part of the
+          // stream, so there is no need to add it on the native side.
+          _this._tracks.push(new _MediaStreamTrack.default(trackInfo));
+        }
+      } else {
+        throw new TypeError(`invalid type: ${typeof arg}`);
+      }
+      return _this;
+    }
+    (0, _inherits2.default)(MediaStream, _EventTarget);
+    return (0, _createClass2.default)(MediaStream, [{
+      key: "id",
+      get: function get() {
+        return this._id;
+      }
+    }, {
+      key: "active",
+      get: function get() {
+        return this._tracks.some(function (track) {
+          return track.readyState === 'live';
+        });
+      }
+    }, {
+      key: "addTrack",
+      value: function addTrack(track) {
+        var index = this._tracks.indexOf(track);
+        if (index !== -1) {
+          return;
+        }
+        this._tracks.push(track);
+        WebRTCModule.mediaStreamAddTrack(this._reactTag, track.remote ? track._peerConnectionId : -1, track.id);
+        // [FIX] 分发 addtrack 事件，使 onaddtrack 回调能够正常触发
+        this.dispatchEvent(new _MediaStreamTrackEvent.default('addtrack', {
+          track: track
+        }));
+      }
+    }, {
+      key: "removeTrack",
+      value: function removeTrack(track) {
+        var index = this._tracks.indexOf(track);
+        if (index === -1) {
+          return;
+        }
+        this._tracks.splice(index, 1);
+        WebRTCModule.mediaStreamRemoveTrack(this._reactTag, track.remote ? track._peerConnectionId : -1, track.id);
+        // [FIX] 分发 removetrack 事件，使 onremovetrack 回调能够正常触发
+        this.dispatchEvent(new _MediaStreamTrackEvent.default('removetrack', {
+          track: track
+        }));
+      }
+    }, {
+      key: "getTracks",
+      value: function getTracks() {
+        return this._tracks.slice();
+      }
+    }, {
+      key: "getTrackById",
+      value: function getTrackById(trackId) {
+        return this._tracks.find(function (track) {
+          return track.id === trackId;
+        });
+      }
+    }, {
+      key: "getAudioTracks",
+      value: function getAudioTracks() {
+        return this._tracks.filter(function (track) {
+          return track.kind === 'audio';
+        });
+      }
+    }, {
+      key: "getVideoTracks",
+      value: function getVideoTracks() {
+        return this._tracks.filter(function (track) {
+          return track.kind === 'video';
+        });
+      }
+    }, {
+      key: "clone",
+      value: function clone() {
+        throw new Error('Not implemented.');
+      }
+    }, {
+      key: "toURL",
+      value: function toURL() {
+        return this._reactTag;
+      }
+    }, {
+      key: "release",
+      value: function release() {
+        var releaseTracks = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : true;
+        var tracks = (0, _toConsumableArray2.default)(this._tracks);
+        for (var track of tracks) {
+          this.removeTrack(track);
+          if (releaseTracks) {
+            // Use stop() instead of release() to ensure removeListener is called.
+            track.stop();
+          }
+        }
+        WebRTCModule.mediaStreamRelease(this._reactTag);
+      }
+    }]);
+  }(_$$_REQUIRE(_dependencyMap[11], "event-target-shim/index").EventTarget);
+  /**
+   * Define the `onxxx` event handlers.
+   */
+  var proto = MediaStream.prototype;
+  (0, _$$_REQUIRE(_dependencyMap[11], "event-target-shim/index").defineEventAttribute)(proto, 'addtrack');
+  (0, _$$_REQUIRE(_dependencyMap[11], "event-target-shim/index").defineEventAttribute)(proto, 'removetrack');
+},1131,[1,6,12,13,49,51,52,2,1132,1137,1136,1133],"node_modules/@react-native-ohos/react-native-webrtc/src/MediaStream.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _asyncToGenerator2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/asyncToGenerator"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[7], "react-native");
+  var _Logger = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[8], "./Logger"));
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); } /**
+ * Copyright (C) 2026 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+  var log = new _Logger.default('pc');
+  var WebRTCModule = _reactNative.TurboModuleRegistry.get('WebRTCModule') || _reactNative.NativeModules.WebRTCModule;
+  var MediaStreamTrack = exports.default = /*#__PURE__*/function (_EventTarget) {
+    function MediaStreamTrack(info) {
+      var _info$muted;
+      var _this;
+      (0, _classCallCheck2.default)(this, MediaStreamTrack);
+      _this = _callSuper(this, MediaStreamTrack);
+      _this._volume = 1.0;
+      _this.label = '';
+      _this._constraints = info.constraints || {};
+      _this._enabled = info.enabled;
+      _this._settings = info.settings || {};
+      _this._muted = (_info$muted = info.muted) != null ? _info$muted : false;
+      _this._peerConnectionId = info.peerConnectionId;
+      _this._readyState = info.readyState;
+      _this.id = info.id;
+      _this.kind = info.kind;
+      _this.remote = info.remote === true;
+      if (!_this.remote) {
+        _this._registerEvents();
+      }
+      return _this;
+    }
+    (0, _inherits2.default)(MediaStreamTrack, _EventTarget);
+    return (0, _createClass2.default)(MediaStreamTrack, [{
+      key: "enabled",
+      get: function get() {
+        return this._enabled;
+      },
+      set: function set(enabled) {
+        if (enabled === this._enabled) {
+          return;
+        }
+        this._enabled = Boolean(enabled);
+        if (this._readyState === 'ended') {
+          return;
+        }
+        WebRTCModule.mediaStreamTrackSetEnabled(this.remote ? this._peerConnectionId : -1, this.id, this._enabled);
+      }
+    }, {
+      key: "muted",
+      get: function get() {
+        return this._muted;
+      }
+    }, {
+      key: "readyState",
+      get: function get() {
+        return this._readyState;
+      }
+    }, {
+      key: "stop",
+      value: function stop() {
+        if (this._readyState === 'ended') {
+          return;
+        }
+        this._enabled = false;
+        this._readyState = 'ended';
+        if (this.remote) {
+          this.dispatchEvent(new (_$$_REQUIRE(_dependencyMap[9], "event-target-shim/index").Event)('ended'));
+          return;
+        }
+        (0, _$$_REQUIRE(_dependencyMap[10], "./EventEmitter").removeListener)(this);
+        WebRTCModule.mediaStreamTrackRelease(this.id);
+        this.dispatchEvent(new (_$$_REQUIRE(_dependencyMap[9], "event-target-shim/index").Event)('ended'));
+      }
+
+      /**
+       * Private / custom API for switching the cameras on the fly, without the
+       * need for adding / removing tracks or doing any SDP renegotiation.
+       *
+       * This is how the reference application (AppRTCMobile) implements camera
+       * switching.
+       *
+       * @deprecated Use applyConstraints instead.
+       */
+    }, {
+      key: "_switchCamera",
+      value: function _switchCamera() {
+        if (this.remote) {
+          throw new Error('Not implemented for remote tracks');
+        }
+        if (this.kind !== 'video') {
+          throw new Error('Only implemented for video tracks');
+        }
+        var constraints = (0, _$$_REQUIRE(_dependencyMap[11], "./RTCUtil").deepClone)(this._settings);
+        delete constraints.deviceId;
+        constraints.facingMode = this._settings.facingMode === 'user' ? 'environment' : 'user';
+        this.applyConstraints(constraints);
+      }
+    }, {
+      key: "_setVideoEffects",
+      value: function _setVideoEffects(names) {
+        if (this.remote) {
+          throw new Error('Not implemented for remote tracks');
+        }
+        if (this.kind !== 'video') {
+          throw new Error('Only implemented for video tracks');
+        }
+        WebRTCModule.mediaStreamTrackSetVideoEffects(this.id, names);
+      }
+    }, {
+      key: "_setVideoEffect",
+      value: function _setVideoEffect(name) {
+        this._setVideoEffects([name]);
+      }
+
+      /**
+       * Internal function which is used to set the muted state on remote tracks and
+       * emit the mute / unmute event.
+       *
+       * @param muted Whether the track should be marked as muted / unmuted.
+       */
+    }, {
+      key: "_setMutedInternal",
+      value: function _setMutedInternal(muted) {
+        this._muted = muted;
+        this.dispatchEvent(new (_$$_REQUIRE(_dependencyMap[9], "event-target-shim/index").Event)(muted ? 'mute' : 'unmute'));
+        log.debug(`Track ${this.id} muted state changed: ${muted}`);
+      }
+
+      /**
+       * Custom API for setting the volume on an individual audio track.
+       *
+       * @param volume a gain value in the range of 0-10. defaults to 1.0
+       */
+    }, {
+      key: "_setVolume",
+      value: function _setVolume(volume) {
+        if (this.kind !== 'audio') {
+          throw new Error('Only implemented for audio tracks');
+        }
+        this._volume = volume;
+        WebRTCModule.mediaStreamTrackSetVolume(this.remote ? this._peerConnectionId : -1, this.id, volume);
+      }
+    }, {
+      key: "volume",
+      get: function get() {
+        var _this$_volume;
+        return (_this$_volume = this._volume) != null ? _this$_volume : 1.0;
+      },
+      set: function set(val) {
+        this._setVolume(val);
+      }
+
+      /**
+       * Applies a new set of constraints to the track.
+       *
+       * @param constraints An object listing the constraints
+       * to apply to the track's constrainable properties; any existing
+       * constraints are replaced with the new values specified, and any
+       * constrainable properties not included are restored to their default
+       * constraints. If this parameter is omitted, all currently set custom
+       * constraints are cleared.
+       */
+    }, {
+      key: "applyConstraints",
+      value: (function () {
+        var _applyConstraints = (0, _asyncToGenerator2.default)(function* (constraints) {
+          if (this.kind !== 'video') {
+            throw new Error('Only implemented for video tracks');
+          }
+          var normalized = (0, _$$_REQUIRE(_dependencyMap[11], "./RTCUtil").normalizeConstraints)({
+            video: constraints != null ? constraints : true
+          });
+          this._settings = yield WebRTCModule.mediaStreamTrackApplyConstraints(this.id, normalized.video);
+          this._constraints = constraints != null ? constraints : {};
+        });
+        function applyConstraints(_x) {
+          return _applyConstraints.apply(this, arguments);
+        }
+        return applyConstraints;
+      }())
+    }, {
+      key: "clone",
+      value: function clone() {
+        throw new Error('Not implemented.');
+      }
+    }, {
+      key: "getCapabilities",
+      value: function getCapabilities() {
+        throw new Error('Not implemented.');
+      }
+    }, {
+      key: "getConstraints",
+      value: function getConstraints() {
+        return (0, _$$_REQUIRE(_dependencyMap[11], "./RTCUtil").deepClone)(this._constraints);
+      }
+    }, {
+      key: "getSettings",
+      value: function getSettings() {
+        var settings = (0, _$$_REQUIRE(_dependencyMap[11], "./RTCUtil").deepClone)(this._settings);
+        if (this.kind === 'audio') {
+          return Object.assign({}, settings, {
+            volume: this.volume
+          });
+        }
+        return settings;
+      }
+    }, {
+      key: "_registerEvents",
+      value: function _registerEvents() {
+        var _this2 = this;
+        (0, _$$_REQUIRE(_dependencyMap[10], "./EventEmitter").addListener)(this, 'mediaStreamTrackEnded', function (ev) {
+          if (ev.trackId !== _this2.id || _this2._readyState === 'ended') {
+            return;
+          }
+          log.debug(`${_this2.id} mediaStreamTrackEnded`);
+          _this2._readyState = 'ended';
+          _this2.dispatchEvent(new (_$$_REQUIRE(_dependencyMap[9], "event-target-shim/index").Event)('ended'));
+        });
+      }
+    }, {
+      key: "release",
+      value: function release() {
+        if (this.remote) {
+          return;
+        }
+        if (this._readyState === 'ended') {
+          return;
+        }
+        this._enabled = false;
+        this._readyState = 'ended';
+        (0, _$$_REQUIRE(_dependencyMap[10], "./EventEmitter").removeListener)(this);
+        WebRTCModule.mediaStreamTrackRelease(this.id);
+        this.dispatchEvent(new (_$$_REQUIRE(_dependencyMap[9], "event-target-shim/index").Event)('ended'));
+      }
+    }]);
+  }(_$$_REQUIRE(_dependencyMap[9], "event-target-shim/index").EventTarget);
+  /**
+   * Define the `onxxx` event handlers.
+   */
+  var proto = MediaStreamTrack.prototype;
+  (0, _$$_REQUIRE(_dependencyMap[9], "event-target-shim/index").defineEventAttribute)(proto, 'ended');
+  (0, _$$_REQUIRE(_dependencyMap[9], "event-target-shim/index").defineEventAttribute)(proto, 'mute');
+  (0, _$$_REQUIRE(_dependencyMap[9], "event-target-shim/index").defineEventAttribute)(proto, 'unmute');
+},1132,[1,83,12,13,49,51,52,2,1125,1133,1135,1136],"node_modules/@react-native-ohos/react-native-webrtc/src/MediaStreamTrack.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  'use strict';
+
+  var _toConsumableArray = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/toConsumableArray");
+  var _set = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/set");
+  var _get = _$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/get");
+  var _possibleConstructorReturn = _$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/possibleConstructorReturn");
+  var _getPrototypeOf = _$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/getPrototypeOf");
+  var _inherits = _$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/inherits");
+  var _wrapNativeSuper = _$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/wrapNativeSuper");
+  var _classCallCheck = _$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/classCallCheck");
+  var _createClass = _$$_REQUIRE(_dependencyMap[8], "@babel/runtime/helpers/createClass");
+  function _superPropSet(t, e, o, r, p, f) { return _set(_getPrototypeOf(f ? t.prototype : t), e, o, r, p); }
+  function _superPropGet(t, o, e, r) { var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+  function _callSuper(t, o, e) { return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  Object.defineProperty(exports, '__esModule', {
+    value: true
+  });
+
+  /**
+   * Assert a condition.
+   * @param condition The condition that it should satisfy.
+   * @param message The error message.
+   * @param args The arguments for replacing placeholders in the message.
+   */
+  function assertType(condition, message) {
+    if (!condition) {
+      for (var _len = arguments.length, args = new Array(_len > 2 ? _len - 2 : 0), _key = 2; _key < _len; _key++) {
+        args[_key - 2] = arguments[_key];
+      }
+      throw new TypeError(format(message, args));
+    }
+  }
+  /**
+   * Convert a text and arguments to one string.
+   * @param message The formating text
+   * @param args The arguments.
+   */
+  function format(message, args) {
+    var i = 0;
+    return message.replace(/%[os]/g, function () {
+      return anyToString(args[i++]);
+    });
+  }
+  /**
+   * Convert a value to a string representation.
+   * @param x The value to get the string representation.
+   */
+  function anyToString(x) {
+    if (typeof x !== "object" || x === null) {
+      return String(x);
+    }
+    return Object.prototype.toString.call(x);
+  }
+  var currentErrorHandler;
+  /**
+   * Set the error handler.
+   * @param value The error handler to set.
+   */
+  function setErrorHandler(value) {
+    assertType(typeof value === "function" || value === undefined, "The error handler must be a function or undefined, but got %o.", value);
+    currentErrorHandler = value;
+  }
+  /**
+   * Print a error message.
+   * @param maybeError The error object.
+   */
+  function reportError(maybeError) {
+    try {
+      var error = maybeError instanceof Error ? maybeError : new Error(anyToString(maybeError));
+      // Call the user-defined error handler if exists.
+      if (currentErrorHandler) {
+        currentErrorHandler(error);
+        return;
+      }
+      // Dispatch an `error` event if this is on a browser.
+      if (typeof dispatchEvent === "function" && typeof ErrorEvent === "function") {
+        dispatchEvent(new ErrorEvent("error", {
+          error: error,
+          message: error.message
+        }));
+      }
+      // Emit an `uncaughtException` event if this is on Node.js.
+      //istanbul ignore else
+      else if (typeof process !== "undefined" && typeof process.emit === "function") {
+        process.emit("uncaughtException", error);
+        return;
+      }
+      // Otherwise, print the error.
+      console.error(error);
+    } catch (_a) {
+      // ignore.
+    }
+  }
+
+  /**
+   * The global object.
+   */
+  //istanbul ignore next
+  var Global = typeof window !== "undefined" ? window : typeof self !== "undefined" ? self : typeof global !== "undefined" ? global : typeof globalThis !== "undefined" ? globalThis : undefined;
+  var currentWarnHandler;
+  /**
+   * Set the warning handler.
+   * @param value The warning handler to set.
+   */
+  function setWarningHandler(value) {
+    assertType(typeof value === "function" || value === undefined, "The warning handler must be a function or undefined, but got %o.", value);
+    currentWarnHandler = value;
+  }
+  /**
+   * The warning information.
+   */
+  var Warning = /*#__PURE__*/function () {
+    function Warning(code, message) {
+      _classCallCheck(this, Warning);
+      this.code = code;
+      this.message = message;
+    }
+    /**
+     * Report this warning.
+     * @param args The arguments of the warning.
+     */
+    return _createClass(Warning, [{
+      key: "warn",
+      value: function warn() {
+        var _a;
+        try {
+          var _console;
+          for (var _len2 = arguments.length, args = new Array(_len2), _key2 = 0; _key2 < _len2; _key2++) {
+            args[_key2] = arguments[_key2];
+          }
+          // Call the user-defined warning handler if exists.
+          if (currentWarnHandler) {
+            currentWarnHandler(Object.assign({}, this, {
+              args: args
+            }));
+            return;
+          }
+          // Otherwise, print the warning.
+          var stack = ((_a = new Error().stack) !== null && _a !== void 0 ? _a : "").replace(/^(?:(?:[\0-\t\x0B\f\x0E-\u2027\u202A-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])+?\n){2}/g, "\n");
+          (_console = console).warn.apply(_console, [this.message].concat(args, [stack]));
+        } catch (_b) {
+          // Ignore.
+        }
+      }
+    }]);
+  }();
+  var InitEventWasCalledWhileDispatching = new Warning("W01", "Unable to initialize event under dispatching.");
+  var FalsyWasAssignedToCancelBubble = new Warning("W02", "Assigning any falsy value to 'cancelBubble' property has no effect.");
+  var TruthyWasAssignedToReturnValue = new Warning("W03", "Assigning any truthy value to 'returnValue' property has no effect.");
+  var NonCancelableEventWasCanceled = new Warning("W04", "Unable to preventDefault on non-cancelable events.");
+  var CanceledInPassiveListener = new Warning("W05", "Unable to preventDefault inside passive event listener invocation.");
+  var EventListenerWasDuplicated = new Warning("W06", "An event listener wasn't added because it has been added already: %o, %o");
+  var OptionWasIgnored = new Warning("W07", "The %o option value was abandoned because the event listener wasn't added as duplicated.");
+  var InvalidEventListener = new Warning("W08", "The 'callback' argument must be a function or an object that has 'handleEvent' method: %o");
+  var InvalidAttributeHandler = new Warning("W09", "Event attribute handler must be a function: %o");
+
+  /*eslint-disable class-methods-use-this */
+  /**
+   * An implementation of `Event` interface, that wraps a given event object.
+   * `EventTarget` shim can control the internal state of this `Event` objects.
+   * @see https://dom.spec.whatwg.org/#event
+   */
+  var Event = /*#__PURE__*/function () {
+    /**
+     * Initialize this event instance.
+     * @param type The type of this event.
+     * @param eventInitDict Options to initialize.
+     * @see https://dom.spec.whatwg.org/#dom-event-event
+     */
+    function Event(type, eventInitDict) {
+      _classCallCheck(this, Event);
+      Object.defineProperty(this, "isTrusted", {
+        value: false,
+        enumerable: true
+      });
+      var opts = eventInitDict !== null && eventInitDict !== void 0 ? eventInitDict : {};
+      internalDataMap.set(this, {
+        type: String(type),
+        bubbles: Boolean(opts.bubbles),
+        cancelable: Boolean(opts.cancelable),
+        composed: Boolean(opts.composed),
+        target: null,
+        currentTarget: null,
+        stopPropagationFlag: false,
+        stopImmediatePropagationFlag: false,
+        canceledFlag: false,
+        inPassiveListenerFlag: false,
+        dispatchFlag: false,
+        timeStamp: Date.now()
+      });
+    }
+    /**
+     * The type of this event.
+     * @see https://dom.spec.whatwg.org/#dom-event-type
+     */
+    return _createClass(Event, [{
+      key: "type",
+      get: function get() {
+        return $(this).type;
+      }
+      /**
+       * The event target of the current dispatching.
+       * @see https://dom.spec.whatwg.org/#dom-event-target
+       */
+    }, {
+      key: "target",
+      get: function get() {
+        return $(this).target;
+      }
+      /**
+       * The event target of the current dispatching.
+       * @deprecated Use the `target` property instead.
+       * @see https://dom.spec.whatwg.org/#dom-event-srcelement
+       */
+    }, {
+      key: "srcElement",
+      get: function get() {
+        return $(this).target;
+      }
+      /**
+       * The event target of the current dispatching.
+       * @see https://dom.spec.whatwg.org/#dom-event-currenttarget
+       */
+    }, {
+      key: "currentTarget",
+      get: function get() {
+        return $(this).currentTarget;
+      }
+      /**
+       * The event target of the current dispatching.
+       * This doesn't support node tree.
+       * @see https://dom.spec.whatwg.org/#dom-event-composedpath
+       */
+    }, {
+      key: "composedPath",
+      value: function composedPath() {
+        var currentTarget = $(this).currentTarget;
+        if (currentTarget) {
+          return [currentTarget];
+        }
+        return [];
+      }
+      /**
+       * @see https://dom.spec.whatwg.org/#dom-event-none
+       */
+    }, {
+      key: "NONE",
+      get: function get() {
+        return NONE;
+      }
+      /**
+       * @see https://dom.spec.whatwg.org/#dom-event-capturing_phase
+       */
+    }, {
+      key: "CAPTURING_PHASE",
+      get: function get() {
+        return CAPTURING_PHASE;
+      }
+      /**
+       * @see https://dom.spec.whatwg.org/#dom-event-at_target
+       */
+    }, {
+      key: "AT_TARGET",
+      get: function get() {
+        return AT_TARGET;
+      }
+      /**
+       * @see https://dom.spec.whatwg.org/#dom-event-bubbling_phase
+       */
+    }, {
+      key: "BUBBLING_PHASE",
+      get: function get() {
+        return BUBBLING_PHASE;
+      }
+      /**
+       * The current event phase.
+       * @see https://dom.spec.whatwg.org/#dom-event-eventphase
+       */
+    }, {
+      key: "eventPhase",
+      get: function get() {
+        return $(this).dispatchFlag ? 2 : 0;
+      }
+      /**
+       * Stop event bubbling.
+       * Because this shim doesn't support node tree, this merely changes the `cancelBubble` property value.
+       * @see https://dom.spec.whatwg.org/#dom-event-stoppropagation
+       */
+    }, {
+      key: "stopPropagation",
+      value: function stopPropagation() {
+        $(this).stopPropagationFlag = true;
+      }
+      /**
+       * `true` if event bubbling was stopped.
+       * @deprecated
+       * @see https://dom.spec.whatwg.org/#dom-event-cancelbubble
+       */
+    }, {
+      key: "cancelBubble",
+      get: function get() {
+        return $(this).stopPropagationFlag;
+      }
+      /**
+       * Stop event bubbling if `true` is set.
+       * @deprecated Use the `stopPropagation()` method instead.
+       * @see https://dom.spec.whatwg.org/#dom-event-cancelbubble
+       */,
+      set: function set(value) {
+        if (value) {
+          $(this).stopPropagationFlag = true;
+        } else {
+          FalsyWasAssignedToCancelBubble.warn();
+        }
+      }
+      /**
+       * Stop event bubbling and subsequent event listener callings.
+       * @see https://dom.spec.whatwg.org/#dom-event-stopimmediatepropagation
+       */
+    }, {
+      key: "stopImmediatePropagation",
+      value: function stopImmediatePropagation() {
+        var data = $(this);
+        data.stopPropagationFlag = data.stopImmediatePropagationFlag = true;
+      }
+      /**
+       * `true` if this event will bubble.
+       * @see https://dom.spec.whatwg.org/#dom-event-bubbles
+       */
+    }, {
+      key: "bubbles",
+      get: function get() {
+        return $(this).bubbles;
+      }
+      /**
+       * `true` if this event can be canceled by the `preventDefault()` method.
+       * @see https://dom.spec.whatwg.org/#dom-event-cancelable
+       */
+    }, {
+      key: "cancelable",
+      get: function get() {
+        return $(this).cancelable;
+      }
+      /**
+       * `true` if the default behavior will act.
+       * @deprecated Use the `defaultPrevented` proeprty instead.
+       * @see https://dom.spec.whatwg.org/#dom-event-returnvalue
+       */
+    }, {
+      key: "returnValue",
+      get: function get() {
+        return !$(this).canceledFlag;
+      }
+      /**
+       * Cancel the default behavior if `false` is set.
+       * @deprecated Use the `preventDefault()` method instead.
+       * @see https://dom.spec.whatwg.org/#dom-event-returnvalue
+       */,
+      set: function set(value) {
+        if (!value) {
+          setCancelFlag($(this));
+        } else {
+          TruthyWasAssignedToReturnValue.warn();
+        }
+      }
+      /**
+       * Cancel the default behavior.
+       * @see https://dom.spec.whatwg.org/#dom-event-preventdefault
+       */
+    }, {
+      key: "preventDefault",
+      value: function preventDefault() {
+        setCancelFlag($(this));
+      }
+      /**
+       * `true` if the default behavior was canceled.
+       * @see https://dom.spec.whatwg.org/#dom-event-defaultprevented
+       */
+    }, {
+      key: "defaultPrevented",
+      get: function get() {
+        return $(this).canceledFlag;
+      }
+      /**
+       * @see https://dom.spec.whatwg.org/#dom-event-composed
+       */
+    }, {
+      key: "composed",
+      get: function get() {
+        return $(this).composed;
+      }
+      /**
+       * @see https://dom.spec.whatwg.org/#dom-event-istrusted
+       */
+      //istanbul ignore next
+    }, {
+      key: "isTrusted",
+      get: function get() {
+        return false;
+      }
+      /**
+       * @see https://dom.spec.whatwg.org/#dom-event-timestamp
+       */
+    }, {
+      key: "timeStamp",
+      get: function get() {
+        return $(this).timeStamp;
+      }
+      /**
+       * @deprecated Don't use this method. The constructor did initialization.
+       */
+    }, {
+      key: "initEvent",
+      value: function initEvent(type) {
+        var bubbles = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+        var cancelable = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
+        var data = $(this);
+        if (data.dispatchFlag) {
+          InitEventWasCalledWhileDispatching.warn();
+          return;
+        }
+        internalDataMap.set(this, Object.assign({}, data, {
+          type: String(type),
+          bubbles: Boolean(bubbles),
+          cancelable: Boolean(cancelable),
+          target: null,
+          currentTarget: null,
+          stopPropagationFlag: false,
+          stopImmediatePropagationFlag: false,
+          canceledFlag: false
+        }));
+      }
+    }], [{
+      key: "NONE",
+      get:
+      /**
+       * @see https://dom.spec.whatwg.org/#dom-event-none
+       */
+      function get() {
+        return NONE;
+      }
+      /**
+       * @see https://dom.spec.whatwg.org/#dom-event-capturing_phase
+       */
+    }, {
+      key: "CAPTURING_PHASE",
+      get: function get() {
+        return CAPTURING_PHASE;
+      }
+      /**
+       * @see https://dom.spec.whatwg.org/#dom-event-at_target
+       */
+    }, {
+      key: "AT_TARGET",
+      get: function get() {
+        return AT_TARGET;
+      }
+      /**
+       * @see https://dom.spec.whatwg.org/#dom-event-bubbling_phase
+       */
+    }, {
+      key: "BUBBLING_PHASE",
+      get: function get() {
+        return BUBBLING_PHASE;
+      }
+    }]);
+  }(); //------------------------------------------------------------------------------
+  // Helpers
+  //------------------------------------------------------------------------------
+  var NONE = 0;
+  var CAPTURING_PHASE = 1;
+  var AT_TARGET = 2;
+  var BUBBLING_PHASE = 3;
+  /**
+   * Private data for event wrappers.
+   */
+  var internalDataMap = new WeakMap();
+  /**
+   * Get private data.
+   * @param event The event object to get private data.
+   * @param name The variable name to report.
+   * @returns The private data of the event.
+   */
+  function $(event) {
+    var name = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "this";
+    var retv = internalDataMap.get(event);
+    assertType(retv != null, "'%s' must be an object that Event constructor created, but got another one: %o", name, event);
+    return retv;
+  }
+  /**
+   * https://dom.spec.whatwg.org/#set-the-canceled-flag
+   * @param data private data.
+   */
+  function setCancelFlag(data) {
+    if (data.inPassiveListenerFlag) {
+      CanceledInPassiveListener.warn();
+      return;
+    }
+    if (!data.cancelable) {
+      NonCancelableEventWasCanceled.warn();
+      return;
+    }
+    data.canceledFlag = true;
+  }
+  // Set enumerable
+  Object.defineProperty(Event, "NONE", {
+    enumerable: true
+  });
+  Object.defineProperty(Event, "CAPTURING_PHASE", {
+    enumerable: true
+  });
+  Object.defineProperty(Event, "AT_TARGET", {
+    enumerable: true
+  });
+  Object.defineProperty(Event, "BUBBLING_PHASE", {
+    enumerable: true
+  });
+  var keys = Object.getOwnPropertyNames(Event.prototype);
+  for (var i = 0; i < keys.length; ++i) {
+    if (keys[i] === "constructor") {
+      continue;
+    }
+    Object.defineProperty(Event.prototype, keys[i], {
+      enumerable: true
+    });
+  }
+  // Ensure `event instanceof window.Event` is `true`.
+  if (typeof Global !== "undefined" && typeof Global.Event !== "undefined") {
+    Object.setPrototypeOf(Event.prototype, Global.Event.prototype);
+  }
+
+  /**
+   * Create a new InvalidStateError instance.
+   * @param message The error message.
+   */
+  function createInvalidStateError(message) {
+    if (Global.DOMException) {
+      return new Global.DOMException(message, "InvalidStateError");
+    }
+    if (DOMException == null) {
+      DOMException = /*#__PURE__*/function (_Error) {
+        function DOMException(msg) {
+          var _this;
+          _classCallCheck(this, DOMException);
+          _this = _callSuper(this, DOMException, [msg]);
+          if (Error.captureStackTrace) {
+            Error.captureStackTrace(_this, DOMException);
+          }
+          return _this;
+        }
+        // eslint-disable-next-line class-methods-use-this
+        _inherits(DOMException, _Error);
+        return _createClass(DOMException, [{
+          key: "code",
+          get: function get() {
+            return 11;
+          }
+          // eslint-disable-next-line class-methods-use-this
+        }, {
+          key: "name",
+          get: function get() {
+            return "InvalidStateError";
+          }
+        }]);
+      }(/*#__PURE__*/_wrapNativeSuper(Error));
+      Object.defineProperties(DOMException.prototype, {
+        code: {
+          enumerable: true
+        },
+        name: {
+          enumerable: true
+        }
+      });
+      defineErrorCodeProperties(DOMException);
+      defineErrorCodeProperties(DOMException.prototype);
+    }
+    return new DOMException(message);
+  }
+  //------------------------------------------------------------------------------
+  // Helpers
+  //------------------------------------------------------------------------------
+  var DOMException;
+  var ErrorCodeMap = {
+    INDEX_SIZE_ERR: 1,
+    DOMSTRING_SIZE_ERR: 2,
+    HIERARCHY_REQUEST_ERR: 3,
+    WRONG_DOCUMENT_ERR: 4,
+    INVALID_CHARACTER_ERR: 5,
+    NO_DATA_ALLOWED_ERR: 6,
+    NO_MODIFICATION_ALLOWED_ERR: 7,
+    NOT_FOUND_ERR: 8,
+    NOT_SUPPORTED_ERR: 9,
+    INUSE_ATTRIBUTE_ERR: 10,
+    INVALID_STATE_ERR: 11,
+    SYNTAX_ERR: 12,
+    INVALID_MODIFICATION_ERR: 13,
+    NAMESPACE_ERR: 14,
+    INVALID_ACCESS_ERR: 15,
+    VALIDATION_ERR: 16,
+    TYPE_MISMATCH_ERR: 17,
+    SECURITY_ERR: 18,
+    NETWORK_ERR: 19,
+    ABORT_ERR: 20,
+    URL_MISMATCH_ERR: 21,
+    QUOTA_EXCEEDED_ERR: 22,
+    TIMEOUT_ERR: 23,
+    INVALID_NODE_TYPE_ERR: 24,
+    DATA_CLONE_ERR: 25
+  };
+  function defineErrorCodeProperties(obj) {
+    var keys = Object.keys(ErrorCodeMap);
+    var _loop = function _loop() {
+      var key = keys[_i];
+      var value = ErrorCodeMap[key];
+      Object.defineProperty(obj, key, {
+        get: function get() {
+          return value;
+        },
+        configurable: true,
+        enumerable: true
+      });
+    };
+    for (var _i = 0; _i < keys.length; ++_i) {
+      _loop();
+    }
+  }
+
+  /**
+   * An implementation of `Event` interface, that wraps a given event object.
+   * This class controls the internal state of `Event`.
+   * @see https://dom.spec.whatwg.org/#interface-event
+   */
+  var EventWrapper = /*#__PURE__*/function (_Event) {
+    function EventWrapper(event) {
+      var _this2;
+      _classCallCheck(this, EventWrapper);
+      _this2 = _callSuper(this, EventWrapper, [event.type, {
+        bubbles: event.bubbles,
+        cancelable: event.cancelable,
+        composed: event.composed
+      }]);
+      if (event.cancelBubble) {
+        _superPropGet((_this2, EventWrapper), "stopPropagation", _this2, 3)([]);
+      }
+      if (event.defaultPrevented) {
+        _superPropGet((_this2, EventWrapper), "preventDefault", _this2, 3)([]);
+      }
+      internalDataMap$1.set(_this2, {
+        original: event
+      });
+      // Define accessors
+      var keys = Object.keys(event);
+      for (var _i2 = 0; _i2 < keys.length; ++_i2) {
+        var key = keys[_i2];
+        if (!(key in _this2)) {
+          Object.defineProperty(_this2, key, defineRedirectDescriptor(event, key));
+        }
+      }
+      return _this2;
+    }
+    _inherits(EventWrapper, _Event);
+    return _createClass(EventWrapper, [{
+      key: "stopPropagation",
+      value: function stopPropagation() {
+        _superPropGet(EventWrapper, "stopPropagation", this, 3)([]);
+        var _$$ = $$1(this),
+          original = _$$.original;
+        if ("stopPropagation" in original) {
+          original.stopPropagation();
+        }
+      }
+    }, {
+      key: "cancelBubble",
+      get: function get() {
+        return _superPropGet(EventWrapper, "cancelBubble", this, 1);
+      },
+      set: function set(value) {
+        _superPropSet(EventWrapper, "cancelBubble", value, this, 1, 1);
+        var _$$2 = $$1(this),
+          original = _$$2.original;
+        if ("cancelBubble" in original) {
+          original.cancelBubble = value;
+        }
+      }
+    }, {
+      key: "stopImmediatePropagation",
+      value: function stopImmediatePropagation() {
+        _superPropGet(EventWrapper, "stopImmediatePropagation", this, 3)([]);
+        var _$$3 = $$1(this),
+          original = _$$3.original;
+        if ("stopImmediatePropagation" in original) {
+          original.stopImmediatePropagation();
+        }
+      }
+    }, {
+      key: "returnValue",
+      get: function get() {
+        return _superPropGet(EventWrapper, "returnValue", this, 1);
+      },
+      set: function set(value) {
+        _superPropSet(EventWrapper, "returnValue", value, this, 1, 1);
+        var _$$4 = $$1(this),
+          original = _$$4.original;
+        if ("returnValue" in original) {
+          original.returnValue = value;
+        }
+      }
+    }, {
+      key: "preventDefault",
+      value: function preventDefault() {
+        _superPropGet(EventWrapper, "preventDefault", this, 3)([]);
+        var _$$5 = $$1(this),
+          original = _$$5.original;
+        if ("preventDefault" in original) {
+          original.preventDefault();
+        }
+      }
+    }, {
+      key: "timeStamp",
+      get: function get() {
+        var _$$6 = $$1(this),
+          original = _$$6.original;
+        if ("timeStamp" in original) {
+          return original.timeStamp;
+        }
+        return _superPropGet(EventWrapper, "timeStamp", this, 1);
+      }
+    }], [{
+      key: "wrap",
+      value:
+      /**
+       * Wrap a given event object to control states.
+       * @param event The event-like object to wrap.
+       */
+      function wrap(event) {
+        return new (getWrapperClassOf(event))(event);
+      }
+    }]);
+  }(Event);
+  /**
+   * Private data for event wrappers.
+   */
+  var internalDataMap$1 = new WeakMap();
+  /**
+   * Get private data.
+   * @param event The event object to get private data.
+   * @returns The private data of the event.
+   */
+  function $$1(event) {
+    var retv = internalDataMap$1.get(event);
+    assertType(retv != null, "'this' is expected an Event object, but got", event);
+    return retv;
+  }
+  /**
+   * Cache for wrapper classes.
+   * @type {WeakMap<Object, Function>}
+   * @private
+   */
+  var wrapperClassCache = new WeakMap();
+  // Make association for wrappers.
+  wrapperClassCache.set(Object.prototype, EventWrapper);
+  if (typeof Global !== "undefined" && typeof Global.Event !== "undefined") {
+    wrapperClassCache.set(Global.Event.prototype, EventWrapper);
+  }
+  /**
+   * Get the wrapper class of a given prototype.
+   * @param originalEvent The event object to wrap.
+   */
+  function getWrapperClassOf(originalEvent) {
+    var prototype = Object.getPrototypeOf(originalEvent);
+    if (prototype == null) {
+      return EventWrapper;
+    }
+    var wrapper = wrapperClassCache.get(prototype);
+    if (wrapper == null) {
+      wrapper = defineWrapper(getWrapperClassOf(prototype), prototype);
+      wrapperClassCache.set(prototype, wrapper);
+    }
+    return wrapper;
+  }
+  /**
+   * Define new wrapper class.
+   * @param BaseEventWrapper The base wrapper class.
+   * @param originalPrototype The prototype of the original event.
+   */
+  function defineWrapper(BaseEventWrapper, originalPrototype) {
+    var CustomEventWrapper = /*#__PURE__*/function (_BaseEventWrapper) {
+      function CustomEventWrapper() {
+        _classCallCheck(this, CustomEventWrapper);
+        return _callSuper(this, CustomEventWrapper, arguments);
+      }
+      _inherits(CustomEventWrapper, _BaseEventWrapper);
+      return _createClass(CustomEventWrapper);
+    }(BaseEventWrapper);
+    var keys = Object.keys(originalPrototype);
+    for (var _i3 = 0; _i3 < keys.length; ++_i3) {
+      Object.defineProperty(CustomEventWrapper.prototype, keys[_i3], defineRedirectDescriptor(originalPrototype, keys[_i3]));
+    }
+    return CustomEventWrapper;
+  }
+  /**
+   * Get the property descriptor to redirect a given property.
+   */
+  function defineRedirectDescriptor(obj, key) {
+    var d = Object.getOwnPropertyDescriptor(obj, key);
+    return {
+      get: function get() {
+        var original = $$1(this).original;
+        var value = original[key];
+        if (typeof value === "function") {
+          return value.bind(original);
+        }
+        return value;
+      },
+      set: function set(value) {
+        var original = $$1(this).original;
+        original[key] = value;
+      },
+      configurable: d.configurable,
+      enumerable: d.enumerable
+    };
+  }
+
+  /**
+   * Create a new listener.
+   * @param callback The callback function.
+   * @param capture The capture flag.
+   * @param passive The passive flag.
+   * @param once The once flag.
+   * @param signal The abort signal.
+   * @param signalListener The abort event listener for the abort signal.
+   */
+  function createListener(callback, capture, passive, once, signal, signalListener) {
+    return {
+      callback: callback,
+      flags: (capture ? 1 /* Capture */ : 0) | (passive ? 2 /* Passive */ : 0) | (once ? 4 /* Once */ : 0),
+      signal: signal,
+      signalListener: signalListener
+    };
+  }
+  /**
+   * Set the `removed` flag to the given listener.
+   * @param listener The listener to check.
+   */
+  function setRemoved(listener) {
+    listener.flags |= 8 /* Removed */;
+  }
+  /**
+   * Check if the given listener has the `capture` flag or not.
+   * @param listener The listener to check.
+   */
+  function isCapture(listener) {
+    return (listener.flags & 1 /* Capture */) === 1 /* Capture */;
+  }
+  /**
+   * Check if the given listener has the `passive` flag or not.
+   * @param listener The listener to check.
+   */
+  function isPassive(listener) {
+    return (listener.flags & 2 /* Passive */) === 2 /* Passive */;
+  }
+  /**
+   * Check if the given listener has the `once` flag or not.
+   * @param listener The listener to check.
+   */
+  function isOnce(listener) {
+    return (listener.flags & 4 /* Once */) === 4 /* Once */;
+  }
+  /**
+   * Check if the given listener has the `removed` flag or not.
+   * @param listener The listener to check.
+   */
+  function isRemoved(listener) {
+    return (listener.flags & 8 /* Removed */) === 8 /* Removed */;
+  }
+  /**
+   * Call an event listener.
+   * @param listener The listener to call.
+   * @param target The event target object for `thisArg`.
+   * @param event The event object for the first argument.
+   * @param attribute `true` if this callback is an event attribute handler.
+   */
+  function invokeCallback(_ref, target, event) {
+    var callback = _ref.callback;
+    try {
+      if (typeof callback === "function") {
+        callback.call(target, event);
+      } else if (typeof callback.handleEvent === "function") {
+        callback.handleEvent(event);
+      }
+    } catch (thrownError) {
+      reportError(thrownError);
+    }
+  }
+
+  /**
+   * Find the index of given listener.
+   * This returns `-1` if not found.
+   * @param list The listener list.
+   * @param callback The callback function to find.
+   * @param capture The capture flag to find.
+   */
+  function findIndexOfListener(_ref2, callback, capture) {
+    var listeners = _ref2.listeners;
+    for (var _i4 = 0; _i4 < listeners.length; ++_i4) {
+      if (listeners[_i4].callback === callback && isCapture(listeners[_i4]) === capture) {
+        return _i4;
+      }
+    }
+    return -1;
+  }
+  /**
+   * Add the given listener.
+   * Does copy-on-write if needed.
+   * @param list The listener list.
+   * @param callback The callback function.
+   * @param capture The capture flag.
+   * @param passive The passive flag.
+   * @param once The once flag.
+   * @param signal The abort signal.
+   */
+  function addListener(list, callback, capture, passive, once, signal) {
+    var signalListener;
+    if (signal) {
+      signalListener = removeListener.bind(null, list, callback, capture);
+      signal.addEventListener("abort", signalListener);
+    }
+    var listener = createListener(callback, capture, passive, once, signal, signalListener);
+    if (list.cow) {
+      list.cow = false;
+      list.listeners = [].concat(_toConsumableArray(list.listeners), [listener]);
+    } else {
+      list.listeners.push(listener);
+    }
+    return listener;
+  }
+  /**
+   * Remove a listener.
+   * @param list The listener list.
+   * @param callback The callback function to find.
+   * @param capture The capture flag to find.
+   * @returns `true` if it mutated the list directly.
+   */
+  function removeListener(list, callback, capture) {
+    var index = findIndexOfListener(list, callback, capture);
+    if (index !== -1) {
+      return removeListenerAt(list, index);
+    }
+    return false;
+  }
+  /**
+   * Remove a listener.
+   * @param list The listener list.
+   * @param index The index of the target listener.
+   * @param disableCow Disable copy-on-write if true.
+   * @returns `true` if it mutated the `listeners` array directly.
+   */
+  function removeListenerAt(list, index) {
+    var disableCow = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : false;
+    var listener = list.listeners[index];
+    // Set the removed flag.
+    setRemoved(listener);
+    // Dispose the abort signal listener if exists.
+    if (listener.signal) {
+      listener.signal.removeEventListener("abort", listener.signalListener);
+    }
+    // Remove it from the array.
+    if (list.cow && !disableCow) {
+      list.cow = false;
+      list.listeners = list.listeners.filter(function (_, i) {
+        return i !== index;
+      });
+      return false;
+    }
+    list.listeners.splice(index, 1);
+    return true;
+  }
+
+  /**
+   * Create a new `ListenerListMap` object.
+   */
+  function createListenerListMap() {
+    return Object.create(null);
+  }
+  /**
+   * Get the listener list of the given type.
+   * If the listener list has not been initialized, initialize and return it.
+   * @param listenerMap The listener list map.
+   * @param type The event type to get.
+   */
+  function ensureListenerList(listenerMap, type) {
+    var _a;
+    return (_a = listenerMap[type]) !== null && _a !== void 0 ? _a : listenerMap[type] = {
+      attrCallback: undefined,
+      attrListener: undefined,
+      cow: false,
+      listeners: []
+    };
+  }
+
+  /**
+   * An implementation of the `EventTarget` interface.
+   * @see https://dom.spec.whatwg.org/#eventtarget
+   */
+  var EventTarget = /*#__PURE__*/function () {
+    /**
+     * Initialize this instance.
+     */
+    function EventTarget() {
+      _classCallCheck(this, EventTarget);
+      internalDataMap$2.set(this, createListenerListMap());
+    }
+    // Implementation
+    return _createClass(EventTarget, [{
+      key: "addEventListener",
+      value: function addEventListener(type0, callback0, options0) {
+        var listenerMap = $$2(this);
+        var _normalizeAddOptions = normalizeAddOptions(type0, callback0, options0),
+          callback = _normalizeAddOptions.callback,
+          capture = _normalizeAddOptions.capture,
+          once = _normalizeAddOptions.once,
+          passive = _normalizeAddOptions.passive,
+          signal = _normalizeAddOptions.signal,
+          type = _normalizeAddOptions.type;
+        if (callback == null || (signal === null || signal === void 0 ? void 0 : signal.aborted)) {
+          return;
+        }
+        var list = ensureListenerList(listenerMap, type);
+        // Find existing listener.
+        var i = findIndexOfListener(list, callback, capture);
+        if (i !== -1) {
+          warnDuplicate(list.listeners[i], passive, once, signal);
+          return;
+        }
+        // Add the new listener.
+        addListener(list, callback, capture, passive, once, signal);
+      }
+      // Implementation
+    }, {
+      key: "removeEventListener",
+      value: function removeEventListener(type0, callback0, options0) {
+        var listenerMap = $$2(this);
+        var _normalizeOptions = normalizeOptions(type0, callback0, options0),
+          callback = _normalizeOptions.callback,
+          capture = _normalizeOptions.capture,
+          type = _normalizeOptions.type;
+        var list = listenerMap[type];
+        if (callback != null && list) {
+          removeListener(list, callback, capture);
+        }
+      }
+      // Implementation
+    }, {
+      key: "dispatchEvent",
+      value: function dispatchEvent(e) {
+        var list = $$2(this)[String(e.type)];
+        if (list == null) {
+          return true;
+        }
+        var event = e instanceof Event ? e : EventWrapper.wrap(e);
+        var eventData = $(event, "event");
+        if (eventData.dispatchFlag) {
+          throw createInvalidStateError("This event has been in dispatching.");
+        }
+        eventData.dispatchFlag = true;
+        eventData.target = eventData.currentTarget = this;
+        if (!eventData.stopPropagationFlag) {
+          var cow = list.cow,
+            listeners = list.listeners;
+          // Set copy-on-write flag.
+          list.cow = true;
+          // Call listeners.
+          for (var _i5 = 0; _i5 < listeners.length; ++_i5) {
+            var listener = listeners[_i5];
+            // Skip if removed.
+            if (isRemoved(listener)) {
+              continue;
+            }
+            // Remove this listener if has the `once` flag.
+            if (isOnce(listener) && removeListenerAt(list, _i5, !cow)) {
+              // Because this listener was removed, the next index is the
+              // same as the current value.
+              _i5 -= 1;
+            }
+            // Call this listener with the `passive` flag.
+            eventData.inPassiveListenerFlag = isPassive(listener);
+            invokeCallback(listener, this, event);
+            eventData.inPassiveListenerFlag = false;
+            // Stop if the `event.stopImmediatePropagation()` method was called.
+            if (eventData.stopImmediatePropagationFlag) {
+              break;
+            }
+          }
+          // Restore copy-on-write flag.
+          if (!cow) {
+            list.cow = false;
+          }
+        }
+        eventData.target = null;
+        eventData.currentTarget = null;
+        eventData.stopImmediatePropagationFlag = false;
+        eventData.stopPropagationFlag = false;
+        eventData.dispatchFlag = false;
+        return !eventData.canceledFlag;
+      }
+    }]);
+  }();
+  /**
+   * Internal data.
+   */
+  var internalDataMap$2 = new WeakMap();
+  /**
+   * Get private data.
+   * @param target The event target object to get private data.
+   * @param name The variable name to report.
+   * @returns The private data of the event.
+   */
+  function $$2(target) {
+    var name = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : "this";
+    var retv = internalDataMap$2.get(target);
+    assertType(retv != null, "'%s' must be an object that EventTarget constructor created, but got another one: %o", name, target);
+    return retv;
+  }
+  /**
+   * Normalize options.
+   * @param options The options to normalize.
+   */
+  function normalizeAddOptions(type, callback, options) {
+    var _a;
+    assertCallback(callback);
+    if (typeof options === "object" && options !== null) {
+      return {
+        type: String(type),
+        callback: callback !== null && callback !== void 0 ? callback : undefined,
+        capture: Boolean(options.capture),
+        passive: Boolean(options.passive),
+        once: Boolean(options.once),
+        signal: (_a = options.signal) !== null && _a !== void 0 ? _a : undefined
+      };
+    }
+    return {
+      type: String(type),
+      callback: callback !== null && callback !== void 0 ? callback : undefined,
+      capture: Boolean(options),
+      passive: false,
+      once: false,
+      signal: undefined
+    };
+  }
+  /**
+   * Normalize options.
+   * @param options The options to normalize.
+   */
+  function normalizeOptions(type, callback, options) {
+    assertCallback(callback);
+    if (typeof options === "object" && options !== null) {
+      return {
+        type: String(type),
+        callback: callback !== null && callback !== void 0 ? callback : undefined,
+        capture: Boolean(options.capture)
+      };
+    }
+    return {
+      type: String(type),
+      callback: callback !== null && callback !== void 0 ? callback : undefined,
+      capture: Boolean(options)
+    };
+  }
+  /**
+   * Assert the type of 'callback' argument.
+   * @param callback The callback to check.
+   */
+  function assertCallback(callback) {
+    if (typeof callback === "function" || typeof callback === "object" && callback !== null && typeof callback.handleEvent === "function") {
+      return;
+    }
+    if (callback == null || typeof callback === "object") {
+      InvalidEventListener.warn(callback);
+      return;
+    }
+    throw new TypeError(format(InvalidEventListener.message, [callback]));
+  }
+  /**
+   * Print warning for duplicated.
+   * @param listener The current listener that is duplicated.
+   * @param passive The passive flag of the new duplicated listener.
+   * @param once The once flag of the new duplicated listener.
+   * @param signal The signal object of the new duplicated listener.
+   */
+  function warnDuplicate(listener, passive, once, signal) {
+    EventListenerWasDuplicated.warn(isCapture(listener) ? "capture" : "bubble", listener.callback);
+    if (isPassive(listener) !== passive) {
+      OptionWasIgnored.warn("passive");
+    }
+    if (isOnce(listener) !== once) {
+      OptionWasIgnored.warn("once");
+    }
+    if (listener.signal !== signal) {
+      OptionWasIgnored.warn("signal");
+    }
+  }
+  // Set enumerable
+  var keys$1 = Object.getOwnPropertyNames(EventTarget.prototype);
+  for (var _i6 = 0; _i6 < keys$1.length; ++_i6) {
+    if (keys$1[_i6] === "constructor") {
+      continue;
+    }
+    Object.defineProperty(EventTarget.prototype, keys$1[_i6], {
+      enumerable: true
+    });
+  }
+  // Ensure `eventTarget instanceof window.EventTarget` is `true`.
+  if (typeof Global !== "undefined" && typeof Global.EventTarget !== "undefined") {
+    Object.setPrototypeOf(EventTarget.prototype, Global.EventTarget.prototype);
+  }
+
+  /**
+   * Get the current value of a given event attribute.
+   * @param target The `EventTarget` object to get.
+   * @param type The event type.
+   */
+  function getEventAttributeValue(target, type) {
+    var _a, _b;
+    var listMap = $$2(target, "target");
+    return (_b = (_a = listMap[type]) === null || _a === void 0 ? void 0 : _a.attrCallback) !== null && _b !== void 0 ? _b : null;
+  }
+  /**
+   * Set an event listener to a given event attribute.
+   * @param target The `EventTarget` object to set.
+   * @param type The event type.
+   * @param callback The event listener.
+   */
+  function setEventAttributeValue(target, type, callback) {
+    if (callback != null && typeof callback !== "function") {
+      InvalidAttributeHandler.warn(callback);
+    }
+    if (typeof callback === "function" || typeof callback === "object" && callback !== null) {
+      upsertEventAttributeListener(target, type, callback);
+    } else {
+      removeEventAttributeListener(target, type);
+    }
+  }
+  //------------------------------------------------------------------------------
+  // Helpers
+  //------------------------------------------------------------------------------
+  /**
+   * Update or insert the given event attribute handler.
+   * @param target The `EventTarget` object to set.
+   * @param type The event type.
+   * @param callback The event listener.
+   */
+  function upsertEventAttributeListener(target, type, callback) {
+    var list = ensureListenerList($$2(target, "target"), String(type));
+    list.attrCallback = callback;
+    if (list.attrListener == null) {
+      list.attrListener = addListener(list, defineEventAttributeCallback(list), false, false, false, undefined);
+    }
+  }
+  /**
+   * Remove the given event attribute handler.
+   * @param target The `EventTarget` object to remove.
+   * @param type The event type.
+   * @param callback The event listener.
+   */
+  function removeEventAttributeListener(target, type) {
+    var listMap = $$2(target, "target");
+    var list = listMap[String(type)];
+    if (list && list.attrListener) {
+      removeListener(list, list.attrListener.callback, false);
+      list.attrCallback = list.attrListener = undefined;
+    }
+  }
+  /**
+   * Define the callback function for the given listener list object.
+   * It calls `attrCallback` property if the property value is a function.
+   * @param list The `ListenerList` object.
+   */
+  function defineEventAttributeCallback(list) {
+    return function (event) {
+      var callback = list.attrCallback;
+      if (typeof callback === "function") {
+        callback.call(this, event);
+      }
+    };
+  }
+
+  /**
+   * Define an `EventTarget` class that has event attibutes.
+   * @param types The types to define event attributes.
+   * @deprecated Use `getEventAttributeValue`/`setEventAttributeValue` pair on your derived class instead because of static analysis friendly.
+   */
+  function defineCustomEventTarget() {
+    var CustomEventTarget = /*#__PURE__*/function (_EventTarget) {
+      function CustomEventTarget() {
+        _classCallCheck(this, CustomEventTarget);
+        return _callSuper(this, CustomEventTarget, arguments);
+      }
+      _inherits(CustomEventTarget, _EventTarget);
+      return _createClass(CustomEventTarget);
+    }(EventTarget);
+    for (var _i7 = 0; _i7 < arguments.length; ++_i7) {
+      defineEventAttribute(CustomEventTarget.prototype, _i7 < 0 || arguments.length <= _i7 ? undefined : arguments[_i7]);
+    }
+    return CustomEventTarget;
+  }
+  /**
+   * Define an event attribute.
+   * @param target The `EventTarget` object to define an event attribute.
+   * @param type The event type to define.
+   * @param _eventClass Unused, but to infer `Event` class type.
+   * @deprecated Use `getEventAttributeValue`/`setEventAttributeValue` pair on your derived class instead because of static analysis friendly.
+   */
+  function defineEventAttribute(target, type, _eventClass) {
+    Object.defineProperty(target, `on${type}`, {
+      get: function get() {
+        return getEventAttributeValue(this, type);
+      },
+      set: function set(value) {
+        setEventAttributeValue(this, type, value);
+      },
+      configurable: true,
+      enumerable: true
+    });
+  }
+  exports.Event = Event;
+  exports.EventTarget = EventTarget;
+  exports.default = EventTarget;
+  exports.defineCustomEventTarget = defineCustomEventTarget;
+  exports.defineEventAttribute = defineEventAttribute;
+  exports.getEventAttributeValue = getEventAttributeValue;
+  exports.setErrorHandler = setErrorHandler;
+  exports.setEventAttributeValue = setEventAttributeValue;
+  exports.setWarningHandler = setWarningHandler;
+},1133,[6,1134,132,49,51,52,69,12,13],"node_modules/@react-native-ohos/react-native-webrtc/node_modules/event-target-shim/index.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  function set(e, r, t, o) {
+    return set = "undefined" != typeof Reflect && Reflect.set ? Reflect.set : function (e, r, t, o) {
+      var f,
+        i = _$$_REQUIRE(_dependencyMap[0], "./superPropBase.js")(e, r);
+      if (i) {
+        if ((f = Object.getOwnPropertyDescriptor(i, r)).set) return f.set.call(o, t), !0;
+        if (!f.writable) return !1;
+      }
+      if (f = Object.getOwnPropertyDescriptor(o, r)) {
+        if (!f.writable) return !1;
+        f.value = t, Object.defineProperty(o, r, f);
+      } else _$$_REQUIRE(_dependencyMap[1], "./defineProperty.js")(o, r, t);
+      return !0;
+    }, set(e, r, t, o);
+  }
+  function _set(e, r, t, o, f) {
+    if (!set(e, r, t, o || e) && f) throw new TypeError("failed to set property");
+    return t;
+  }
+  module.exports = _set, module.exports.__esModule = true, module.exports["default"] = module.exports;
+},1134,[133,202],"node_modules/@babel/runtime/helpers/set.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.addListener = addListener;
+  exports.removeListener = removeListener;
+  exports.setupNativeEvents = setupNativeEvents;
+  var _reactNative = _$$_REQUIRE(_dependencyMap[1], "react-native");
+  var _EventEmitter = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "react-native/Libraries/vendor/emitter/EventEmitter"));
+  // @ts-ignore
+
+  var WebRTCModule = _reactNative.NativeModules.WebRTCModule;
+  var nativeEventModule = WebRTCModule && typeof WebRTCModule.addListener === 'function' && typeof WebRTCModule.removeListeners === 'function' ? WebRTCModule : {
+    addListener: function addListener() {
+      // no-op compatibility fallback for modules that only emit events
+    },
+    removeListeners: function removeListeners() {
+      // no-op compatibility fallback for modules that only emit events
+    }
+  };
+
+  // This emitter is going to be used to listen to all the native events (once) and then
+  // re-emit them on a JS-only emitter.
+  var nativeEmitter = new _reactNative.NativeEventEmitter(nativeEventModule);
+  var NATIVE_EVENTS = ['peerConnectionSignalingStateChanged', 'peerConnectionStateChanged', 'peerConnectionOnRenegotiationNeeded', 'peerConnectionIceConnectionChanged', 'peerConnectionIceGatheringChanged', 'peerConnectionGotICECandidate', 'peerConnectionDidOpenDataChannel', 'peerConnectionOnRemoveTrack', 'peerConnectionOnTrack', 'dataChannelStateChanged', 'dataChannelError', 'dataChannelReceiveMessage', 'dataChannelDidChangeBufferedAmount', 'mediaStreamTrackMuteChanged', 'mediaStreamTrackEnded', 'mediaDevicesChanged'];
+  var eventEmitter = new _EventEmitter.default();
+  var nativeEventsInitialized = false;
+  function setupNativeEvents() {
+    if (nativeEventsInitialized) {
+      return;
+    }
+    nativeEventsInitialized = true;
+    var _loop = function _loop(eventName) {
+      nativeEmitter.addListener(eventName, function () {
+        for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+          args[_key] = arguments[_key];
+        }
+        eventEmitter.emit.apply(eventEmitter, [eventName].concat(args));
+      });
+    };
+    for (var eventName of NATIVE_EVENTS) {
+      _loop(eventName);
+    }
+  }
+  var _subscriptions = new Map();
+  function addListener(listener, eventName, eventHandler) {
+    var _subscriptions$get;
+    if (!NATIVE_EVENTS.includes(eventName)) {
+      throw new Error(`Invalid event: ${eventName}`);
+    }
+    if (!_subscriptions.has(listener)) {
+      _subscriptions.set(listener, []);
+    }
+    (_subscriptions$get = _subscriptions.get(listener)) == null ? void 0 : _subscriptions$get.push(eventEmitter.addListener(eventName, eventHandler));
+  }
+  function removeListener(listener) {
+    var _subscriptions$get2;
+    (_subscriptions$get2 = _subscriptions.get(listener)) == null ? void 0 : _subscriptions$get2.forEach(function (sub) {
+      sub.remove();
+    });
+    _subscriptions.delete(listener);
+  }
+},1135,[1,2,5],"node_modules/@react-native-ohos/react-native-webrtc/src/EventEmitter.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.deepClone = deepClone;
+  exports.isSdpTypeValid = isSdpTypeValid;
+  exports.normalizeConstraints = normalizeConstraints;
+  exports.normalizeOfferOptions = normalizeOfferOptions;
+  exports.uniqueID = uniqueID;
+  var _slicedToArray2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/slicedToArray"));
+  var DEFAULT_AUDIO_CONSTRAINTS = {};
+  var DEFAULT_VIDEO_CONSTRAINTS = {
+    facingMode: 'user',
+    frameRate: 30,
+    height: 720,
+    width: 1280
+  };
+  var FACING_MODES = ['user', 'environment'];
+  var ASPECT_RATIO = 16 / 9;
+  var STANDARD_OFFER_OPTIONS = {
+    icerestart: 'IceRestart',
+    offertoreceiveaudio: 'OfferToReceiveAudio',
+    offertoreceivevideo: 'OfferToReceiveVideo',
+    voiceactivitydetection: 'VoiceActivityDetection'
+  };
+  var SDP_TYPES = ['offer', 'pranswer', 'answer', 'rollback'];
+  function getDefaultMediaConstraints(mediaType) {
+    switch (mediaType) {
+      case 'audio':
+        return DEFAULT_AUDIO_CONSTRAINTS;
+      case 'video':
+        return DEFAULT_VIDEO_CONSTRAINTS;
+      default:
+        throw new TypeError(`Invalid media type: ${mediaType}`);
+    }
+  }
+  function extractString(constraints, prop) {
+    var value = constraints[prop];
+    var type = typeof value;
+    if (type === 'object') {
+      for (var v of ['exact', 'ideal']) {
+        if (value[v]) {
+          return value[v];
+        }
+      }
+    } else if (type === 'string') {
+      return value;
+    }
+  }
+  function extractNumber(constraints, prop) {
+    var value = constraints[prop];
+    var type = typeof value;
+    if (type === 'number') {
+      return Number.parseInt(value);
+    } else if (type === 'object') {
+      for (var v of ['exact', 'ideal', 'max', 'min']) {
+        if (value[v]) {
+          return Number.parseInt(value[v]);
+        }
+      }
+    }
+  }
+  function normalizeMediaConstraints(constraints, mediaType) {
+    switch (mediaType) {
+      case 'audio':
+        return constraints;
+      case 'video':
+        {
+          var c = {
+            deviceId: extractString(constraints, 'deviceId'),
+            facingMode: extractString(constraints, 'facingMode'),
+            frameRate: extractNumber(constraints, 'frameRate'),
+            height: extractNumber(constraints, 'height'),
+            width: extractNumber(constraints, 'width')
+          };
+          if (!c.deviceId) {
+            delete c.deviceId;
+          }
+          if (!FACING_MODES.includes(c.facingMode)) {
+            c.facingMode = DEFAULT_VIDEO_CONSTRAINTS.facingMode;
+          }
+          if (!c.frameRate) {
+            c.frameRate = DEFAULT_VIDEO_CONSTRAINTS.frameRate;
+          }
+          if (!c.height && !c.width) {
+            c.height = DEFAULT_VIDEO_CONSTRAINTS.height;
+            c.width = DEFAULT_VIDEO_CONSTRAINTS.width;
+          } else if (!c.height && c.width) {
+            c.height = Math.round(c.width / ASPECT_RATIO);
+          } else if (!c.width && c.height) {
+            c.width = Math.round(c.height * ASPECT_RATIO);
+          }
+          return c;
+        }
+      default:
+        throw new TypeError(`Invalid media type: ${mediaType}`);
+    }
+  }
+
+  /**
+   * Utility for creating short random strings from float point values.
+   * We take 4 characters from the end after converting to a string.
+   * Conversion to string gives us some letters as we don't want just numbers.
+   * Should be suitable to pass for enough randomness.
+   *
+   * @return {String} 4 random characters
+   */
+  function chr4() {
+    return Math.random().toString(16).slice(-4);
+  }
+
+  /**
+   * Put together a random string in UUIDv4 format {xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx}
+   *
+   * @return {String} uuidv4
+   */
+  function uniqueID() {
+    return `${chr4()}${chr4()}-${chr4()}-${chr4()}-${chr4()}-${chr4()}${chr4()}${chr4()}`;
+  }
+
+  /**
+   * Utility for deep cloning an object. Object.assign() only does a shallow copy.
+   *
+   * @param {Object} obj - object to be cloned
+   * @return {Object} cloned obj
+   */
+  function deepClone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  /**
+   * Checks whether an SDP type is valid or not.
+   *
+   * @param type SDP type to check.
+   * @returns Whether the SDP type is valid or not.
+   */
+  function isSdpTypeValid(type) {
+    return SDP_TYPES.includes(type);
+  }
+
+  /**
+   * Normalize options passed to createOffer().
+   *
+   * @param options - user supplied options
+   * @return Normalized options
+   */
+  function normalizeOfferOptions(options) {
+    var newOptions = {};
+    if (!options || typeof options !== 'object') {
+      return newOptions;
+    }
+
+    // Convert standard options into WebRTC internal constant names.
+    // See: https://github.com/jitsi/webrtc/blob/0cd6ce4de669bed94ba47b88cb71b9be0341bb81/sdk/media_constraints.cc#L113
+    for (var _ref of Object.entries(options)) {
+      var _ref2 = (0, _slicedToArray2.default)(_ref, 2);
+      var key = _ref2[0];
+      var value = _ref2[1];
+      var newKey = STANDARD_OFFER_OPTIONS[key.toLowerCase()];
+      if (newKey) {
+        newOptions[newKey] = String(Boolean(value));
+      }
+    }
+    return newOptions;
+  }
+
+  /**
+   * Normalize the given constraints in something we can work with.
+   */
+  function normalizeConstraints(constraints) {
+    var c = deepClone(constraints);
+    for (var mediaType of ['audio', 'video']) {
+      var mediaTypeConstraints = c[mediaType];
+      var typeofMediaTypeConstraints = typeof mediaTypeConstraints;
+      if (typeofMediaTypeConstraints !== 'undefined') {
+        if (typeofMediaTypeConstraints === 'boolean') {
+          if (mediaTypeConstraints) {
+            c[mediaType] = getDefaultMediaConstraints(mediaType);
+          }
+        } else if (typeofMediaTypeConstraints === 'object') {
+          c[mediaType] = normalizeMediaConstraints(mediaTypeConstraints, mediaType);
+        } else {
+          throw new TypeError(`constraints.${mediaType} is neither a boolean nor a dictionary`);
+        }
+      }
+    }
+    return c;
+  }
+},1136,[1,24],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCUtil.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/inherits"));
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); } /**
+ * Copyright (C) 2026 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+  /**
+   * @eventClass
+   * This event is fired whenever the MediaStreamTrack has changed in any way.
+   * @param {MEDIA_STREAM_EVENTS} type - The type of event.
+   * @param {IMediaStreamTrackEventInitDict} eventInitDict - The event init properties.
+   * @see {@link https://developer.mozilla.org/en-US/docs/Web/API/MediaStream#events MDN} for details.
+   */
+  var MediaStreamTrackEvent = exports.default = /*#__PURE__*/function (_Event) {
+    /** @eventProperty */
+
+    function MediaStreamTrackEvent(type, eventInitDict) {
+      var _this;
+      (0, _classCallCheck2.default)(this, MediaStreamTrackEvent);
+      _this = _callSuper(this, MediaStreamTrackEvent, [type, eventInitDict]);
+      _this.track = eventInitDict.track;
+      return _this;
+    }
+    (0, _inherits2.default)(MediaStreamTrackEvent, _Event);
+    return (0, _createClass2.default)(MediaStreamTrackEvent);
+  }(_$$_REQUIRE(_dependencyMap[6], "event-target-shim/index").Event);
+},1137,[1,13,12,49,51,52,1133],"node_modules/@react-native-ohos/react-native-webrtc/src/MediaStreamTrackEvent.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  /**
+   * Copyright (C) 2026 Huawei Device Co., Ltd.
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *     http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   */
+  var MediaStreamError = exports.default = /*#__PURE__*/(0, _createClass2.default)(function MediaStreamError(error) {
+    (0, _classCallCheck2.default)(this, MediaStreamError);
+    this.name = error.name;
+    this.message = error.message;
+    this.constraintName = error.constraintName;
+  });
+},1138,[1,13,12],"node_modules/@react-native-ohos/react-native-webrtc/src/MediaStreamError.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = getUserMedia;
+  var _reactNative = _$$_REQUIRE(_dependencyMap[1], "react-native");
+  var _MediaStream = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "./MediaStream"));
+  var _MediaStreamError = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "./MediaStreamError"));
+  var _Permissions = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "./Permissions"));
+  var RTCUtil = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[5], "./RTCUtil"));
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  /**
+   * Copyright (C) 2026 Huawei Device Co., Ltd.
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *     http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   */
+
+  function getUserMedia() {
+    var constraints = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+    var WebRTCModule = _reactNative.TurboModuleRegistry.get('WebRTCModule') || _reactNative.NativeModules.WebRTCModule;
+    // According to
+    // https://www.w3.org/TR/mediacapture-streams/#dom-mediadevices-getusermedia,
+    // the constraints argument is a dictionary of type MediaStreamConstraints.
+    if (typeof constraints !== 'object') {
+      return Promise.reject(new TypeError('constraints is not a dictionary'));
+    }
+    if ((typeof constraints.audio === 'undefined' || !constraints.audio) && (typeof constraints.video === 'undefined' || !constraints.video)) {
+      return Promise.reject(new TypeError('audio and/or video is required'));
+    }
+
+    // Normalize constraints.
+    constraints = RTCUtil.normalizeConstraints(constraints);
+    return new Promise(function (resolve, reject) {
+      var requestAudioPermission = constraints.audio ? _Permissions.default.request({
+        name: 'microphone'
+      }) : Promise.resolve(false);
+      requestAudioPermission.then(function (audioPerm) {
+        var requestVideoPermission = constraints.video ? _Permissions.default.request({
+          name: 'camera'
+        }) : Promise.resolve(false);
+        return requestVideoPermission.then(function (videoPerm) {
+          return {
+            audioPerm: audioPerm,
+            videoPerm: videoPerm
+          };
+        });
+      }).then(function (_ref) {
+        var audioPerm = _ref.audioPerm,
+          videoPerm = _ref.videoPerm;
+        // Check permission results and remove unneeded permissions.
+
+        if (!audioPerm && !videoPerm) {
+          // https://www.w3.org/TR/mediacapture-streams/#dom-mediadevices-getusermedia
+          // step 4
+          var error = {
+            message: 'Permission denied.',
+            name: 'SecurityError'
+          };
+          reject(new _MediaStreamError.default(error));
+          return;
+        }
+        audioPerm || delete constraints.audio;
+        videoPerm || delete constraints.video;
+        var success = function success(id, tracks) {
+          // Store initial constraints.
+          for (var trackInfo of tracks) {
+            var c = constraints[trackInfo.kind];
+            if (typeof c === 'object') {
+              trackInfo.constraints = RTCUtil.deepClone(c);
+            }
+          }
+          var info = {
+            streamId: id,
+            streamReactTag: id,
+            tracks: tracks
+          };
+          resolve(new _MediaStream.default(info));
+        };
+        var failure = function failure(type, message) {
+          var error;
+          switch (type) {
+            case 'TypeError':
+              error = new TypeError(message);
+              break;
+          }
+          if (!error) {
+            error = new _MediaStreamError.default({
+              message: message,
+              name: type
+            });
+          }
+          reject(error);
+        };
+        WebRTCModule.getUserMedia(constraints, success, failure);
+      }).catch(function (error) {
+        reject(error);
+      });
+    });
+  }
+},1139,[1,2,1131,1138,1140,1136],"node_modules/@react-native-ohos/react-native-webrtc/src/getUserMedia.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[3], "react-native");
+  var WebRTCModule = _reactNative.TurboModuleRegistry.get('WebRTCModule') || _reactNative.NativeModules.WebRTCModule;
+
+  /**
+   * Type declaration for a permissions descriptor.
+   */
+  /**
+   * Class implementing a subset of W3C's Permissions API as defined by:
+   * https://www.w3.org/TR/permissions/
+   */
+  var Permissions = /*#__PURE__*/function () {
+    function Permissions() {
+      (0, _classCallCheck2.default)(this, Permissions);
+      /**
+       * Possible result values for {@link query}, in accordance with:
+       * https://www.w3.org/TR/permissions/#status-of-a-permission
+       */
+      this.RESULT = {
+        DENIED: 'denied',
+        GRANTED: 'granted',
+        PROMPT: 'prompt'
+      };
+      /**
+       * This implementation only supports requesting these permissions, a subset
+       * of: https://www.w3.org/TR/permissions/#permission-registry
+       */
+      this.VALID_PERMISSIONS = ['camera', 'microphone'];
+      this._lastReq = Promise.resolve();
+    }
+    return (0, _createClass2.default)(Permissions, [{
+      key: "_requestPermissionAndroid",
+      value:
+      /**
+       * Helper for requesting Android permissions. On Android only one permission
+       * can be requested at a time (unless the multi-permission API is used,
+       * but we are not using that for symmetry with the W3C API for querying)
+       * so we'll queue them up.
+       *
+       * @param perm - The requested permission from
+       * {@link PermissionsAndroid.PERMISSIONS}
+       * https://facebook.github.io/react-native/docs/permissionsandroid#permissions-that-require-prompting-the-user
+       */
+      function _requestPermissionAndroid(perm) {
+        return new Promise(function (resolve) {
+          _reactNative.PermissionsAndroid.request(perm).then(function (granted) {
+            return resolve(granted === _reactNative.PermissionsAndroid.RESULTS.GRANTED);
+          }, function () {
+            return resolve(false);
+          });
+        });
+      }
+
+      /**
+       * Validates the given permission descriptor.
+       */
+    }, {
+      key: "_validatePermissionDescriptor",
+      value: function _validatePermissionDescriptor(permissionDesc) {
+        if (typeof permissionDesc !== 'object') {
+          throw new TypeError('Argument 1 of Permissions.query is not an object.');
+        }
+        if (typeof permissionDesc.name === 'undefined') {
+          throw new TypeError('Missing required \'name\' member of PermissionDescriptor.');
+        }
+        if (this.VALID_PERMISSIONS.indexOf(permissionDesc.name) === -1) {
+          throw new TypeError('\'name\' member of PermissionDescriptor is not a valid value for enumeration PermissionName.');
+        }
+      }
+
+      /**
+       * Method for querying the status of a permission, according to:
+       * https://www.w3.org/TR/permissions/#permissions-interface
+       */
+    }, {
+      key: "query",
+      value: function query(permissionDesc) {
+        var _this = this;
+        try {
+          this._validatePermissionDescriptor(permissionDesc);
+        } catch (e) {
+          return Promise.reject(e);
+        }
+        if (_reactNative.Platform.OS === 'android') {
+          var perm = permissionDesc.name === 'camera' ? _reactNative.PermissionsAndroid.PERMISSIONS.CAMERA : _reactNative.PermissionsAndroid.PERMISSIONS.RECORD_AUDIO;
+          return new Promise(function (resolve) {
+            _reactNative.PermissionsAndroid.check(perm).then(function (granted) {
+              return resolve(granted ? _this.RESULT.GRANTED : _this.RESULT.PROMPT);
+            }, function () {
+              return resolve(_this.RESULT.PROMPT);
+            });
+          });
+        } else if (_reactNative.Platform.OS === 'harmony') {
+          return WebRTCModule.checkPermission(permissionDesc.name);
+        } else if (_reactNative.Platform.OS === 'ios' || _reactNative.Platform.OS === 'macos') {
+          return WebRTCModule.checkPermission(permissionDesc.name);
+        } else {
+          return Promise.reject(new TypeError('Unsupported platform.'));
+        }
+      }
+
+      /**
+       * Custom method NOT defined by W3C's permissions API, which allows the
+       * caller to request a permission.
+       */
+    }, {
+      key: "request",
+      value: function request(permissionDesc) {
+        var _this2 = this;
+        try {
+          this._validatePermissionDescriptor(permissionDesc);
+        } catch (e) {
+          return Promise.reject(e);
+        }
+        if (_reactNative.Platform.OS === 'android') {
+          var perm = permissionDesc.name === 'camera' ? _reactNative.PermissionsAndroid.PERMISSIONS.CAMERA : _reactNative.PermissionsAndroid.PERMISSIONS.RECORD_AUDIO;
+          var requestPermission = function requestPermission() {
+            return _this2._requestPermissionAndroid(perm);
+          };
+          this._lastReq = this._lastReq.then(requestPermission, requestPermission);
+          return this._lastReq;
+        } else if (_reactNative.Platform.OS === 'harmony') {
+          var _requestPermission = function _requestPermission() {
+            return WebRTCModule.requestPermission(permissionDesc.name);
+          };
+          this._lastReq = this._lastReq.then(_requestPermission, _requestPermission);
+          return this._lastReq;
+        } else if (_reactNative.Platform.OS === 'ios' || _reactNative.Platform.OS === 'macos') {
+          return WebRTCModule.requestPermission(permissionDesc.name);
+        } else {
+          return Promise.reject(new TypeError('Unsupported platform.'));
+        }
+      }
+    }]);
+  }();
+  var _default = exports.default = new Permissions();
+},1140,[1,12,13,2],"node_modules/@react-native-ohos/react-native-webrtc/src/Permissions.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[3], "react-native");
+  var WebRTCModule = _reactNative.TurboModuleRegistry.get('WebRTCModule') || _reactNative.NativeModules.WebRTCModule;
+  var RTCAudioSession = exports.default = /*#__PURE__*/function () {
+    function RTCAudioSession() {
+      (0, _classCallCheck2.default)(this, RTCAudioSession);
+    }
+    return (0, _createClass2.default)(RTCAudioSession, null, [{
+      key: "audioSessionDidActivate",
+      value:
+      /**
+       * To be called when CallKit activates the audio session.
+       */
+      function audioSessionDidActivate() {
+        // Only valid for iOS
+        if (_reactNative.Platform.OS === 'ios' || _reactNative.Platform.OS === 'harmony') {
+          WebRTCModule.audioSessionDidActivate();
+        }
+      }
+
+      /**
+       * To be called when CallKit deactivates the audio session.
+       */
+    }, {
+      key: "audioSessionDidDeactivate",
+      value: function audioSessionDidDeactivate() {
+        // Only valid for iOS
+        if (_reactNative.Platform.OS === 'ios' || _reactNative.Platform.OS === 'harmony') {
+          WebRTCModule.audioSessionDidDeactivate();
+        }
+      }
+    }]);
+  }();
+},1141,[1,12,13,2],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCAudioSession.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/inherits"));
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  /**
+   * @brief This class Represents internal error happening on the native side as
+   * part of asynchronous invocations to synchronous web APIs.
+   */
+  var RTCErrorEvent = exports.default = /*#__PURE__*/function (_Event) {
+    function RTCErrorEvent(type, func, message) {
+      var _this;
+      (0, _classCallCheck2.default)(this, RTCErrorEvent);
+      _this = _callSuper(this, RTCErrorEvent, [type]);
+      _this.func = func;
+      _this.message = message;
+      return _this;
+    }
+    (0, _inherits2.default)(RTCErrorEvent, _Event);
+    return (0, _createClass2.default)(RTCErrorEvent);
+  }(_$$_REQUIRE(_dependencyMap[6], "event-target-shim/index").Event);
+},1142,[1,13,12,49,51,52,1133],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCErrorEvent.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass"));
+  var RTCIceCandidate = exports.default = /*#__PURE__*/function () {
+    function RTCIceCandidate(_ref) {
+      var _ref$candidate = _ref.candidate,
+        candidate = _ref$candidate === void 0 ? '' : _ref$candidate,
+        _ref$sdpMLineIndex = _ref.sdpMLineIndex,
+        sdpMLineIndex = _ref$sdpMLineIndex === void 0 ? null : _ref$sdpMLineIndex,
+        _ref$sdpMid = _ref.sdpMid,
+        sdpMid = _ref$sdpMid === void 0 ? null : _ref$sdpMid;
+      (0, _classCallCheck2.default)(this, RTCIceCandidate);
+      // Allow null sdpMid / sdpMLineIndex values per RTCIceCandidateInit semantics.
+      this.candidate = candidate;
+      this.sdpMLineIndex = sdpMLineIndex;
+      this.sdpMid = sdpMid;
+    }
+    return (0, _createClass2.default)(RTCIceCandidate, [{
+      key: "toJSON",
+      value: function toJSON() {
+        return {
+          candidate: this.candidate,
+          sdpMLineIndex: this.sdpMLineIndex,
+          sdpMid: this.sdpMid
+        };
+      }
+    }]);
+  }();
+},1143,[1,12,13],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCIceCandidate.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  exports.startIOSPIP = startIOSPIP;
+  exports.stopIOSPIP = stopIOSPIP;
+  var _slicedToArray2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/slicedToArray"));
+  var _react = _$$_REQUIRE(_dependencyMap[2], "react");
+  var _reactNative = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[3], "react-native"));
+  var _RTCView = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "./RTCView"));
+  var _NativeWebrtc = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "./RTNWebrtc/NativeWebrtc"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[6], "react/jsx-runtime");
+  var _this = this,
+    _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/@react-native-ohos/react-native-webrtc/src/RTCPIPView.tsx";
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  var nativeEventModule = _reactNative.NativeModules.WebRTCModule && typeof _reactNative.NativeModules.WebRTCModule.addListener === 'function' && typeof _reactNative.NativeModules.WebRTCModule.removeListeners === 'function' ? _reactNative.NativeModules.WebRTCModule : {
+    addListener: function addListener() {
+      // no-op compatibility fallback for modules that only emit events
+    },
+    removeListeners: function removeListeners() {
+      // no-op compatibility fallback for modules that only emit events
+    }
+  };
+  /**
+   * A convenience wrapper around RTCView to handle the fallback view as a prop.
+   */
+  var RTCPIPView = (0, _react.forwardRef)(function (props, _ref) {
+    var _rtcViewProps$iosPIP, _rtcViewProps$iosPIP2;
+    var localRef = (0, _react.useRef)(null);
+    var _useState = (0, _react.useState)(false),
+      _useState2 = (0, _slicedToArray2.default)(_useState, 2),
+      isPiPActive = _useState2[0],
+      setIsPiPActive = _useState2[1];
+    var rtcViewProps = Object.assign({}, props);
+    var fallbackView = (_rtcViewProps$iosPIP = rtcViewProps.iosPIP) == null ? void 0 : _rtcViewProps$iosPIP.fallbackView;
+    (_rtcViewProps$iosPIP2 = rtcViewProps.iosPIP) == null ? true : delete _rtcViewProps$iosPIP2.fallbackView;
+    (0, _react.useEffect)(function () {
+      var emitter = new _reactNative.NativeEventEmitter(nativeEventModule);
+      var sub = emitter.addListener('pipStateChange', function (event) {
+        var viewTag = (0, _reactNative.findNodeHandle)(localRef.current);
+        if (!viewTag || (event == null ? void 0 : event.tag) !== viewTag) {
+          return;
+        }
+        setIsPiPActive(Boolean(event == null ? void 0 : event.isActive));
+      });
+      return function () {
+        sub.remove();
+      };
+    }, []);
+    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_RTCView.default, Object.assign({
+      ref: function ref(instance) {
+        localRef.current = instance;
+        if (typeof _ref === 'function') {
+          _ref(instance);
+        } else if (_ref) {
+          _ref.current = instance;
+        }
+      }
+    }, rtcViewProps, {
+      children: isPiPActive ? fallbackView : null
+    }));
+  });
+  function startIOSPIP(ref) {
+    if (_reactNative.Platform.OS === 'harmony') {
+      var nodeHandle = (0, _reactNative.findNodeHandle)(ref.current);
+      if (nodeHandle && _NativeWebrtc.default) {
+        _NativeWebrtc.default.startPiP(nodeHandle);
+      }
+    } else {
+      _reactNative.UIManager.dispatchViewManagerCommand(_reactNative.default.findNodeHandle(ref.current), _reactNative.UIManager.getViewManagerConfig('RTCVideoView').Commands.startIOSPIP, []);
+    }
+  }
+  function stopIOSPIP(ref) {
+    if (_reactNative.Platform.OS === 'harmony') {
+      var nodeHandle = (0, _reactNative.findNodeHandle)(ref.current);
+      if (nodeHandle && _NativeWebrtc.default) {
+        _NativeWebrtc.default.stopPiP(nodeHandle);
+      }
+    } else {
+      _reactNative.UIManager.dispatchViewManagerCommand(_reactNative.default.findNodeHandle(ref.current), _reactNative.UIManager.getViewManagerConfig('RTCVideoView').Commands.stopIOSPIP, []);
+    }
+  }
+  var _default = exports.default = RTCPIPView;
+},1144,[1,24,41,2,1145,1146,88],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCPIPView.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
+  /**
+   * Native prop validation was removed from RN in:
+   * https://github.com/facebook/react-native/commit/8dc3ba0444c94d9bbb66295b5af885bff9b9cd34
+   *
+   * So we list them here for documentation purposes.
+   */
+  var _default = exports.default = (0, _codegenNativeComponent.default)('RTCVideoView');
+},1145,[1,269],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCView.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
+  /**
+   * Copyright (c) 2024 Huawei Device Co., Ltd.
+   * Licensed under the Apache License, Version 2.0 (the "License");
+   * you may not use this file except in compliance with the License.
+   * You may obtain a copy of the License at
+   *
+   *     http://www.apache.org/licenses/LICENSE-2.0
+   *
+   * Unless required by applicable law or agreed to in writing, software
+   * distributed under the License is distributed on an "AS IS" BASIS,
+   * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   * See the License for the specific language governing permissions and
+   * limitations under the License.
+   */
+  var _default = exports.default = _reactNative.TurboModuleRegistry.get('WebRTCModule');
+},1146,[2],"node_modules/@react-native-ohos/react-native-webrtc/src/RTNWebrtc/NativeWebrtc.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _slicedToArray2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/slicedToArray"));
+  var _asyncToGenerator2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/asyncToGenerator"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[7], "@babel/runtime/helpers/inherits"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
+  var _Logger = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./Logger"));
+  var _MediaStream = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[10], "./MediaStream"));
+  var _MediaStreamTrack = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[11], "./MediaStreamTrack"));
+  var _MediaStreamTrackEvent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[12], "./MediaStreamTrackEvent"));
+  var _RTCDataChannel = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[13], "./RTCDataChannel"));
+  var _RTCDataChannelEvent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[14], "./RTCDataChannelEvent"));
+  var _RTCIceCandidate = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[15], "./RTCIceCandidate"));
+  var _RTCIceCandidateEvent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[16], "./RTCIceCandidateEvent"));
+  var _RTCRtpReceiveParameters = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[17], "./RTCRtpReceiveParameters"));
+  var _RTCRtpReceiver = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[18], "./RTCRtpReceiver"));
+  var _RTCRtpSendParameters = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[19], "./RTCRtpSendParameters"));
+  var _RTCRtpSender = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[20], "./RTCRtpSender"));
+  var _RTCRtpTransceiver = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[21], "./RTCRtpTransceiver"));
+  var _RTCSessionDescription = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[22], "./RTCSessionDescription"));
+  var _RTCTrackEvent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[23], "./RTCTrackEvent"));
+  var RTCUtil = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[24], "./RTCUtil"));
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  var log = new _Logger.default('pc');
+  var WebRTCModule = _reactNative.TurboModuleRegistry.get('WebRTCModule') || _reactNative.NativeModules.WebRTCModule;
+  var throwIfNativeErrorResult = function throwIfNativeErrorResult(result, action) {
+    if (result && typeof result === 'object' && typeof result.error === 'string' && result.error.length > 0) {
+      throw new Error(`${action} failed: ${result.error}`);
+    }
+  };
+  var nextPeerConnectionId = 0;
+  var RTCPeerConnection = exports.default = /*#__PURE__*/function (_EventTarget) {
+    function RTCPeerConnection(configuration) {
+      var _this;
+      (0, _classCallCheck2.default)(this, RTCPeerConnection);
+      _this = _callSuper(this, RTCPeerConnection);
+      _this.localDescription = null;
+      _this.remoteDescription = null;
+      _this.signalingState = 'stable';
+      _this.iceGatheringState = 'new';
+      _this.connectionState = 'new';
+      _this.iceConnectionState = 'new';
+      _this._srdInFlight = false;
+      _this._pcId = nextPeerConnectionId++;
+      // Sanitize ICE servers.
+      if (configuration) {
+        var _configuration$iceSer;
+        var servers = (_configuration$iceSer = configuration == null ? void 0 : configuration.iceServers) != null ? _configuration$iceSer : [];
+        for (var server of servers) {
+          var urls = server.url || server.urls;
+          delete server.url;
+          delete server.urls;
+          if (!urls) {
+            continue;
+          }
+          if (!Array.isArray(urls)) {
+            urls = [urls];
+          }
+
+          // Native WebRTC does case sensitive parsing.
+          server.urls = urls.map(function (url) {
+            return url.toLowerCase();
+          });
+        }
+
+        // Filter out bogus servers.
+        configuration.iceServers = servers.filter(function (s) {
+          return s.urls;
+        });
+      }
+      if (!WebRTCModule.peerConnectionInit(configuration, _this._pcId)) {
+        throw new Error('Failed to initialize PeerConnection, check the native logs!');
+      }
+      _this._transceivers = [];
+      _this._remoteStreams = new Map();
+      _this._pendingTrackEvents = [];
+      _this._registerEvents();
+      log.debug(`${_this._pcId} ctor`);
+      return _this;
+    }
+    (0, _inherits2.default)(RTCPeerConnection, _EventTarget);
+    return (0, _createClass2.default)(RTCPeerConnection, [{
+      key: "_normalizeIceConnectionState",
+      value: function _normalizeIceConnectionState(state) {
+        if (state === 'completed') {
+          return 'connected';
+        }
+        if (!state) {
+          return this.iceConnectionState;
+        }
+        return state;
+      }
+    }, {
+      key: "createOffer",
+      value: function () {
+        var _createOffer = (0, _asyncToGenerator2.default)(function* (options) {
+          var _this2 = this;
+          log.debug(`${this._pcId} createOffer`);
+          var offerResult = yield WebRTCModule.peerConnectionCreateOffer(this._pcId, RTCUtil.normalizeOfferOptions(options));
+          throwIfNativeErrorResult(offerResult, 'createOffer');
+          var sdpInfo = offerResult.sdpInfo,
+            newTransceivers = offerResult.newTransceivers,
+            transceiversInfo = offerResult.transceiversInfo;
+          log.debug(`${this._pcId} createOffer OK`);
+          newTransceivers == null ? void 0 : newTransceivers.forEach(function (t) {
+            var transceiverOrder = t.transceiverOrder,
+              transceiver = t.transceiver;
+            var newSender = new _RTCRtpSender.default(Object.assign({}, transceiver.sender, {
+              track: null
+            }));
+            var remoteTrack = transceiver.receiver.track ? new _MediaStreamTrack.default(transceiver.receiver.track) : null;
+            var newReceiver = new _RTCRtpReceiver.default(Object.assign({}, transceiver.receiver, {
+              track: remoteTrack
+            }));
+            var newTransceiver = new _RTCRtpTransceiver.default(Object.assign({}, transceiver, {
+              sender: newSender,
+              receiver: newReceiver
+            }));
+            _this2._insertTransceiverSorted(transceiverOrder, newTransceiver);
+          });
+          this._updateTransceivers(transceiversInfo);
+          return sdpInfo;
+        });
+        function createOffer(_x) {
+          return _createOffer.apply(this, arguments);
+        }
+        return createOffer;
+      }()
+    }, {
+      key: "createAnswer",
+      value: function () {
+        var _createAnswer = (0, _asyncToGenerator2.default)(function* () {
+          log.debug(`${this._pcId} createAnswer`);
+          var answerResult = yield WebRTCModule.peerConnectionCreateAnswer(this._pcId, {});
+          throwIfNativeErrorResult(answerResult, 'createAnswer');
+          var sdpInfo = answerResult.sdpInfo,
+            transceiversInfo = answerResult.transceiversInfo;
+          this._updateTransceivers(transceiversInfo);
+          return sdpInfo;
+        });
+        function createAnswer() {
+          return _createAnswer.apply(this, arguments);
+        }
+        return createAnswer;
+      }()
+    }, {
+      key: "setConfiguration",
+      value: function setConfiguration(configuration) {
+        WebRTCModule.peerConnectionSetConfiguration(configuration, this._pcId);
+      }
+    }, {
+      key: "setLocalDescription",
+      value: function () {
+        var _setLocalDescription = (0, _asyncToGenerator2.default)(function* (sessionDescription) {
+          var _desc;
+          log.debug(`${this._pcId} setLocalDescription`);
+          var desc;
+          if (sessionDescription) {
+            var _sessionDescription$s;
+            desc = {
+              type: sessionDescription.type,
+              sdp: (_sessionDescription$s = sessionDescription.sdp) != null ? _sessionDescription$s : ''
+            };
+            if (!RTCUtil.isSdpTypeValid(desc.type)) {
+              throw new Error(`Invalid session description: invalid type: ${desc.type}`);
+            }
+          } else {
+            desc = null;
+          }
+          var localDescriptionResult = yield WebRTCModule.peerConnectionSetLocalDescription(this._pcId, desc);
+          throwIfNativeErrorResult(localDescriptionResult, 'setLocalDescription');
+          var sdpInfo = localDescriptionResult.sdpInfo,
+            transceiversInfo = localDescriptionResult.transceiversInfo;
+          if (sdpInfo.type && sdpInfo.sdp) {
+            this.localDescription = new _RTCSessionDescription.default(sdpInfo);
+          } else {
+            this.localDescription = null;
+          }
+          this._updateTransceivers(transceiversInfo, /* removeStopped */((_desc = desc) == null ? void 0 : _desc.type) === 'answer');
+          log.debug(`${this._pcId} setLocalDescription OK`);
+        });
+        function setLocalDescription(_x2) {
+          return _setLocalDescription.apply(this, arguments);
+        }
+        return setLocalDescription;
+      }()
+    }, {
+      key: "setRemoteDescription",
+      value: function () {
+        var _setRemoteDescription = (0, _asyncToGenerator2.default)(function* (sessionDescription) {
+          var _sessionDescription$s2,
+            _desc$type,
+            _this3 = this;
+          log.debug(`${this._pcId} setRemoteDescription`);
+          if (!sessionDescription) {
+            return Promise.reject(new Error('No session description provided'));
+          }
+          var desc = {
+            type: sessionDescription.type,
+            sdp: (_sessionDescription$s2 = sessionDescription.sdp) != null ? _sessionDescription$s2 : ''
+          };
+          if (!RTCUtil.isSdpTypeValid((_desc$type = desc.type) != null ? _desc$type : '')) {
+            throw new Error(`Invalid session description: invalid type: ${desc.type}`);
+          }
+          this._srdInFlight = true;
+          var remoteDescriptionResult = yield WebRTCModule.peerConnectionSetRemoteDescription(this._pcId, desc);
+          throwIfNativeErrorResult(remoteDescriptionResult, 'setRemoteDescription');
+          var sdpInfo = remoteDescriptionResult.sdpInfo,
+            newTransceivers = remoteDescriptionResult.newTransceivers,
+            transceiversInfo = remoteDescriptionResult.transceiversInfo;
+          if (sdpInfo.type && sdpInfo.sdp) {
+            this.remoteDescription = new _RTCSessionDescription.default(sdpInfo);
+          } else {
+            this.remoteDescription = null;
+          }
+          newTransceivers == null ? void 0 : newTransceivers.forEach(function (t) {
+            var transceiverOrder = t.transceiverOrder,
+              transceiver = t.transceiver;
+            var newSender = new _RTCRtpSender.default(Object.assign({}, transceiver.sender, {
+              track: null
+            }));
+            var remoteTrack = transceiver.receiver.track ? new _MediaStreamTrack.default(transceiver.receiver.track) : null;
+            var newReceiver = new _RTCRtpReceiver.default(Object.assign({}, transceiver.receiver, {
+              track: remoteTrack
+            }));
+            var newTransceiver = new _RTCRtpTransceiver.default(Object.assign({}, transceiver, {
+              sender: newSender,
+              receiver: newReceiver
+            }));
+            _this3._insertTransceiverSorted(transceiverOrder, newTransceiver);
+          });
+          this._updateTransceivers(transceiversInfo, /* removeStopped */desc.type === 'answer');
+
+          // Fire track events. They must fire before sRD resolves.
+          // Drain current queue; after _srdInFlight is cleared any late-arriving
+          // peerConnectionOnTrack events will be dispatched immediately.
+          var pendingTrackEvents = this._pendingTrackEvents;
+          this._pendingTrackEvents = [];
+          this._srdInFlight = false;
+          for (var ev of pendingTrackEvents) {
+            this._processTrackEvent(ev);
+          }
+          log.debug(`${this._pcId} setRemoteDescription OK`);
+        });
+        function setRemoteDescription(_x3) {
+          return _setRemoteDescription.apply(this, arguments);
+        }
+        return setRemoteDescription;
+      }()
+    }, {
+      key: "_processTrackEvent",
+      value: function _processTrackEvent(ev) {
+        var _this4 = this;
+        var _this$getTransceivers = this.getTransceivers().filter(function (t) {
+            return t.receiver.id === ev.receiver.id;
+          }),
+          _this$getTransceivers2 = (0, _slicedToArray2.default)(_this$getTransceivers, 1),
+          transceiver = _this$getTransceivers2[0];
+        if (!transceiver) {
+          log.warn(`${this._pcId} _processTrackEvent - transceiver not found for receiver ${ev.receiver.id}`);
+          return;
+        }
+
+        // We need to fire this event for an existing track sometimes, like
+        // when the transceiver direction (on the sending side) switches from
+        // sendrecv to recvonly and then back.
+
+        // @ts-ignore
+        var track = transceiver.receiver.track;
+        if (!track) {
+          return;
+        }
+        transceiver._mid = ev.transceiver.mid;
+        transceiver._currentDirection = ev.transceiver.currentDirection;
+        transceiver._direction = ev.transceiver.direction;
+
+        // Get the stream object from the event. Create if necessary.
+        var streamInfos = Array.isArray(ev.streams) ? ev.streams : [];
+        var streams = streamInfos.map(function (streamInfo) {
+          // Here we are making sure that we don't create stream objects that already exist
+          // So that event listeners do get the same object if it has been created before.
+          if (!_this4._remoteStreams.has(streamInfo.streamId)) {
+            var _stream = new _MediaStream.default({
+              streamId: streamInfo.streamId,
+              streamReactTag: streamInfo.streamReactTag,
+              tracks: []
+            });
+            _this4._remoteStreams.set(streamInfo.streamId, _stream);
+          }
+          var stream = _this4._remoteStreams.get(streamInfo.streamId);
+          if (!(stream != null && stream._tracks.includes(track))) {
+            stream == null ? void 0 : stream._tracks.push(track);
+          }
+          return stream;
+        });
+
+        // Harmony may occasionally report ontrack without stream metadata.
+        // Synthesize a stable fallback stream to avoid losing the track event.
+        if (streams.length === 0) {
+          var fallbackStreamId = `default-${track.id}`;
+          if (!this._remoteStreams.has(fallbackStreamId)) {
+            this._remoteStreams.set(fallbackStreamId, new _MediaStream.default([track]));
+          }
+          var fallbackStream = this._remoteStreams.get(fallbackStreamId);
+          if (fallbackStream && !fallbackStream._tracks.includes(track)) {
+            fallbackStream._tracks.push(track);
+          }
+          if (fallbackStream) {
+            streams.push(fallbackStream);
+          }
+        }
+        var eventData = {
+          streams: streams,
+          transceiver: transceiver,
+          track: track,
+          receiver: transceiver.receiver
+        };
+        this.dispatchEvent(new _RTCTrackEvent.default('track', eventData));
+        streams.forEach(function (stream) {
+          stream.dispatchEvent(new _MediaStreamTrackEvent.default('addtrack', {
+            track: track
+          }));
+        });
+
+        // Dispatch an unmute event for the track.
+        track._setMutedInternal(false);
+      }
+    }, {
+      key: "addIceCandidate",
+      value: function () {
+        var _addIceCandidate = (0, _asyncToGenerator2.default)(function* (candidate) {
+          log.debug(`${this._pcId} addIceCandidate`);
+          if (!candidate) {
+            return;
+          }
+          var isEndOfCandidates = candidate.candidate === '' && (candidate.sdpMLineIndex === null || candidate.sdpMLineIndex === undefined) && (candidate.sdpMid === null || candidate.sdpMid === undefined);
+          if (!isEndOfCandidates && (candidate.sdpMLineIndex === null || candidate.sdpMLineIndex === undefined) && (candidate.sdpMid === null || candidate.sdpMid === undefined)) {
+            throw new TypeError('`sdpMLineIndex` and `sdpMid` must not be both null or undefined');
+          }
+
+          // Harmony native may abort on null candidate object conversion.
+          // End-of-candidates is only a signaling marker, so safely skip native add.
+          if (isEndOfCandidates) {
+            return;
+          }
+          var addIceCandidateResult = yield WebRTCModule.peerConnectionAddICECandidate(this._pcId, RTCUtil.deepClone(candidate));
+          throwIfNativeErrorResult(addIceCandidateResult, 'addIceCandidate');
+          var newSdp = addIceCandidateResult;
+          this.remoteDescription = new _RTCSessionDescription.default(newSdp);
+        });
+        function addIceCandidate(_x4) {
+          return _addIceCandidate.apply(this, arguments);
+        }
+        return addIceCandidate;
+      }()
+      /**
+       * @brief Adds a new track to the {@link RTCPeerConnection},
+       * and indicates that it is contained in the specified {@link MediaStream}s.
+       * This method has to be synchronous as the W3C API expects a track to be returned
+       * @param {MediaStreamTrack} track The track to be added
+       * @param {...MediaStream} streams One or more {@link MediaStream}s the track needs to be added to
+       * https://w3c.github.io/webrtc-pc/#dom-rtcpeerconnection-addtrack
+       */
+    }, {
+      key: "addTrack",
+      value: function addTrack(track) {
+        log.debug(`${this._pcId} addTrack`);
+        if (this.connectionState === 'closed') {
+          throw new Error('Peer Connection is closed');
+        }
+        if (this._trackExists(track)) {
+          throw new Error('Track already exists in a sender');
+        }
+        for (var _len = arguments.length, streams = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
+          streams[_key - 1] = arguments[_key];
+        }
+        var streamIds = streams.map(function (s) {
+          return s.id;
+        });
+        var result = WebRTCModule.peerConnectionAddTrack(this._pcId, track.id, {
+          streamIds: streamIds
+        });
+        if (result === null) {
+          throw new Error('Could not add sender');
+        }
+        var transceiverOrder = result.transceiverOrder,
+          transceiver = result.transceiver,
+          sender = result.sender;
+
+        // According to the W3C docs, the sender could have been reused, and
+        // so we check if that is the case, and update accordingly.
+        var _this$getSenders$filt = this.getSenders().filter(function (s) {
+            return s.id === sender.id;
+          }),
+          _this$getSenders$filt2 = (0, _slicedToArray2.default)(_this$getSenders$filt, 1),
+          existingSender = _this$getSenders$filt2[0];
+        if (existingSender) {
+          // Update sender
+          existingSender._track = track;
+
+          // Update the corresponding transceiver as well
+          var _this$getTransceivers3 = this.getTransceivers().filter(function (t) {
+              return t.sender.id === existingSender.id;
+            }),
+            _this$getTransceivers4 = (0, _slicedToArray2.default)(_this$getTransceivers3, 1),
+            existingTransceiver = _this$getTransceivers4[0];
+          existingTransceiver._direction = transceiver.direction;
+          existingTransceiver._currentDirection = transceiver.currentDirection;
+          return existingSender;
+        }
+
+        // This is a new transceiver, should create a transceiver for it and add it
+        var newSender = new _RTCRtpSender.default(Object.assign({}, transceiver.sender, {
+          track: track
+        }));
+        var remoteTrack = transceiver.receiver.track ? new _MediaStreamTrack.default(transceiver.receiver.track) : null;
+        var newReceiver = new _RTCRtpReceiver.default(Object.assign({}, transceiver.receiver, {
+          track: remoteTrack
+        }));
+        var newTransceiver = new _RTCRtpTransceiver.default(Object.assign({}, transceiver, {
+          sender: newSender,
+          receiver: newReceiver
+        }));
+        this._insertTransceiverSorted(transceiverOrder, newTransceiver);
+        return newSender;
+      }
+    }, {
+      key: "addTransceiver",
+      value: function addTransceiver(source, init) {
+        log.debug(`${this._pcId} addTransceiver`);
+        var src = {};
+        if (source === 'audio') {
+          src = {
+            type: 'audio'
+          };
+        } else if (source === 'video') {
+          src = {
+            type: 'video'
+          };
+        } else {
+          src = {
+            trackId: source.id
+          };
+        }
+
+        // Extract the stream ids
+        if (init && init.streams) {
+          init.streamIds = init.streams.map(function (stream) {
+            return stream.id;
+          });
+        }
+        var result = WebRTCModule.peerConnectionAddTransceiver(this._pcId, Object.assign({}, src, {
+          init: Object.assign({}, init)
+        }));
+        if (result === null) {
+          throw new Error('Transceiver could not be added');
+        }
+        var t = result.transceiver;
+        var track = null;
+        if (typeof source === 'string') {
+          if (t.sender.track) {
+            track = new _MediaStreamTrack.default(t.sender.track);
+          }
+        } else {
+          // 'source' is a MediaStreamTrack
+          track = source;
+        }
+        var sender = new _RTCRtpSender.default(Object.assign({}, t.sender, {
+          track: track
+        }));
+        var remoteTrack = t.receiver.track ? new _MediaStreamTrack.default(t.receiver.track) : null;
+        var receiver = new _RTCRtpReceiver.default(Object.assign({}, t.receiver, {
+          track: remoteTrack
+        }));
+        var transceiver = new _RTCRtpTransceiver.default(Object.assign({}, result.transceiver, {
+          sender: sender,
+          receiver: receiver
+        }));
+        this._insertTransceiverSorted(result.transceiverOrder, transceiver);
+        return transceiver;
+      }
+    }, {
+      key: "removeTrack",
+      value: function removeTrack(sender) {
+        log.debug(`${this._pcId} removeTrack`);
+        if (this._pcId !== sender._peerConnectionId) {
+          throw new Error('Sender does not belong to this peer connection');
+        }
+        if (this.connectionState === 'closed') {
+          throw new Error('Peer Connection is closed');
+        }
+        var existingSender = this.getSenders().find(function (s) {
+          return s === sender;
+        });
+        if (!existingSender) {
+          throw new Error('Sender does not exist');
+        }
+        if (existingSender.track === null) {
+          return;
+        }
+
+        // Blocking!
+        WebRTCModule.peerConnectionRemoveTrack(this._pcId, sender.id);
+        existingSender._track = null;
+        var _this$getTransceivers5 = this.getTransceivers().filter(function (t) {
+            return t.sender.id === existingSender.id;
+          }),
+          _this$getTransceivers6 = (0, _slicedToArray2.default)(_this$getTransceivers5, 1),
+          existingTransceiver = _this$getTransceivers6[0];
+        existingTransceiver._direction = existingTransceiver.direction === 'sendrecv' ? 'recvonly' : 'inactive';
+      }
+    }, {
+      key: "getStats",
+      value: function () {
+        var _getStats = (0, _asyncToGenerator2.default)(function* (selector) {
+          log.debug(`${this._pcId} getStats`);
+          if (!selector) {
+            var data = yield WebRTCModule.peerConnectionGetStats(this._pcId);
+
+            /**
+             * On both Android and iOS it is faster to construct a single
+             * JSON string representing the Map of StatsReports and have it
+             * pass through the React Native bridge rather than the Map of
+             * StatsReports. While the implementations do try to be faster in
+             * general, the stress is on being faster to pass through the React
+             * Native bridge which is a bottleneck that tends to be visible in
+             * the UI when there is congestion involving UI-related passing.
+             */
+            return new Map(JSON.parse(data));
+          } else {
+            var senders = this.getSenders().filter(function (s) {
+              return s.track === selector;
+            });
+            var receivers = this.getReceivers().filter(function (r) {
+              return r.track === selector;
+            });
+            var matches = senders.length + receivers.length;
+            if (matches === 0) {
+              throw new Error('Invalid selector: could not find matching sender / receiver');
+            } else if (matches > 1) {
+              throw new Error('Invalid selector: multiple matching senders / receivers');
+            } else {
+              var sr = senders[0] || receivers[0];
+              return sr.getStats();
+            }
+          }
+        });
+        function getStats(_x5) {
+          return _getStats.apply(this, arguments);
+        }
+        return getStats;
+      }()
+    }, {
+      key: "getTransceivers",
+      value: function getTransceivers() {
+        return this._transceivers.map(function (e) {
+          return e.transceiver;
+        });
+      }
+    }, {
+      key: "getSenders",
+      value: function getSenders() {
+        return this._transceivers.filter(function (e) {
+          return !e.transceiver.stopped;
+        }).map(function (e) {
+          return e.transceiver.sender;
+        });
+      }
+    }, {
+      key: "getReceivers",
+      value: function getReceivers() {
+        return this._transceivers.filter(function (e) {
+          return !e.transceiver.stopped;
+        }).map(function (e) {
+          return e.transceiver.receiver;
+        });
+      }
+    }, {
+      key: "close",
+      value: function close() {
+        log.debug(`${this._pcId} close`);
+        if (this.connectionState === 'closed') {
+          return;
+        }
+
+        // Immediately remove all listeners to avoid memory leaks.
+        (0, _$$_REQUIRE(_dependencyMap[25], "./EventEmitter").removeListener)(this);
+        WebRTCModule.peerConnectionClose(this._pcId);
+        // Also call dispose to ensure native resources are cleaned up.
+        WebRTCModule.peerConnectionDispose(this._pcId);
+        this.connectionState = 'closed';
+
+        // Mark transceivers as stopped.
+        this._transceivers.forEach(function (_ref) {
+          var transceiver = _ref.transceiver;
+          transceiver._setStopped();
+        });
+      }
+    }, {
+      key: "restartIce",
+      value: function restartIce() {
+        WebRTCModule.peerConnectionRestartIce(this._pcId);
+      }
+    }, {
+      key: "_registerEvents",
+      value: function _registerEvents() {
+        var _this5 = this;
+        (0, _$$_REQUIRE(_dependencyMap[25], "./EventEmitter").addListener)(this, 'peerConnectionOnRenegotiationNeeded', function (ev) {
+          if (ev.pcId !== _this5._pcId) {
+            return;
+          }
+          _this5.dispatchEvent(new (_$$_REQUIRE(_dependencyMap[26], "event-target-shim/index").Event)('negotiationneeded'));
+        });
+        (0, _$$_REQUIRE(_dependencyMap[25], "./EventEmitter").addListener)(this, 'peerConnectionIceConnectionChanged', function (ev) {
+          if (ev.pcId !== _this5._pcId) {
+            return;
+          }
+          _this5.iceConnectionState = _this5._normalizeIceConnectionState(ev.iceConnectionState);
+          _this5.dispatchEvent(new (_$$_REQUIRE(_dependencyMap[26], "event-target-shim/index").Event)('iceconnectionstatechange'));
+        });
+        (0, _$$_REQUIRE(_dependencyMap[25], "./EventEmitter").addListener)(this, 'peerConnectionStateChanged', function (ev) {
+          if (ev.pcId !== _this5._pcId) {
+            return;
+          }
+          _this5.connectionState = ev.connectionState;
+
+          // Some stacks settle ICE later or skip a final callback. Align the visible
+          // ICE state when the connection already reached connected.
+          if (ev.connectionState === 'connected' && (_this5.iceConnectionState === 'new' || _this5.iceConnectionState === 'checking' || _this5.iceConnectionState === 'disconnected')) {
+            _this5.iceConnectionState = 'connected';
+            _this5.dispatchEvent(new (_$$_REQUIRE(_dependencyMap[26], "event-target-shim/index").Event)('iceconnectionstatechange'));
+          }
+          _this5.dispatchEvent(new (_$$_REQUIRE(_dependencyMap[26], "event-target-shim/index").Event)('connectionstatechange'));
+          if (ev.connectionState === 'closed') {
+            // This PeerConnection is done, clean up.
+            (0, _$$_REQUIRE(_dependencyMap[25], "./EventEmitter").removeListener)(_this5);
+            WebRTCModule.peerConnectionDispose(_this5._pcId);
+          }
+        });
+        (0, _$$_REQUIRE(_dependencyMap[25], "./EventEmitter").addListener)(this, 'peerConnectionSignalingStateChanged', function (ev) {
+          if (ev.pcId !== _this5._pcId) {
+            return;
+          }
+          _this5.signalingState = ev.signalingState;
+          _this5.dispatchEvent(new (_$$_REQUIRE(_dependencyMap[26], "event-target-shim/index").Event)('signalingstatechange'));
+        });
+
+        // Consider moving away from this event: https://github.com/WebKit/WebKit/pull/3953
+        (0, _$$_REQUIRE(_dependencyMap[25], "./EventEmitter").addListener)(this, 'peerConnectionOnTrack', function (ev) {
+          if (ev.pcId !== _this5._pcId) {
+            return;
+          }
+          log.debug(`${_this5._pcId} ontrack`);
+
+          // Queue the event if a setRemoteDescription is still in flight so it
+          // can be dispatched in the correct order (before sRD resolves).
+          // If sRD has already completed (late arrival due to async bridge timing
+          // on Harmony), process it immediately so the track event is never lost.
+          if (_this5._srdInFlight) {
+            _this5._pendingTrackEvents.push(ev);
+          } else {
+            _this5._processTrackEvent(ev);
+          }
+        });
+        (0, _$$_REQUIRE(_dependencyMap[25], "./EventEmitter").addListener)(this, 'peerConnectionOnRemoveTrack', function (ev) {
+          if (ev.pcId !== _this5._pcId) {
+            return;
+          }
+          log.debug(`${_this5._pcId} onremovetrack ${ev.receiverId}`);
+          var receiver = _this5.getReceivers().find(function (r) {
+            return r.id === ev.receiverId;
+          });
+          var track = receiver == null ? void 0 : receiver.track;
+          if (receiver && track) {
+            // As per the spec:
+            // - Remove the track from any media streams that were previously passed to the `track` event.
+            // https://w3c.github.io/webrtc-pc/#dom-rtcpeerconnection-removetrack,
+            // - Mark the track as muted:
+            // https://w3c.github.io/webrtc-pc/#process-remote-track-removal
+            for (var stream of _this5._remoteStreams.values()) {
+              if (stream._tracks.includes(track)) {
+                var trackIdx = stream._tracks.indexOf(track);
+                log.debug(`${_this5._pcId} removetrack ${track.id}`);
+                stream._tracks.splice(trackIdx, 1);
+                stream.dispatchEvent(new _MediaStreamTrackEvent.default('removetrack', {
+                  track: track
+                }));
+
+                // Dispatch a mute event for the track.
+                track._setMutedInternal(true);
+              }
+            }
+          }
+        });
+        (0, _$$_REQUIRE(_dependencyMap[25], "./EventEmitter").addListener)(this, 'peerConnectionGotICECandidate', function (ev) {
+          if (ev.pcId !== _this5._pcId) {
+            return;
+          }
+          var sdpInfo = ev.sdp;
+
+          // Can happen when doing a rollback.
+          if (sdpInfo.type && sdpInfo.sdp) {
+            _this5.localDescription = new _RTCSessionDescription.default(sdpInfo);
+          } else {
+            _this5.localDescription = null;
+          }
+          var candidate = new _RTCIceCandidate.default(ev.candidate);
+          _this5.dispatchEvent(new _RTCIceCandidateEvent.default('icecandidate', {
+            candidate: candidate
+          }));
+        });
+        (0, _$$_REQUIRE(_dependencyMap[25], "./EventEmitter").addListener)(this, 'peerConnectionIceGatheringChanged', function (ev) {
+          if (ev.pcId !== _this5._pcId) {
+            return;
+          }
+          _this5.iceGatheringState = ev.iceGatheringState;
+          if (_this5.iceGatheringState === 'complete') {
+            var sdpInfo = ev.sdp;
+
+            // Can happen when doing a rollback.
+            if (sdpInfo.type && sdpInfo.sdp) {
+              _this5.localDescription = new _RTCSessionDescription.default(sdpInfo);
+            } else {
+              _this5.localDescription = null;
+            }
+            _this5.dispatchEvent(new _RTCIceCandidateEvent.default('icecandidate', {
+              candidate: null
+            }));
+          }
+          _this5.dispatchEvent(new (_$$_REQUIRE(_dependencyMap[26], "event-target-shim/index").Event)('icegatheringstatechange'));
+        });
+        (0, _$$_REQUIRE(_dependencyMap[25], "./EventEmitter").addListener)(this, 'peerConnectionDidOpenDataChannel', function (ev) {
+          if (ev.pcId !== _this5._pcId) {
+            return;
+          }
+          var channel = new _RTCDataChannel.default(ev.dataChannel);
+          _this5.dispatchEvent(new _RTCDataChannelEvent.default('datachannel', {
+            channel: channel
+          }));
+
+          // Send 'open' event. Native doesn't update the state since it's already
+          // set at this point.
+          channel.dispatchEvent(new _RTCDataChannelEvent.default('open', {
+            channel: channel
+          }));
+        });
+        (0, _$$_REQUIRE(_dependencyMap[25], "./EventEmitter").addListener)(this, 'mediaStreamTrackMuteChanged', function (ev) {
+          if (ev.pcId !== _this5._pcId) {
+            return;
+          }
+          var _this5$getReceivers$m = _this5.getReceivers().map(function (r) {
+              return r.track;
+            }).filter(function (t) {
+              return (t == null ? void 0 : t.id) === ev.trackId;
+            }),
+            _this5$getReceivers$m2 = (0, _slicedToArray2.default)(_this5$getReceivers$m, 1),
+            track = _this5$getReceivers$m2[0];
+          if (track) {
+            track._setMutedInternal(ev.muted);
+          }
+        });
+      }
+
+      /**
+       * Creates a new RTCDataChannel object with the given label. The
+       * RTCDataChannelInit dictionary can be used to configure properties of the
+       * underlying channel such as data reliability.
+       *
+       * @param {string} label - the value with which the label attribute of the new
+       * instance is to be initialized
+       * @param {RTCDataChannelInit} dataChannelDict - an optional dictionary of
+       * values with which to initialize corresponding attributes of the new
+       * instance such as id
+       */
+    }, {
+      key: "createDataChannel",
+      value: function createDataChannel(label, dataChannelDict) {
+        if (arguments.length === 0) {
+          throw new TypeError('1 argument required, but 0 present');
+        }
+        if (dataChannelDict && 'id' in dataChannelDict) {
+          var id = dataChannelDict.id;
+          if (typeof id !== 'number') {
+            throw new TypeError('DataChannel id must be a number: ' + id);
+          }
+        }
+        var channelInfo = WebRTCModule.createDataChannel(this._pcId, String(label), dataChannelDict);
+        if (channelInfo === null) {
+          throw new TypeError('Failed to create new DataChannel');
+        }
+        return new _RTCDataChannel.default(channelInfo);
+      }
+
+      /**
+       * Check whether a media stream track exists already in a sender.
+       * See https://w3c.github.io/webrtc-pc/#dom-rtcpeerconnection-addtrack for more information
+       */
+    }, {
+      key: "_trackExists",
+      value: function _trackExists(track) {
+        var _this$getSenders$filt3 = this.getSenders().filter(function (sender) {
+            var _sender$track;
+            return ((_sender$track = sender.track) == null ? void 0 : _sender$track.id) === track.id;
+          }),
+          _this$getSenders$filt4 = (0, _slicedToArray2.default)(_this$getSenders$filt3, 1),
+          sender = _this$getSenders$filt4[0];
+        return sender ? true : false;
+      }
+
+      /**
+       * Updates transceivers after offer/answer updates if necessary.
+       */
+    }, {
+      key: "_updateTransceivers",
+      value: function _updateTransceivers(transceiverUpdates) {
+        var _this6 = this;
+        var removeStopped = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+        var _loop = function _loop(update) {
+          var _update$receiver, _update$receiver2;
+          var _this6$getTransceiver = _this6.getTransceivers().filter(function (t) {
+              return t.sender.id === update.transceiverId;
+            }),
+            _this6$getTransceiver2 = (0, _slicedToArray2.default)(_this6$getTransceiver, 1),
+            transceiver = _this6$getTransceiver2[0];
+          if (!transceiver) {
+            return 1; // continue
+          }
+          if (update.currentDirection) {
+            transceiver._currentDirection = update.currentDirection;
+          }
+          transceiver._mid = update.mid;
+          transceiver._stopped = Boolean(update.isStopped);
+          transceiver._sender._rtpParameters = new _RTCRtpSendParameters.default(update.senderRtpParameters);
+          transceiver._receiver._rtpParameters = new _RTCRtpReceiveParameters.default(update.receiverRtpParameters);
+
+          // Update receiver._id so that _processTrackEvent can match by receiver id.
+          // When the local side is the SDP initiator, transceivers are created by addTrack
+          // before negotiation, so receiver._id starts as ''. After setRemoteDescription(answer)
+          // the native side knows the remote track id; sync it here so ontrack can fire.
+          if ((_update$receiver = update.receiver) != null && _update$receiver.id && transceiver._receiver._id !== update.receiver.id) {
+            transceiver._receiver._id = update.receiver.id;
+          }
+
+          // Similarly sync the receiver track if it wasn't set yet.
+          if ((_update$receiver2 = update.receiver) != null && _update$receiver2.track && !transceiver._receiver._track) {
+            transceiver._receiver._track = new _MediaStreamTrack.default(update.receiver.track);
+          }
+        };
+        for (var update of transceiverUpdates) {
+          if (_loop(update)) continue;
+        }
+        if (removeStopped) {
+          var stopped = this.getTransceivers().filter(function (t) {
+            return t.stopped;
+          });
+          var newTransceivers = this._transceivers.filter(function (t) {
+            return !stopped.includes(t.transceiver);
+          });
+          this._transceivers = newTransceivers;
+        }
+      }
+
+      /**
+       * Inserts transceiver into the transceiver array in the order they are created (timestamp).
+       * @param order an index that refers to when it it was created relatively.
+       * @param transceiver the transceiver object to be inserted.
+       */
+    }, {
+      key: "_insertTransceiverSorted",
+      value: function _insertTransceiverSorted(order, transceiver) {
+        this._transceivers.push({
+          order: order,
+          transceiver: transceiver
+        });
+        this._transceivers.sort(function (a, b) {
+          return a.order - b.order;
+        });
+      }
+    }]);
+  }(_$$_REQUIRE(_dependencyMap[26], "event-target-shim/index").EventTarget);
+  /**
+   * Define the `onxxx` event handlers.
+   */
+  var proto = RTCPeerConnection.prototype;
+  (0, _$$_REQUIRE(_dependencyMap[26], "event-target-shim/index").defineEventAttribute)(proto, 'connectionstatechange');
+  (0, _$$_REQUIRE(_dependencyMap[26], "event-target-shim/index").defineEventAttribute)(proto, 'icecandidate');
+  (0, _$$_REQUIRE(_dependencyMap[26], "event-target-shim/index").defineEventAttribute)(proto, 'icecandidateerror');
+  (0, _$$_REQUIRE(_dependencyMap[26], "event-target-shim/index").defineEventAttribute)(proto, 'iceconnectionstatechange');
+  (0, _$$_REQUIRE(_dependencyMap[26], "event-target-shim/index").defineEventAttribute)(proto, 'icegatheringstatechange');
+  (0, _$$_REQUIRE(_dependencyMap[26], "event-target-shim/index").defineEventAttribute)(proto, 'negotiationneeded');
+  (0, _$$_REQUIRE(_dependencyMap[26], "event-target-shim/index").defineEventAttribute)(proto, 'signalingstatechange');
+  (0, _$$_REQUIRE(_dependencyMap[26], "event-target-shim/index").defineEventAttribute)(proto, 'datachannel');
+  (0, _$$_REQUIRE(_dependencyMap[26], "event-target-shim/index").defineEventAttribute)(proto, 'track');
+  (0, _$$_REQUIRE(_dependencyMap[26], "event-target-shim/index").defineEventAttribute)(proto, 'error');
+},1147,[1,24,83,12,13,49,51,52,2,1125,1131,1132,1137,1148,1150,1143,1151,1152,1157,1158,1160,1161,1162,1163,1136,1135,1133],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCPeerConnection.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/inherits"));
+  var base64 = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[6], "base64-js"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[7], "react-native");
+  var _MessageEvent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[8], "./MessageEvent"));
+  var _RTCDataChannelEvent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./RTCDataChannelEvent"));
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  var WebRTCModule = _reactNative.TurboModuleRegistry.get('WebRTCModule') || _reactNative.NativeModules.WebRTCModule;
+  var RTCDataChannel = exports.default = /*#__PURE__*/function (_EventTarget) {
+    function RTCDataChannel(info) {
+      var _this;
+      (0, _classCallCheck2.default)(this, RTCDataChannel);
+      _this = _callSuper(this, RTCDataChannel);
+      _this.binaryType = 'arraybuffer';
+      // we only support 'arraybuffer'
+      _this.bufferedAmountLowThreshold = 0;
+      _this._peerConnectionId = info.peerConnectionId;
+      _this._reactTag = info.reactTag;
+      _this._bufferedAmount = 0;
+      _this._label = info.label;
+      _this._id = info.id === -1 ? null : info.id; // null until negotiated.
+      _this._ordered = Boolean(info.ordered);
+      // Native may use -1 as sentinel for "unset"; normalize to undefined.
+      _this._maxPacketLifeTime = info.maxPacketLifeTime === -1 ? undefined : info.maxPacketLifeTime;
+      _this._maxRetransmits = info.maxRetransmits === -1 ? undefined : info.maxRetransmits;
+      _this._protocol = info.protocol || '';
+      _this._negotiated = Boolean(info.negotiated);
+      _this._readyState = info.readyState;
+      _this._registerEvents();
+      return _this;
+    }
+    (0, _inherits2.default)(RTCDataChannel, _EventTarget);
+    return (0, _createClass2.default)(RTCDataChannel, [{
+      key: "bufferedAmount",
+      get: function get() {
+        return this._bufferedAmount;
+      }
+    }, {
+      key: "label",
+      get: function get() {
+        return this._label;
+      }
+    }, {
+      key: "id",
+      get: function get() {
+        return this._id;
+      }
+    }, {
+      key: "ordered",
+      get: function get() {
+        return this._ordered;
+      }
+    }, {
+      key: "maxPacketLifeTime",
+      get: function get() {
+        return this._maxPacketLifeTime;
+      }
+    }, {
+      key: "maxRetransmits",
+      get: function get() {
+        return this._maxRetransmits;
+      }
+    }, {
+      key: "protocol",
+      get: function get() {
+        return this._protocol;
+      }
+    }, {
+      key: "negotiated",
+      get: function get() {
+        return this._negotiated;
+      }
+    }, {
+      key: "readyState",
+      get: function get() {
+        return this._readyState;
+      }
+    }, {
+      key: "send",
+      value: function send(data) {
+        if (typeof data === 'string') {
+          WebRTCModule.dataChannelSend(this._peerConnectionId, this._reactTag, data, 'text');
+          return;
+        }
+
+        // Safely convert the buffer object to an Uint8Array for base64-encoding
+        if (ArrayBuffer.isView(data)) {
+          data = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
+        } else if (data instanceof ArrayBuffer) {
+          data = new Uint8Array(data);
+        } else {
+          throw new TypeError('Data must be either string, ArrayBuffer, or ArrayBufferView');
+        }
+        var base64data = base64.fromByteArray(data);
+        WebRTCModule.dataChannelSend(this._peerConnectionId, this._reactTag, base64data, 'binary');
+      }
+    }, {
+      key: "close",
+      value: function close() {
+        if (this._readyState === 'closing' || this._readyState === 'closed') {
+          return;
+        }
+        WebRTCModule.dataChannelClose(this._peerConnectionId, this._reactTag);
+      }
+    }, {
+      key: "_registerEvents",
+      value: function _registerEvents() {
+        var _this2 = this;
+        (0, _$$_REQUIRE(_dependencyMap[10], "./EventEmitter").addListener)(this, 'dataChannelStateChanged', function (ev) {
+          if (ev.reactTag !== _this2._reactTag) {
+            return;
+          }
+          _this2._readyState = ev.state;
+          if (_this2._id === null && ev.id !== -1) {
+            _this2._id = ev.id;
+          }
+          if (_this2._readyState === 'open') {
+            _this2.dispatchEvent(new _RTCDataChannelEvent.default('open', {
+              channel: _this2
+            }));
+          } else if (_this2._readyState === 'closing') {
+            _this2.dispatchEvent(new _RTCDataChannelEvent.default('closing', {
+              channel: _this2
+            }));
+          } else if (_this2._readyState === 'closed') {
+            _this2.dispatchEvent(new _RTCDataChannelEvent.default('close', {
+              channel: _this2
+            }));
+
+            // This DataChannel is done, clean up event handlers.
+            (0, _$$_REQUIRE(_dependencyMap[10], "./EventEmitter").removeListener)(_this2);
+            WebRTCModule.dataChannelDispose(_this2._peerConnectionId, _this2._reactTag);
+          }
+        });
+        (0, _$$_REQUIRE(_dependencyMap[10], "./EventEmitter").addListener)(this, 'dataChannelError', function (ev) {
+          if (ev.reactTag !== _this2._reactTag) {
+            return;
+          }
+          var event = new _RTCDataChannelEvent.default('error', {
+            channel: _this2
+          });
+          event.error = new Error(ev.error || 'DataChannel Error');
+          _this2.dispatchEvent(event);
+        });
+        (0, _$$_REQUIRE(_dependencyMap[10], "./EventEmitter").addListener)(this, 'dataChannelReceiveMessage', function (ev) {
+          if (ev.reactTag !== _this2._reactTag) {
+            return;
+          }
+          var data = ev.data;
+          if (ev.type === 'binary') {
+            data = base64.toByteArray(ev.data).buffer;
+          }
+          _this2.dispatchEvent(new _MessageEvent.default('message', {
+            data: data
+          }));
+        });
+        (0, _$$_REQUIRE(_dependencyMap[10], "./EventEmitter").addListener)(this, 'dataChannelDidChangeBufferedAmount', function (ev) {
+          if (ev.reactTag !== _this2._reactTag) {
+            return;
+          }
+          _this2._bufferedAmount = ev.bufferedAmount;
+          if (_this2._bufferedAmount < _this2.bufferedAmountLowThreshold) {
+            _this2.dispatchEvent(new _RTCDataChannelEvent.default('bufferedamountlow', {
+              channel: _this2
+            }));
+          }
+        });
+      }
+    }]);
+  }(_$$_REQUIRE(_dependencyMap[11], "event-target-shim/index").EventTarget);
+  /**
+   * Define the `onxxx` event handlers.
+   */
+  var proto = RTCDataChannel.prototype;
+  (0, _$$_REQUIRE(_dependencyMap[11], "event-target-shim/index").defineEventAttribute)(proto, 'bufferedamountlow');
+  (0, _$$_REQUIRE(_dependencyMap[11], "event-target-shim/index").defineEventAttribute)(proto, 'close');
+  (0, _$$_REQUIRE(_dependencyMap[11], "event-target-shim/index").defineEventAttribute)(proto, 'closing');
+  (0, _$$_REQUIRE(_dependencyMap[11], "event-target-shim/index").defineEventAttribute)(proto, 'error');
+  (0, _$$_REQUIRE(_dependencyMap[11], "event-target-shim/index").defineEventAttribute)(proto, 'message');
+  (0, _$$_REQUIRE(_dependencyMap[11], "event-target-shim/index").defineEventAttribute)(proto, 'open');
+},1148,[1,12,13,49,51,52,143,2,1149,1150,1135,1133],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCDataChannel.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/inherits"));
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  /**
+   * @eventClass
+   * This event is fired whenever the RTCDataChannel send message.
+   * @param {MESSAGE_EVENTS} type - The type of event.
+   * @param {IMessageEventInitDict} eventInitDict - The event init properties.
+   * @see
+   * {@link https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel/message_event#event_type MDN} for details.
+   */
+  var MessageEvent = exports.default = /*#__PURE__*/function (_Event) {
+    /** @eventProperty */
+
+    function MessageEvent(type, eventInitDict) {
+      var _this;
+      (0, _classCallCheck2.default)(this, MessageEvent);
+      _this = _callSuper(this, MessageEvent, [type, eventInitDict]);
+      _this.data = eventInitDict.data;
+      return _this;
+    }
+    (0, _inherits2.default)(MessageEvent, _Event);
+    return (0, _createClass2.default)(MessageEvent);
+  }(_$$_REQUIRE(_dependencyMap[6], "event-target-shim/index").Event);
+},1149,[1,13,12,49,51,52,1133],"node_modules/@react-native-ohos/react-native-webrtc/src/MessageEvent.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/inherits"));
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  /**
+   * @eventClass
+   * This event is fired whenever the RTCDataChannel has changed in any way.
+   * @param {DATA_CHANNEL_EVENTS} type - The type of event.
+   * @param {IRTCDataChannelEventInitDict} eventInitDict - The event init properties.
+   * @see {@link https://developer.mozilla.org/en-US/docs/Web/API/RTCDataChannel#events MDN} for details.
+   */
+  var RTCDataChannelEvent = exports.default = /*#__PURE__*/function (_Event) {
+    /** @eventProperty */
+
+    function RTCDataChannelEvent(type, eventInitDict) {
+      var _this;
+      (0, _classCallCheck2.default)(this, RTCDataChannelEvent);
+      _this = _callSuper(this, RTCDataChannelEvent, [type, eventInitDict]);
+      _this.channel = eventInitDict.channel;
+      return _this;
+    }
+    (0, _inherits2.default)(RTCDataChannelEvent, _Event);
+    return (0, _createClass2.default)(RTCDataChannelEvent);
+  }(_$$_REQUIRE(_dependencyMap[6], "event-target-shim/index").Event);
+},1150,[1,13,12,49,51,52,1133],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCDataChannelEvent.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/inherits"));
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  /**
+   * @eventClass
+   * This event is fired whenever the icecandidate related RTC_EVENTS changed.
+   * @type {RTCIceCandidateEvent} for icecandidate related.
+   * @param {RTC_ICECANDIDATE_EVENTS} type - The type of event.
+   * @param {IRTCDataChannelEventInitDict} eventInitDict - The event init properties.
+   * @see {@link https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection#events MDN} for details.
+   */
+  var RTCIceCandidateEvent = exports.default = /*#__PURE__*/function (_Event) {
+    /** @eventProperty */
+
+    function RTCIceCandidateEvent(type, eventInitDict) {
+      var _eventInitDict$candid;
+      var _this;
+      (0, _classCallCheck2.default)(this, RTCIceCandidateEvent);
+      _this = _callSuper(this, RTCIceCandidateEvent, [type, eventInitDict]);
+      _this.candidate = (_eventInitDict$candid = eventInitDict == null ? void 0 : eventInitDict.candidate) != null ? _eventInitDict$candid : null;
+      return _this;
+    }
+    (0, _inherits2.default)(RTCIceCandidateEvent, _Event);
+    return (0, _createClass2.default)(RTCIceCandidateEvent);
+  }(_$$_REQUIRE(_dependencyMap[6], "event-target-shim/index").Event);
+},1151,[1,13,12,49,51,52,1133],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCIceCandidateEvent.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/inherits"));
+  var _RTCRtpParameters2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "./RTCRtpParameters"));
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  var RTCRtpReceiveParameters = exports.default = /*#__PURE__*/function (_RTCRtpParameters) {
+    function RTCRtpReceiveParameters(init) {
+      (0, _classCallCheck2.default)(this, RTCRtpReceiveParameters);
+      return _callSuper(this, RTCRtpReceiveParameters, [init]);
+    }
+    (0, _inherits2.default)(RTCRtpReceiveParameters, _RTCRtpParameters);
+    return (0, _createClass2.default)(RTCRtpReceiveParameters);
+  }(_RTCRtpParameters2.default);
+},1152,[1,13,12,49,51,52,1153],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCRtpReceiveParameters.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass"));
+  var _RTCRtcpParameters = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "./RTCRtcpParameters"));
+  var _RTCRtpCodecParameters = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "./RTCRtpCodecParameters"));
+  var _RTCRtpHeaderExtension = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "./RTCRtpHeaderExtension"));
+  var RTCRtpParameters = exports.default = /*#__PURE__*/function () {
+    function RTCRtpParameters(init) {
+      (0, _classCallCheck2.default)(this, RTCRtpParameters);
+      this.codecs = [];
+      this.headerExtensions = [];
+      for (var codec of init.codecs) {
+        this.codecs.push(new _RTCRtpCodecParameters.default(codec));
+      }
+      for (var ext of init.headerExtensions) {
+        this.headerExtensions.push(new _RTCRtpHeaderExtension.default(ext));
+      }
+      this.rtcp = new _RTCRtcpParameters.default(init.rtcp);
+    }
+    return (0, _createClass2.default)(RTCRtpParameters, [{
+      key: "toJSON",
+      value: function toJSON() {
+        return {
+          codecs: this.codecs.map(function (c) {
+            return (0, _$$_REQUIRE(_dependencyMap[6], "./RTCUtil").deepClone)(c);
+          }),
+          headerExtensions: this.headerExtensions.map(function (he) {
+            return (0, _$$_REQUIRE(_dependencyMap[6], "./RTCUtil").deepClone)(he);
+          }),
+          rtcp: (0, _$$_REQUIRE(_dependencyMap[6], "./RTCUtil").deepClone)(this.rtcp)
+        };
+      }
+    }]);
+  }();
+},1153,[1,12,13,1154,1155,1156,1136],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCRtpParameters.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass"));
+  var RTCRtcpParameters = exports.default = /*#__PURE__*/function () {
+    function RTCRtcpParameters(init) {
+      (0, _classCallCheck2.default)(this, RTCRtcpParameters);
+      this.cname = init.cname;
+      this.reducedSize = init.reducedSize;
+      Object.freeze(this);
+    }
+    return (0, _createClass2.default)(RTCRtcpParameters, [{
+      key: "toJSON",
+      value: function toJSON() {
+        return {
+          cname: this.cname,
+          reducedSize: this.reducedSize
+        };
+      }
+    }]);
+  }();
+},1154,[1,12,13],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCRtcpParameters.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass"));
+  var RTCRtpCodecParameters = exports.default = /*#__PURE__*/function () {
+    function RTCRtpCodecParameters(init) {
+      (0, _classCallCheck2.default)(this, RTCRtpCodecParameters);
+      this.payloadType = init.payloadType;
+      this.clockRate = init.clockRate;
+      this.mimeType = init.mimeType;
+      this.channels = init.channels ? init.channels : null;
+      this.sdpFmtpLine = init.sdpFmtpLine ? init.sdpFmtpLine : null;
+      Object.freeze(this);
+    }
+    return (0, _createClass2.default)(RTCRtpCodecParameters, [{
+      key: "toJSON",
+      value: function toJSON() {
+        var obj = {
+          payloadType: this.payloadType,
+          clockRate: this.clockRate,
+          mimeType: this.mimeType
+        };
+        if (this.channels !== null) {
+          obj['channels'] = this.channels;
+        }
+        if (this.sdpFmtpLine !== null) {
+          obj['sdpFmtpLine'] = this.sdpFmtpLine;
+        }
+        return obj;
+      }
+    }]);
+  }();
+},1155,[1,12,13],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCRtpCodecParameters.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass"));
+  var RTCRtpHeaderExtension = exports.default = /*#__PURE__*/function () {
+    function RTCRtpHeaderExtension(init) {
+      (0, _classCallCheck2.default)(this, RTCRtpHeaderExtension);
+      this.id = init.id;
+      this.uri = init.uri;
+      this.encrypted = init.encrypted;
+      Object.freeze(this);
+    }
+    return (0, _createClass2.default)(RTCRtpHeaderExtension, [{
+      key: "toJSON",
+      value: function toJSON() {
+        return {
+          id: this.id,
+          uri: this.uri,
+          encrypted: this.encrypted
+        };
+      }
+    }]);
+  }();
+},1156,[1,12,13],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCRtpHeaderExtension.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[3], "react-native");
+  var _RTCRtpReceiveParameters = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "./RTCRtpReceiveParameters"));
+  var WebRTCModule = _reactNative.TurboModuleRegistry.get('WebRTCModule') || _reactNative.NativeModules.WebRTCModule;
+  var RTCRtpReceiver = exports.default = /*#__PURE__*/function () {
+    function RTCRtpReceiver(info) {
+      (0, _classCallCheck2.default)(this, RTCRtpReceiver);
+      this._track = null;
+      this._id = info.id;
+      this._peerConnectionId = info.peerConnectionId;
+      this._rtpParameters = new _RTCRtpReceiveParameters.default(info.rtpParameters);
+      if (info.track) {
+        this._track = info.track;
+      }
+    }
+    return (0, _createClass2.default)(RTCRtpReceiver, [{
+      key: "getStats",
+      value: function getStats() {
+        return WebRTCModule.receiverGetStats(this._peerConnectionId, this._id).then(function (data) {
+          return (
+            /* On both Android and iOS it is faster to construct a single
+            JSON string representing the Map of StatsReports and have it
+            pass through the React Native bridge rather than the Map of
+            StatsReports. While the implementations do try to be faster in
+            general, the stress is on being faster to pass through the React
+            Native bridge which is a bottleneck that tends to be visible in
+            the UI when there is congestion involving UI-related passing.
+            */
+            new Map(JSON.parse(data))
+          );
+        });
+      }
+    }, {
+      key: "getParameters",
+      value: function getParameters() {
+        return this._rtpParameters;
+      }
+    }, {
+      key: "id",
+      get: function get() {
+        return this._id;
+      }
+    }, {
+      key: "track",
+      get: function get() {
+        return this._track;
+      }
+    }], [{
+      key: "getCapabilities",
+      value: function getCapabilities(kind) {
+        return WebRTCModule.receiverGetCapabilities(kind);
+      }
+    }]);
+  }();
+},1157,[1,12,13,2,1152],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCRtpReceiver.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/getPrototypeOf"));
+  var _get2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/get"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/inherits"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/createClass"));
+  var _RTCRtpEncodingParameters = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[7], "./RTCRtpEncodingParameters"));
+  var _RTCRtpParameters2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[8], "./RTCRtpParameters"));
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  function _superPropGet(t, o, e, r) { var p = (0, _get2.default)((0, _getPrototypeOf2.default)(1 & r ? t.prototype : t), o, e); return 2 & r && "function" == typeof p ? function (t) { return p.apply(e, t); } : p; }
+  /**
+   * Class to convert degradation preference format. Native has a format such as
+   * MAINTAIN_FRAMERATE whereas the web APIs expect maintain-framerate
+   */
+  var DegradationPreference = /*#__PURE__*/function () {
+    function DegradationPreference() {
+      (0, _classCallCheck2.default)(this, DegradationPreference);
+    }
+    return (0, _createClass2.default)(DegradationPreference, null, [{
+      key: "fromNative",
+      value: function fromNative(nativeFormat) {
+        var stringFormat = nativeFormat.toLowerCase().replace('_', '-');
+        return stringFormat;
+      }
+    }, {
+      key: "toNative",
+      value: function toNative(format) {
+        return format.toUpperCase().replace('-', '_');
+      }
+    }]);
+  }();
+  var RTCRtpSendParameters = exports.default = /*#__PURE__*/function (_RTCRtpParameters) {
+    function RTCRtpSendParameters(init) {
+      var _this;
+      (0, _classCallCheck2.default)(this, RTCRtpSendParameters);
+      _this = _callSuper(this, RTCRtpSendParameters, [init]);
+      _this.transactionId = init.transactionId;
+      _this.encodings = [];
+      _this.degradationPreference = init.degradationPreference ? DegradationPreference.fromNative(init.degradationPreference) : null;
+      for (var enc of init.encodings) {
+        _this.encodings.push(new _RTCRtpEncodingParameters.default(enc));
+      }
+      return _this;
+    }
+    (0, _inherits2.default)(RTCRtpSendParameters, _RTCRtpParameters);
+    return (0, _createClass2.default)(RTCRtpSendParameters, [{
+      key: "toJSON",
+      value: function toJSON() {
+        var obj = _superPropGet(RTCRtpSendParameters, "toJSON", this, 3)([]);
+        obj['transactionId'] = this.transactionId;
+        obj['encodings'] = this.encodings.map(function (e) {
+          return (0, _$$_REQUIRE(_dependencyMap[9], "./RTCUtil").deepClone)(e);
+        });
+        if (this.degradationPreference !== null) {
+          obj['degradationPreference'] = DegradationPreference.toNative(this.degradationPreference);
+        }
+        return obj;
+      }
+    }]);
+  }(_RTCRtpParameters2.default);
+},1158,[1,49,51,132,52,12,13,1159,1153,1136],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCRtpSendParameters.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass"));
+  var RTCRtpEncodingParameters = exports.default = /*#__PURE__*/function () {
+    function RTCRtpEncodingParameters(init) {
+      var _init$rid, _init$maxBitrate, _init$maxFramerate, _init$scaleResolution;
+      (0, _classCallCheck2.default)(this, RTCRtpEncodingParameters);
+      this.active = init.active;
+      this._rid = (_init$rid = init.rid) != null ? _init$rid : null;
+      this._maxBitrate = (_init$maxBitrate = init.maxBitrate) != null ? _init$maxBitrate : null;
+      this._maxFramerate = (_init$maxFramerate = init.maxFramerate) != null ? _init$maxFramerate : null;
+      this._scaleResolutionDownBy = (_init$scaleResolution = init.scaleResolutionDownBy) != null ? _init$scaleResolution : null;
+    }
+    return (0, _createClass2.default)(RTCRtpEncodingParameters, [{
+      key: "rid",
+      get: function get() {
+        return this._rid;
+      }
+    }, {
+      key: "maxFramerate",
+      get: function get() {
+        return this._maxFramerate;
+      },
+      set: function set(framerate) {
+        // eslint-disable-next-line eqeqeq
+        if (framerate != null && framerate > 0) {
+          this._maxFramerate = framerate;
+        } else {
+          this._maxFramerate = null;
+        }
+      }
+    }, {
+      key: "maxBitrate",
+      get: function get() {
+        return this._maxBitrate;
+      },
+      set: function set(bitrate) {
+        // eslint-disable-next-line eqeqeq
+        if (bitrate != null && bitrate >= 0) {
+          this._maxBitrate = bitrate;
+        } else {
+          this._maxBitrate = null;
+        }
+      }
+    }, {
+      key: "scaleResolutionDownBy",
+      get: function get() {
+        return this._scaleResolutionDownBy;
+      },
+      set: function set(resolutionScale) {
+        // eslint-disable-next-line eqeqeq
+        if (resolutionScale != null && resolutionScale >= 1) {
+          this._scaleResolutionDownBy = resolutionScale;
+        } else {
+          this._scaleResolutionDownBy = null;
+        }
+      }
+    }, {
+      key: "toJSON",
+      value: function toJSON() {
+        var obj = {
+          active: Boolean(this.active)
+        };
+        if (this._rid !== null) {
+          obj['rid'] = this._rid;
+        }
+        if (this._maxBitrate !== null) {
+          obj['maxBitrate'] = this._maxBitrate;
+        }
+        if (this._maxFramerate !== null) {
+          obj['maxFramerate'] = this._maxFramerate;
+        }
+        if (this._scaleResolutionDownBy !== null) {
+          obj['scaleResolutionDownBy'] = this._scaleResolutionDownBy;
+        }
+        return obj;
+      }
+    }]);
+  }();
+},1159,[1,12,13],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCRtpEncodingParameters.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _asyncToGenerator2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/asyncToGenerator"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[4], "react-native");
+  var _RTCRtpSendParameters = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "./RTCRtpSendParameters"));
+  var WebRTCModule = _reactNative.TurboModuleRegistry.get('WebRTCModule') || _reactNative.NativeModules.WebRTCModule;
+  var throwIfNativeErrorResult = function throwIfNativeErrorResult(result, action) {
+    if (result && typeof result === 'object' && typeof result.error === 'string' && result.error.length > 0) {
+      throw new Error(`${action} failed: ${result.error}`);
+    }
+  };
+  var RTCRtpSender = exports.default = /*#__PURE__*/function () {
+    function RTCRtpSender(info) {
+      (0, _classCallCheck2.default)(this, RTCRtpSender);
+      this._track = null;
+      this._peerConnectionId = info.peerConnectionId;
+      this._id = info.id;
+      this._rtpParameters = new _RTCRtpSendParameters.default(info.rtpParameters);
+      if (info.track) {
+        this._track = info.track;
+      }
+    }
+    return (0, _createClass2.default)(RTCRtpSender, [{
+      key: "replaceTrack",
+      value: function () {
+        var _replaceTrack = (0, _asyncToGenerator2.default)(function* (track) {
+          try {
+            yield WebRTCModule.senderReplaceTrack(this._peerConnectionId, this._id, track ? track.id : null);
+          } catch (e) {
+            return;
+          }
+
+          // Harmony sender id is track-correlated in current native bridge.
+          // Keep sender id in sync after replaceTrack so subsequent
+          // sender.getStats()/sender.setParameters() continue to hit the
+          // active sender instead of a stale track id.
+          if (track != null && track.id) {
+            this._id = track.id;
+          }
+          this._track = track;
+        });
+        function replaceTrack(_x) {
+          return _replaceTrack.apply(this, arguments);
+        }
+        return replaceTrack;
+      }()
+    }, {
+      key: "getParameters",
+      value: function getParameters() {
+        return this._rtpParameters;
+      }
+    }, {
+      key: "setParameters",
+      value: function () {
+        var _setParameters = (0, _asyncToGenerator2.default)(function* (parameters) {
+          // This allows us to get rid of private "underscore properties"
+          var _params = JSON.parse(JSON.stringify(parameters));
+          var newParameters = yield WebRTCModule.senderSetParameters(this._peerConnectionId, this._id, _params);
+          throwIfNativeErrorResult(newParameters, 'senderSetParameters');
+          this._rtpParameters = new _RTCRtpSendParameters.default(newParameters);
+        });
+        function setParameters(_x2) {
+          return _setParameters.apply(this, arguments);
+        }
+        return setParameters;
+      }()
+    }, {
+      key: "getStats",
+      value: function getStats() {
+        return WebRTCModule.senderGetStats(this._peerConnectionId, this._id).then(function (data) {
+          return (
+            /* On both Android and iOS it is faster to construct a single
+            JSON string representing the Map of StatsReports and have it
+            pass through the React Native bridge rather than the Map of
+            StatsReports. While the implementations do try to be faster in
+            general, the stress is on being faster to pass through the React
+            Native bridge which is a bottleneck that tends to be visible in
+            the UI when there is congestion involving UI-related passing.
+            */
+            new Map(JSON.parse(data))
+          );
+        });
+      }
+    }, {
+      key: "track",
+      get: function get() {
+        return this._track;
+      }
+    }, {
+      key: "id",
+      get: function get() {
+        return this._id;
+      }
+    }], [{
+      key: "getCapabilities",
+      value: function getCapabilities(kind) {
+        return WebRTCModule.senderGetCapabilities(kind);
+      }
+    }]);
+  }();
+},1160,[1,83,12,13,2,1158],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCRtpSender.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[3], "react-native");
+  var WebRTCModule = _reactNative.TurboModuleRegistry.get('WebRTCModule') || _reactNative.NativeModules.WebRTCModule;
+  var RTCRtpTransceiver = exports.default = /*#__PURE__*/function () {
+    function RTCRtpTransceiver(args) {
+      var _args$mid, _args$currentDirectio;
+      (0, _classCallCheck2.default)(this, RTCRtpTransceiver);
+      this._mid = null;
+      this._peerConnectionId = args.peerConnectionId;
+      this._mid = (_args$mid = args.mid) != null ? _args$mid : null;
+      this._direction = args.direction;
+      this._currentDirection = (_args$currentDirectio = args.currentDirection) != null ? _args$currentDirectio : null;
+      this._stopped = Boolean(args.isStopped);
+      this._sender = args.sender;
+      this._receiver = args.receiver;
+    }
+    return (0, _createClass2.default)(RTCRtpTransceiver, [{
+      key: "mid",
+      get: function get() {
+        return this._mid;
+      }
+    }, {
+      key: "stopped",
+      get: function get() {
+        return this._stopped;
+      }
+    }, {
+      key: "direction",
+      get: function get() {
+        return this._direction;
+      },
+      set: function set(val) {
+        var _this = this;
+        if (!['sendonly', 'recvonly', 'sendrecv', 'inactive'].includes(val)) {
+          throw new TypeError('Invalid direction provided');
+        }
+        if (this._stopped) {
+          throw new Error('Transceiver Stopped');
+        }
+        if (this._direction === val) {
+          return;
+        }
+        var oldDirection = this._direction;
+        WebRTCModule.transceiverSetDirection(this._peerConnectionId, this.sender.id, val).catch(function () {
+          _this._direction = oldDirection;
+        });
+        this._direction = val;
+      }
+    }, {
+      key: "currentDirection",
+      get: function get() {
+        return this._currentDirection;
+      }
+    }, {
+      key: "sender",
+      get: function get() {
+        return this._sender;
+      }
+    }, {
+      key: "receiver",
+      get: function get() {
+        return this._receiver;
+      }
+    }, {
+      key: "stop",
+      value: function stop() {
+        var _this2 = this;
+        if (this._stopped) {
+          return;
+        }
+        WebRTCModule.transceiverStop(this._peerConnectionId, this.sender.id).then(function () {
+          return _this2._setStopped();
+        });
+      }
+    }, {
+      key: "setCodecPreferences",
+      value: function setCodecPreferences(codecs) {
+        WebRTCModule.transceiverSetCodecPreferences(this._peerConnectionId, this.sender.id, codecs);
+      }
+    }, {
+      key: "_setStopped",
+      value: function _setStopped() {
+        this._stopped = true;
+        this._direction = 'stopped';
+        this._currentDirection = 'stopped';
+        this._mid = null;
+      }
+    }]);
+  }();
+},1161,[1,12,13,2],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCRtpTransceiver.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass"));
+  var RTCSessionDescription = exports.default = /*#__PURE__*/function () {
+    function RTCSessionDescription() {
+      var info = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {
+        type: null,
+        sdp: ''
+      };
+      (0, _classCallCheck2.default)(this, RTCSessionDescription);
+      this._sdp = info.sdp;
+      this._type = info.type;
+    }
+    return (0, _createClass2.default)(RTCSessionDescription, [{
+      key: "sdp",
+      get: function get() {
+        return this._sdp;
+      }
+    }, {
+      key: "type",
+      get: function get() {
+        return this._type;
+      }
+    }, {
+      key: "toJSON",
+      value: function toJSON() {
+        return {
+          sdp: this._sdp,
+          type: this._type
+        };
+      }
+    }]);
+  }();
+},1162,[1,12,13],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCSessionDescription.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/inherits"));
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  /**
+   * @eventClass
+   * This event is fired whenever the Track is changed in PeerConnection.
+   * @param {TRACK_EVENTS} type - The type of event.
+   * @param {IRTCTrackEventInitDict} eventInitDict - The event init properties.
+   * @see {@link https://developer.mozilla.org/en-US/docs/Web/API/RTCPeerConnection/track_event MDN} for details.
+   */
+  var RTCTrackEvent = exports.default = /*#__PURE__*/function (_Event) {
+    /** @eventProperty */
+
+    /** @eventProperty */
+
+    /** @eventProperty */
+
+    function RTCTrackEvent(type, eventInitDict) {
+      var _this;
+      (0, _classCallCheck2.default)(this, RTCTrackEvent);
+      _this = _callSuper(this, RTCTrackEvent, [type, eventInitDict]);
+      /** @eventProperty */
+      _this.streams = [];
+      _this.streams = eventInitDict.streams;
+      _this.transceiver = eventInitDict.transceiver;
+      _this.receiver = eventInitDict.transceiver.receiver;
+      _this.track = eventInitDict.transceiver.receiver ? eventInitDict.transceiver.receiver.track : null;
+      return _this;
+    }
+    (0, _inherits2.default)(RTCTrackEvent, _Event);
+    return (0, _createClass2.default)(RTCTrackEvent);
+  }(_$$_REQUIRE(_dependencyMap[6], "event-target-shim/index").Event);
+},1163,[1,13,12,49,51,52,1133],"node_modules/@react-native-ohos/react-native-webrtc/src/RTCTrackEvent.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
+  var _default = exports.default = (0, _reactNative.requireNativeComponent)('ScreenCapturePickerView');
+},1164,[2],"node_modules/@react-native-ohos/react-native-webrtc/src/ScreenCapturePickerView.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass"));
+  var GamepadDriver = exports.default = /*#__PURE__*/function () {
+    function GamepadDriver() {
+      (0, _classCallCheck2.default)(this, GamepadDriver);
+      this._application = null;
+      this._shadowGamepad = {
+        A: 0,
+        B: 0,
+        X: 0,
+        Y: 0,
+        LeftShoulder: 0,
+        RightShoulder: 0,
+        LeftTrigger: 0,
+        RightTrigger: 0,
+        View: 0,
+        Menu: 0,
+        LeftThumb: 0,
+        RightThumb: 0,
+        DPadUp: 0,
+        DPadDown: 0,
+        DPadLeft: 0,
+        DPadRight: 0,
+        Nexus: 0,
+        LeftThumbXAxis: 0.0,
+        LeftThumbYAxis: 0.0,
+        RightThumbXAxis: 0.0,
+        RightThumbYAxis: 0.0
+      };
+      this._isVirtualButtonPressing = false;
+      this._timer = null;
+    }
+    return (0, _createClass2.default)(GamepadDriver, [{
+      key: "setApplication",
+      value: function setApplication(application) {
+        this._application = application;
+      }
+    }, {
+      key: "start",
+      value: function start() {}
+    }, {
+      key: "stop",
+      value: function stop() {
+        if (this._timer) {
+          clearTimeout(this._timer);
+        }
+      }
+    }, {
+      key: "pressButtonStart",
+      value: function pressButtonStart(button) {
+        var _this$_application;
+        // console.log('pressButtonStart:', button);
+        this._isVirtualButtonPressing = true;
+        this._shadowGamepad[button] = 1;
+        (_this$_application = this._application) == null ? void 0 : _this$_application.getChannelProcessor('input').queueGamepadState(this._shadowGamepad);
+      }
+    }, {
+      key: "pressButtonEnd",
+      value: function pressButtonEnd(button) {
+        var _this$_application2;
+        // console.log('pressButtonEnd:', button);
+        this._shadowGamepad[button] = 0;
+        (_this$_application2 = this._application) == null ? void 0 : _this$_application2.getChannelProcessor('input').queueGamepadState(this._shadowGamepad);
+        this._isVirtualButtonPressing = false;
+      }
+
+      // left stick move
+    }, {
+      key: "moveLeftStick",
+      value: function moveLeftStick(x, y) {
+        var _this$_application3;
+        if (x !== 0 || y !== 0) {
+          this._isVirtualButtonPressing = true;
+        } else {
+          this._isVirtualButtonPressing = false;
+        }
+        this._shadowGamepad.LeftThumbXAxis = x;
+        this._shadowGamepad.LeftThumbYAxis = -y;
+        (_this$_application3 = this._application) == null ? void 0 : _this$_application3.getChannelProcessor('input').queueGamepadState(this._shadowGamepad);
+      }
+
+      // right stick move
+    }, {
+      key: "moveRightStick",
+      value: function moveRightStick(x, y) {
+        var _this$_application4;
+        if (x !== 0 || y !== 0) {
+          this._isVirtualButtonPressing = true;
+        } else {
+          this._isVirtualButtonPressing = false;
+        }
+        this._shadowGamepad.RightThumbXAxis = x;
+        this._shadowGamepad.RightThumbYAxis = -y;
+        (_this$_application4 = this._application) == null ? void 0 : _this$_application4.getChannelProcessor('input').queueGamepadState(this._shadowGamepad);
+      }
+
+      // Only ran when new gamepad driver is selected
+    }, {
+      key: "run",
+      value: function run() {
+        var _this$_application5,
+          _this$_application7,
+          _this = this;
+        var currentGpState = (_this$_application5 = this._application) == null ? void 0 : _this$_application5._gpState;
+        var gpStates = Array.isArray(currentGpState) ? currentGpState.filter(function (state) {
+          return state !== null && state !== undefined;
+        }) : currentGpState ? [currentGpState] : [];
+        if (!this._isVirtualButtonPressing) {
+          var _this$_application6;
+          (_this$_application6 = this._application) == null ? void 0 : _this$_application6.getChannelProcessor('input').queueGamepadStates(gpStates);
+        }
+
+        // requestAnimationFrame(() => { this.run() })
+        var pollRate = ((_this$_application7 = this._application) == null ? void 0 : _this$_application7._polling_rate) || 62.5;
+        this._timer = setTimeout(function () {
+          _this.run();
+        }, 1000 / pollRate);
+      }
+    }]);
+  }();
+},1165,[1,12,13],"src/webrtc/Driver/Gamepad.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.saveServerData = exports.getServerData = exports.clearServerData = void 0;
+  var log = (0, _$$_REQUIRE(_dependencyMap[0], "../utils/debug").debugFactory)('serverStore');
+  var STORE_KEY = 'user.turnServers';
+  var saveServerData = exports.saveServerData = function saveServerData(data) {
+    log.info('saveServerData:', data);
+    try {
+      _$$_REQUIRE(_dependencyMap[1], "./mmkv").storage.setString(STORE_KEY, JSON.stringify(data));
+    } catch (e) {
+      _$$_REQUIRE(_dependencyMap[1], "./mmkv").storage.setString(STORE_KEY, JSON.stringify({}));
+    }
+  };
+  var getServerData = exports.getServerData = function getServerData() {
+    var data = _$$_REQUIRE(_dependencyMap[1], "./mmkv").storage.getString(STORE_KEY);
+    if (!data) {
+      return null;
+    }
+    try {
+      var _data = JSON.parse(data);
+      return _data;
+    } catch (_unused) {
+      return null;
+    }
+  };
+  var clearServerData = exports.clearServerData = function clearServerData() {
+    _$$_REQUIRE(_dependencyMap[1], "./mmkv").storage.setString(STORE_KEY, JSON.stringify({}));
+  };
+},1166,[635,641],"src/store/serverStore.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _asyncToGenerator2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/asyncToGenerator"));
+  var _slicedToArray2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/slicedToArray"));
+  var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[4], "react-native");
   var _axios = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "axios"));
   var _semver = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "semver"));
   var _Spinner = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[7], "../components/Spinner"));
@@ -198266,7 +207560,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = SettingsScreen;
-},1110,[1,83,24,41,2,866,1111,596,1156,1095,1159,1097,1161,1168,1169,1170,1171,1172,1173,1174,1175,88,635,617,984,966,967,1176,1084,634,669],"src/pages/Settings.jsx");
+},1167,[1,83,24,41,2,866,1168,596,1213,1095,1216,1097,1218,1225,1226,1227,1228,1229,1230,1231,1232,88,635,617,984,966,967,1233,1084,634,669],"src/pages/Settings.jsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -198318,7 +207612,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     compareIdentifiers: _$$_REQUIRE(_dependencyMap[40], "./internal/identifiers").compareIdentifiers,
     rcompareIdentifiers: _$$_REQUIRE(_dependencyMap[40], "./internal/identifiers").rcompareIdentifiers
   };
-},1111,[1112,1119,1120,1121,1122,1123,1124,1125,1126,1127,1128,1129,1130,1131,1132,1133,1134,1135,1136,1137,1138,1139,1140,1141,1142,1144,1145,1146,1147,1148,1149,1150,1151,1152,1153,1154,1155,1113,1117,1115,1118],"node_modules/semver/index.js");
+},1168,[1169,1176,1177,1178,1179,1180,1181,1182,1183,1184,1185,1186,1187,1188,1189,1190,1191,1192,1193,1194,1195,1196,1197,1198,1199,1201,1202,1203,1204,1205,1206,1207,1208,1209,1210,1211,1212,1170,1174,1172,1175],"node_modules/semver/index.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -198337,7 +207631,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   };
   module.exports = parse;
-},1112,[1113],"node_modules/semver/functions/parse.js");
+},1169,[1170],"node_modules/semver/functions/parse.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -198653,7 +207947,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }]);
   }();
   module.exports = SemVer;
-},1113,[12,13,1114,1115,1116,1117,1118],"node_modules/semver/classes/semver.js");
+},1170,[12,13,1171,1172,1173,1174,1175],"node_modules/semver/classes/semver.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -198672,7 +207966,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return options;
   };
   module.exports = parseOptions;
-},1114,[],"node_modules/semver/internal/parse-options.js");
+},1171,[],"node_modules/semver/internal/parse-options.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -198699,7 +207993,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     FLAG_INCLUDE_PRERELEASE: 1,
     FLAG_LOOSE: 2
   };
-},1115,[],"node_modules/semver/internal/constants.js");
+},1172,[],"node_modules/semver/internal/constants.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -198711,7 +208005,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return (_console = console).error.apply(_console, ['SEMVER'].concat(args));
   } : function () {};
   module.exports = debug;
-},1116,[],"node_modules/semver/internal/debug.js");
+},1173,[],"node_modules/semver/internal/debug.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -198875,7 +208169,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   // >=0.0.0 is like a star
   createToken('GTE0', '^\\s*>=\\s*0\\.0\\.0\\s*$');
   createToken('GTE0PRE', '^\\s*>=\\s*0\\.0\\.0-0\\s*$');
-},1117,[24,1115,1116],"node_modules/semver/internal/re.js");
+},1174,[24,1172,1173],"node_modules/semver/internal/re.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -198899,7 +208193,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     compareIdentifiers: compareIdentifiers,
     rcompareIdentifiers: rcompareIdentifiers
   };
-},1118,[],"node_modules/semver/internal/identifiers.js");
+},1175,[],"node_modules/semver/internal/identifiers.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -198908,7 +208202,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return v ? v.version : null;
   };
   module.exports = valid;
-},1119,[1112],"node_modules/semver/functions/valid.js");
+},1176,[1169],"node_modules/semver/functions/valid.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -198917,7 +208211,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return s ? s.version : null;
   };
   module.exports = clean;
-},1120,[1112],"node_modules/semver/functions/clean.js");
+},1177,[1169],"node_modules/semver/functions/clean.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -198934,7 +208228,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   };
   module.exports = inc;
-},1121,[1113],"node_modules/semver/functions/inc.js");
+},1178,[1170],"node_modules/semver/functions/inc.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -198987,7 +208281,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return 'prerelease';
   };
   module.exports = diff;
-},1122,[1112],"node_modules/semver/functions/diff.js");
+},1179,[1169],"node_modules/semver/functions/diff.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -198995,7 +208289,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return new (_$$_REQUIRE(_dependencyMap[0], "../classes/semver"))(a, loose).major;
   };
   module.exports = major;
-},1123,[1113],"node_modules/semver/functions/major.js");
+},1180,[1170],"node_modules/semver/functions/major.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199003,7 +208297,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return new (_$$_REQUIRE(_dependencyMap[0], "../classes/semver"))(a, loose).minor;
   };
   module.exports = minor;
-},1124,[1113],"node_modules/semver/functions/minor.js");
+},1181,[1170],"node_modules/semver/functions/minor.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199011,7 +208305,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return new (_$$_REQUIRE(_dependencyMap[0], "../classes/semver"))(a, loose).patch;
   };
   module.exports = patch;
-},1125,[1113],"node_modules/semver/functions/patch.js");
+},1182,[1170],"node_modules/semver/functions/patch.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199020,7 +208314,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return parsed && parsed.prerelease.length ? parsed.prerelease : null;
   };
   module.exports = prerelease;
-},1126,[1112],"node_modules/semver/functions/prerelease.js");
+},1183,[1169],"node_modules/semver/functions/prerelease.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199028,7 +208322,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return new (_$$_REQUIRE(_dependencyMap[0], "../classes/semver"))(a, loose).compare(new (_$$_REQUIRE(_dependencyMap[0], "../classes/semver"))(b, loose));
   };
   module.exports = compare;
-},1127,[1113],"node_modules/semver/functions/compare.js");
+},1184,[1170],"node_modules/semver/functions/compare.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199036,7 +208330,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[0], "./compare")(b, a, loose);
   };
   module.exports = rcompare;
-},1128,[1127],"node_modules/semver/functions/rcompare.js");
+},1185,[1184],"node_modules/semver/functions/rcompare.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199044,7 +208338,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[0], "./compare")(a, b, true);
   };
   module.exports = compareLoose;
-},1129,[1127],"node_modules/semver/functions/compare-loose.js");
+},1186,[1184],"node_modules/semver/functions/compare-loose.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199054,7 +208348,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return versionA.compare(versionB) || versionA.compareBuild(versionB);
   };
   module.exports = compareBuild;
-},1130,[1113],"node_modules/semver/functions/compare-build.js");
+},1187,[1170],"node_modules/semver/functions/compare-build.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199064,7 +208358,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   };
   module.exports = sort;
-},1131,[1130],"node_modules/semver/functions/sort.js");
+},1188,[1187],"node_modules/semver/functions/sort.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199074,7 +208368,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   };
   module.exports = rsort;
-},1132,[1130],"node_modules/semver/functions/rsort.js");
+},1189,[1187],"node_modules/semver/functions/rsort.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199082,7 +208376,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[0], "./compare")(a, b, loose) > 0;
   };
   module.exports = gt;
-},1133,[1127],"node_modules/semver/functions/gt.js");
+},1190,[1184],"node_modules/semver/functions/gt.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199090,7 +208384,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[0], "./compare")(a, b, loose) < 0;
   };
   module.exports = lt;
-},1134,[1127],"node_modules/semver/functions/lt.js");
+},1191,[1184],"node_modules/semver/functions/lt.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199098,7 +208392,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[0], "./compare")(a, b, loose) === 0;
   };
   module.exports = eq;
-},1135,[1127],"node_modules/semver/functions/eq.js");
+},1192,[1184],"node_modules/semver/functions/eq.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199106,7 +208400,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[0], "./compare")(a, b, loose) !== 0;
   };
   module.exports = neq;
-},1136,[1127],"node_modules/semver/functions/neq.js");
+},1193,[1184],"node_modules/semver/functions/neq.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199114,7 +208408,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[0], "./compare")(a, b, loose) >= 0;
   };
   module.exports = gte;
-},1137,[1127],"node_modules/semver/functions/gte.js");
+},1194,[1184],"node_modules/semver/functions/gte.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199122,7 +208416,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[0], "./compare")(a, b, loose) <= 0;
   };
   module.exports = lte;
-},1138,[1127],"node_modules/semver/functions/lte.js");
+},1195,[1184],"node_modules/semver/functions/lte.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199163,7 +208457,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   };
   module.exports = cmp;
-},1139,[1135,1136,1133,1137,1134,1138],"node_modules/semver/functions/cmp.js");
+},1196,[1192,1193,1190,1194,1191,1195],"node_modules/semver/functions/cmp.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199213,7 +208507,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[2], "./parse")(`${major}.${minor}.${patch}${prerelease}${build}`, options);
   };
   module.exports = coerce;
-},1140,[1113,1117,1112],"node_modules/semver/functions/coerce.js");
+},1197,[1170,1174,1169],"node_modules/semver/functions/coerce.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199342,7 +208636,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }]);
   }();
   module.exports = Comparator;
-},1141,[12,13,1114,1116,1117,1113,1139,1142],"node_modules/semver/classes/comparator.js");
+},1198,[12,13,1171,1173,1174,1170,1196,1199],"node_modules/semver/classes/comparator.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199843,7 +209137,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
     return true;
   };
-},1142,[6,12,13,1114,1141,1115,1117,1116,1113,1143],"node_modules/semver/classes/range.js");
+},1199,[6,12,13,1171,1198,1172,1174,1173,1170,1200],"node_modules/semver/classes/range.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199890,7 +209184,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }]);
   }();
   module.exports = LRUCache;
-},1143,[12,13],"node_modules/semver/internal/lrucache.js");
+},1200,[12,13],"node_modules/semver/internal/lrucache.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199903,7 +209197,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return range.test(version);
   };
   module.exports = satisfies;
-},1144,[1142],"node_modules/semver/functions/satisfies.js");
+},1201,[1199],"node_modules/semver/functions/satisfies.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199916,7 +209210,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   };
   module.exports = toComparators;
-},1145,[1142],"node_modules/semver/ranges/to-comparators.js");
+},1202,[1199],"node_modules/semver/ranges/to-comparators.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199942,7 +209236,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return max;
   };
   module.exports = maxSatisfying;
-},1146,[1142,1113],"node_modules/semver/ranges/max-satisfying.js");
+},1203,[1199,1170],"node_modules/semver/ranges/max-satisfying.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -199968,7 +209262,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return min;
   };
   module.exports = minSatisfying;
-},1147,[1142,1113],"node_modules/semver/ranges/min-satisfying.js");
+},1204,[1199,1170],"node_modules/semver/ranges/min-satisfying.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -200026,7 +209320,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return null;
   };
   module.exports = minVersion;
-},1148,[1142,1113,1133],"node_modules/semver/ranges/min-version.js");
+},1205,[1199,1170,1190],"node_modules/semver/ranges/min-version.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -200040,7 +209334,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   };
   module.exports = validRange;
-},1149,[1142],"node_modules/semver/ranges/valid.js");
+},1206,[1199],"node_modules/semver/ranges/valid.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -200119,7 +209413,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return true;
   };
   module.exports = outside;
-},1150,[1113,1142,1133,1138,1134,1137,1144,1141],"node_modules/semver/ranges/outside.js");
+},1207,[1170,1199,1190,1195,1191,1194,1201,1198],"node_modules/semver/ranges/outside.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -200128,7 +209422,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[0], "./outside")(version, range, '>', options);
   };
   module.exports = gtr;
-},1151,[1150],"node_modules/semver/ranges/gtr.js");
+},1208,[1207],"node_modules/semver/ranges/gtr.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -200137,7 +209431,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[0], "./outside")(version, range, '<', options);
   };
   module.exports = ltr;
-},1152,[1150],"node_modules/semver/ranges/ltr.js");
+},1209,[1207],"node_modules/semver/ranges/ltr.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -200147,7 +209441,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return r1.intersects(r2, options);
   };
   module.exports = intersects;
-},1153,[1142],"node_modules/semver/ranges/intersects.js");
+},1210,[1199],"node_modules/semver/ranges/intersects.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -200201,7 +209495,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     var original = typeof range.raw === 'string' ? range.raw : String(range);
     return simplified.length < original.length ? simplified : range;
   };
-},1154,[24,1127,1144],"node_modules/semver/ranges/simplify.js");
+},1211,[24,1184,1201],"node_modules/semver/ranges/simplify.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -200413,7 +209707,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return comp < 0 ? a : comp > 0 ? b : b.operator === '<' && a.operator === '<=' ? b : a;
   };
   module.exports = subset;
-},1155,[1142,1141,1127,1144],"node_modules/semver/ranges/subset.js");
+},1212,[1199,1198,1184,1201],"node_modules/semver/ranges/subset.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -200457,7 +209751,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   };
   var _default = exports.default = SettingItem;
-},1156,[1,41,2,1157,88,634,669],"src/components/SettingItem.tsx");
+},1213,[1,41,2,1214,88,634,669],"src/components/SettingItem.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -200476,7 +209770,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var Button = exports.Button = iconSet.Button,
     getImageSource = exports.getImageSource = iconSet.getImageSource,
     getImageSourceSync = exports.getImageSourceSync = iconSet.getImageSourceSync;
-},1157,[1,715,1158],"node_modules/react-native-vector-icons/Ionicons.js");
+},1214,[1,715,1215],"node_modules/react-native-vector-icons/Ionicons.js");
 __d(function(global, require, _importDefaultUnused, _importAllUnused, module, exports, _dependencyMapUnused) {
   module.exports = {
   "accessibility": 59905,
@@ -201818,7 +211112,7 @@ __d(function(global, require, _importDefaultUnused, _importAllUnused, module, ex
   "woman-outline": 61241,
   "woman-sharp": 61242
 };
-},1158,[],"node_modules/react-native-vector-icons/glyphmaps/Ionicons.json");
+},1215,[],"node_modules/react-native-vector-icons/glyphmaps/Ionicons.json");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   var _asyncToGenerator2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/asyncToGenerator"));
@@ -201892,7 +211186,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   for (var i = 0; i < functions.length; i++) {
     module.exports[functions[i]] = CookieManager[functions[i]];
   }
-},1159,[1,83,2,1160,22],"node_modules/@react-native-oh-tpl/cookies/index.js");
+},1216,[1,83,2,1217,22],"node_modules/@react-native-oh-tpl/cookies/index.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -201917,7 +211211,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
 
   var RTNCookies = _reactNative.TurboModuleRegistry.getEnforcing('RTNCookies');
   var _default = exports.default = RTNCookies;
-},1160,[2],"node_modules/@react-native-oh-tpl/cookies/src/NativeRTNCookies.tsx");
+},1217,[2],"node_modules/@react-native-oh-tpl/cookies/src/NativeRTNCookies.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -201940,6 +211234,19 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }, {
       value: 'dark',
       text: t('Dark')
+    }]
+  }, {
+    name: 'render_engine',
+    type: 'radio',
+    title: t('renderEngineTitle'),
+    description: t('renderEngineDesc'),
+    tips: t('renderEngineTips'),
+    data: [{
+      value: 'native',
+      text: t('Native')
+    }, {
+      value: 'web',
+      text: t('Webview')
     }]
   }, {
     name: 'use_msal_login',
@@ -202045,7 +211352,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }]
   }];
   var _default = exports.default = bases;
-},1161,[1,1162],"src/common/settings/bases.ts");
+},1218,[1,1219],"src/common/settings/bases.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -202072,7 +211379,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = _i18next.default;
-},1162,[1,1163,1165,1166,1167,634,617],"src/i18n.ts");
+},1219,[1,1220,1222,1223,1224,634,617],"src/i18n.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -204717,13 +214024,13 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var instance = I18n.createInstance();
   instance.createInstance = I18n.createInstance;
   module.exports = instance;
-},1163,[58,202,1164,6,49,51,52,24,12,13],"node_modules/i18next/dist/cjs/i18next.js");
+},1220,[58,202,1221,6,49,51,52,24,12,13],"node_modules/i18next/dist/cjs/i18next.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   function _toArray(r) {
     return _$$_REQUIRE(_dependencyMap[0], "./arrayWithHoles.js")(r) || _$$_REQUIRE(_dependencyMap[1], "./iterableToArray.js")(r) || _$$_REQUIRE(_dependencyMap[2], "./unsupportedIterableToArray.js")(r) || _$$_REQUIRE(_dependencyMap[3], "./nonIterableRest.js")();
   }
   module.exports = _toArray, module.exports.__esModule = true, module.exports["default"] = module.exports;
-},1164,[25,9,10,27],"node_modules/@babel/runtime/helpers/toArray.js");
+},1221,[25,9,10,27],"node_modules/@babel/runtime/helpers/toArray.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -204920,7 +214227,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       'FSR started': 'FSR started'
     }
   };
-},1165,[],"src/languages/en.ts");
+},1222,[],"src/languages/en.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -205256,7 +214563,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       'FSR started': 'FSR已启动'
     }
   };
-},1166,[],"src/languages/zh.ts");
+},1223,[],"src/languages/zh.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -205562,7 +214869,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       'FSR started': 'FSR已啟動'
     }
   };
-},1167,[],"src/languages/zht.ts");
+},1224,[],"src/languages/zht.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -205723,7 +215030,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   // },
   ];
   var _default = exports.default = display;
-},1168,[1,1162],"src/common/settings/display.ts");
+},1225,[1,1219],"src/common/settings/display.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -205877,7 +215184,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     data: []
   }];
   var _default = exports.default = gamepad;
-},1169,[1,1162],"src/common/settings/gamepad.ts");
+},1226,[1,1219],"src/common/settings/gamepad.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -205912,7 +215219,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }]
   }];
   var _default = exports.default = audio;
-},1170,[1,1162],"src/common/settings/audio.ts");
+},1227,[1,1219],"src/common/settings/audio.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -205956,7 +215263,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   // },
   ];
   var _default = exports.default = vgamepad;
-},1171,[1,1162],"src/common/settings/vgamepad.ts");
+},1228,[1,1219],"src/common/settings/vgamepad.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -205997,7 +215304,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     data: []
   }];
   var _default = exports.default = xhome;
-},1172,[1,1162],"src/common/settings/xhome.ts");
+},1229,[1,1219],"src/common/settings/xhome.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -206062,7 +215369,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     data: []
   }];
   var _default = exports.default = xcloud;
-},1173,[1,1162],"src/common/settings/xcloud.ts");
+},1230,[1,1219],"src/common/settings/xcloud.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -206084,7 +215391,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     // },
   ];
   var _default = exports.default = others;
-},1174,[1,1162],"src/common/settings/others.ts");
+},1231,[1,1219],"src/common/settings/others.ts");
 __d(function(global, require, _importDefaultUnused, _importAllUnused, module, exports, _dependencyMapUnused) {
   module.exports = {
   "name": "xstreaming-harmony",
@@ -206136,6 +215443,7 @@ __d(function(global, require, _importDefaultUnused, _importAllUnused, module, ex
     "react-redux": "9.1.2",
     "redux": "5.0.1",
     "rtn-xal": "file:TurboModules/RTNXal/rtn-xal-1.0.0.tgz",
+    "sdp-transform": "^3.0.0",
     "semver": "^7.7.3"
   },
   "devDependencies": {
@@ -206160,7 +215468,7 @@ __d(function(global, require, _importDefaultUnused, _importAllUnused, module, ex
   }
 }
 ;
-},1175,[],"package.json");
+},1232,[],"package.json");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -206218,7 +215526,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     // Cache 30 days
     return new Date().getTime() - cacheTime < 30 * 24 * 60 * 1000;
   };
-},1176,[635,641],"src/store/xcloudStore.ts");
+},1233,[635,641],"src/store/xcloudStore.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -206543,7 +215851,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = SettingDetailScreen;
-},1177,[1,6,24,41,2,1095,1178,1159,1161,1168,1169,1171,1170,1172,1173,1182,1174,88,617,984,634,966,967,1176,1084,669],"src/pages/SettingDetail.jsx");
+},1234,[1,6,24,41,2,1095,1235,1216,1218,1225,1226,1228,1227,1229,1230,1239,1231,88,617,984,634,966,967,1233,1084,669],"src/pages/SettingDetail.jsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -206634,7 +215942,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     slider: {}
   });
   var _default = exports.default = SliderWithRef;
-},1178,[1,1179,150,41,2,1180],"node_modules/@react-native-oh-tpl/slider/dist/Slider.js");
+},1235,[1,1236,150,41,2,1237],"node_modules/@react-native-oh-tpl/slider/dist/Slider.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   function _extends() {
     return module.exports = _extends = Object.assign ? Object.assign.bind() : function (n) {
@@ -206646,14 +215954,14 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }, module.exports.__esModule = true, module.exports["default"] = module.exports, _extends.apply(null, arguments);
   }
   module.exports = _extends, module.exports.__esModule = true, module.exports["default"] = module.exports;
-},1179,[],"node_modules/@babel/runtime/helpers/extends.js");
+},1236,[],"node_modules/@babel/runtime/helpers/extends.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
   });
   exports.default = void 0;
   var _default = exports.default = _$$_REQUIRE(_dependencyMap[0], "./RNCSliderNativeComponent").default;
-},1180,[1181],"node_modules/@react-native-oh-tpl/slider/dist/index.js");
+},1237,[1238],"node_modules/@react-native-oh-tpl/slider/dist/index.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -206662,7 +215970,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNCSlider');
-},1181,[1,269],"node_modules/@react-native-oh-tpl/slider/dist/RNCSliderNativeComponent.js");
+},1238,[1,269],"node_modules/@react-native-oh-tpl/slider/dist/RNCSliderNativeComponent.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -206743,7 +216051,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }]
   }];
   var _default = exports.default = sensor;
-},1182,[1,1162],"src/common/settings/sensor.ts");
+},1239,[1,1219],"src/common/settings/sensor.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -206938,7 +216246,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = VirtualGamepadSettingsScreen;
-},1183,[1,24,41,2,88,617,669,634,1109],"src/pages/VirtualGamepadSettings.jsx");
+},1240,[1,24,41,2,88,617,669,634,1109],"src/pages/VirtualGamepadSettings.jsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -207068,7 +216376,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   }
   var _default = exports.default = CustomGamepad;
-},1184,[1,24,41,2,1099,596,88,1109,634,1086],"src/pages/CustomGamepad.jsx");
+},1241,[1,24,41,2,1099,596,88,1109,634,1086],"src/pages/CustomGamepad.jsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -207518,7 +216826,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = CloudScreen;
-},1185,[1,24,41,2,524,596,1186,972,1187,88,617,984,1176,669],"src/pages/Cloud.jsx");
+},1242,[1,24,41,2,524,596,1243,972,1244,88,617,984,1233,669],"src/pages/Cloud.jsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -207640,7 +216948,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = TitleItem;
-},1186,[1,24,41,2,88,617,669],"src/components/TitleItem.tsx");
+},1243,[1,24,41,2,88,617,669],"src/components/TitleItem.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -207672,7 +216980,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = Empty;
-},1187,[1,41,2,88,617,669],"src/components/Empty.tsx");
+},1244,[1,41,2,88,617,669],"src/components/Empty.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -207737,8 +217045,9 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       };
     }();
     var handleNavigateStream = function handleNavigateStream() {
+      var routeName = settings.render_engine === 'web' ? 'Stream' : 'NativeStream';
       navigation.navigate({
-        name: 'Stream',
+        name: routeName,
         params: {
           sessionId: titleItem.titleId || titleItem.XCloudTitleId,
           settings: settings,
@@ -207911,7 +217220,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = TitleDetail;
-},1188,[1,6,83,24,41,2,596,1189,88,635,617,984,634,1176,669],"src/pages/TitleDetail.jsx");
+},1245,[1,6,83,24,41,2,596,1246,88,635,617,984,634,1233,669],"src/pages/TitleDetail.jsx");
 __d(function(global, require, _importDefaultUnused, _importAllUnused, module, exports, _dependencyMapUnused) {
   module.exports = {
   "566278": {
@@ -266325,7 +275634,7 @@ __d(function(global, require, _importDefaultUnused, _importAllUnused, module, ex
     }
   }
 };
-},1189,[],"src/mock/games.json");
+},1246,[],"src/mock/games.json");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -266412,7 +275721,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = SearchScreen;
-},1190,[1,24,41,2,88,617,669],"src/pages/Search.jsx");
+},1247,[1,24,41,2,88,617,669],"src/pages/Search.jsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -266491,7 +275800,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = AboutScreen;
-},1191,[1,41,2,1097,1175,88,669],"src/pages/About.jsx");
+},1248,[1,41,2,1097,1232,88,669],"src/pages/About.jsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -266570,7 +275879,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   }
   var _default = exports.default = DebugScreen;
-},1192,[1,83,41,2,1156,88,963,634],"src/pages/Debug.jsx");
+},1249,[1,83,41,2,1213,88,963,634],"src/pages/Debug.jsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -266637,7 +275946,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _useCardAnimation = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[10], "./utils/useCardAnimation"));
   var _useGestureHandlerRef = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[11], "./utils/useGestureHandlerRef"));
   function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
-},1193,[1,1194,1196,1197,1198,1199,1204,1201,1238,1395,1444,1445],"node_modules/@react-native-oh-tpl/stack/src/index.tsx");
+},1250,[1,1251,1253,1254,1255,1256,1261,1258,1295,1452,1501,1502],"node_modules/@react-native-oh-tpl/stack/src/index.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -266965,7 +276274,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   function forNoAnimation() {
     return {};
   }
-},1194,[1,2,1195],"node_modules/@react-native-oh-tpl/stack/src/TransitionConfigs/CardStyleInterpolators.tsx");
+},1251,[1,2,1252],"node_modules/@react-native-oh-tpl/stack/src/TransitionConfigs/CardStyleInterpolators.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -266994,7 +276303,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       outputRange: [1, 0]
     }), fallback));
   }
-},1195,[2],"node_modules/@react-native-oh-tpl/stack/src/utils/conditional.tsx");
+},1252,[2],"node_modules/@react-native-oh-tpl/stack/src/utils/conditional.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -267239,7 +276548,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   function forNoAnimation() {
     return {};
   }
-},1196,[2],"node_modules/@react-native-oh-tpl/stack/src/TransitionConfigs/HeaderStyleInterpolators.tsx");
+},1253,[2],"node_modules/@react-native-oh-tpl/stack/src/TransitionConfigs/HeaderStyleInterpolators.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -267369,7 +276678,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     ios: ModalPresentationIOS,
     default: BottomSheetAndroid
   });
-},1197,[2,1198,1194,1196],"node_modules/@react-native-oh-tpl/stack/src/TransitionConfigs/TransitionPresets.tsx");
+},1254,[2,1255,1251,1253],"node_modules/@react-native-oh-tpl/stack/src/TransitionConfigs/TransitionPresets.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -267472,7 +276781,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     }
   };
-},1198,[2],"node_modules/@react-native-oh-tpl/stack/src/TransitionConfigs/TransitionSpecs.tsx");
+},1255,[2],"node_modules/@react-native-oh-tpl/stack/src/TransitionConfigs/TransitionSpecs.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -267552,7 +276861,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   }
   var _default = exports.default = (0, _$$_REQUIRE(_dependencyMap[6], "@react-navigation/native").createNavigatorFactory)(StackNavigator);
-},1199,[1,150,41,1200,1201,88,988],"node_modules/@react-native-oh-tpl/stack/src/navigators/createStackNavigator.tsx");
+},1256,[1,150,41,1257,1258,88,988],"node_modules/@react-native-oh-tpl/stack/src/navigators/createStackNavigator.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var DEV = process.env.NODE_ENV !== "production";
   var warnings = new Set();
@@ -267571,7 +276880,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   }
   module.exports = warnOnce;
-},1200,[],"node_modules/warn-once/index.js");
+},1257,[],"node_modules/warn-once/index.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -267985,7 +277294,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       flex: 1
     }
   });
-},1201,[1,6,150,12,13,49,51,52,41,2,1202,1203,1230,88,1241,988,1208,704],"node_modules/@react-native-oh-tpl/stack/src/views/Stack/StackView.tsx");
+},1258,[1,6,150,12,13,49,51,52,41,2,1259,1260,1287,88,1298,988,1265,704],"node_modules/@react-native-oh-tpl/stack/src/views/Stack/StackView.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -267995,7 +277304,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
   var ModalPresentationContext = React.createContext(false);
   var _default = exports.default = ModalPresentationContext;
-},1202,[41],"node_modules/@react-native-oh-tpl/stack/src/utils/ModalPresentationContext.tsx");
+},1259,[41],"node_modules/@react-native-oh-tpl/stack/src/utils/ModalPresentationContext.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -268118,7 +277427,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       right: 0
     }
   });
-},1203,[1,41,2,1204,88,1208,1196,988],"node_modules/@react-native-oh-tpl/stack/src/views/Header/HeaderContainer.tsx");
+},1260,[1,41,2,1261,88,1265,1253,988],"node_modules/@react-native-oh-tpl/stack/src/views/Header/HeaderContainer.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -268173,7 +277482,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       styleInterpolator: styleInterpolator
     }));
   });
-},1204,[1,41,1205,1202,1206,88,704,988,1208],"node_modules/@react-native-oh-tpl/stack/src/views/Header/Header.tsx");
+},1261,[1,41,1262,1259,1263,88,704,988,1265],"node_modules/@react-native-oh-tpl/stack/src/views/Header/Header.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -268194,7 +277503,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     };
   }
-},1205,[],"node_modules/@react-native-oh-tpl/stack/src/utils/debounce.tsx");
+},1262,[],"node_modules/@react-native-oh-tpl/stack/src/utils/debounce.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -268348,7 +277657,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       headerStatusBarHeight: headerStatusBarHeight
     }, rest));
   }
-},1206,[1,150,24,41,2,1207,88,1208],"node_modules/@react-native-oh-tpl/stack/src/views/Header/HeaderSegment.tsx");
+},1263,[1,150,24,41,2,1264,88,1265],"node_modules/@react-native-oh-tpl/stack/src/views/Header/HeaderSegment.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -268383,7 +277692,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       return result;
     };
   }
-},1207,[],"node_modules/@react-native-oh-tpl/stack/src/utils/memoize.tsx");
+},1264,[],"node_modules/@react-native-oh-tpl/stack/src/utils/memoize.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -268537,7 +277846,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   _$$_REQUIRE(_dependencyMap[18], "./assets/back-icon.png"),
   // eslint-disable-next-line import/no-commonjs
   _$$_REQUIRE(_dependencyMap[19], "./assets/back-icon-mask.png")];
-},1208,[1,1209,1210,1211,1212,1217,1222,1213,1223,1214,1216,1224,1225,1219,1226,1227,1228,1229,1220,1221],"node_modules/@react-navigation/elements/src/index.tsx");
+},1265,[1,1266,1267,1268,1269,1274,1279,1270,1280,1271,1273,1281,1282,1276,1283,1284,1285,1286,1277,1278],"node_modules/@react-navigation/elements/src/index.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -268563,7 +277872,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }, style]
     }));
   }
-},1209,[1,150,41,2,88,988],"node_modules/@react-navigation/elements/src/Background.tsx");
+},1266,[1,150,41,2,88,988],"node_modules/@react-navigation/elements/src/Background.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -268598,7 +277907,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
     return headerHeight + statusBarHeight;
   }
-},1210,[2],"node_modules/@react-navigation/elements/src/Header/getDefaultHeaderHeight.tsx");
+},1267,[2],"node_modules/@react-navigation/elements/src/Header/getDefaultHeaderHeight.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -268607,7 +277916,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   function getHeaderTitle(options, fallback) {
     return typeof options.headerTitle === 'string' ? options.headerTitle : options.title !== undefined ? options.title : fallback;
   }
-},1211,[],"node_modules/@react-navigation/elements/src/Header/getHeaderTitle.tsx");
+},1268,[],"node_modules/@react-navigation/elements/src/Header/getHeaderTitle.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -268863,7 +278172,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       flexBasis: 0
     }
   });
-},1212,[1,150,41,2,1210,1213,1214,1216,88,704],"node_modules/@react-navigation/elements/src/Header/Header.tsx");
+},1269,[1,150,41,2,1267,1270,1271,1273,88,704],"node_modules/@react-navigation/elements/src/Header/Header.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -268910,7 +278219,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     }))
   });
-},1213,[1,150,41,2,88,988],"node_modules/@react-navigation/elements/src/Header/HeaderBackground.tsx");
+},1270,[1,150,41,2,88,988],"node_modules/@react-navigation/elements/src/Header/HeaderBackground.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -268920,7 +278229,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _getNamedContext = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "../getNamedContext"));
   var HeaderShownContext = (0, _getNamedContext.default)('HeaderShownContext', false);
   var _default = exports.default = HeaderShownContext;
-},1214,[1,1215],"node_modules/@react-navigation/elements/src/Header/HeaderShownContext.tsx");
+},1271,[1,1272],"node_modules/@react-navigation/elements/src/Header/HeaderShownContext.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -268942,7 +278251,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     global[contexts].set(name, context);
     return context;
   }
-},1215,[41],"node_modules/@react-navigation/elements/src/getNamedContext.tsx");
+},1272,[41],"node_modules/@react-navigation/elements/src/getNamedContext.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -268989,7 +278298,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     })
   });
-},1216,[1,150,41,2,88,988],"node_modules/@react-navigation/elements/src/Header/HeaderTitle.tsx");
+},1273,[1,150,41,2,88,988],"node_modules/@react-navigation/elements/src/Header/HeaderTitle.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -269208,7 +278517,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }]
     }
   });
-},1217,[1,24,41,2,1218,1219,88,988,1220,1221],"node_modules/@react-navigation/elements/src/Header/HeaderBackButton.tsx");
+},1274,[1,24,41,2,1275,1276,88,988,1277,1278],"node_modules/@react-navigation/elements/src/Header/HeaderBackButton.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -269222,7 +278531,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     var children = _ref.children;
     return children;
   }
-},1218,[],"node_modules/@react-navigation/elements/src/MaskedView.tsx");
+},1275,[],"node_modules/@react-navigation/elements/src/MaskedView.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -269290,7 +278599,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }, style]
     }, rest));
   }
-},1219,[1,24,150,41,2,88,988],"node_modules/@react-navigation/elements/src/PlatformPressable.tsx");
+},1276,[1,24,150,41,2,88,988],"node_modules/@react-navigation/elements/src/PlatformPressable.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
     "__packager_asset": true,
@@ -269302,7 +278611,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     "name": "back-icon",
     "type": "png"
   });
-},1220,[442],"node_modules/@react-navigation/elements/src/assets/back-icon.png");
+},1277,[442],"node_modules/@react-navigation/elements/src/assets/back-icon.png");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
     "__packager_asset": true,
@@ -269314,7 +278623,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     "name": "back-icon-mask",
     "type": "png"
   });
-},1221,[442],"node_modules/@react-navigation/elements/src/assets/back-icon-mask.png");
+},1278,[442],"node_modules/@react-navigation/elements/src/assets/back-icon-mask.png");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -269324,7 +278633,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _getNamedContext = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "../getNamedContext"));
   var HeaderBackContext = (0, _getNamedContext.default)('HeaderBackContext', undefined);
   var _default = exports.default = HeaderBackContext;
-},1222,[1,1215],"node_modules/@react-navigation/elements/src/Header/HeaderBackContext.tsx");
+},1279,[1,1272],"node_modules/@react-navigation/elements/src/Header/HeaderBackContext.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -269334,7 +278643,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _getNamedContext = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "../getNamedContext"));
   var HeaderHeightContext = (0, _getNamedContext.default)('HeaderHeightContext', undefined);
   var _default = exports.default = HeaderHeightContext;
-},1223,[1,1215],"node_modules/@react-navigation/elements/src/Header/HeaderHeightContext.tsx");
+},1280,[1,1272],"node_modules/@react-navigation/elements/src/Header/HeaderHeightContext.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -269351,7 +278660,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
     return height;
   }
-},1224,[1,41,1223],"node_modules/@react-navigation/elements/src/Header/useHeaderHeight.tsx");
+},1281,[1,41,1280],"node_modules/@react-navigation/elements/src/Header/useHeaderHeight.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -269379,7 +278688,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       backgroundColor: 'transparent'
     }
   });
-},1225,[41,2,88],"node_modules/@react-navigation/elements/src/MissingIcon.tsx");
+},1282,[41,2,88],"node_modules/@react-navigation/elements/src/MissingIcon.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -269443,7 +278752,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       top: FAR_FAR_AWAY
     }
   });
-},1226,[1,150,41,2,88],"node_modules/@react-navigation/elements/src/ResourceSavingView.tsx");
+},1283,[1,150,41,2,88],"node_modules/@react-navigation/elements/src/ResourceSavingView.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -269572,7 +278881,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       flex: 1
     }
   });
-},1227,[1,24,41,2,88,704],"node_modules/@react-navigation/elements/src/SafeAreaProviderCompat.tsx");
+},1284,[1,24,41,2,88,704],"node_modules/@react-navigation/elements/src/SafeAreaProviderCompat.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -269658,12 +278967,12 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       right: 0
     }
   });
-},1228,[1,24,41,2,1209,1210,1223,1214,88,704,988],"node_modules/@react-navigation/elements/src/Screen.tsx");
+},1285,[1,24,41,2,1266,1267,1280,1271,88,704,988],"node_modules/@react-navigation/elements/src/Screen.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
   });
-},1229,[],"node_modules/@react-navigation/elements/src/types.tsx");
+},1286,[],"node_modules/@react-navigation/elements/src/types.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -270108,7 +279417,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       zIndex: 1
     }
   });
-},1230,[1,202,12,13,49,51,52,1231,41,2,1232,1233,1235,88,1237,1208,1197,1194,1396],"node_modules/@react-native-oh-tpl/stack/src/views/Stack/CardStack.tsx");
+},1287,[1,202,12,13,49,51,52,1288,41,2,1289,1290,1292,88,1294,1265,1254,1251,1453],"node_modules/@react-native-oh-tpl/stack/src/views/Stack/CardStack.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _slicedToArray = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/slicedToArray");
   var _toConsumableArray = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/toConsumableArray");
@@ -270512,7 +279821,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return array;
   }
   module.exports = Color;
-},1231,[24,6,98,678],"node_modules/color/index.js");
+},1288,[24,6,98,678],"node_modules/color/index.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -270526,7 +279835,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
     return -1;
   }
-},1232,[],"node_modules/@react-native-oh-tpl/stack/src/utils/findLastIndex.tsx");
+},1289,[],"node_modules/@react-native-oh-tpl/stack/src/utils/findLastIndex.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -270545,7 +279854,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
         return layout.width * multiplier;
     }
   }
-},1233,[1,1234],"node_modules/@react-native-oh-tpl/stack/src/utils/getDistanceForDirection.tsx");
+},1290,[1,1291],"node_modules/@react-native-oh-tpl/stack/src/utils/getDistanceForDirection.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -270564,7 +279873,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
         return _reactNative.I18nManager.getConstants().isRTL ? 1 : -1;
     }
   }
-},1234,[2],"node_modules/@react-native-oh-tpl/stack/src/utils/getInvertedMultiplier.tsx");
+},1291,[2],"node_modules/@react-native-oh-tpl/stack/src/utils/getInvertedMultiplier.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -270814,7 +280123,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       flex: 1
     }
   });
-},1235,[1,24,41,2,1202,1236,1237,88,1208,988],"node_modules/@react-native-oh-tpl/stack/src/views/Stack/CardContainer.tsx");
+},1292,[1,24,41,2,1259,1293,1294,88,1265,988],"node_modules/@react-native-oh-tpl/stack/src/views/Stack/CardContainer.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -270910,7 +280219,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       onPageChangeCancel: onPageChangeCancel
     };
   }
-},1236,[41,2],"node_modules/@react-native-oh-tpl/stack/src/utils/useKeyboardManager.tsx");
+},1293,[41,2],"node_modules/@react-native-oh-tpl/stack/src/utils/useKeyboardManager.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -271402,7 +280711,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       bottom: 0
     }
   });
-},1237,[1,150,12,13,49,51,52,1231,41,2,1238,1233,1234,1207,1239,1240,88,1241,1194],"node_modules/@react-native-oh-tpl/stack/src/views/Stack/Card.tsx");
+},1294,[1,150,12,13,49,51,52,1288,41,2,1295,1290,1291,1264,1296,1297,88,1298,1251],"node_modules/@react-native-oh-tpl/stack/src/views/Stack/Card.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -271411,7 +280720,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[0], "react"));
   function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
   var _default = exports.default = React.createContext(undefined);
-},1238,[41],"node_modules/@react-native-oh-tpl/stack/src/utils/CardAnimationContext.tsx");
+},1295,[41],"node_modules/@react-native-oh-tpl/stack/src/utils/CardAnimationContext.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -271458,7 +280767,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       barStyle: overlapping && darkContent ? 'dark-content' : 'light-content'
     });
   }
-},1239,[1,24,41,2,88,988],"node_modules/@react-native-oh-tpl/stack/src/views/ModalStatusBarManager.tsx");
+},1296,[1,24,41,2,88,988],"node_modules/@react-native-oh-tpl/stack/src/views/ModalStatusBarManager.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -271520,7 +280829,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       overflow: 'hidden'
     }
   });
-},1240,[1,24,150,41,2,88],"node_modules/@react-native-oh-tpl/stack/src/views/Stack/CardSheet.tsx");
+},1297,[1,24,150,41,2,88],"node_modules/@react-native-oh-tpl/stack/src/views/Stack/CardSheet.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -271535,7 +280844,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     });
   });
-},1241,[1242],"node_modules/@react-native-oh-tpl/stack/src/views/GestureHandler.harmony.tsx");
+},1298,[1299],"node_modules/@react-native-oh-tpl/stack/src/views/GestureHandler.harmony.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -271568,7 +280877,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }))
     });
   }
-},1242,[1,1243,41,1395,88],"node_modules/@react-native-oh-tpl/stack/src/views/GestureHandlerNative.tsx");
+},1299,[1,1300,41,1452,88],"node_modules/@react-native-oh-tpl/stack/src/views/GestureHandlerNative.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -271784,7 +281093,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   // export { ForceTouchGestureHandler } from './handlers/ForceTouchGestureHandler';
 
   (0, _$$_REQUIRE(_dependencyMap[21], "react-native-gesture-handler/src/init").initialize)();
-},1243,[1,1244,1349,1350,1351,1352,1365,1368,1246,1367,1381,1382,1341,1366,1383,1378,1389,1390,1245,1393,1394,1392],"node_modules/@react-native-oh-tpl/react-native-gesture-handler/src/index.ts");
+},1300,[1,1301,1406,1407,1408,1409,1422,1425,1303,1424,1438,1439,1398,1423,1440,1435,1446,1447,1302,1450,1451,1449],"node_modules/@react-native-oh-tpl/react-native-gesture-handler/src/index.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -271987,7 +281296,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     activeOpacity: 0.3,
     borderless: true
   };
-},1244,[1,150,12,13,49,51,52,41,2,1245,1347,88,1341],"node_modules/react-native-gesture-handler/src/components/GestureButtons.tsx");
+},1301,[1,150,12,13,49,51,52,41,2,1302,1404,88,1398],"node_modules/react-native-gesture-handler/src/components/GestureButtons.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -272052,7 +281361,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     Component == null ? void 0 : (_Component$render = Component.render) == null ? void 0 : _Component$render.name) || typeof Component === 'string' && Component || 'ComponentWrapper';
     return ComponentWrapper;
   }
-},1245,[1,6,41,88,1246],"node_modules/react-native-gesture-handler/src/handlers/createNativeWrapper.tsx");
+},1302,[1,6,41,88,1303],"node_modules/react-native-gesture-handler/src/handlers/createNativeWrapper.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -272070,7 +281379,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     allowedProps: nativeViewProps,
     config: {}
   });
-},1246,[1,6,1247,1344],"node_modules/react-native-gesture-handler/src/handlers/NativeViewGestureHandler.ts");
+},1303,[1,6,1304,1401],"node_modules/react-native-gesture-handler/src/handlers/NativeViewGestureHandler.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -272445,7 +281754,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     Handler.contextType = _GestureHandlerRootViewContext.default;
     return Handler;
   }
-},1247,[1,6,12,13,49,51,52,202,41,2,1248,1337,1339,88,1340,1341,1342,1343,1344,1346],"node_modules/@react-native-oh-tpl/react-native-gesture-handler/src/handlers/createHandler.tsx");
+},1304,[1,6,12,13,49,51,52,202,41,2,1305,1394,1396,88,1397,1398,1399,1400,1401,1403],"node_modules/@react-native-oh-tpl/react-native-gesture-handler/src/handlers/createHandler.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Performs a deep comparison between two values to determine if they are
@@ -272479,7 +281788,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[0], "./_baseIsEqual")(value, other);
   }
   module.exports = isEqual;
-},1248,[1249],"node_modules/lodash/isEqual.js");
+},1305,[1306],"node_modules/lodash/isEqual.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * The base implementation of `_.isEqual` which supports partial comparisons
@@ -272505,7 +281814,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[1], "./_baseIsEqualDeep")(value, other, bitmask, customizer, baseIsEqual, stack);
   }
   module.exports = baseIsEqual;
-},1249,[1250,1251],"node_modules/lodash/_baseIsEqual.js");
+},1306,[1307,1308],"node_modules/lodash/_baseIsEqual.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Checks if `value` is object-like. A value is object-like if it's not `null`
@@ -272535,7 +281844,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return value != null && typeof value == 'object';
   }
   module.exports = isObjectLike;
-},1250,[],"node_modules/lodash/isObjectLike.js");
+},1307,[],"node_modules/lodash/isObjectLike.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used to compose bitmasks for value comparisons. */
   var COMPARE_PARTIAL_FLAG = 1;
@@ -272603,7 +281912,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[7], "./_equalObjects")(object, other, bitmask, customizer, equalFunc, stack);
   }
   module.exports = baseIsEqualDeep;
-},1251,[1252,1253,1273,1275,1304,1309,1315,1319],"node_modules/lodash/_baseIsEqualDeep.js");
+},1308,[1309,1310,1330,1332,1361,1366,1372,1376],"node_modules/lodash/_baseIsEqualDeep.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Checks if `value` is classified as an `Array` object.
@@ -272630,7 +281939,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
    */
   var isArray = Array.isArray;
   module.exports = isArray;
-},1252,[],"node_modules/lodash/isArray.js");
+},1309,[],"node_modules/lodash/isArray.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** `Object#toString` result references. */
   var mapTag = '[object Map]',
@@ -272680,7 +281989,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     };
   }
   module.exports = getTag;
-},1253,[1254,1255,1269,1270,1271,1272,1265],"node_modules/lodash/_getTag.js");
+},1310,[1311,1312,1326,1327,1328,1329,1322],"node_modules/lodash/_getTag.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used for built-in method references. */
   var funcProto = Function.prototype;
@@ -272707,12 +282016,12 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return '';
   }
   module.exports = toSource;
-},1254,[],"node_modules/lodash/_toSource.js");
+},1311,[],"node_modules/lodash/_toSource.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /* Built-in method references that are verified to be native. */
   var DataView = _$$_REQUIRE(_dependencyMap[0], "./_getNative")(_$$_REQUIRE(_dependencyMap[1], "./_root"), 'DataView');
   module.exports = DataView;
-},1255,[1256,1262],"node_modules/lodash/_DataView.js");
+},1312,[1313,1319],"node_modules/lodash/_DataView.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Gets the native function at `key` of `object`.
@@ -272727,7 +282036,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[1], "./_baseIsNative")(value) ? value : undefined;
   }
   module.exports = getNative;
-},1256,[1257,1258],"node_modules/lodash/_getNative.js");
+},1313,[1314,1315],"node_modules/lodash/_getNative.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Gets the value at `key` of `object`.
@@ -272741,7 +282050,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return object == null ? undefined : object[key];
   }
   module.exports = getValue;
-},1257,[],"node_modules/lodash/_getValue.js");
+},1314,[],"node_modules/lodash/_getValue.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Used to match `RegExp`
@@ -272781,7 +282090,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return pattern.test(_$$_REQUIRE(_dependencyMap[3], "./_toSource")(value));
   }
   module.exports = baseIsNative;
-},1258,[1259,1260,1264,1254],"node_modules/lodash/_baseIsNative.js");
+},1315,[1316,1317,1321,1311],"node_modules/lodash/_baseIsNative.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Checks if `value` is the
@@ -272813,7 +282122,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return value != null && (type == 'object' || type == 'function');
   }
   module.exports = isObject;
-},1259,[],"node_modules/lodash/isObject.js");
+},1316,[],"node_modules/lodash/isObject.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used to detect methods masquerading as native. */
   var maskSrcKey = function () {
@@ -272832,12 +282141,12 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return !!maskSrcKey && maskSrcKey in func;
   }
   module.exports = isMasked;
-},1260,[1261],"node_modules/lodash/_isMasked.js");
+},1317,[1318],"node_modules/lodash/_isMasked.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used to detect overreaching core-js shims. */
 
   module.exports = _$$_REQUIRE(_dependencyMap[0], "./_root")['__core-js_shared__'];
-},1261,[1262],"node_modules/lodash/_coreJsData.js");
+},1318,[1319],"node_modules/lodash/_coreJsData.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Detect free variable `self`. */
   var freeSelf = typeof self == 'object' && self && self.Object === Object && self;
@@ -272845,12 +282154,12 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   /** Used as a reference to the global object. */
   var root = _$$_REQUIRE(_dependencyMap[0], "./_freeGlobal") || freeSelf || Function('return this')();
   module.exports = root;
-},1262,[1263],"node_modules/lodash/_root.js");
+},1319,[1320],"node_modules/lodash/_root.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Detect free variable `global` from Node.js. */
   var freeGlobal = typeof global == 'object' && global && global.Object === Object && global;
   module.exports = freeGlobal;
-},1263,[],"node_modules/lodash/_freeGlobal.js");
+},1320,[],"node_modules/lodash/_freeGlobal.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** `Object#toString` result references. */
   var asyncTag = '[object AsyncFunction]',
@@ -272885,7 +282194,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return tag == funcTag || tag == genTag || tag == asyncTag || tag == proxyTag;
   }
   module.exports = isFunction;
-},1264,[1259,1265],"node_modules/lodash/isFunction.js");
+},1321,[1316,1322],"node_modules/lodash/isFunction.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** `Object#toString` result references. */
   var nullTag = '[object Null]',
@@ -272908,12 +282217,12 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return symToStringTag && symToStringTag in Object(value) ? _$$_REQUIRE(_dependencyMap[1], "./_getRawTag")(value) : _$$_REQUIRE(_dependencyMap[2], "./_objectToString")(value);
   }
   module.exports = baseGetTag;
-},1265,[1266,1267,1268],"node_modules/lodash/_baseGetTag.js");
+},1322,[1323,1324,1325],"node_modules/lodash/_baseGetTag.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Built-in value references. */
 
   module.exports = _$$_REQUIRE(_dependencyMap[0], "./_root").Symbol;
-},1266,[1262],"node_modules/lodash/_Symbol.js");
+},1323,[1319],"node_modules/lodash/_Symbol.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used for built-in method references. */
   var objectProto = Object.prototype;
@@ -272956,7 +282265,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return result;
   }
   module.exports = getRawTag;
-},1267,[1266],"node_modules/lodash/_getRawTag.js");
+},1324,[1323],"node_modules/lodash/_getRawTag.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used for built-in method references. */
   var objectProto = Object.prototype;
@@ -272979,27 +282288,27 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return nativeObjectToString.call(value);
   }
   module.exports = objectToString;
-},1268,[],"node_modules/lodash/_objectToString.js");
+},1325,[],"node_modules/lodash/_objectToString.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /* Built-in method references that are verified to be native. */
   var Map = _$$_REQUIRE(_dependencyMap[0], "./_getNative")(_$$_REQUIRE(_dependencyMap[1], "./_root"), 'Map');
   module.exports = Map;
-},1269,[1256,1262],"node_modules/lodash/_Map.js");
+},1326,[1313,1319],"node_modules/lodash/_Map.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /* Built-in method references that are verified to be native. */
   var Promise = _$$_REQUIRE(_dependencyMap[0], "./_getNative")(_$$_REQUIRE(_dependencyMap[1], "./_root"), 'Promise');
   module.exports = Promise;
-},1270,[1256,1262],"node_modules/lodash/_Promise.js");
+},1327,[1313,1319],"node_modules/lodash/_Promise.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /* Built-in method references that are verified to be native. */
   var Set = _$$_REQUIRE(_dependencyMap[0], "./_getNative")(_$$_REQUIRE(_dependencyMap[1], "./_root"), 'Set');
   module.exports = Set;
-},1271,[1256,1262],"node_modules/lodash/_Set.js");
+},1328,[1313,1319],"node_modules/lodash/_Set.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /* Built-in method references that are verified to be native. */
   var WeakMap = _$$_REQUIRE(_dependencyMap[0], "./_getNative")(_$$_REQUIRE(_dependencyMap[1], "./_root"), 'WeakMap');
   module.exports = WeakMap;
-},1272,[1256,1262],"node_modules/lodash/_WeakMap.js");
+},1329,[1313,1319],"node_modules/lodash/_WeakMap.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Detect free variable `exports`. */
   var freeExports = typeof exports == 'object' && exports && !exports.nodeType && exports;
@@ -273035,7 +282344,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
    */
   var isBuffer = nativeIsBuffer || _$$_REQUIRE(_dependencyMap[1], "./stubFalse");
   module.exports = isBuffer;
-},1273,[1262,1274],"node_modules/lodash/isBuffer.js");
+},1330,[1319,1331],"node_modules/lodash/isBuffer.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * This method returns `false`.
@@ -273054,7 +282363,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return false;
   }
   module.exports = stubFalse;
-},1274,[],"node_modules/lodash/stubFalse.js");
+},1331,[],"node_modules/lodash/stubFalse.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Creates a stack cache object to store key-value pairs.
@@ -273075,7 +282384,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   Stack.prototype.has = _$$_REQUIRE(_dependencyMap[4], "./_stackHas");
   Stack.prototype.set = _$$_REQUIRE(_dependencyMap[5], "./_stackSet");
   module.exports = Stack;
-},1275,[1276,1284,1285,1286,1287,1288],"node_modules/lodash/_Stack.js");
+},1332,[1333,1341,1342,1343,1344,1345],"node_modules/lodash/_Stack.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Creates an list cache object.
@@ -273101,7 +282410,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   ListCache.prototype.has = _$$_REQUIRE(_dependencyMap[3], "./_listCacheHas");
   ListCache.prototype.set = _$$_REQUIRE(_dependencyMap[4], "./_listCacheSet");
   module.exports = ListCache;
-},1276,[1277,1278,1281,1282,1283],"node_modules/lodash/_ListCache.js");
+},1333,[1334,1335,1338,1339,1340],"node_modules/lodash/_ListCache.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Removes all key-value entries from the list cache.
@@ -273115,7 +282424,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     this.size = 0;
   }
   module.exports = listCacheClear;
-},1277,[],"node_modules/lodash/_listCacheClear.js");
+},1334,[],"node_modules/lodash/_listCacheClear.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used for built-in method references. */
   var arrayProto = Array.prototype;
@@ -273148,7 +282457,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return true;
   }
   module.exports = listCacheDelete;
-},1278,[1279],"node_modules/lodash/_listCacheDelete.js");
+},1335,[1336],"node_modules/lodash/_listCacheDelete.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Gets the index at which the `key` is found in `array` of key-value pairs.
@@ -273168,7 +282477,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return -1;
   }
   module.exports = assocIndexOf;
-},1279,[1280],"node_modules/lodash/_assocIndexOf.js");
+},1336,[1337],"node_modules/lodash/_assocIndexOf.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Performs a
@@ -273206,7 +282515,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return value === other || value !== value && other !== other;
   }
   module.exports = eq;
-},1280,[],"node_modules/lodash/eq.js");
+},1337,[],"node_modules/lodash/eq.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Gets the list cache value for `key`.
@@ -273223,7 +282532,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return index < 0 ? undefined : data[index][1];
   }
   module.exports = listCacheGet;
-},1281,[1279],"node_modules/lodash/_listCacheGet.js");
+},1338,[1336],"node_modules/lodash/_listCacheGet.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Checks if a list cache value for `key` exists.
@@ -273238,7 +282547,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[0], "./_assocIndexOf")(this.__data__, key) > -1;
   }
   module.exports = listCacheHas;
-},1282,[1279],"node_modules/lodash/_listCacheHas.js");
+},1339,[1336],"node_modules/lodash/_listCacheHas.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Sets the list cache `key` to `value`.
@@ -273262,7 +282571,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return this;
   }
   module.exports = listCacheSet;
-},1283,[1279],"node_modules/lodash/_listCacheSet.js");
+},1340,[1336],"node_modules/lodash/_listCacheSet.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Removes all key-value entries from the stack.
@@ -273276,7 +282585,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     this.size = 0;
   }
   module.exports = stackClear;
-},1284,[1276],"node_modules/lodash/_stackClear.js");
+},1341,[1333],"node_modules/lodash/_stackClear.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Removes `key` and its value from the stack.
@@ -273294,7 +282603,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return result;
   }
   module.exports = stackDelete;
-},1285,[],"node_modules/lodash/_stackDelete.js");
+},1342,[],"node_modules/lodash/_stackDelete.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Gets the stack value for `key`.
@@ -273309,7 +282618,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return this.__data__.get(key);
   }
   module.exports = stackGet;
-},1286,[],"node_modules/lodash/_stackGet.js");
+},1343,[],"node_modules/lodash/_stackGet.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Checks if a stack value for `key` exists.
@@ -273324,7 +282633,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return this.__data__.has(key);
   }
   module.exports = stackHas;
-},1287,[],"node_modules/lodash/_stackHas.js");
+},1344,[],"node_modules/lodash/_stackHas.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used as the size to enable large array optimizations. */
   var LARGE_ARRAY_SIZE = 200;
@@ -273355,7 +282664,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return this;
   }
   module.exports = stackSet;
-},1288,[1276,1269,1289],"node_modules/lodash/_stackSet.js");
+},1345,[1333,1326,1346],"node_modules/lodash/_stackSet.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Creates a map cache object to store key-value pairs.
@@ -273381,7 +282690,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   MapCache.prototype.has = _$$_REQUIRE(_dependencyMap[3], "./_mapCacheHas");
   MapCache.prototype.set = _$$_REQUIRE(_dependencyMap[4], "./_mapCacheSet");
   module.exports = MapCache;
-},1289,[1290,1298,1301,1302,1303],"node_modules/lodash/_MapCache.js");
+},1346,[1347,1355,1358,1359,1360],"node_modules/lodash/_MapCache.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Removes all key-value entries from the map.
@@ -273399,7 +282708,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     };
   }
   module.exports = mapCacheClear;
-},1290,[1291,1269,1276],"node_modules/lodash/_mapCacheClear.js");
+},1347,[1348,1326,1333],"node_modules/lodash/_mapCacheClear.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Creates a hash object.
@@ -273425,7 +282734,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   Hash.prototype.has = _$$_REQUIRE(_dependencyMap[3], "./_hashHas");
   Hash.prototype.set = _$$_REQUIRE(_dependencyMap[4], "./_hashSet");
   module.exports = Hash;
-},1291,[1292,1294,1295,1296,1297],"node_modules/lodash/_Hash.js");
+},1348,[1349,1351,1352,1353,1354],"node_modules/lodash/_Hash.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Removes all key-value entries from the hash.
@@ -273439,12 +282748,12 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     this.size = 0;
   }
   module.exports = hashClear;
-},1292,[1293],"node_modules/lodash/_hashClear.js");
+},1349,[1350],"node_modules/lodash/_hashClear.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /* Built-in method references that are verified to be native. */
   var nativeCreate = _$$_REQUIRE(_dependencyMap[0], "./_getNative")(Object, 'create');
   module.exports = nativeCreate;
-},1293,[1256],"node_modules/lodash/_nativeCreate.js");
+},1350,[1313],"node_modules/lodash/_nativeCreate.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Removes `key` and its value from the hash.
@@ -273462,7 +282771,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return result;
   }
   module.exports = hashDelete;
-},1294,[],"node_modules/lodash/_hashDelete.js");
+},1351,[],"node_modules/lodash/_hashDelete.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used to stand-in for `undefined` hash values. */
   var HASH_UNDEFINED = '__lodash_hash_undefined__';
@@ -273491,7 +282800,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return hasOwnProperty.call(data, key) ? data[key] : undefined;
   }
   module.exports = hashGet;
-},1295,[1293],"node_modules/lodash/_hashGet.js");
+},1352,[1350],"node_modules/lodash/_hashGet.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used for built-in method references. */
   var objectProto = Object.prototype;
@@ -273513,7 +282822,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[0], "./_nativeCreate") ? data[key] !== undefined : hasOwnProperty.call(data, key);
   }
   module.exports = hashHas;
-},1296,[1293],"node_modules/lodash/_hashHas.js");
+},1353,[1350],"node_modules/lodash/_hashHas.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used to stand-in for `undefined` hash values. */
   var HASH_UNDEFINED = '__lodash_hash_undefined__';
@@ -273535,7 +282844,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return this;
   }
   module.exports = hashSet;
-},1297,[1293],"node_modules/lodash/_hashSet.js");
+},1354,[1350],"node_modules/lodash/_hashSet.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Removes `key` and its value from the map.
@@ -273552,7 +282861,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return result;
   }
   module.exports = mapCacheDelete;
-},1298,[1299],"node_modules/lodash/_mapCacheDelete.js");
+},1355,[1356],"node_modules/lodash/_mapCacheDelete.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Gets the data for `map`.
@@ -273567,7 +282876,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[0], "./_isKeyable")(key) ? data[typeof key == 'string' ? 'string' : 'hash'] : data.map;
   }
   module.exports = getMapData;
-},1299,[1300],"node_modules/lodash/_getMapData.js");
+},1356,[1357],"node_modules/lodash/_getMapData.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Checks if `value` is suitable for use as unique object key.
@@ -273581,7 +282890,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return type == 'string' || type == 'number' || type == 'symbol' || type == 'boolean' ? value !== '__proto__' : value === null;
   }
   module.exports = isKeyable;
-},1300,[],"node_modules/lodash/_isKeyable.js");
+},1357,[],"node_modules/lodash/_isKeyable.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Gets the map value for `key`.
@@ -273596,7 +282905,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[0], "./_getMapData")(this, key).get(key);
   }
   module.exports = mapCacheGet;
-},1301,[1299],"node_modules/lodash/_mapCacheGet.js");
+},1358,[1356],"node_modules/lodash/_mapCacheGet.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Checks if a map value for `key` exists.
@@ -273611,7 +282920,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[0], "./_getMapData")(this, key).has(key);
   }
   module.exports = mapCacheHas;
-},1302,[1299],"node_modules/lodash/_mapCacheHas.js");
+},1359,[1356],"node_modules/lodash/_mapCacheHas.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Sets the map `key` to `value`.
@@ -273631,7 +282940,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return this;
   }
   module.exports = mapCacheSet;
-},1303,[1299],"node_modules/lodash/_mapCacheSet.js");
+},1360,[1356],"node_modules/lodash/_mapCacheSet.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /* Node.js helper references. */
   var nodeIsTypedArray = _$$_REQUIRE(_dependencyMap[0], "./_nodeUtil") && _$$_REQUIRE(_dependencyMap[0], "./_nodeUtil").isTypedArray;
@@ -273655,7 +282964,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
    */
   var isTypedArray = nodeIsTypedArray ? _$$_REQUIRE(_dependencyMap[1], "./_baseUnary")(nodeIsTypedArray) : _$$_REQUIRE(_dependencyMap[2], "./_baseIsTypedArray");
   module.exports = isTypedArray;
-},1304,[1305,1306,1307],"node_modules/lodash/isTypedArray.js");
+},1361,[1362,1363,1364],"node_modules/lodash/isTypedArray.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Detect free variable `exports`. */
   var freeExports = typeof exports == 'object' && exports && !exports.nodeType && exports;
@@ -273683,7 +282992,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     } catch (e) {}
   }();
   module.exports = nodeUtil;
-},1305,[1263],"node_modules/lodash/_nodeUtil.js");
+},1362,[1320],"node_modules/lodash/_nodeUtil.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * The base implementation of `_.unary` without support for storing metadata.
@@ -273698,7 +283007,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     };
   }
   module.exports = baseUnary;
-},1306,[],"node_modules/lodash/_baseUnary.js");
+},1363,[],"node_modules/lodash/_baseUnary.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** `Object#toString` result references. */
   var argsTag = '[object Arguments]',
@@ -273742,7 +283051,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[0], "./isObjectLike")(value) && _$$_REQUIRE(_dependencyMap[1], "./isLength")(value.length) && !!typedArrayTags[_$$_REQUIRE(_dependencyMap[2], "./_baseGetTag")(value)];
   }
   module.exports = baseIsTypedArray;
-},1307,[1250,1308,1265],"node_modules/lodash/_baseIsTypedArray.js");
+},1364,[1307,1365,1322],"node_modules/lodash/_baseIsTypedArray.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used as references for various `Number` constants. */
   var MAX_SAFE_INTEGER = 9007199254740991;
@@ -273777,7 +283086,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return typeof value == 'number' && value > -1 && value % 1 == 0 && value <= MAX_SAFE_INTEGER;
   }
   module.exports = isLength;
-},1308,[],"node_modules/lodash/isLength.js");
+},1365,[],"node_modules/lodash/isLength.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used to compose bitmasks for value comparisons. */
   var COMPARE_PARTIAL_FLAG = 1,
@@ -273849,7 +283158,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return result;
   }
   module.exports = equalArrays;
-},1309,[1310,1313,1314],"node_modules/lodash/_equalArrays.js");
+},1366,[1367,1370,1371],"node_modules/lodash/_equalArrays.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    *
@@ -273872,7 +283181,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   SetCache.prototype.add = SetCache.prototype.push = _$$_REQUIRE(_dependencyMap[1], "./_setCacheAdd");
   SetCache.prototype.has = _$$_REQUIRE(_dependencyMap[2], "./_setCacheHas");
   module.exports = SetCache;
-},1310,[1289,1311,1312],"node_modules/lodash/_SetCache.js");
+},1367,[1346,1368,1369],"node_modules/lodash/_SetCache.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used to stand-in for `undefined` hash values. */
   var HASH_UNDEFINED = '__lodash_hash_undefined__';
@@ -273892,7 +283201,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return this;
   }
   module.exports = setCacheAdd;
-},1311,[],"node_modules/lodash/_setCacheAdd.js");
+},1368,[],"node_modules/lodash/_setCacheAdd.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Checks if `value` is in the array cache.
@@ -273907,7 +283216,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return this.__data__.has(value);
   }
   module.exports = setCacheHas;
-},1312,[],"node_modules/lodash/_setCacheHas.js");
+},1369,[],"node_modules/lodash/_setCacheHas.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * A specialized version of `_.some` for arrays without support for iteratee
@@ -273930,7 +283239,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return false;
   }
   module.exports = arraySome;
-},1313,[],"node_modules/lodash/_arraySome.js");
+},1370,[],"node_modules/lodash/_arraySome.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Checks if a `cache` value for `key` exists.
@@ -273944,7 +283253,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return cache.has(key);
   }
   module.exports = cacheHas;
-},1314,[],"node_modules/lodash/_cacheHas.js");
+},1371,[],"node_modules/lodash/_cacheHas.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used to compose bitmasks for value comparisons. */
   var COMPARE_PARTIAL_FLAG = 1,
@@ -274039,12 +283348,12 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return false;
   }
   module.exports = equalByTag;
-},1315,[1266,1316,1280,1317,1318,1309],"node_modules/lodash/_equalByTag.js");
+},1372,[1323,1373,1337,1374,1375,1366],"node_modules/lodash/_equalByTag.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Built-in value references. */
 
   module.exports = _$$_REQUIRE(_dependencyMap[0], "./_root").Uint8Array;
-},1316,[1262],"node_modules/lodash/_Uint8Array.js");
+},1373,[1319],"node_modules/lodash/_Uint8Array.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Converts `map` to its key-value pairs.
@@ -274062,7 +283371,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return result;
   }
   module.exports = mapToArray;
-},1317,[],"node_modules/lodash/_mapToArray.js");
+},1374,[],"node_modules/lodash/_mapToArray.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Converts `set` to an array of its values.
@@ -274080,7 +283389,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return result;
   }
   module.exports = setToArray;
-},1318,[],"node_modules/lodash/_setToArray.js");
+},1375,[],"node_modules/lodash/_setToArray.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used to compose bitmasks for value comparisons. */
   var COMPARE_PARTIAL_FLAG = 1;
@@ -274158,7 +283467,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return result;
   }
   module.exports = equalObjects;
-},1319,[1320],"node_modules/lodash/_equalObjects.js");
+},1376,[1377],"node_modules/lodash/_equalObjects.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Creates an array of own enumerable property names and symbols of `object`.
@@ -274171,7 +283480,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[0], "./_baseGetAllKeys")(object, _$$_REQUIRE(_dependencyMap[1], "./keys"), _$$_REQUIRE(_dependencyMap[2], "./_getSymbols"));
   }
   module.exports = getAllKeys;
-},1320,[1321,1323,1334],"node_modules/lodash/_getAllKeys.js");
+},1377,[1378,1380,1391],"node_modules/lodash/_getAllKeys.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * The base implementation of `getAllKeys` and `getAllKeysIn` which uses
@@ -274189,7 +283498,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[0], "./isArray")(object) ? result : _$$_REQUIRE(_dependencyMap[1], "./_arrayPush")(result, symbolsFunc(object));
   }
   module.exports = baseGetAllKeys;
-},1321,[1252,1322],"node_modules/lodash/_baseGetAllKeys.js");
+},1378,[1309,1379],"node_modules/lodash/_baseGetAllKeys.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Appends the elements of `values` to `array`.
@@ -274209,7 +283518,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return array;
   }
   module.exports = arrayPush;
-},1322,[],"node_modules/lodash/_arrayPush.js");
+},1379,[],"node_modules/lodash/_arrayPush.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Creates an array of the own enumerable property names of `object`.
@@ -274243,7 +283552,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[0], "./isArrayLike")(object) ? _$$_REQUIRE(_dependencyMap[1], "./_arrayLikeKeys")(object) : _$$_REQUIRE(_dependencyMap[2], "./_baseKeys")(object);
   }
   module.exports = keys;
-},1323,[1324,1325,1330],"node_modules/lodash/keys.js");
+},1380,[1381,1382,1387],"node_modules/lodash/keys.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Checks if `value` is array-like. A value is considered array-like if it's
@@ -274274,7 +283583,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return value != null && _$$_REQUIRE(_dependencyMap[0], "./isLength")(value.length) && !_$$_REQUIRE(_dependencyMap[1], "./isFunction")(value);
   }
   module.exports = isArrayLike;
-},1324,[1308,1264],"node_modules/lodash/isArrayLike.js");
+},1381,[1365,1321],"node_modules/lodash/isArrayLike.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used for built-in method references. */
   var objectProto = Object.prototype;
@@ -274314,7 +283623,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return result;
   }
   module.exports = arrayLikeKeys;
-},1325,[1252,1326,1273,1304,1328,1329],"node_modules/lodash/_arrayLikeKeys.js");
+},1382,[1309,1383,1330,1361,1385,1386],"node_modules/lodash/_arrayLikeKeys.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used for built-in method references. */
   var objectProto = Object.prototype;
@@ -274349,7 +283658,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[1], "./isObjectLike")(value) && hasOwnProperty.call(value, 'callee') && !propertyIsEnumerable.call(value, 'callee');
   };
   module.exports = isArguments;
-},1326,[1327,1250],"node_modules/lodash/isArguments.js");
+},1383,[1384,1307],"node_modules/lodash/isArguments.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** `Object#toString` result references. */
   var argsTag = '[object Arguments]';
@@ -274365,7 +283674,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return _$$_REQUIRE(_dependencyMap[0], "./isObjectLike")(value) && _$$_REQUIRE(_dependencyMap[1], "./_baseGetTag")(value) == argsTag;
   }
   module.exports = baseIsArguments;
-},1327,[1250,1265],"node_modules/lodash/_baseIsArguments.js");
+},1384,[1307,1322],"node_modules/lodash/_baseIsArguments.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * The base implementation of `_.times` without support for iteratee shorthands
@@ -274385,7 +283694,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return result;
   }
   module.exports = baseTimes;
-},1328,[],"node_modules/lodash/_baseTimes.js");
+},1385,[],"node_modules/lodash/_baseTimes.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used as references for various `Number` constants. */
   var MAX_SAFE_INTEGER = 9007199254740991;
@@ -274407,7 +283716,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return !!length && (type == 'number' || type != 'symbol' && reIsUint.test(value)) && value > -1 && value % 1 == 0 && value < length;
   }
   module.exports = isIndex;
-},1329,[],"node_modules/lodash/_isIndex.js");
+},1386,[],"node_modules/lodash/_isIndex.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used for built-in method references. */
   var objectProto = Object.prototype;
@@ -274435,7 +283744,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return result;
   }
   module.exports = baseKeys;
-},1330,[1331,1332],"node_modules/lodash/_baseKeys.js");
+},1387,[1388,1389],"node_modules/lodash/_baseKeys.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used for built-in method references. */
   var objectProto = Object.prototype;
@@ -274453,12 +283762,12 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return value === proto;
   }
   module.exports = isPrototype;
-},1331,[],"node_modules/lodash/_isPrototype.js");
+},1388,[],"node_modules/lodash/_isPrototype.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /* Built-in method references for those with the same name as other `lodash` methods. */
   var nativeKeys = _$$_REQUIRE(_dependencyMap[0], "./_overArg")(Object.keys, Object);
   module.exports = nativeKeys;
-},1332,[1333],"node_modules/lodash/_nativeKeys.js");
+},1389,[1390],"node_modules/lodash/_nativeKeys.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Creates a unary function that invokes `func` with its argument transformed.
@@ -274474,7 +283783,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     };
   }
   module.exports = overArg;
-},1333,[],"node_modules/lodash/_overArg.js");
+},1390,[],"node_modules/lodash/_overArg.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /** Used for built-in method references. */
   var objectProto = Object.prototype;
@@ -274502,7 +283811,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   };
   module.exports = getSymbols;
-},1334,[1335,1336],"node_modules/lodash/_getSymbols.js");
+},1391,[1392,1393],"node_modules/lodash/_getSymbols.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * This method returns a new empty array.
@@ -274526,7 +283835,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return [];
   }
   module.exports = stubArray;
-},1335,[],"node_modules/lodash/stubArray.js");
+},1392,[],"node_modules/lodash/stubArray.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * A specialized version of `_.filter` for arrays without support for
@@ -274551,7 +283860,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return result;
   }
   module.exports = arrayFilter;
-},1336,[],"node_modules/lodash/_arrayFilter.js");
+},1393,[],"node_modules/lodash/_arrayFilter.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -274561,7 +283870,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _NativeRNGestureHandlerModule = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "../src/specs/NativeRNGestureHandlerModule"));
   var RNGestureHandlerModule = _NativeRNGestureHandlerModule.default;
   var _default = exports.default = RNGestureHandlerModule;
-},1337,[1,1338],"node_modules/@react-native-oh-tpl/react-native-gesture-handler/src/RNGestureHandlerModule.ts");
+},1394,[1,1395],"node_modules/@react-native-oh-tpl/react-native-gesture-handler/src/RNGestureHandlerModule.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -274569,7 +283878,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
   var _default = exports.default = _reactNative.TurboModuleRegistry.getEnforcing('RNGestureHandlerModule');
-},1338,[2],"node_modules/@react-native-oh-tpl/react-native-gesture-handler/src/specs/NativeRNGestureHandlerModule.ts");
+},1395,[2],"node_modules/@react-native-oh-tpl/react-native-gesture-handler/src/specs/NativeRNGestureHandlerModule.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -274578,7 +283887,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react"));
   var _default = exports.default = _react.default.createContext(false);
-},1339,[1,41],"node_modules/react-native-gesture-handler/src/GestureHandlerRootViewContext.ts");
+},1396,[1,41],"node_modules/react-native-gesture-handler/src/GestureHandlerRootViewContext.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -274635,7 +283944,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     // @ts-ignore global is available but node types are not included
     return !global.nativeCallSyncHook || global.__REMOTEDEV__;
   }
-},1340,[1,6],"node_modules/react-native-gesture-handler/src/utils.ts");
+},1397,[1,6],"node_modules/react-native-gesture-handler/src/utils.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -274653,7 +283962,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   };
 
   // eslint-disable-next-line @typescript-eslint/no-redeclare -- backward compatibility; it can be used as a type and as a value
-},1341,[],"node_modules/react-native-gesture-handler/src/State.ts");
+},1398,[],"node_modules/react-native-gesture-handler/src/State.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -274667,7 +283976,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   };
 
   // eslint-disable-next-line @typescript-eslint/no-redeclare -- backward compatibility; it can be used as a type and as a value
-},1342,[],"node_modules/react-native-gesture-handler/src/ActionType.ts");
+},1399,[],"node_modules/react-native-gesture-handler/src/ActionType.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -274717,7 +284026,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
     return null;
   }
-},1343,[1340],"node_modules/react-native-gesture-handler/src/handlers/handlersRegistry.ts");
+},1400,[1397],"node_modules/react-native-gesture-handler/src/handlers/handlersRegistry.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -274804,7 +284113,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       });
     }
   }
-},1344,[1,2,1337,1340,1343,1345],"node_modules/react-native-gesture-handler/src/handlers/gestureHandlerCommon.ts");
+},1401,[1,2,1394,1397,1400,1402],"node_modules/react-native-gesture-handler/src/handlers/gestureHandlerCommon.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -274814,7 +284123,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   // Because Gesture Handler supports versions 0.64+, we have to handle situations where someone uses older version of react native.
   // That's why if `queueMicrotask` doesn't exist, we use `setImmediate` instead, since it was used before we switched to `queueMicrotask` in version 2.11.0
   var ghQueueMicrotask = exports.ghQueueMicrotask = typeof queueMicrotask === 'function' ? queueMicrotask : setImmediate;
-},1345,[],"node_modules/react-native-gesture-handler/src/ghQueueMicrotask.ts");
+},1402,[],"node_modules/react-native-gesture-handler/src/ghQueueMicrotask.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -274825,7 +284134,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       return _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Pressability/PressabilityDebug").PressabilityDebugView;
     }
   });
-},1346,[284],"node_modules/react-native-gesture-handler/src/handlers/PressabilityDebugView.tsx");
+},1403,[284],"node_modules/react-native-gesture-handler/src/handlers/PressabilityDebugView.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -274834,7 +284143,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _RNGestureHandlerButtonNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "../specs/RNGestureHandlerButtonNativeComponent"));
   var _default = exports.default = _RNGestureHandlerButtonNativeComponent.default;
-},1347,[1,1348],"node_modules/react-native-gesture-handler/src/components/GestureHandlerButton.tsx");
+},1404,[1,1405],"node_modules/react-native-gesture-handler/src/components/GestureHandlerButton.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -274843,7 +284152,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNGestureHandlerButton');
-},1348,[1,269],"node_modules/@react-native-oh-tpl/react-native-gesture-handler/src/specs/RNGestureHandlerButtonNativeComponent.ts");
+},1405,[1,269],"node_modules/@react-native-oh-tpl/react-native-gesture-handler/src/specs/RNGestureHandlerButtonNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -274857,7 +284166,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   };
 
   // eslint-disable-next-line @typescript-eslint/no-redeclare -- backward compatibility; it can be used as a type and as a value
-},1349,[],"node_modules/react-native-gesture-handler/src/Directions.ts");
+},1406,[],"node_modules/react-native-gesture-handler/src/Directions.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -274965,7 +284274,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     );
   });
   // eslint-disable-next-line @typescript-eslint/no-redeclare
-},1350,[1,24,6,150,41,2,1245,88,1340,1246],"node_modules/react-native-gesture-handler/src/components/GestureComponents.tsx");
+},1407,[1,24,6,150,41,2,1302,88,1397,1303],"node_modules/react-native-gesture-handler/src/components/GestureComponents.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -274982,7 +284291,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     allowedProps: [].concat((0, _toConsumableArray2.default)(_$$_REQUIRE(_dependencyMap[3], "./gestureHandlerCommon").baseGestureHandlerProps), flingGestureHandlerProps),
     config: {}
   });
-},1351,[1,6,1247,1344],"node_modules/react-native-gesture-handler/src/handlers/FlingGestureHandler.ts");
+},1408,[1,6,1304,1401],"node_modules/react-native-gesture-handler/src/handlers/FlingGestureHandler.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -275054,7 +284363,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       return (0, _construct2.default)(_$$_REQUIRE(_dependencyMap[12], "./gestureComposition").ExclusiveGesture, gestures);
     }
   };
-},1352,[1,71,1353,1355,1356,1357,1358,1359,1360,1361,1362,1363,1364],"node_modules/react-native-gesture-handler/src/handlers/gestures/gestureObjects.ts");
+},1409,[1,71,1410,1412,1413,1414,1415,1416,1417,1418,1419,1420,1421],"node_modules/react-native-gesture-handler/src/handlers/gestures/gestureObjects.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -275123,7 +284432,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     }]);
   }(_$$_REQUIRE(_dependencyMap[6], "./gesture").BaseGesture);
-},1353,[1,12,13,49,51,52,1354],"node_modules/react-native-gesture-handler/src/handlers/gestures/tapGesture.ts");
+},1410,[1,12,13,49,51,52,1411],"node_modules/react-native-gesture-handler/src/handlers/gestures/tapGesture.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -275400,7 +284709,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     }]);
   }(BaseGesture);
-},1354,[1,49,51,52,13,12,1343,1340],"node_modules/react-native-gesture-handler/src/handlers/gestures/gesture.ts");
+},1411,[1,49,51,52,13,12,1400,1397],"node_modules/react-native-gesture-handler/src/handlers/gestures/gesture.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -275558,7 +284867,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     }]);
   }(_$$_REQUIRE(_dependencyMap[7], "./gesture").ContinousBaseGesture);
-},1355,[1,12,13,49,51,132,52,1354],"node_modules/react-native-gesture-handler/src/handlers/gestures/panGesture.ts");
+},1412,[1,12,13,49,51,132,52,1411],"node_modules/react-native-gesture-handler/src/handlers/gestures/panGesture.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -275607,7 +284916,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     }]);
   }(_$$_REQUIRE(_dependencyMap[7], "./gesture").ContinousBaseGesture);
-},1356,[1,12,13,49,51,132,52,1354],"node_modules/react-native-gesture-handler/src/handlers/gestures/pinchGesture.ts");
+},1413,[1,12,13,49,51,132,52,1411],"node_modules/react-native-gesture-handler/src/handlers/gestures/pinchGesture.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -275656,7 +284965,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     }]);
   }(_$$_REQUIRE(_dependencyMap[7], "./gesture").ContinousBaseGesture);
-},1357,[1,12,13,49,51,132,52,1354],"node_modules/react-native-gesture-handler/src/handlers/gestures/rotationGesture.ts");
+},1414,[1,12,13,49,51,132,52,1411],"node_modules/react-native-gesture-handler/src/handlers/gestures/rotationGesture.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -275694,7 +285003,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     }]);
   }(_$$_REQUIRE(_dependencyMap[6], "./gesture").BaseGesture);
-},1358,[1,12,13,49,51,52,1354],"node_modules/react-native-gesture-handler/src/handlers/gestures/flingGesture.ts");
+},1415,[1,12,13,49,51,52,1411],"node_modules/react-native-gesture-handler/src/handlers/gestures/flingGesture.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -275733,7 +285042,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     }]);
   }(_$$_REQUIRE(_dependencyMap[6], "./gesture").BaseGesture);
-},1359,[1,12,13,49,51,52,1354],"node_modules/react-native-gesture-handler/src/handlers/gestures/longPressGesture.ts");
+},1416,[1,12,13,49,51,52,1411],"node_modules/react-native-gesture-handler/src/handlers/gestures/longPressGesture.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -275801,7 +285110,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     }]);
   }(_$$_REQUIRE(_dependencyMap[7], "./gesture").ContinousBaseGesture);
-},1360,[1,12,13,49,51,132,52,1354],"node_modules/react-native-gesture-handler/src/handlers/gestures/forceTouchGesture.ts");
+},1417,[1,12,13,49,51,132,52,1411],"node_modules/react-native-gesture-handler/src/handlers/gestures/forceTouchGesture.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -275839,7 +285148,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     }]);
   }(_$$_REQUIRE(_dependencyMap[6], "./gesture").BaseGesture);
-},1361,[1,12,13,49,51,52,1354],"node_modules/react-native-gesture-handler/src/handlers/gestures/nativeGesture.ts");
+},1418,[1,12,13,49,51,52,1411],"node_modules/react-native-gesture-handler/src/handlers/gestures/nativeGesture.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -275878,7 +285187,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     }]);
   }(_$$_REQUIRE(_dependencyMap[7], "./gesture").ContinousBaseGesture);
-},1362,[1,12,13,49,51,132,52,1354],"node_modules/react-native-gesture-handler/src/handlers/gestures/manualGesture.ts");
+},1419,[1,12,13,49,51,132,52,1411],"node_modules/react-native-gesture-handler/src/handlers/gestures/manualGesture.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -275948,7 +285257,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     }]);
   }(_$$_REQUIRE(_dependencyMap[7], "./gesture").ContinousBaseGesture);
-},1363,[1,12,13,49,51,132,52,1354],"node_modules/react-native-gesture-handler/src/handlers/gestures/hoverGesture.ts");
+},1420,[1,12,13,49,51,132,52,1411],"node_modules/react-native-gesture-handler/src/handlers/gestures/hoverGesture.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -276081,7 +285390,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     }]);
   }(ComposedGesture);
-},1364,[1,12,13,49,51,52,6,1354],"node_modules/react-native-gesture-handler/src/handlers/gestures/gestureComposition.ts");
+},1421,[1,12,13,49,51,52,6,1411],"node_modules/react-native-gesture-handler/src/handlers/gestures/gestureComposition.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -276651,7 +285960,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }]);
   }(_react.default.Component);
   var AnimatedWrap = (_Reanimated$default$c = _$$_REQUIRE(_dependencyMap[27], "./reanimatedWrapper").Reanimated == null ? void 0 : (_Reanimated$default = _$$_REQUIRE(_dependencyMap[27], "./reanimatedWrapper").Reanimated.default) == null ? void 0 : _Reanimated$default.createAnimatedComponent(Wrap)) != null ? _Reanimated$default$c : Wrap;
-},1365,[1,12,13,49,51,52,24,6,41,1337,2,1339,88,1344,1366,1367,1368,1369,1351,1363,1246,1354,1343,1340,1345,1342,1371,1372,1341,1373,1374,1376,1377,1378,1379],"node_modules/react-native-gesture-handler/src/handlers/gestures/GestureDetector.tsx");
+},1422,[1,12,13,49,51,52,24,6,41,1394,2,1396,88,1401,1423,1424,1425,1426,1408,1420,1303,1411,1400,1397,1402,1399,1428,1429,1398,1430,1431,1433,1434,1435,1436],"node_modules/react-native-gesture-handler/src/handlers/gestures/GestureDetector.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -276670,7 +285979,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       shouldCancelWhenOutside: true
     }
   });
-},1366,[1,6,1247,1344],"node_modules/react-native-gesture-handler/src/handlers/TapGestureHandler.ts");
+},1423,[1,6,1304,1401],"node_modules/react-native-gesture-handler/src/handlers/TapGestureHandler.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -276766,7 +286075,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
     return transformPanGestureHandlerProps(props);
   }
-},1367,[1,6,1247,1344],"node_modules/react-native-gesture-handler/src/handlers/PanGestureHandler.ts");
+},1424,[1,6,1304,1401],"node_modules/react-native-gesture-handler/src/handlers/PanGestureHandler.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -276785,7 +286094,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       shouldCancelWhenOutside: true
     }
   });
-},1368,[1,6,1247,1344],"node_modules/react-native-gesture-handler/src/handlers/LongPressGestureHandler.ts");
+},1425,[1,6,1304,1401],"node_modules/react-native-gesture-handler/src/handlers/LongPressGestureHandler.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -276834,7 +286143,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     config: {}
   }) : ForceTouchFallback;
   ForceTouchGestureHandler.forceTouchAvailable = (_PlatformConstants.default == null ? void 0 : _PlatformConstants.default.forceTouchAvailable) || false;
-},1369,[1,6,12,13,49,51,52,41,1370,1247,1340,1344],"node_modules/react-native-gesture-handler/src/handlers/ForceTouchGestureHandler.ts");
+},1426,[1,6,12,13,49,51,52,41,1427,1304,1397,1401],"node_modules/react-native-gesture-handler/src/handlers/ForceTouchGestureHandler.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -276843,7 +286152,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
   var _NativeModules$Platfo;
   var _default = exports.default = (_NativeModules$Platfo = _reactNative.NativeModules == null ? void 0 : _reactNative.NativeModules.PlatformConstants) != null ? _NativeModules$Platfo : _reactNative.Platform.constants;
-},1370,[2],"node_modules/react-native-gesture-handler/src/PlatformConstants.ts");
+},1427,[2],"node_modules/react-native-gesture-handler/src/PlatformConstants.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -276858,7 +286167,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   };
 
   // eslint-disable-next-line @typescript-eslint/no-redeclare -- backward compatibility; it can be used as a type and as a value
-},1371,[],"node_modules/react-native-gesture-handler/src/TouchEventType.ts");
+},1428,[],"node_modules/react-native-gesture-handler/src/TouchEventType.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -276886,7 +286195,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       console.warn((0, _$$_REQUIRE(_dependencyMap[1], "../../utils").tagMessage)('Please use newer version of react-native-reanimated in order to control state of the gestures.'));
     };
   }
-},1372,[null,1340],"node_modules/react-native-gesture-handler/src/handlers/gestures/reanimatedWrapper.ts");
+},1429,[null,1397],"node_modules/react-native-gesture-handler/src/handlers/gestures/reanimatedWrapper.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -276943,7 +286252,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var GestureStateManager = exports.GestureStateManager = {
     create: create
   };
-},1373,[1340,1372,1341],"node_modules/react-native-gesture-handler/src/handlers/gestures/gestureStateManager.ts");
+},1430,[1397,1429,1398],"node_modules/react-native-gesture-handler/src/handlers/gestures/gestureStateManager.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -276963,7 +286272,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   function getReactNativeVersion() {
     return REACT_NATIVE_VERSION;
   }
-},1374,[1,24,1375],"node_modules/react-native-gesture-handler/src/getReactNativeVersion.ts");
+},1431,[1,24,1432],"node_modules/react-native-gesture-handler/src/getReactNativeVersion.ts");
 __d(function(global, require, _importDefaultUnused, _importAllUnused, module, exports, _dependencyMapUnused) {
   module.exports = {
   "name": "react-native",
@@ -277101,7 +286410,7 @@ __d(function(global, require, _importDefaultUnused, _importAllUnused, module, ex
     ]
   }
 };
-},1375,[],"node_modules/react-native/package.json");
+},1432,[],"node_modules/react-native/package.json");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -277114,7 +286423,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _ReactNative = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Renderer/shims/ReactNative"));
-},1376,[1,414],"node_modules/react-native-gesture-handler/src/RNRenderer.ts");
+},1433,[1,414],"node_modules/react-native-gesture-handler/src/RNRenderer.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -277216,7 +286525,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       gestureHandlerStateChangeEventSubscription = null;
     }
   }
-},1377,[2,1343,1341,1373,1371],"node_modules/react-native-gesture-handler/src/handlers/gestures/eventReceiver.ts");
+},1434,[2,1400,1398,1430,1428],"node_modules/react-native-gesture-handler/src/handlers/gestures/eventReceiver.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -277245,7 +286554,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     getWasCalled = true;
     return useNewWebImplementation;
   }
-},1378,[2],"node_modules/react-native-gesture-handler/src/EnableNewWebImplementation.ts");
+},1435,[2],"node_modules/react-native-gesture-handler/src/EnableNewWebImplementation.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -277273,7 +286582,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     // @ts-ignore Fabric
     return findHostInstance_DEPRECATED(ref)._internalInstanceHandle.stateNode.node;
   }
-},1379,[1380],"node_modules/react-native-gesture-handler/src/getShadowNodeFromRef.ts");
+},1436,[1437],"node_modules/react-native-gesture-handler/src/getShadowNodeFromRef.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /**
    * Copyright (c) Meta Platforms, Inc. and affiliates.
@@ -277302,7 +286611,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     _$$_REQUIRE(_dependencyMap[2], "react-native/Libraries/ReactPrivate/ReactNativePrivateInterface").BatchedBridge.registerCallableModule('ReactFabric', ReactFabric);
   }
   module.exports = ReactFabric;
-},1380,[40,469,272],"node_modules/react-native/Libraries/Renderer/shims/ReactFabric.js");
+},1437,[40,469,272],"node_modules/react-native/Libraries/Renderer/shims/ReactFabric.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -277317,7 +286626,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     allowedProps: _$$_REQUIRE(_dependencyMap[2], "./gestureHandlerCommon").baseGestureHandlerProps,
     config: {}
   });
-},1381,[1,1247,1344],"node_modules/react-native-gesture-handler/src/handlers/PinchGestureHandler.ts");
+},1438,[1,1304,1401],"node_modules/react-native-gesture-handler/src/handlers/PinchGestureHandler.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -277332,7 +286641,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     allowedProps: _$$_REQUIRE(_dependencyMap[2], "./gestureHandlerCommon").baseGestureHandlerProps,
     config: {}
   });
-},1382,[1,1247,1344],"node_modules/react-native-gesture-handler/src/handlers/RotationGestureHandler.ts");
+},1439,[1,1304,1401],"node_modules/react-native-gesture-handler/src/handlers/RotationGestureHandler.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -277366,7 +286675,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _TouchableWithoutFeedback = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "./TouchableWithoutFeedback"));
   var _TouchableOpacity = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "./TouchableOpacity"));
   var _TouchableHighlight = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "./TouchableHighlight"));
-},1383,[1,1384,1385,1387,1388],"node_modules/react-native-gesture-handler/src/components/touchables/index.ts");
+},1440,[1,1441,1442,1444,1445],"node_modules/react-native-gesture-handler/src/components/touchables/index.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -277374,7 +286683,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
   var _default = exports.default = _reactNative.TouchableNativeFeedback;
-},1384,[2],"node_modules/react-native-gesture-handler/src/components/touchables/TouchableNativeFeedback.tsx");
+},1441,[2],"node_modules/react-native-gesture-handler/src/components/touchables/TouchableNativeFeedback.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -277394,7 +286703,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   });
   TouchableWithoutFeedback.defaultProps = _GenericTouchable.default.defaultProps;
   var _default = exports.default = TouchableWithoutFeedback;
-},1385,[1,41,1386,88],"node_modules/react-native-gesture-handler/src/components/touchables/TouchableWithoutFeedback.tsx");
+},1442,[1,41,1443,88],"node_modules/react-native-gesture-handler/src/components/touchables/TouchableWithoutFeedback.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -277669,7 +286978,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       exclusive: true
     }
   };
-},1386,[1,12,13,49,51,52,41,2,88,1341,1244],"node_modules/react-native-gesture-handler/src/components/touchables/GenericTouchable.tsx");
+},1443,[1,12,13,49,51,52,41,2,88,1398,1301],"node_modules/react-native-gesture-handler/src/components/touchables/GenericTouchable.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -277748,7 +287057,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   TouchableOpacity.defaultProps = Object.assign({}, _GenericTouchable.default.defaultProps, {
     activeOpacity: 0.2
   });
-},1387,[1,150,12,13,49,51,52,2,1386,41,88],"node_modules/react-native-gesture-handler/src/components/touchables/TouchableOpacity.tsx");
+},1444,[1,150,12,13,49,51,52,2,1443,41,88],"node_modules/react-native-gesture-handler/src/components/touchables/TouchableOpacity.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -277850,7 +287159,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     delayPressOut: 100,
     underlayColor: 'black'
   });
-},1388,[1,150,12,13,49,51,52,41,1386,2,88],"node_modules/react-native-gesture-handler/src/components/touchables/TouchableHighlight.tsx");
+},1445,[1,150,12,13,49,51,52,41,1443,2,88],"node_modules/react-native-gesture-handler/src/components/touchables/TouchableHighlight.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -277882,7 +287191,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       flex: 1
     }
   });
-},1389,[1,41,2,696,1390,88],"node_modules/react-native-gesture-handler/src/components/gestureHandlerRootHOC.tsx");
+},1446,[1,41,2,696,1447,88],"node_modules/react-native-gesture-handler/src/components/gestureHandlerRootHOC.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -277905,7 +287214,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_RNGestureHandlerRootViewNativeComponent.default, Object.assign({}, props))
     });
   }
-},1390,[1,41,1339,1391,88,1392],"node_modules/@react-native-oh-tpl/react-native-gesture-handler/src/components/GestureHandlerRootView.tsx");
+},1447,[1,41,1396,1448,88,1449],"node_modules/@react-native-oh-tpl/react-native-gesture-handler/src/components/GestureHandlerRootView.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -277914,7 +287223,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNGestureHandlerRootView');
-},1391,[1,269],"node_modules/@react-native-oh-tpl/react-native-gesture-handler/src/specs/RNGestureHandlerRootViewNativeComponent.ts");
+},1448,[1,269],"node_modules/@react-native-oh-tpl/react-native-gesture-handler/src/specs/RNGestureHandlerRootViewNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -277936,7 +287245,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       fabricInitialized = true;
     }
   }
-},1392,[1,1337,1377,1340],"node_modules/react-native-gesture-handler/src/init.ts");
+},1449,[1,1394,1434,1397],"node_modules/react-native-gesture-handler/src/init.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -278285,7 +287594,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       flexDirection: _reactNative.I18nManager.isRTL ? 'row' : 'row-reverse'
     })
   });
-},1393,[1,12,13,49,51,52,41,2,88,1341,1367,1366],"node_modules/react-native-gesture-handler/src/components/Swipeable.tsx");
+},1450,[1,12,13,49,51,52,41,2,88,1398,1424,1423],"node_modules/react-native-gesture-handler/src/components/Swipeable.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -278784,7 +288093,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       zIndex: 1000
     })
   });
-},1394,[1,12,13,49,51,52,41,22,2,88,1341,1366,1367],"node_modules/react-native-gesture-handler/src/components/DrawerLayout.tsx");
+},1451,[1,12,13,49,51,52,41,22,2,88,1398,1423,1424],"node_modules/react-native-gesture-handler/src/components/DrawerLayout.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -278793,7 +288102,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[0], "react"));
   function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
   var _default = exports.default = React.createContext(null);
-},1395,[41],"node_modules/@react-native-oh-tpl/stack/src/utils/GestureHandlerRefContext.tsx");
+},1452,[41],"node_modules/@react-native-oh-tpl/stack/src/utils/GestureHandlerRefContext.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -278837,7 +288146,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
     return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, Object.assign({}, rest));
   };
-},1396,[1,150,41,2,88,1397],"node_modules/@react-native-oh-tpl/stack/src/views/Screens.tsx");
+},1453,[1,150,41,2,88,1454],"node_modules/@react-native-oh-tpl/stack/src/views/Screens.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -279057,7 +288366,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _useTransitionProgress = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[15], "./useTransitionProgress"));
   var _tabs = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[16], "./components/tabs"));
   function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
-},1397,[1,1398,1399,1404,1402,1405,1406,1407,1415,1417,1420,1423,1431,1429,1425,1433,1434],"node_modules/react-native-screens/src/index.tsx");
+},1454,[1,1455,1456,1461,1459,1462,1463,1464,1472,1474,1477,1480,1488,1486,1482,1490,1491],"node_modules/react-native-screens/src/index.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -279207,7 +288516,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       alignItems: _reactNative.Platform.OS === 'ios' ? 'center' : undefined
     }
   });
-},1398,[1,150,6,41,2,1399,1400,1401,88,1402,1403],"node_modules/react-native-screens/src/components/ScreenStackHeaderConfig.tsx");
+},1455,[1,150,6,41,2,1456,1457,1458,88,1459,1460],"node_modules/react-native-screens/src/components/ScreenStackHeaderConfig.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -279330,7 +288639,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     stable: {}
   };
   var _default = exports.default = featureFlags;
-},1399,[],"node_modules/react-native-screens/src/flags.ts");
+},1456,[],"node_modules/react-native-screens/src/flags.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -279344,7 +288653,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _default = exports.default = (0, _reactNative.codegenNativeComponent)('RNSScreenStackHeaderConfig', {
     interfaceOnly: true
   });
-},1400,[2],"node_modules/react-native-screens/src/fabric/ScreenStackHeaderConfigNativeComponent.ts");
+},1457,[2],"node_modules/react-native-screens/src/fabric/ScreenStackHeaderConfigNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -279356,7 +288665,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _default = exports.default = (0, _reactNative.codegenNativeComponent)('RNSScreenStackHeaderSubview', {
     interfaceOnly: true
   });
-},1401,[2],"node_modules/react-native-screens/src/fabric/ScreenStackHeaderSubviewNativeComponent.ts");
+},1458,[2],"node_modules/react-native-screens/src/fabric/ScreenStackHeaderSubviewNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -279382,7 +288691,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
         return 'false';
     }
   }
-},1402,[2],"node_modules/react-native-screens/src/utils.ts");
+},1459,[2],"node_modules/react-native-screens/src/utils.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -279449,7 +288758,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       return null;
     });
   };
-},1403,[2],"node_modules/react-native-screens/src/components/helpers/prepareHeaderBarButtonItems.ts");
+},1460,[2],"node_modules/react-native-screens/src/components/helpers/prepareHeaderBarButtonItems.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -279488,7 +288797,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   function freezeEnabled() {
     return ENABLE_FREEZE;
   }
-},1404,[2],"node_modules/react-native-screens/src/core.ts");
+},1461,[2],"node_modules/react-native-screens/src/core.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -279498,12 +288807,12 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
   var _default = exports.default = _reactNative.TurboModuleRegistry.get('RNSModule');
-},1405,[2],"node_modules/react-native-screens/src/fabric/NativeScreensModule.ts");
+},1462,[2],"node_modules/react-native-screens/src/fabric/NativeScreensModule.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
   });
-},1406,[],"node_modules/react-native-screens/src/types.tsx");
+},1463,[],"node_modules/react-native-screens/src/types.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -279734,7 +289043,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   });
   Screen.displayName = 'Screen';
   var _default = exports.default = Screen;
-},1407,[1,150,41,2,1408,1409,1411,1412,1399,88,1413,1404,1414,1402],"node_modules/react-native-screens/src/components/Screen.tsx");
+},1464,[1,150,41,2,1465,1466,1468,1469,1456,88,1470,1461,1471,1459],"node_modules/react-native-screens/src/components/Screen.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -279745,7 +289054,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[0], "react"));
   function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
   var _default = exports.default = React.createContext(undefined);
-},1408,[41],"node_modules/react-native-screens/src/TransitionProgressContext.tsx");
+},1465,[41],"node_modules/react-native-screens/src/TransitionProgressContext.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -279780,7 +289089,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   }
   var _default = exports.default = DelayedFreeze;
-},1409,[1,24,41,88,1410],"node_modules/react-native-screens/src/components/helpers/DelayedFreeze.tsx");
+},1466,[1,24,41,88,1467],"node_modules/react-native-screens/src/components/helpers/DelayedFreeze.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -279816,7 +289125,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       })
     });
   }
-},1410,[41,88],"node_modules/react-freeze/src/index.tsx");
+},1467,[41,88],"node_modules/react-freeze/src/index.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -279829,7 +289138,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _default = exports.default = (0, _reactNative.codegenNativeComponent)('RNSScreen', {
     interfaceOnly: true
   });
-},1411,[2],"node_modules/react-native-screens/src/fabric/ScreenNativeComponent.ts");
+},1468,[2],"node_modules/react-native-screens/src/fabric/ScreenNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -279842,7 +289151,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _default = exports.default = (0, _reactNative.codegenNativeComponent)('RNSModalScreen', {
     interfaceOnly: true
   });
-},1412,[2],"node_modules/react-native-screens/src/fabric/ModalScreenNativeComponent.ts");
+},1469,[2],"node_modules/react-native-screens/src/fabric/ModalScreenNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -279856,7 +289165,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
     return ref.current;
   }
-},1413,[41],"node_modules/react-native-screens/src/components/helpers/usePrevious.tsx");
+},1470,[41],"node_modules/react-native-screens/src/components/helpers/usePrevious.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -279950,7 +289259,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   function isIndexInClosedRange(value, lowerBound, upperBound) {
     return Number.isInteger(value) && value >= lowerBound && value <= upperBound;
   }
-},1414,[2],"node_modules/react-native-screens/src/components/helpers/sheet.tsx");
+},1471,[2],"node_modules/react-native-screens/src/components/helpers/sheet.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -280050,7 +289359,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   }
   var _default = exports.default = _react.default.forwardRef(SearchBar);
-},1415,[1,150,41,2,1416,88,1402],"node_modules/react-native-screens/src/components/SearchBar.tsx");
+},1472,[1,150,41,2,1473,88,1459],"node_modules/react-native-screens/src/components/SearchBar.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -280065,7 +289374,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     supportedCommands: ['blur', 'focus', 'clearText', 'toggleCancelButton', 'setText', 'cancelSearch']
   });
   var _default = exports.default = (0, _reactNative.codegenNativeComponent)('RNSSearchBar', {});
-},1416,[2],"node_modules/react-native-screens/src/fabric/SearchBarNativeComponent.ts");
+},1473,[2],"node_modules/react-native-screens/src/fabric/SearchBarNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -280097,7 +289406,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, Object.assign({}, rest));
   }
   var _default = exports.default = ScreenContainer;
-},1417,[1,150,2,41,1418,1419,88,1404],"node_modules/react-native-screens/src/components/ScreenContainer.tsx");
+},1474,[1,150,2,41,1475,1476,88,1461],"node_modules/react-native-screens/src/components/ScreenContainer.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -280107,7 +289416,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
   var _default = exports.default = (0, _reactNative.codegenNativeComponent)('RNSScreenContainer', {});
-},1418,[2],"node_modules/react-native-screens/src/fabric/ScreenContainerNativeComponent.ts");
+},1475,[2],"node_modules/react-native-screens/src/fabric/ScreenContainerNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -280117,7 +289426,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
   var _default = exports.default = (0, _reactNative.codegenNativeComponent)('RNSScreenNavigationContainer', {});
-},1419,[2],"node_modules/react-native-screens/src/fabric/ScreenNavigationContainerNativeComponent.ts");
+},1476,[2],"node_modules/react-native-screens/src/fabric/ScreenNavigationContainerNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -280187,7 +289496,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   }
   var _default = exports.default = ScreenStack;
-},1420,[1,150,41,1200,1421,88,1422],"node_modules/react-native-screens/src/components/ScreenStack.tsx");
+},1477,[1,150,41,1257,1478,88,1479],"node_modules/react-native-screens/src/components/ScreenStack.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -280198,7 +289507,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
   // eslint-disable-next-line @typescript-eslint/ban-types
   var _default = exports.default = (0, _reactNative.codegenNativeComponent)('RNSScreenStack', {});
-},1421,[2],"node_modules/react-native-screens/src/fabric/ScreenStackNativeComponent.ts");
+},1478,[2],"node_modules/react-native-screens/src/fabric/ScreenStackNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -280213,7 +289522,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   });
   var RNSScreensRefContext = exports.RNSScreensRefContext = _react.default.createContext(null);
-},1422,[1,41,88],"node_modules/react-native-screens/src/contexts.tsx");
+},1479,[1,41,88],"node_modules/react-native-screens/src/contexts.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -280407,7 +289716,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       end: 0
     }
   });
-},1423,[1,150,41,2,1200,1424,1407,1420,1427,88,1422,1398,1429,1399],"node_modules/react-native-screens/src/components/ScreenStackItem.tsx");
+},1480,[1,150,41,2,1257,1481,1464,1477,1484,88,1479,1455,1486,1456],"node_modules/react-native-screens/src/components/ScreenStackItem.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -280458,7 +289767,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     DebugContainer.displayName = 'DebugContainer';
   }
   var _default = exports.default = DebugContainer;
-},1424,[1,150,41,2,224,1425,88],"node_modules/react-native-screens/src/components/DebugContainer.tsx");
+},1481,[1,150,41,2,224,1482,88],"node_modules/react-native-screens/src/components/DebugContainer.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -280475,7 +289784,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }, props));
   }
   var _default = exports.default = ScreenContentWrapper;
-},1425,[1,41,1426,88],"node_modules/react-native-screens/src/components/ScreenContentWrapper.tsx");
+},1482,[1,41,1483,88],"node_modules/react-native-screens/src/components/ScreenContentWrapper.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -280483,7 +289792,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
   var _default = exports.default = (0, _reactNative.codegenNativeComponent)('RNSScreenContentWrapper', {});
-},1426,[2],"node_modules/react-native-screens/src/fabric/ScreenContentWrapperNativeComponent.ts");
+},1483,[2],"node_modules/react-native-screens/src/fabric/ScreenContentWrapperNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   // Implementation adapted from `react-native-safe-area-context`:
   // https://github.com/AppAndFlow/react-native-safe-area-context/blob/v5.6.1/src/SafeAreaView.tsx
@@ -280519,7 +289828,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       flex: 1
     }
   });
-},1427,[1,41,1428,2,88],"node_modules/react-native-screens/src/components/safe-area/SafeAreaView.tsx");
+},1484,[1,41,1485,2,88],"node_modules/react-native-screens/src/components/safe-area/SafeAreaView.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -280531,7 +289840,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _default = exports.default = (0, _reactNative.codegenNativeComponent)('RNSSafeAreaView', {
     interfaceOnly: true
   });
-},1428,[2],"node_modules/react-native-screens/src/fabric/safe-area/SafeAreaViewNativeComponent.ts");
+},1485,[2],"node_modules/react-native-screens/src/fabric/safe-area/SafeAreaViewNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -280557,7 +289866,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   }
   var _default = exports.default = ScreenFooter;
-},1429,[1,41,1430,88],"node_modules/react-native-screens/src/components/ScreenFooter.tsx");
+},1486,[1,41,1487,88],"node_modules/react-native-screens/src/components/ScreenFooter.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -280565,7 +289874,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
   var _default = exports.default = (0, _reactNative.codegenNativeComponent)('RNSScreenFooter', {});
-},1430,[2],"node_modules/react-native-screens/src/fabric/ScreenFooterNativeComponent.ts");
+},1487,[2],"node_modules/react-native-screens/src/fabric/ScreenFooterNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -280596,7 +289905,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   }
   var _default = exports.default = FullWindowOverlay;
-},1431,[1,41,2,1432,88],"node_modules/react-native-screens/src/components/FullWindowOverlay.tsx");
+},1488,[1,41,2,1489,88],"node_modules/react-native-screens/src/components/FullWindowOverlay.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -280609,7 +289918,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _default = exports.default = (0, _reactNative.codegenNativeComponent)('RNSFullWindowOverlay', {
     interfaceOnly: true
   });
-},1432,[2],"node_modules/react-native-screens/src/fabric/FullWindowOverlayNativeComponent.ts");
+},1489,[2],"node_modules/react-native-screens/src/fabric/FullWindowOverlayNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -280626,7 +289935,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
     return progress;
   }
-},1433,[1,41,1408],"node_modules/react-native-screens/src/useTransitionProgress.tsx");
+},1490,[1,41,1465],"node_modules/react-native-screens/src/useTransitionProgress.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -280643,7 +289952,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     Screen: _TabsScreen.default
   };
   var _default = exports.default = Tabs;
-},1434,[1,1435,1442],"node_modules/react-native-screens/src/components/tabs/index.ts");
+},1491,[1,1492,1499],"node_modules/react-native-screens/src/components/tabs/index.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -280727,7 +290036,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       height: '100%'
     }
   });
-},1435,[1,24,150,41,2,1436,1399,1437,1439,88,1441],"node_modules/react-native-screens/src/components/tabs/TabsHost.tsx");
+},1492,[1,24,150,41,2,1493,1456,1494,1496,88,1498],"node_modules/react-native-screens/src/components/tabs/TabsHost.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -280745,7 +290054,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _default = exports.default = (0, _reactNative.codegenNativeComponent)('RNSBottomTabs', {
     interfaceOnly: true
   });
-},1436,[2],"node_modules/react-native-screens/src/fabric/bottom-tabs/BottomTabsNativeComponent.ts");
+},1493,[2],"node_modules/react-native-screens/src/fabric/bottom-tabs/BottomTabsNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -280766,7 +290075,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       style: [props.style, _reactNative.StyleSheet.absoluteFill]
     }));
   }
-},1437,[1,41,1438,2,88],"node_modules/react-native-screens/src/components/tabs/TabsAccessory.tsx");
+},1494,[1,41,1495,2,88],"node_modules/react-native-screens/src/components/tabs/TabsAccessory.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -280778,7 +290087,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _default = exports.default = (0, _reactNative.codegenNativeComponent)('RNSBottomTabsAccessory', {
     interfaceOnly: true
   });
-},1438,[2],"node_modules/react-native-screens/src/fabric/bottom-tabs/BottomTabsAccessoryNativeComponent.ts");
+},1495,[2],"node_modules/react-native-screens/src/fabric/bottom-tabs/BottomTabsAccessoryNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -280799,7 +290108,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       style: [props.style, _reactNative.StyleSheet.absoluteFill]
     }));
   }
-},1439,[1,41,2,1440,88],"node_modules/react-native-screens/src/components/tabs/TabsAccessoryContent.tsx");
+},1496,[1,41,2,1497,88],"node_modules/react-native-screens/src/components/tabs/TabsAccessoryContent.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -280809,7 +290118,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
   var _default = exports.default = (0, _reactNative.codegenNativeComponent)('RNSBottomTabsAccessoryContent', {});
-},1440,[2],"node_modules/react-native-screens/src/fabric/bottom-tabs/BottomTabsAccessoryContentNativeComponent.ts");
+},1497,[2],"node_modules/react-native-screens/src/fabric/bottom-tabs/BottomTabsAccessoryContentNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -280826,7 +290135,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   function internalEnableDetailedBottomTabsLogging() {
     isDetailedLoggingEnabled = true;
   }
-},1441,[],"node_modules/react-native-screens/src/private/logging.ts");
+},1498,[],"node_modules/react-native-screens/src/private/logging.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -281071,7 +290380,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       height: '100%'
     }
   });
-},1442,[1,150,24,41,2,1443,88,1441,1410,1404,1399],"node_modules/react-native-screens/src/components/tabs/TabsScreen.tsx");
+},1499,[1,150,24,41,2,1500,88,1498,1467,1461,1456],"node_modules/react-native-screens/src/components/tabs/TabsScreen.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use client';
 
@@ -281083,7 +290392,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   // iOS-specific: SFSymbol, image as a template usage
   // eslint-disable-next-line @typescript-eslint/ban-types
   var _default = exports.default = (0, _reactNative.codegenNativeComponent)('RNSBottomTabsScreen', {});
-},1443,[2],"node_modules/react-native-screens/src/fabric/bottom-tabs/BottomTabsScreenNativeComponent.ts");
+},1500,[2],"node_modules/react-native-screens/src/fabric/bottom-tabs/BottomTabsScreenNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -281100,7 +290409,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
     return animation;
   }
-},1444,[1,41,1238],"node_modules/@react-native-oh-tpl/stack/src/utils/useCardAnimation.tsx");
+},1501,[1,41,1295],"node_modules/@react-native-oh-tpl/stack/src/utils/useCardAnimation.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -281117,13 +290426,13 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
     return ref;
   }
-},1445,[1,41,1395],"node_modules/@react-native-oh-tpl/stack/src/utils/useGestureHandlerRef.tsx");
+},1502,[1,41,1452],"node_modules/@react-native-oh-tpl/stack/src/utils/useGestureHandlerRef.tsx");
 __d(function(global, require, _importDefaultUnused, _importAllUnused, module, exports, _dependencyMapUnused) {
   module.exports = {
   "name": "xstreamingOh",
   "displayName": "xstreamingOh"
 }
 ;
-},1446,[],"app.json");
+},1503,[],"app.json");
 __r(45);
 __r(0);

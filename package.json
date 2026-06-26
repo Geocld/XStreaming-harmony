@@ -48,6 +48,7 @@
     "react-redux": "9.1.2",
     "redux": "5.0.1",
     "rtn-xal": "file:TurboModules/RTNXal/rtn-xal-1.0.0.tgz",
+    "sdp-transform": "^3.0.0",
     "semver": "^7.7.3"
   },
   "devDependencies": {

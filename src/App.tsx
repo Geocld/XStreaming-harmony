@@ -25,6 +25,7 @@ import HomeScreen from './pages/Home';
 import LoginScreen from './pages/Login';
 import MsalLoginScreen from './pages/MsalLogin';
 import StreamScreen from './pages/Stream';
+import NativeStreamScreen from './pages/NativeStream';
 import SettingsScreen from './pages/Settings';
 import SettingDetailScreen from './pages/SettingDetail';
 import VirtualGamepadSettingsScreen from './pages/VirtualGamepadSettings';
@@ -105,6 +106,11 @@ function App() {
                 <RootStack.Screen
                   name="Stream"
                   component={StreamScreen}
+                  options={{headerShown: false}}
+                />
+                <RootStack.Screen
+                  name="NativeStream"
+                  component={NativeStreamScreen}
                   options={{headerShown: false}}
                 />
                 <RootStack.Screen
