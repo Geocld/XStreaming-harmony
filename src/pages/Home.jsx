@@ -10,6 +10,7 @@ import {
   SafeAreaView,
 } from 'react-native';
 import {Text} from 'react-native-paper';
+import Svg, {Circle, Path} from 'react-native-svg';
 import Spinner from '../components/Spinner';
 import {useIsFocused} from '@react-navigation/native';
 import ConsoleItem from '../components/ConsoleItem';
@@ -33,6 +34,26 @@ import axios from 'axios';
 
 const log = debugFactory('HomeScreen');
 const MSAL = 'msal';
+
+const CloudIcon = ({color}) => (
+  <Svg width={40} height={40} viewBox="0 0 24 24">
+    <Path
+      fill={color}
+      d="M19.35 10.04A7.49 7.49 0 0 0 12 4a7.5 7.5 0 0 0-6.9 4.56A5.72 5.72 0 0 0 0 14.25C0 17.43 2.57 20 5.75 20H19a5 5 0 0 0 .35-9.96ZM19 18H5.75A3.75 3.75 0 0 1 2 14.25a3.74 3.74 0 0 1 3.38-3.72l1.15-.11.45-1.07A5.5 5.5 0 0 1 12 6a5.48 5.48 0 0 1 5.39 4.42l.28 1.45 1.48.11A3 3 0 0 1 19 18Z"
+    />
+  </Svg>
+);
+
+const SettingsIcon = ({color}) => (
+  <Svg width={40} height={40} viewBox="0 0 24 24">
+    <Path
+      fill={color}
+      d="M19.43 12.98c.04-.32.07-.65.07-.98s-.02-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.28 7.28 0 0 0-1.69-.98L14.5 2.42A.5.5 0 0 0 14 2h-4a.5.5 0 0 0-.5.42l-.38 2.65c-.6.24-1.16.56-1.69.98l-2.49-1a.5.5 0 0 0-.61.22l-2 3.46a.5.5 0 0 0 .12.64l2.11 1.65c-.04.32-.06.65-.06.98s.02.66.06.98l-2.11 1.65a.5.5 0 0 0-.12.64l2 3.46c.12.22.38.31.61.22l2.49-1c.52.4 1.09.73 1.69.98l.38 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.38-2.65c.6-.24 1.16-.57 1.69-.98l2.49 1c.23.08.49 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.12-1.65Z"
+    />
+    <Circle cx={12} cy={12} r={3.25} fill="#FFFFFF" />
+    <Circle cx={12} cy={12} r={1.9} fill={color} />
+  </Svg>
+);
 
 function HomeScreen({navigation, route}) {
   const {t} = useTranslation();
@@ -399,7 +420,7 @@ function HomeScreen({navigation, route}) {
                 ]}>
                 <HomeItem
                   title={t('Xcloud')}
-                  icon={'google-controller'}
+                  iconNode={<CloudIcon color={'#FFB900'} />}
                   color={'#FFB900'}
                   onPress={() => navigation.navigate('Cloud')}
                 />
@@ -413,7 +434,7 @@ function HomeScreen({navigation, route}) {
               ]}>
               <HomeItem
                 title={t('Settings')}
-                icon={'ticket'}
+                iconNode={<SettingsIcon color={'#0078D7'} />}
                 color={'#0078D7'}
                 onPress={() => navigation.navigate('Settings')}
               />

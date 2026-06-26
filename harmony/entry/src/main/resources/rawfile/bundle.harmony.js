@@ -126994,7 +126994,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   }
   var _default = exports.default = App;
-},517,[1,41,2,518,519,521,522,523,1085,1093,1098,1110,1177,1183,1184,1185,1188,1190,1191,1192,1162,88,1193,669,988,562,984],"src/App.tsx");
+},517,[1,41,2,518,519,521,522,523,1085,1093,1098,1110,1177,1183,1184,1185,1188,1190,1191,1192,1162,88,1193,669,988,634,984],"src/App.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -127757,26 +127757,63 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _slicedToArray2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/slicedToArray"));
   var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "react"));
   var _reactNative = _$$_REQUIRE(_dependencyMap[4], "react-native");
-  var _Spinner = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "../components/Spinner"));
-  var _ConsoleItem = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "../components/ConsoleItem"));
-  var _HomeItem = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[7], "../components/HomeItem"));
-  var _Authentication = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[8], "../Authentication"));
-  var _MsalAuthentication = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "../MsalAuthentication"));
-  var _web = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[10], "../web"));
-  var _xCloud = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[11], "../xCloud"));
-  var _axios = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[12], "axios"));
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[13], "react/jsx-runtime");
-  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/src/pages/Home.jsx";
-  var log = (0, _$$_REQUIRE(_dependencyMap[14], "../utils/debug").debugFactory)('HomeScreen');
+  var _reactNativeSvg = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[5], "react-native-svg"));
+  var _Spinner = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "../components/Spinner"));
+  var _ConsoleItem = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[7], "../components/ConsoleItem"));
+  var _HomeItem = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[8], "../components/HomeItem"));
+  var _Authentication = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "../Authentication"));
+  var _MsalAuthentication = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[10], "../MsalAuthentication"));
+  var _web = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[11], "../web"));
+  var _xCloud = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[12], "../xCloud"));
+  var _axios = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[13], "axios"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[14], "react/jsx-runtime");
+  var _this = this,
+    _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/src/pages/Home.jsx";
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  var log = (0, _$$_REQUIRE(_dependencyMap[15], "../utils/debug").debugFactory)('HomeScreen');
   var MSAL = 'msal';
-  function HomeScreen(_ref) {
+  var CloudIcon = function CloudIcon(_ref) {
+    var color = _ref.color;
+    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNativeSvg.default, {
+      width: 40,
+      height: 40,
+      viewBox: "0 0 24 24",
+      children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNativeSvg.Path, {
+        fill: color,
+        d: "M19.35 10.04A7.49 7.49 0 0 0 12 4a7.5 7.5 0 0 0-6.9 4.56A5.72 5.72 0 0 0 0 14.25C0 17.43 2.57 20 5.75 20H19a5 5 0 0 0 .35-9.96ZM19 18H5.75A3.75 3.75 0 0 1 2 14.25a3.74 3.74 0 0 1 3.38-3.72l1.15-.11.45-1.07A5.5 5.5 0 0 1 12 6a5.48 5.48 0 0 1 5.39 4.42l.28 1.45 1.48.11A3 3 0 0 1 19 18Z"
+      })
+    });
+  };
+  var SettingsIcon = function SettingsIcon(_ref2) {
+    var color = _ref2.color;
+    return /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNativeSvg.default, {
+      width: 40,
+      height: 40,
+      viewBox: "0 0 24 24",
+      children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNativeSvg.Path, {
+        fill: color,
+        d: "M19.43 12.98c.04-.32.07-.65.07-.98s-.02-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46a.5.5 0 0 0-.61-.22l-2.49 1a7.28 7.28 0 0 0-1.69-.98L14.5 2.42A.5.5 0 0 0 14 2h-4a.5.5 0 0 0-.5.42l-.38 2.65c-.6.24-1.16.56-1.69.98l-2.49-1a.5.5 0 0 0-.61.22l-2 3.46a.5.5 0 0 0 .12.64l2.11 1.65c-.04.32-.06.65-.06.98s.02.66.06.98l-2.11 1.65a.5.5 0 0 0-.12.64l2 3.46c.12.22.38.31.61.22l2.49-1c.52.4 1.09.73 1.69.98l.38 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.38-2.65c.6-.24 1.16-.57 1.69-.98l2.49 1c.23.08.49 0 .61-.22l2-3.46a.5.5 0 0 0-.12-.64l-2.12-1.65Z"
+      }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNativeSvg.Circle, {
+        cx: 12,
+        cy: 12,
+        r: 3.25,
+        fill: "#FFFFFF"
+      }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNativeSvg.Circle, {
+        cx: 12,
+        cy: 12,
+        r: 1.9,
+        fill: color
+      })]
+    });
+  };
+  function HomeScreen(_ref3) {
     var _route$params5,
       _route$params6,
       _route$params7,
-      _this = this;
-    var navigation = _ref.navigation,
-      route = _ref.route;
-    var _useTranslation = (0, _$$_REQUIRE(_dependencyMap[15], "react-i18next").useTranslation)(),
+      _this2 = this;
+    var navigation = _ref3.navigation,
+      route = _ref3.route;
+    var _useTranslation = (0, _$$_REQUIRE(_dependencyMap[16], "react-i18next").useTranslation)(),
       t = _useTranslation.t;
     var _React$useState = _react.default.useState(false),
       _React$useState2 = (0, _slicedToArray2.default)(_React$useState, 2),
@@ -127810,28 +127847,28 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       _React$useState14 = (0, _slicedToArray2.default)(_React$useState13, 2),
       numColumns = _React$useState14[0],
       setNumColumns = _React$useState14[1];
-    var authentication = (0, _$$_REQUIRE(_dependencyMap[16], "react-redux").useSelector)(function (state) {
+    var authentication = (0, _$$_REQUIRE(_dependencyMap[17], "react-redux").useSelector)(function (state) {
       return state.authentication;
     });
     var _authentication = _react.default.useRef(authentication);
-    var redirect = (0, _$$_REQUIRE(_dependencyMap[16], "react-redux").useSelector)(function (state) {
+    var redirect = (0, _$$_REQUIRE(_dependencyMap[17], "react-redux").useSelector)(function (state) {
       return state.redirect;
     });
     var _redirect = _react.default.useRef(redirect);
-    var isLogined = (0, _$$_REQUIRE(_dependencyMap[16], "react-redux").useSelector)(function (state) {
+    var isLogined = (0, _$$_REQUIRE(_dependencyMap[17], "react-redux").useSelector)(function (state) {
       return state.isLogined;
     });
     var _isLogined = _react.default.useRef(isLogined);
-    var webToken = (0, _$$_REQUIRE(_dependencyMap[16], "react-redux").useSelector)(function (state) {
+    var webToken = (0, _$$_REQUIRE(_dependencyMap[17], "react-redux").useSelector)(function (state) {
       return state.webToken;
     });
     var webTokenRef = _react.default.useRef(null);
-    var streamingTokens = (0, _$$_REQUIRE(_dependencyMap[16], "react-redux").useSelector)(function (state) {
+    var streamingTokens = (0, _$$_REQUIRE(_dependencyMap[17], "react-redux").useSelector)(function (state) {
       return state.streamingTokens;
     });
     var _xHomeApiRef = _react.default.useRef(null);
-    var dispatch = (0, _$$_REQUIRE(_dependencyMap[16], "react-redux").useDispatch)();
-    var isFocused = (0, _$$_REQUIRE(_dependencyMap[17], "@react-navigation/native").useIsFocused)();
+    var dispatch = (0, _$$_REQUIRE(_dependencyMap[17], "react-redux").useDispatch)();
+    var isFocused = (0, _$$_REQUIRE(_dependencyMap[18], "@react-navigation/native").useIsFocused)();
     var _isFocused = _react.default.useRef(isFocused);
     var _Dimensions$get = _reactNative.Dimensions.get('window'),
       width = _Dimensions$get.width;
@@ -127852,7 +127889,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
 
       // Auth completed callback
       var authenticationCompleted = /*#__PURE__*/function () {
-        var _ref2 = (0, _asyncToGenerator2.default)(function* (_streamingTokens, _webToken) {
+        var _ref4 = (0, _asyncToGenerator2.default)(function* (_streamingTokens, _webToken) {
           console.log('xstreamingLog Authentication completed');
           webTokenRef.current = _webToken;
           // console.log('xstreamingLog AuthenticationCompleted streamingTokens:', streamingTokens);
@@ -127883,8 +127920,8 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
             setLoadingText(t('Fetching consoles...'));
             var _xHomeApi = new _xCloud.default(_streamingTokens.xHomeToken.getDefaultRegion().baseUri, _streamingTokens.xHomeToken.data.gsToken, 'home', function () {});
             _xHomeApiRef.current = _xHomeApi;
-            var cacheData = (0, _$$_REQUIRE(_dependencyMap[18], "../store/consolesStore").getConsolesData)();
-            if (cacheData && (0, _$$_REQUIRE(_dependencyMap[18], "../store/consolesStore").isConsolesDataValid)(cacheData) && cacheData.consoles) {
+            var cacheData = (0, _$$_REQUIRE(_dependencyMap[19], "../store/consolesStore").getConsolesData)();
+            if (cacheData && (0, _$$_REQUIRE(_dependencyMap[19], "../store/consolesStore").isConsolesDataValid)(cacheData) && cacheData.consoles) {
               setConsoles(cacheData.consoles);
               setLoading(false);
             }
@@ -127894,7 +127931,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
             }
             if (_consoles.length > 0) {
               setConsoles(_consoles);
-              (0, _$$_REQUIRE(_dependencyMap[18], "../store/consolesStore").saveConsolesData)({
+              (0, _$$_REQUIRE(_dependencyMap[19], "../store/consolesStore").saveConsolesData)({
                 consoles: _consoles
               });
             }
@@ -127904,7 +127941,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
           setLoading(false);
         });
         return function authenticationCompleted(_x, _x2) {
-          return _ref2.apply(this, arguments);
+          return _ref4.apply(this, arguments);
         };
       }();
 
@@ -127930,7 +127967,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       } else {
         if (!_authentication.current) {
           console.log('xstreamingLog Authentication initial.');
-          var settings = (0, _$$_REQUIRE(_dependencyMap[19], "../store/settingStore").getSettings)();
+          var settings = (0, _$$_REQUIRE(_dependencyMap[20], "../store/settingStore").getSettings)();
           _authentication.current = new _Authentication.default(authenticationCompleted, authenticationFailed);
           _authentication.current._tokenStore.load();
           if (settings.use_msal_login || _authentication.current._tokenStore.getAuthenticationMethod() === MSAL) {
@@ -128003,7 +128040,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
             setLoading(true);
             setLoadingText(t('Checking login status...'));
             _authentication.current.checkAuthentication().then(function (isAuth) {
-              var settings = (0, _$$_REQUIRE(_dependencyMap[19], "../store/settingStore").getSettings)();
+              var settings = (0, _$$_REQUIRE(_dependencyMap[20], "../store/settingStore").getSettings)();
               dispatch({
                 type: 'SET_AUTHENTICATION',
                 payload: _authentication.current
@@ -128041,8 +128078,8 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       };
     }, [t, (_route$params5 = route.params) == null ? void 0 : _route$params5.xalUrl, (_route$params6 = route.params) == null ? void 0 : _route$params6.msalLoginSuccess, (_route$params7 = route.params) == null ? void 0 : _route$params7.needRefresh, dispatch, navigation, isConnected]);
     var handleStartStream = /*#__PURE__*/function () {
-      var _ref3 = (0, _asyncToGenerator2.default)(function* (sessionId) {
-        var settings = (0, _$$_REQUIRE(_dependencyMap[19], "../store/settingStore").getSettings)();
+      var _ref5 = (0, _asyncToGenerator2.default)(function* (sessionId) {
+        var settings = (0, _$$_REQUIRE(_dependencyMap[20], "../store/settingStore").getSettings)();
         navigation.navigate({
           name: 'Stream',
           params: {
@@ -128052,7 +128089,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
         });
       });
       return function handleStartStream(_x3) {
-        return _ref3.apply(this, arguments);
+        return _ref5.apply(this, arguments);
       };
     }();
     var renderContent = function renderContent() {
@@ -128064,7 +128101,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
         children: /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.ScrollView, {
           children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
             style: [styles.blockTitle],
-            children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[20], "react-native-paper").Text, {
+            children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[21], "react-native-paper").Text, {
               variant: "titleLarge",
               style: styles.blockTitleText,
               children: "XStreaming"
@@ -128076,8 +128113,8 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
               numColumns: numColumns,
               contentContainerStyle: styles.listContainer,
               scrollEnabled: false,
-              renderItem: function renderItem(_ref4) {
-                var item = _ref4.item;
+              renderItem: function renderItem(_ref6) {
+                var item = _ref6.item;
                 return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
                   style: [styles.consoleItem, numColumns === 4 ? styles.listItemH : styles.listItemV],
                   children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_ConsoleItem.default, {
@@ -128091,13 +128128,13 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
             }, numColumns)
           }) : /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
             style: styles.noConsoles,
-            children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[20], "react-native-paper").Text, {
+            children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[21], "react-native-paper").Text, {
               variant: "titleMedium",
               children: t('NoConsoles')
             })
           }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
             style: styles.blockTitle,
-            children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[20], "react-native-paper").Text, {
+            children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[21], "react-native-paper").Text, {
               variant: "titleLarge",
               style: styles.blockTitleText,
               children: t('More')
@@ -128110,7 +128147,9 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
               }],
               children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_HomeItem.default, {
                 title: t('Xcloud'),
-                icon: 'google-controller',
+                iconNode: /*#__PURE__*/(0, _jsxRuntime.jsx)(CloudIcon, {
+                  color: '#FFB900'
+                }),
                 color: '#FFB900',
                 onPress: function onPress() {
                   return navigation.navigate('Cloud');
@@ -128122,7 +128161,9 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
               }],
               children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_HomeItem.default, {
                 title: t('Settings'),
-                icon: 'ticket',
+                iconNode: /*#__PURE__*/(0, _jsxRuntime.jsx)(SettingsIcon, {
+                  color: '#0078D7'
+                }),
                 color: '#0078D7',
                 onPress: function onPress() {
                   return navigation.navigate('Settings');
@@ -128212,6825 +128253,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = HomeScreen;
-},523,[1,83,24,41,2,524,543,863,864,968,970,972,866,88,563,545,984,988,1084,562,669],"src/pages/Home.jsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.default = void 0;
-  var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[2], "react-native");
-  var _reactNativeLoadingSpinnerOverlay = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "react-native-loading-spinner-overlay"));
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[4], "react/jsx-runtime");
-  var _this = this,
-    _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/src/components/Spinner.tsx";
-  var COLOR = '#107C10';
-  var Loading = function Loading(_ref) {
-    var loading = _ref.loading,
-      _ref$cancelable = _ref.cancelable,
-      cancelable = _ref$cancelable === void 0 ? false : _ref$cancelable,
-      text = _ref.text,
-      closeCb = _ref.closeCb;
-    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNativeLoadingSpinnerOverlay.default, {
-      visible: loading,
-      cancelable: cancelable,
-      color: COLOR,
-      overlayColor: 'rgba(0, 0, 0, 0)',
-      textContent: text,
-      textStyle: styles.spinnerTextStyle,
-      animation: 'fade',
-      customIndicator: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[5], "react-native-animated-spinkit").Wander, {
-        size: 50,
-        color: COLOR
-      }),
-      closeCb: closeCb
-    });
-  };
-  var styles = _reactNative.StyleSheet.create({
-    spinnerTextStyle: {
-      color: COLOR
-    }
-  });
-  var _default = exports.default = Loading;
-},524,[1,41,2,525,88,527],"src/components/Spinner.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.default = void 0;
-  var _slicedToArray2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/slicedToArray"));
-  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[2], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[3], "react-native");
-  var _style = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "./style"));
-  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
-  var transparent = 'transparent';
-  var Spinner = function Spinner(_ref) {
-    var _ref$cancelable = _ref.cancelable,
-      cancelable = _ref$cancelable === void 0 ? false : _ref$cancelable,
-      _ref$color = _ref.color,
-      color = _ref$color === void 0 ? 'white' : _ref$color,
-      _ref$animation = _ref.animation,
-      animation = _ref$animation === void 0 ? 'none' : _ref$animation,
-      _ref$overlayColor = _ref.overlayColor,
-      overlayColor = _ref$overlayColor === void 0 ? 'rgba(0, 0, 0, 0.25)' : _ref$overlayColor,
-      _ref$size = _ref.size,
-      size = _ref$size === void 0 ? 'large' : _ref$size,
-      _ref$textContent = _ref.textContent,
-      textContent = _ref$textContent === void 0 ? '' : _ref$textContent,
-      textStyle = _ref.textStyle,
-      _ref$visible = _ref.visible,
-      visible = _ref$visible === void 0 ? false : _ref$visible,
-      indicatorStyle = _ref.indicatorStyle,
-      customIndicator = _ref.customIndicator,
-      children = _ref.children,
-      spinnerKey = _ref.spinnerKey;
-    var _React$useState = React.useState(visible),
-      _React$useState2 = (0, _slicedToArray2.default)(_React$useState, 2),
-      spinnerVisible = _React$useState2[0],
-      setSpinnerVisibility = _React$useState2[1];
-    var close = function close() {
-      setSpinnerVisibility(false);
-    };
-    var _handleOnRequestClose = function _handleOnRequestClose() {
-      if (cancelable) {
-        close();
-      }
-    };
-    React.useEffect(function () {
-      setSpinnerVisibility(visible);
-    }, [visible]);
-    var _renderDefaultContent = function _renderDefaultContent() {
-      return React.createElement(_reactNative.View, {
-        style: _style.default.background
-      }, customIndicator || React.createElement(_reactNative.ActivityIndicator, {
-        color: color,
-        size: size,
-        style: [_style.default.activityIndicator, Object.assign({}, indicatorStyle)]
-      }), React.createElement(_reactNative.View, {
-        style: [_style.default.textContainer, Object.assign({}, indicatorStyle)]
-      }, React.createElement(_reactNative.Text, {
-        style: [_style.default.textContent, textStyle]
-      }, textContent)));
-    };
-    var _renderSpinner = function _renderSpinner() {
-      var spinner = React.createElement(_reactNative.View, {
-        style: [_style.default.container, {
-          backgroundColor: overlayColor
-        }],
-        key: spinnerKey || `spinner_${Date.now()}`
-      }, children || _renderDefaultContent());
-      return React.createElement(_reactNative.Modal, {
-        animationType: animation,
-        onRequestClose: function onRequestClose() {
-          return _handleOnRequestClose();
-        },
-        supportedOrientations: ['landscape', 'portrait'],
-        transparent: true,
-        visible: spinnerVisible,
-        statusBarTranslucent: true
-      }, spinner);
-    };
-    return _renderSpinner();
-  };
-  var _default = exports.default = Spinner;
-},525,[1,24,41,2,526],"node_modules/react-native-loading-spinner-overlay/lib/index.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.default = void 0;
-  var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
-  var transparent = 'transparent';
-  var styles = _reactNative.StyleSheet.create({
-    activityIndicator: {
-      flex: 1
-    },
-    background: {
-      alignItems: 'center',
-      bottom: 0,
-      justifyContent: 'center',
-      left: 0,
-      position: 'absolute',
-      right: 0,
-      top: 0
-    },
-    container: {
-      backgroundColor: transparent,
-      bottom: 0,
-      flex: 1,
-      left: 0,
-      position: 'absolute',
-      right: 0,
-      top: 0
-    },
-    textContainer: {
-      alignItems: 'center',
-      bottom: 0,
-      flex: 1,
-      justifyContent: 'center',
-      left: 0,
-      position: 'absolute',
-      right: 0,
-      top: 0
-    },
-    textContent: {
-      fontSize: 20,
-      fontWeight: 'bold',
-      height: 50,
-      top: 80
-    }
-  });
-  var _default = exports.default = styles;
-},526,[2],"node_modules/react-native-loading-spinner-overlay/lib/style.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  Object.defineProperty(exports, "Bounce", {
-    enumerable: true,
-    get: function get() {
-      return _Bounce.default;
-    }
-  });
-  Object.defineProperty(exports, "Chase", {
-    enumerable: true,
-    get: function get() {
-      return _Chase.default;
-    }
-  });
-  Object.defineProperty(exports, "Circle", {
-    enumerable: true,
-    get: function get() {
-      return _Circle.default;
-    }
-  });
-  Object.defineProperty(exports, "CircleFade", {
-    enumerable: true,
-    get: function get() {
-      return _CircleFade.default;
-    }
-  });
-  Object.defineProperty(exports, "Flow", {
-    enumerable: true,
-    get: function get() {
-      return _Flow.default;
-    }
-  });
-  Object.defineProperty(exports, "Fold", {
-    enumerable: true,
-    get: function get() {
-      return _Fold.default;
-    }
-  });
-  Object.defineProperty(exports, "Grid", {
-    enumerable: true,
-    get: function get() {
-      return _Grid.default;
-    }
-  });
-  Object.defineProperty(exports, "Plane", {
-    enumerable: true,
-    get: function get() {
-      return _Plane.default;
-    }
-  });
-  Object.defineProperty(exports, "Pulse", {
-    enumerable: true,
-    get: function get() {
-      return _Pulse.default;
-    }
-  });
-  Object.defineProperty(exports, "Swing", {
-    enumerable: true,
-    get: function get() {
-      return _Swing.default;
-    }
-  });
-  Object.defineProperty(exports, "Wander", {
-    enumerable: true,
-    get: function get() {
-      return _Wander.default;
-    }
-  });
-  Object.defineProperty(exports, "Wave", {
-    enumerable: true,
-    get: function get() {
-      return _Wave.default;
-    }
-  });
-  var _Plane = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "./Plane"));
-  var _Bounce = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "./Bounce"));
-  var _Pulse = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "./Pulse"));
-  var _Swing = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "./Swing"));
-  var _Chase = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "./Chase"));
-  var _Wave = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "./Wave"));
-  var _Flow = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[7], "./Flow"));
-  var _Circle = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[8], "./Circle"));
-  var _CircleFade = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./CircleFade"));
-  var _Grid = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[10], "./Grid"));
-  var _Fold = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[11], "./Fold"));
-  var _Wander = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[12], "./Wander"));
-},527,[1,528,532,533,534,535,536,537,538,539,540,541,542],"node_modules/react-native-animated-spinkit/src/index.ts");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.default = void 0;
-  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
-  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
-  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
-  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
-  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
-  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
-  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
-  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
-  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Plane.tsx";
-  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
-  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
-  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
-  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-  var Plane = exports.default = /*#__PURE__*/function (_React$Component) {
-    function Plane() {
-      (0, _classCallCheck2.default)(this, Plane);
-      return _callSuper(this, Plane, arguments);
-    }
-    (0, _inherits2.default)(Plane, _React$Component);
-    return (0, _createClass2.default)(Plane, [{
-      key: "render",
-      value: function render() {
-        var _this = this;
-        var _this$props = this.props,
-          size = _this$props.size,
-          color = _this$props.color,
-          style = _this$props.style,
-          animating = _this$props.animating,
-          hidesWhenStopped = _this$props.hidesWhenStopped,
-          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
-        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
-          initAnimation: function initAnimation() {
-            return {
-              plane: function plane(value) {
-                return {
-                  values: [value],
-                  animation: (0, _$$_REQUIRE(_dependencyMap[11], "./utils").loop)({
-                    duration: 1200,
-                    value: value,
-                    keyframes: [0, 50, 100]
-                  })
-                };
-              }
-            };
-          },
-          animating: animating,
-          children: function children(values) {
-            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, Object.assign({
-              style: [{
-                width: size,
-                height: size,
-                backgroundColor: color,
-                opacity: !animating && hidesWhenStopped ? 0 : 1,
-                transform: [{
-                  perspective: size * 3
-                }, {
-                  rotateX: values.plane[0].interpolate({
-                    inputRange: [0, 50, 100],
-                    outputRange: ['0.1deg', '-179.9deg', '-179.9deg']
-                  })
-                }, {
-                  rotateY: values.plane[0].interpolate({
-                    inputRange: [0, 50, 100],
-                    outputRange: ['0.1deg', '0.1deg', '-179.9deg']
-                  })
-                }]
-              }, style]
-            }, rest));
-          }
-        });
-      }
-    }]);
-  }(React.Component);
-  Plane.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
-},528,[1,150,12,13,49,51,52,41,2,529,88,530,531],"node_modules/react-native-animated-spinkit/src/Plane.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.default = void 0;
-  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck"));
-  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass"));
-  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/possibleConstructorReturn"));
-  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/getPrototypeOf"));
-  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/inherits"));
-  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[6], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[7], "react-native");
-  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
-  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
-  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-  var AnimationContainer = exports.default = /*#__PURE__*/function (_React$Component) {
-    function AnimationContainer(props) {
-      var _this;
-      (0, _classCallCheck2.default)(this, AnimationContainer);
-      _this = _callSuper(this, AnimationContainer, [props]);
-      _this.animatedValuesByKey = {};
-      _this.interpolationsByKey = {};
-      _this.startAnimation = function () {
-        _this.animation.start();
-      };
-      _this.stopAnimation = function () {
-        _this.animation.reset();
-        for (var key in _this.animatedValuesByKey) {
-          _this.animatedValuesByKey[key].setValue(0);
-        }
-      };
-      var initAnimation = props.initAnimation;
-      var animationInitializersByKey = initAnimation();
-      var animations = [];
-      for (var key in animationInitializersByKey) {
-        var animationInitializer = animationInitializersByKey[key];
-        var animationValue = new _reactNative.Animated.Value(0);
-        _this.animatedValuesByKey[key] = animationValue;
-        var _animationInitializer = animationInitializer(animationValue),
-          animation = _animationInitializer.animation,
-          values = _animationInitializer.values;
-        animations.push(animation);
-        _this.interpolationsByKey[key] = values;
-      }
-      if (animations.length === 1) {
-        _this.animation = animations[0];
-      } else {
-        _this.animation = _reactNative.Animated.parallel(animations);
-      }
-      return _this;
-    }
-    (0, _inherits2.default)(AnimationContainer, _React$Component);
-    return (0, _createClass2.default)(AnimationContainer, [{
-      key: "componentDidMount",
-      value: function componentDidMount() {
-        if (this.props.animating) {
-          this.startAnimation();
-        }
-      }
-    }, {
-      key: "componentDidUpdate",
-      value: function componentDidUpdate(prevProps) {
-        var animating = this.props.animating;
-        if (animating !== prevProps.animating) {
-          if (animating) {
-            this.startAnimation();
-          } else {
-            this.stopAnimation();
-          }
-        }
-      }
-    }, {
-      key: "componentWillUnmount",
-      value: function componentWillUnmount() {
-        this.animation.stop();
-      }
-    }, {
-      key: "render",
-      value: function render() {
-        var children = this.props.children;
-        return children ? children(this.interpolationsByKey) : null;
-      }
-    }]);
-  }(React.Component);
-  AnimationContainer.defaultProps = {
-    animating: true
-  };
-},529,[1,12,13,49,51,52,41,2],"node_modules/react-native-animated-spinkit/src/AnimationContainer.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.loop = loop;
-  exports.stagger = stagger;
-  var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
-  function createKeyframeEasingFunction(keyframes, easing) {
-    return function (t) {
-      for (var keyframeIndex = 1; keyframeIndex < keyframes.length; keyframeIndex++) {
-        if (t < keyframes[keyframeIndex] / 100) {
-          var prev = keyframes[keyframeIndex - 1] / 100;
-          var current = (keyframes[keyframeIndex] - keyframes[keyframeIndex - 1]) / 100;
-          return prev + easing((t - prev) / current) * current;
-        }
-      }
-      return t;
-    };
-  }
-  function loop(_ref) {
-    var duration = _ref.duration,
-      value = _ref.value,
-      _ref$keyframes = _ref.keyframes,
-      keyframes = _ref$keyframes === void 0 ? [0, 100] : _ref$keyframes,
-      _ref$easing = _ref.easing,
-      easing = _ref$easing === void 0 ? _reactNative.Easing.bezier(0.42, 0.0, 0.58, 1.0) : _ref$easing,
-      _ref$toValue = _ref.toValue,
-      toValue = _ref$toValue === void 0 ? 100 : _ref$toValue;
-    var timing = _reactNative.Animated.timing(value, {
-      duration: duration,
-      easing: createKeyframeEasingFunction(keyframes, easing),
-      toValue: toValue,
-      useNativeDriver: _reactNative.Platform.OS !== 'web'
-    });
-    return _reactNative.Animated.loop(timing);
-  }
-  function stagger(time, amount, animationConfig) {
-    var duration = animationConfig.duration,
-      value = animationConfig.value,
-      _animationConfig$keyf = animationConfig.keyframes,
-      keyframes = _animationConfig$keyf === void 0 ? [0, 100] : _animationConfig$keyf,
-      _animationConfig$easi = animationConfig.easing,
-      easing = _animationConfig$easi === void 0 ? _reactNative.Easing.bezier(0.42, 0.0, 0.58, 1.0) : _animationConfig$easi,
-      _animationConfig$toVa = animationConfig.toValue,
-      toValue = _animationConfig$toVa === void 0 ? 100 : _animationConfig$toVa;
-    var easingFunction = createKeyframeEasingFunction(keyframes, easing);
-    if (_reactNative.Platform.OS === 'web') {
-      var _values = new Array(amount).fill(null).map(function (_) {
-        return new _reactNative.Animated.Value(0);
-      });
-      var animations = _values.map(function (value) {
-        return loop({
-          value: value,
-          duration: duration,
-          easing: easing,
-          toValue: toValue,
-          keyframes: keyframes
-        });
-      });
-      var _animation = _reactNative.Animated.stagger(time, animations);
-      return {
-        animation: _animation,
-        values: _values
-      };
-    }
-    var timing = _reactNative.Animated.timing(value, {
-      duration: duration,
-      easing: easingFunction,
-      toValue: toValue,
-      useNativeDriver: true
-    });
-    var animation = _reactNative.Animated.loop(timing);
-
-    // React Native only does 60fps
-    // https://github.com/facebook/react-native/blob/d3980dceab90b118cc7f69696967aa7f8d4388d9/Libraries/Animated/src/animations/TimingAnimation.js#L78
-    var frameDuration = 1000.0 / 60.0;
-    var inputRange = [];
-    var numFrames = Math.round(animationConfig.duration / frameDuration);
-    for (var frame = 0; frame < numFrames; frame++) {
-      inputRange.push(easingFunction(frame / numFrames) * 100);
-    }
-    var values = [];
-    for (var index = amount - 1; index >= 0; index--) {
-      var delayedFrames = Math.round(index * time / animationConfig.duration * numFrames);
-      var outputRange = inputRange.slice(delayedFrames).concat(inputRange.slice(0, delayedFrames));
-      var _value = index === 0 ? animationConfig.value : animationConfig.value.interpolate({
-        inputRange: inputRange,
-        outputRange: outputRange
-      });
-      values.push(_value);
-    }
-    return {
-      animation: animation,
-      values: values
-    };
-  }
-},530,[2],"node_modules/react-native-animated-spinkit/src/utils.ts");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.defaultProps = void 0;
-  var defaultProps = exports.defaultProps = {
-    size: 48,
-    color: '#000',
-    animating: true,
-    hidesWhenStopped: true
-  };
-},531,[],"node_modules/react-native-animated-spinkit/src/SpinnerProps.ts");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.default = void 0;
-  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
-  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
-  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
-  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
-  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
-  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
-  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
-  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
-  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Bounce.tsx";
-  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
-  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
-  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
-  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-  var Bounce = exports.default = /*#__PURE__*/function (_React$Component) {
-    function Bounce() {
-      (0, _classCallCheck2.default)(this, Bounce);
-      return _callSuper(this, Bounce, arguments);
-    }
-    (0, _inherits2.default)(Bounce, _React$Component);
-    return (0, _createClass2.default)(Bounce, [{
-      key: "render",
-      value: function render() {
-        var _this = this;
-        var _this$props = this.props,
-          size = _this$props.size,
-          color = _this$props.color,
-          style = _this$props.style,
-          animating = _this$props.animating,
-          hidesWhenStopped = _this$props.hidesWhenStopped,
-          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
-        var circleStyle = {
-          position: 'absolute',
-          width: size,
-          height: size,
-          backgroundColor: color,
-          borderRadius: size / 2,
-          opacity: 0.6
-        };
-        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
-          initAnimation: function initAnimation() {
-            return {
-              bounce: function bounce(value) {
-                return (0, _$$_REQUIRE(_dependencyMap[11], "./utils").stagger)(1000, 2, {
-                  duration: 2000,
-                  value: value,
-                  keyframes: [0, 45, 55, 100]
-                });
-              }
-            };
-          },
-          animating: animating,
-          children: function children(values) {
-            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, Object.assign({
-              style: [{
-                width: size,
-                height: size,
-                opacity: !animating && hidesWhenStopped ? 0 : 1
-              }, style]
-            }, rest, {
-              children: values.bounce.map(function (value, index) {
-                return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
-                  style: [circleStyle, {
-                    transform: [{
-                      scale: value.interpolate({
-                        inputRange: [0, 45, 55, 100],
-                        outputRange: [0.01, 1, 1, 0.01]
-                      })
-                    }]
-                  }]
-                }, index);
-              })
-            }));
-          }
-        });
-      }
-    }]);
-  }(React.Component);
-  Bounce.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
-},532,[1,150,12,13,49,51,52,41,2,529,88,530,531],"node_modules/react-native-animated-spinkit/src/Bounce.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.default = void 0;
-  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
-  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
-  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
-  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
-  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
-  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
-  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
-  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
-  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Pulse.tsx";
-  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
-  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
-  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
-  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-  var Pulse = exports.default = /*#__PURE__*/function (_React$Component) {
-    function Pulse() {
-      (0, _classCallCheck2.default)(this, Pulse);
-      return _callSuper(this, Pulse, arguments);
-    }
-    (0, _inherits2.default)(Pulse, _React$Component);
-    return (0, _createClass2.default)(Pulse, [{
-      key: "render",
-      value: function render() {
-        var _this = this;
-        var _this$props = this.props,
-          size = _this$props.size,
-          color = _this$props.color,
-          style = _this$props.style,
-          animating = _this$props.animating,
-          hidesWhenStopped = _this$props.hidesWhenStopped,
-          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
-        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
-          initAnimation: function initAnimation() {
-            return {
-              pulse: function pulse(value) {
-                return {
-                  values: [value],
-                  animation: (0, _$$_REQUIRE(_dependencyMap[11], "./utils").loop)({
-                    duration: 1200,
-                    value: value,
-                    easing: _reactNative.Easing.bezier(0.455, 0.03, 0.515, 0.955)
-                  })
-                };
-              }
-            };
-          },
-          animating: animating,
-          children: function children(values) {
-            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, Object.assign({
-              style: [{
-                width: size,
-                height: size,
-                backgroundColor: color,
-                borderRadius: size / 2,
-                opacity: !animating && hidesWhenStopped ? 0 : values.pulse[0].interpolate({
-                  inputRange: [0, 100],
-                  outputRange: [1, 0]
-                }),
-                transform: [{
-                  scale: values.pulse[0].interpolate({
-                    inputRange: [0, 100],
-                    outputRange: [0.01, 1]
-                  })
-                }]
-              }, style]
-            }, rest));
-          }
-        });
-      }
-    }]);
-  }(React.Component);
-  Pulse.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
-},533,[1,150,12,13,49,51,52,41,2,529,88,530,531],"node_modules/react-native-animated-spinkit/src/Pulse.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.default = void 0;
-  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
-  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
-  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
-  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
-  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
-  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
-  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
-  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
-  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Swing.tsx";
-  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
-  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
-  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
-  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-  var Swing = exports.default = /*#__PURE__*/function (_React$Component) {
-    function Swing() {
-      (0, _classCallCheck2.default)(this, Swing);
-      return _callSuper(this, Swing, arguments);
-    }
-    (0, _inherits2.default)(Swing, _React$Component);
-    return (0, _createClass2.default)(Swing, [{
-      key: "render",
-      value: function render() {
-        var _this = this;
-        var _this$props = this.props,
-          size = _this$props.size,
-          color = _this$props.color,
-          style = _this$props.style,
-          animating = _this$props.animating,
-          hidesWhenStopped = _this$props.hidesWhenStopped,
-          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
-        var circleStyle = {
-          width: size * 0.45,
-          height: size * 0.45,
-          backgroundColor: color,
-          borderRadius: size * 0.45 / 2
-        };
-        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
-          initAnimation: function initAnimation() {
-            return {
-              swing: function swing(value) {
-                return {
-                  values: [value],
-                  animation: (0, _$$_REQUIRE(_dependencyMap[11], "./utils").loop)({
-                    duration: 1800,
-                    value: value,
-                    easing: _reactNative.Easing.linear,
-                    keyframes: [0, 100]
-                  })
-                };
-              },
-              swingDot: function swingDot(value) {
-                return {
-                  values: [value],
-                  animation: (0, _$$_REQUIRE(_dependencyMap[11], "./utils").loop)({
-                    duration: 2000,
-                    value: value,
-                    keyframes: [0, 50, 100]
-                  })
-                };
-              }
-            };
-          },
-          animating: animating,
-          children: function children(values) {
-            return /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.Animated.View, Object.assign({
-              style: [{
-                width: size,
-                height: size,
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                opacity: !animating && hidesWhenStopped ? 0 : 1,
-                transform: [{
-                  rotate: values.swing[0].interpolate({
-                    inputRange: [0, 100],
-                    outputRange: ['0deg', '360deg']
-                  })
-                }]
-              }, style]
-            }, rest, {
-              children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
-                style: [circleStyle, {
-                  transform: [{
-                    scale: values.swingDot[0].interpolate({
-                      inputRange: [0, 50, 100],
-                      outputRange: [0.2, 1, 0.2]
-                    })
-                  }]
-                }]
-              }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
-                style: [circleStyle, {
-                  transform: [{
-                    scale: values.swingDot[0].interpolate({
-                      inputRange: [0, 50, 100],
-                      outputRange: [1, 0.2, 1]
-                    })
-                  }]
-                }]
-              })]
-            }));
-          }
-        });
-      }
-    }]);
-  }(React.Component);
-  Swing.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
-},534,[1,150,12,13,49,51,52,41,2,529,88,530,531],"node_modules/react-native-animated-spinkit/src/Swing.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.default = void 0;
-  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
-  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
-  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
-  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
-  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
-  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
-  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
-  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
-  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Chase.tsx";
-  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
-  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
-  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
-  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-  var Chase = exports.default = /*#__PURE__*/function (_React$Component) {
-    function Chase() {
-      (0, _classCallCheck2.default)(this, Chase);
-      return _callSuper(this, Chase, arguments);
-    }
-    (0, _inherits2.default)(Chase, _React$Component);
-    return (0, _createClass2.default)(Chase, [{
-      key: "render",
-      value: function render() {
-        var _this = this;
-        var _this$props = this.props,
-          size = _this$props.size,
-          color = _this$props.color,
-          style = _this$props.style,
-          animating = _this$props.animating,
-          hidesWhenStopped = _this$props.hidesWhenStopped,
-          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
-        var circleStyle = {
-          position: 'absolute',
-          width: size / 4,
-          height: size / 4,
-          backgroundColor: color,
-          borderRadius: size / 8
-        };
-        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
-          initAnimation: function initAnimation() {
-            return {
-              chase: function chase(value) {
-                return {
-                  values: [value],
-                  animation: (0, _$$_REQUIRE(_dependencyMap[11], "./utils").loop)({
-                    duration: 2500,
-                    easing: _reactNative.Easing.linear,
-                    value: value
-                  })
-                };
-              },
-              chaseDot: function chaseDot(value) {
-                return (0, _$$_REQUIRE(_dependencyMap[11], "./utils").stagger)(100, 6, {
-                  duration: 2000,
-                  value: value,
-                  keyframes: [0, 80, 100]
-                });
-              },
-              chaseDotBefore: function chaseDotBefore(value) {
-                return (0, _$$_REQUIRE(_dependencyMap[11], "./utils").stagger)(100, 6, {
-                  duration: 2000,
-                  value: value,
-                  keyframes: [0, 50, 100]
-                });
-              }
-            };
-          },
-          animating: animating,
-          children: function children(values) {
-            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, Object.assign({
-              style: [{
-                width: size,
-                height: size,
-                alignItems: 'center',
-                justifyContent: 'center',
-                opacity: !animating && hidesWhenStopped ? 0 : 1,
-                transform: [{
-                  rotate: values.chase[0].interpolate({
-                    inputRange: [0, 100],
-                    outputRange: ['0deg', '360deg']
-                  })
-                }]
-              }, style]
-            }, rest, {
-              children: values.chaseDot.map(function (value, index) {
-                return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
-                  style: [circleStyle, {
-                    transform: [{
-                      rotate: value.interpolate({
-                        inputRange: [0, 80, 100],
-                        outputRange: ['0deg', '360deg', '360deg']
-                      })
-                    }, {
-                      translateY: -size / 2 + size / 8
-                    }, {
-                      scale: values.chaseDotBefore[index].interpolate({
-                        inputRange: [0, 50, 100],
-                        outputRange: [1, 0.4, 1]
-                      })
-                    }]
-                  }]
-                }, index);
-              })
-            }));
-          }
-        });
-      }
-    }]);
-  }(React.Component);
-  Chase.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
-},535,[1,150,12,13,49,51,52,41,2,529,88,530,531],"node_modules/react-native-animated-spinkit/src/Chase.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.default = void 0;
-  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
-  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
-  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
-  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
-  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
-  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
-  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
-  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
-  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Wave.tsx";
-  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
-  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
-  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
-  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-  var Wave = exports.default = /*#__PURE__*/function (_React$Component) {
-    function Wave() {
-      (0, _classCallCheck2.default)(this, Wave);
-      return _callSuper(this, Wave, arguments);
-    }
-    (0, _inherits2.default)(Wave, _React$Component);
-    return (0, _createClass2.default)(Wave, [{
-      key: "render",
-      value: function render() {
-        var _this = this;
-        var _this$props = this.props,
-          size = _this$props.size,
-          color = _this$props.color,
-          style = _this$props.style,
-          animating = _this$props.animating,
-          hidesWhenStopped = _this$props.hidesWhenStopped,
-          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
-        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
-          initAnimation: function initAnimation() {
-            return {
-              wave: function wave(value) {
-                return (0, _$$_REQUIRE(_dependencyMap[11], "./utils").stagger)(100, 5, {
-                  duration: 1200,
-                  value: value,
-                  keyframes: [0, 20, 40, 100]
-                });
-              }
-            };
-          },
-          animating: animating,
-          children: function children(values) {
-            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, Object.assign({
-              style: [{
-                width: size,
-                height: size,
-                justifyContent: 'space-between',
-                flexDirection: 'row',
-                opacity: !animating && hidesWhenStopped ? 0 : 1
-              }, style]
-            }, rest, {
-              children: values.wave.map(function (value, index) {
-                return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
-                  style: {
-                    width: size * 0.15,
-                    backgroundColor: color,
-                    height: size,
-                    transform: [{
-                      scaleY: value.interpolate({
-                        inputRange: [0, 20, 40, 100],
-                        outputRange: [0.4, 1, 0.4, 0.4]
-                      })
-                    }]
-                  }
-                }, index);
-              })
-            }));
-          }
-        });
-      }
-    }]);
-  }(React.Component);
-  Wave.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
-},536,[1,150,12,13,49,51,52,41,2,529,88,530,531],"node_modules/react-native-animated-spinkit/src/Wave.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.default = void 0;
-  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
-  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
-  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
-  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
-  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
-  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
-  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
-  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
-  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Flow.tsx";
-  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
-  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
-  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
-  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-  var Flow = exports.default = /*#__PURE__*/function (_React$Component) {
-    function Flow() {
-      (0, _classCallCheck2.default)(this, Flow);
-      return _callSuper(this, Flow, arguments);
-    }
-    (0, _inherits2.default)(Flow, _React$Component);
-    return (0, _createClass2.default)(Flow, [{
-      key: "render",
-      value: function render() {
-        var _this = this;
-        var _this$props = this.props,
-          size = _this$props.size,
-          color = _this$props.color,
-          style = _this$props.style,
-          animating = _this$props.animating,
-          hidesWhenStopped = _this$props.hidesWhenStopped,
-          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
-        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
-          initAnimation: function initAnimation() {
-            return {
-              flow: function flow(value) {
-                return (0, _$$_REQUIRE(_dependencyMap[11], "./utils").stagger)(150, 3, {
-                  duration: 1400,
-                  value: value,
-                  easing: _reactNative.Easing.bezier(0.455, 0.03, 0.515, 0.955),
-                  keyframes: [0, 40, 80, 100]
-                });
-              }
-            };
-          },
-          animating: animating,
-          children: function children(values) {
-            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, Object.assign({
-              style: [{
-                width: size,
-                height: size * 0.25,
-                justifyContent: 'space-between',
-                flexDirection: 'row',
-                opacity: !animating && hidesWhenStopped ? 0 : 1
-              }, style]
-            }, rest, {
-              children: values.flow.map(function (value, index) {
-                return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
-                  style: {
-                    width: size * 0.25,
-                    height: size * 0.25,
-                    borderRadius: size * 0.25 / 2,
-                    backgroundColor: color,
-                    transform: [{
-                      scale: value.interpolate({
-                        inputRange: [0, 40, 80, 100],
-                        outputRange: [0.3, 1, 0.3, 0.3]
-                      })
-                    }]
-                  }
-                }, index);
-              })
-            }));
-          }
-        });
-      }
-    }]);
-  }(React.Component);
-  Flow.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
-},537,[1,150,12,13,49,51,52,41,2,529,88,530,531],"node_modules/react-native-animated-spinkit/src/Flow.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.default = void 0;
-  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
-  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
-  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
-  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
-  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
-  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
-  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
-  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
-  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Circle.tsx";
-  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
-  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
-  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
-  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-  var Circle = exports.default = /*#__PURE__*/function (_React$Component) {
-    function Circle() {
-      (0, _classCallCheck2.default)(this, Circle);
-      return _callSuper(this, Circle, arguments);
-    }
-    (0, _inherits2.default)(Circle, _React$Component);
-    return (0, _createClass2.default)(Circle, [{
-      key: "render",
-      value: function render() {
-        var _this = this;
-        var _this$props = this.props,
-          size = _this$props.size,
-          color = _this$props.color,
-          style = _this$props.style,
-          animating = _this$props.animating,
-          hidesWhenStopped = _this$props.hidesWhenStopped,
-          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
-        var circleStyle = {
-          position: 'absolute',
-          width: size * 0.15,
-          height: size * 0.15,
-          backgroundColor: color,
-          borderRadius: size * 0.15 / 2
-        };
-        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
-          initAnimation: function initAnimation() {
-            return {
-              circle: function circle(value) {
-                return (0, _$$_REQUIRE(_dependencyMap[11], "./utils").stagger)(100, 12, {
-                  duration: 1200,
-                  value: value,
-                  keyframes: [0, 40, 80, 100]
-                });
-              }
-            };
-          },
-          animating: animating,
-          children: function children(values) {
-            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, Object.assign({
-              style: [{
-                width: size,
-                height: size,
-                alignItems: 'center',
-                justifyContent: 'center',
-                opacity: !animating && hidesWhenStopped ? 0 : 1
-              }, style]
-            }, rest, {
-              children: values.circle.map(function (value, index) {
-                return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
-                  style: [circleStyle, {
-                    transform: [{
-                      rotate: `${index * 30}deg`
-                    }, {
-                      translateY: -size / 2 + size * 0.15 / 2
-                    }, {
-                      scale: value.interpolate({
-                        inputRange: [0, 40, 80, 100],
-                        outputRange: [0.01, 1, 0.01, 0.01]
-                      })
-                    }]
-                  }]
-                }, index);
-              })
-            }));
-          }
-        });
-      }
-    }]);
-  }(React.Component);
-  Circle.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
-},538,[1,150,12,13,49,51,52,41,2,529,88,530,531],"node_modules/react-native-animated-spinkit/src/Circle.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.default = void 0;
-  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
-  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
-  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
-  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
-  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
-  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
-  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
-  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
-  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/CircleFade.tsx";
-  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
-  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
-  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
-  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-  var CircleFade = exports.default = /*#__PURE__*/function (_React$Component) {
-    function CircleFade() {
-      (0, _classCallCheck2.default)(this, CircleFade);
-      return _callSuper(this, CircleFade, arguments);
-    }
-    (0, _inherits2.default)(CircleFade, _React$Component);
-    return (0, _createClass2.default)(CircleFade, [{
-      key: "render",
-      value: function render() {
-        var _this = this;
-        var _this$props = this.props,
-          size = _this$props.size,
-          color = _this$props.color,
-          style = _this$props.style,
-          animating = _this$props.animating,
-          hidesWhenStopped = _this$props.hidesWhenStopped,
-          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
-        var circleStyle = {
-          position: 'absolute',
-          width: size * 0.15,
-          height: size * 0.15,
-          backgroundColor: color,
-          borderRadius: size * 0.15 / 2
-        };
-        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
-          initAnimation: function initAnimation() {
-            return {
-              circleFade: function circleFade(value) {
-                return (0, _$$_REQUIRE(_dependencyMap[11], "./utils").stagger)(100, 12, {
-                  duration: 1200,
-                  value: value,
-                  keyframes: [0, 39, 40, 100]
-                });
-              }
-            };
-          },
-          animating: animating,
-          children: function children(values) {
-            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, Object.assign({
-              style: [{
-                width: size,
-                height: size,
-                alignItems: 'center',
-                justifyContent: 'center',
-                opacity: !animating && hidesWhenStopped ? 0 : 1
-              }, style]
-            }, rest, {
-              children: values.circleFade.map(function (value, index) {
-                return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
-                  style: [circleStyle, {
-                    opacity: value.interpolate({
-                      inputRange: [0, 39, 40, 100],
-                      outputRange: [0, 0, 1, 0]
-                    }),
-                    transform: [{
-                      rotate: `${index * 30}deg`
-                    }, {
-                      translateY: -size / 2 + size * 0.15 / 2
-                    }, {
-                      scale: value.interpolate({
-                        inputRange: [0, 39, 40, 100],
-                        outputRange: [0.6, 0.6, 1, 0.6]
-                      })
-                    }]
-                  }]
-                }, index);
-              })
-            }));
-          }
-        });
-      }
-    }]);
-  }(React.Component);
-  CircleFade.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
-},539,[1,150,12,13,49,51,52,41,2,529,88,530,531],"node_modules/react-native-animated-spinkit/src/CircleFade.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.default = void 0;
-  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
-  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
-  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
-  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
-  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
-  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
-  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
-  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
-  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Grid.tsx";
-  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
-  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
-  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
-  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-  var values = [2, 3, 4, 1, 2, 3, 0, 1, 2];
-  var Grid = exports.default = /*#__PURE__*/function (_React$Component) {
-    function Grid() {
-      (0, _classCallCheck2.default)(this, Grid);
-      return _callSuper(this, Grid, arguments);
-    }
-    (0, _inherits2.default)(Grid, _React$Component);
-    return (0, _createClass2.default)(Grid, [{
-      key: "render",
-      value: function render() {
-        var _this = this;
-        var _this$props = this.props,
-          size = _this$props.size,
-          color = _this$props.color,
-          style = _this$props.style,
-          animating = _this$props.animating,
-          hidesWhenStopped = _this$props.hidesWhenStopped,
-          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
-        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
-          initAnimation: function initAnimation() {
-            return {
-              grid: function grid(value) {
-                return (0, _$$_REQUIRE(_dependencyMap[11], "./utils").stagger)(100, 5, {
-                  duration: 1300,
-                  value: value,
-                  keyframes: [0, 35, 70, 100]
-                });
-              }
-            };
-          },
-          animating: animating,
-          children: function children(interpolations) {
-            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, Object.assign({
-              style: [{
-                width: size,
-                height: size,
-                flexWrap: 'wrap',
-                flexDirection: 'row',
-                opacity: !animating && hidesWhenStopped ? 0 : 1
-              }, style]
-            }, rest, {
-              children: values.map(function (value) {
-                return interpolations.grid[value];
-              }).map(function (value, index) {
-                return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
-                  style: {
-                    width: size / 3,
-                    height: size / 3,
-                    backgroundColor: color,
-                    transform: [{
-                      scale: value.interpolate({
-                        inputRange: [0, 35, 70, 100],
-                        outputRange: [1, 0.01, 1, 1]
-                      })
-                    }]
-                  }
-                }, index);
-              })
-            }));
-          }
-        });
-      }
-    }]);
-  }(React.Component);
-  Grid.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
-},540,[1,150,12,13,49,51,52,41,2,529,88,530,531],"node_modules/react-native-animated-spinkit/src/Grid.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.default = void 0;
-  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
-  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
-  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
-  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
-  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
-  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
-  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
-  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
-  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Fold.tsx";
-  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
-  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
-  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
-  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-  var Fold = exports.default = /*#__PURE__*/function (_React$Component) {
-    function Fold() {
-      (0, _classCallCheck2.default)(this, Fold);
-      return _callSuper(this, Fold, arguments);
-    }
-    (0, _inherits2.default)(Fold, _React$Component);
-    return (0, _createClass2.default)(Fold, [{
-      key: "render",
-      value: function render() {
-        var _this = this;
-        var _this$props = this.props,
-          size = _this$props.size,
-          color = _this$props.color,
-          style = _this$props.style,
-          animating = _this$props.animating,
-          hidesWhenStopped = _this$props.hidesWhenStopped,
-          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
-        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
-          initAnimation: function initAnimation() {
-            return {
-              fold: function fold(value) {
-                return (0, _$$_REQUIRE(_dependencyMap[11], "./utils").stagger)(300, 4, {
-                  duration: 2400,
-                  value: value,
-                  keyframes: [0, 10, 25, 75, 90, 100],
-                  easing: _reactNative.Easing.linear
-                });
-              }
-            };
-          },
-          animating: animating,
-          children: function children(values) {
-            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, Object.assign({
-              style: [{
-                width: size,
-                height: size,
-                alignItems: 'center',
-                justifyContent: 'center',
-                opacity: !animating && hidesWhenStopped ? 0 : 1,
-                transform: [{
-                  rotate: '45deg'
-                }]
-              }, style]
-            }, rest, {
-              children: values.fold.map(function (value, index) {
-                return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
-                  renderToHardwareTextureAndroid: true,
-                  style: {
-                    width: size / 2,
-                    height: size / 2,
-                    backgroundColor: color,
-                    position: 'absolute',
-                    opacity: value.interpolate({
-                      inputRange: [0, 10, 25, 75, 90, 100],
-                      outputRange: [0, 0, 1, 1, 0, 0]
-                    }),
-                    transform: [{
-                      rotate: `${index * 90}deg`
-                    }, {
-                      perspective: size * 3.6
-                    }, {
-                      rotateX: value.interpolate({
-                        inputRange: [0, 10, 25, 75, 90, 100],
-                        outputRange: ['-180deg', '-180deg', '0deg', '0deg', '0deg', '0deg']
-                      })
-                    }, {
-                      rotateY: value.interpolate({
-                        inputRange: [0, 10, 25, 75, 90, 100],
-                        outputRange: ['0deg', '0deg', '0deg', '0deg', '180deg', '180deg']
-                      })
-                    }, {
-                      translateX: -size / 4
-                    }, {
-                      translateY: -size / 4
-                    }]
-                  }
-                }, index);
-              })
-            }));
-          }
-        });
-      }
-    }]);
-  }(React.Component);
-  Fold.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
-},541,[1,150,12,13,49,51,52,41,2,529,88,530,531],"node_modules/react-native-animated-spinkit/src/Fold.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.default = void 0;
-  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
-  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
-  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
-  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
-  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
-  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
-  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
-  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
-  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Wander.tsx";
-  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
-  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
-  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
-  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-  var Wander = exports.default = /*#__PURE__*/function (_React$Component) {
-    function Wander() {
-      (0, _classCallCheck2.default)(this, Wander);
-      return _callSuper(this, Wander, arguments);
-    }
-    (0, _inherits2.default)(Wander, _React$Component);
-    return (0, _createClass2.default)(Wander, [{
-      key: "render",
-      value: function render() {
-        var _this = this;
-        var _this$props = this.props,
-          size = _this$props.size,
-          color = _this$props.color,
-          style = _this$props.style,
-          animating = _this$props.animating,
-          hidesWhenStopped = _this$props.hidesWhenStopped,
-          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
-        var wanderDistance = size * 0.75;
-        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
-          initAnimation: function initAnimation() {
-            return {
-              wander: function wander(value) {
-                return {
-                  values: [value],
-                  animation: (0, _$$_REQUIRE(_dependencyMap[11], "./utils").loop)({
-                    duration: 2000,
-                    value: value,
-                    keyframes: [0, 25, 50, 75, 100]
-                  })
-                };
-              }
-            };
-          },
-          animating: animating,
-          children: function children(values) {
-            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, Object.assign({
-              style: [{
-                width: size,
-                height: size,
-                opacity: !animating && hidesWhenStopped ? 0 : 1
-              }, style]
-            }, rest, {
-              children: Array(3).fill(null).map(function (_, index) {
-                return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
-                  style: {
-                    width: size,
-                    height: size,
-                    position: 'absolute',
-                    transform: [{
-                      rotate: `${index * 90}deg`
-                    }]
-                  },
-                  children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
-                    style: {
-                      width: size / 5,
-                      height: size / 5,
-                      backgroundColor: color,
-                      position: 'absolute',
-                      transform: [{
-                        translateX: values.wander[0].interpolate({
-                          inputRange: [0, 25, 50, 75, 100],
-                          outputRange: [0, wanderDistance, wanderDistance, 0, 0]
-                        })
-                      }, {
-                        translateY: values.wander[0].interpolate({
-                          inputRange: [0, 25, 50, 75, 100],
-                          outputRange: [0, 0, wanderDistance, wanderDistance, 0]
-                        })
-                      }, {
-                        scale: values.wander[0].interpolate({
-                          inputRange: [0, 25, 50, 75, 100],
-                          outputRange: index % 2 === 0 ? [1, 0.6, 1, 0.6, 1] : [0.6, 1, 0.6, 1, 0.6]
-                        })
-                      }, {
-                        rotate: values.wander[0].interpolate({
-                          inputRange: [0, 25, 50, 75, 100],
-                          outputRange: ['0deg', '-90deg', '-180deg', '-270deg', '-360deg']
-                        })
-                      }]
-                    }
-                  })
-                }, index);
-              })
-            }));
-          }
-        });
-      }
-    }]);
-  }(React.Component);
-  Wander.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
-},542,[1,150,12,13,49,51,52,41,2,529,88,530,531],"node_modules/react-native-animated-spinkit/src/Wander.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.default = void 0;
-  var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react"));
-  var _reactNative = _$$_REQUIRE(_dependencyMap[2], "react-native");
-  var _svg = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "../common/svg"));
-  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[4], "react/jsx-runtime");
-  var _this = this,
-    _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/src/components/ConsoleItem.tsx";
-  var ConsoleItem = function ConsoleItem(props) {
-    var _useTranslation = (0, _$$_REQUIRE(_dependencyMap[5], "react-i18next").useTranslation)(),
-      t = _useTranslation.t;
-    var settings = (0, _$$_REQUIRE(_dependencyMap[6], "../store/settingStore").getSettings)();
-    var consoleItem = props.consoleItem;
-    var _Dimensions$get = _reactNative.Dimensions.get('window'),
-      width = _Dimensions$get.width;
-    var renderImage = function renderImage() {
-      var type = consoleItem.consoleType;
-      if (type === 'XboxSeriesX') {
-        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Image, {
-          source: _$$_REQUIRE(_dependencyMap[7], "../assets/console/series-x.png"),
-          style: {
-            width: '100%',
-            height: width > 600 ? 150 : 130
-          },
-          resizeMode: "contain"
-        });
-      } else if (type === 'XboxSeriesS') {
-        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Image, {
-          source: _$$_REQUIRE(_dependencyMap[8], "../assets/console/series-s.png"),
-          style: {
-            width: '100%',
-            height: width > 600 ? 150 : 130
-          },
-          resizeMode: "contain"
-        });
-      } else {
-        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[9], "react-native-svg").SvgXml, {
-          xml: _svg.default.ConsoleIcon,
-          width: '100%',
-          height: 80
-        });
-      }
-    };
-    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[10], "react-native-paper").Card, {
-      children: /*#__PURE__*/(0, _jsxRuntime.jsxs)(_$$_REQUIRE(_dependencyMap[10], "react-native-paper").Card.Content, {
-        children: [/*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
-          style: styles.consoleInfos,
-          children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[10], "react-native-paper").Text, {
-            variant: "titleLarge",
-            style: styles.textCenter,
-            children: consoleItem.deviceName
-          }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
-            style: styles.image,
-            children: renderImage()
-          }), /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
-            children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[10], "react-native-paper").Text, {
-              variant: "titleMedium",
-              style: styles.textCenter,
-              children: consoleItem.consoleType
-            }), /*#__PURE__*/(0, _jsxRuntime.jsxs)(_$$_REQUIRE(_dependencyMap[10], "react-native-paper").Text, {
-              variant: "labelSmall",
-              style: [styles.textCenter, {
-                color: '#999'
-              }],
-              children: ["(", consoleItem.serverId, ")"]
-            }), consoleItem.powerState === 'On' ? /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[10], "react-native-paper").Text, {
-              style: [styles.green, styles.textCenter],
-              children: t('Powered on')
-            }) : consoleItem.powerState === 'ConnectedStandby' ? /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[10], "react-native-paper").Text, {
-              style: [styles.yellow, styles.textCenter],
-              children: t('Standby')
-            }) : /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[10], "react-native-paper").Text, {
-              style: [styles.red, styles.textCenter],
-              children: consoleItem.powerState
-            })]
-          })]
-        }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
-          style: styles.footer,
-          children: settings.power_on && consoleItem.powerState === 'ConnectedStandby' ? /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[10], "react-native-paper").Button, {
-            mode: _reactNative.Platform.isTV ? 'elevated' : 'outlined',
-            labelStyle: {
-              marginHorizontal: 0
-            },
-            onPress: props.onPoweronStream,
-            children: t('Power on and start stream')
-          }) : /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[10], "react-native-paper").Button, {
-            mode: _reactNative.Platform.isTV ? 'elevated' : 'outlined',
-            labelStyle: {
-              marginHorizontal: 0
-            },
-            onPress: props.onPress,
-            children: t('Start stream')
-          })
-        })]
-      })
-    });
-  };
-  var styles = _reactNative.StyleSheet.create({
-    green: {
-      color: '#36B728'
-    },
-    yellow: {
-      color: '#D1BE02'
-    },
-    red: {
-      color: '#dc2626'
-    },
-    image: {},
-    textCenter: {
-      textAlign: 'center'
-    },
-    consoleInfos: {},
-    footer: {
-      paddingTop: 10
-    },
-    footerControl: {
-      marginHorizontal: 2,
-      backgroundColor: 'red'
-    },
-    menuContainer: {
-      position: 'absolute',
-      top: 0,
-      right: 0,
-      zIndex: 1
-    }
-  });
-  var _default = exports.default = ConsoleItem;
-},543,[1,41,2,544,88,545,562,595,596,597,669],"src/components/ConsoleItem.tsx");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.default = void 0;
-  var maping = {
-    A: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107543604" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="20854" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M512 972.8C260.266667 972.8 51.2 763.733333 51.2 512S260.266667 51.2 512 51.2 972.8 260.266667 972.8 512 763.733333 972.8 512 972.8z m0-853.333333c-217.6 0-392.533333 174.933333-392.533333 392.533333s174.933333 392.533333 392.533333 392.533333 392.533333-174.933333 392.533333-392.533333-174.933333-392.533333-392.533333-392.533333z" p-id="20855" fill="#333333"></path><path d="M640 716.8c-12.8 0-25.6-8.533333-29.866667-21.333333L512 430.933333l-98.133333 260.266667c-4.266667 17.066667-25.6 25.6-42.666667 17.066667-17.066667-4.266667-25.6-25.6-17.066667-42.666667l128-341.333333c4.266667-12.8 17.066667-21.333333 29.866667-21.333334s25.6 8.533333 29.866667 21.333334l128 341.333333c4.266667 17.066667-4.266667 34.133333-17.066667 42.666667-4.266667 4.266667-8.533333 8.533333-12.8 8.533333z" p-id="20856" fill="#333333"></path><path d="M597.333333 631.466667h-170.666666c-17.066667 0-34.133333-12.8-34.133334-34.133334s12.8-34.133333 34.133334-34.133333h170.666666c17.066667 0 34.133333 12.8 34.133334 34.133333s-17.066667 34.133333-34.133334 34.133334z" p-id="20857" fill="#333333"></path></svg>',
-    B: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107501416" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="19583" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M512 972.8C260.266667 972.8 51.2 763.733333 51.2 512S260.266667 51.2 512 51.2 972.8 260.266667 972.8 512 763.733333 972.8 512 972.8z m0-853.333333c-217.6 0-392.533333 174.933333-392.533333 392.533333s174.933333 392.533333 392.533333 392.533333 392.533333-174.933333 392.533333-392.533333-174.933333-392.533333-392.533333-392.533333z" p-id="19584" fill="#333"></path><path d="M537.6 716.8H405.333333c-17.066667 0-34.133333-12.8-34.133333-34.133333V341.333333c0-17.066667 12.8-34.133333 34.133333-34.133333h132.266667c72.533333 0 115.2 55.466667 115.2 115.2 0 29.866667-8.533333 55.466667-29.866667 76.8l-4.266666 4.266667c21.333333 21.333333 34.133333 55.466667 34.133333 89.6 0 29.866667-8.533333 59.733333-25.6 81.066666-25.6 25.6-55.466667 42.666667-89.6 42.666667z m-102.4-68.266667h98.133333c17.066667 0 25.6-4.266667 34.133334-17.066666 8.533333-8.533333 12.8-25.6 12.8-42.666667 0-4.266667 0-55.466667-51.2-55.466667h-98.133334l4.266667 115.2z m0-174.933333h98.133333c34.133333 0 51.2-25.6 51.2-51.2s-12.8-51.2-51.2-51.2h-98.133333v102.4z" p-id="19585" fill="#333"></path></svg>',
-    X: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107551806" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="21128" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M512 972.8C260.266667 972.8 51.2 763.733333 51.2 512S260.266667 51.2 512 51.2 972.8 260.266667 972.8 512 763.733333 972.8 512 972.8z m0-853.333333c-217.6 0-392.533333 174.933333-392.533333 392.533333s174.933333 392.533333 392.533333 392.533333 392.533333-174.933333 392.533333-392.533333-174.933333-392.533333-392.533333-392.533333z" p-id="21129" fill="#333"></path><path d="M640 716.8c-8.533333 0-21.333333-4.266667-25.6-12.8l-256-341.333333c-8.533333-17.066667-8.533333-38.4 4.266667-46.933334s34.133333-8.533333 46.933333 4.266667l256 341.333333c8.533333 12.8 8.533333 34.133333-4.266667 42.666667-8.533333 8.533333-12.8 12.8-21.333333 12.8z" p-id="21130" fill="#333"></path><path d="M384 716.8c-8.533333 0-12.8 0-17.066667-8.533333-12.8-8.533333-17.066667-29.866667-4.266666-42.666667l256-341.333333c8.533333-12.8 29.866667-17.066667 42.666666-4.266667 12.8 8.533333 17.066667 29.866667 4.266667 46.933333l-256 341.333334c-4.266667 0-17.066667 8.533333-25.6 8.533333z" p-id="21131" fill="#333"></path></svg>',
-    Y: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107567468" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="21402" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M512 972.8C260.266667 972.8 51.2 763.733333 51.2 512S260.266667 51.2 512 51.2 972.8 260.266667 972.8 512 763.733333 972.8 512 972.8z m0-853.333333c-217.6 0-392.533333 174.933333-392.533333 392.533333s174.933333 392.533333 392.533333 392.533333 392.533333-174.933333 392.533333-392.533333-174.933333-392.533333-392.533333-392.533333z" p-id="21403" fill="#333"></path><path d="M512 588.8c-12.8 0-21.333333-4.266667-25.6-17.066667l-128-213.333333c-12.8-17.066667-4.266667-34.133333 8.533333-42.666667 17.066667-8.533333 34.133333-4.266667 42.666667 12.8l128 213.333334c8.533333 17.066667 4.266667 34.133333-12.8 42.666666 0 0-8.533333 4.266667-12.8 4.266667z" p-id="21404" fill="#333"></path><path d="M512 716.8c-17.066667 0-34.133333-12.8-34.133333-34.133333v-128c0-4.266667 0-12.8 4.266666-17.066667l128-213.333333c8.533333-17.066667 29.866667-21.333333 42.666667-12.8 17.066667 8.533333 21.333333 29.866667 12.8 42.666666l-123.733333 204.8V682.666667c4.266667 17.066667-12.8 34.133333-29.866667 34.133333z" p-id="21405" fill="#333"></path></svg>',
-    DPadUp: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107868413" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="37982" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M384 86.016v234.016l128 128 128-128V86.016h-256z m86.016 84h84v86.016h-84V170.016zM86.016 384v256h234.016l128-128-128-128H86.016zM704 384l-128 128 128 128h234.016v-256H704z m-192 192l-128 128v234.016h256V704l-128-128z" p-id="37983" fill="#333"></path></svg>',
-    DPadDown: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107890809" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="39106" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M384 85.333333v234.666667l128 128 128-128V85.333333H384M85.333333 384v256h234.666667l128-128-128-128H85.333333m618.666667 0l-128 128 128 128H938.666667V384h-234.666667M512 576l-128 128V938.666667h256v-234.666667l-128-128M469.333333 768h85.333334v85.333333h-85.333334v-85.333333z" p-id="39107" fill="#333"></path></svg>',
-    DPadLeft: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107906395" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="40219" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M384 85.333333v234.666667l128 128 128-128V85.333333H384M85.333333 384v256h234.666667l128-128-128-128H85.333333m618.666667 0l-128 128 128 128H938.666667V384h-234.666667M170.666667 469.333333h85.333333v85.333334H170.666667v-85.333334m341.333333 106.666667l-128 128V938.666667h256v-234.666667l-128-128z" p-id="40220" fill="#333"></path></svg>',
-    DPadRight: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107920163" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="41363" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M384 85.333333v234.666667l128 128 128-128V85.333333H384zM85.333333 384v256h234.666667l128-128-128-128H85.333333z m618.666667 0l-128 128 128 128H938.666667V384h-234.666667z m64 85.333333h85.333333v85.333334h-85.333333v-85.333334z m-256 106.666667l-128 128V938.666667h256v-234.666667l-128-128z" p-id="41364" fill="#333"></path></svg>',
-    LeftShoulder: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107372605" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="11702" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M731.989333 170.666667C336 170.666667 156.330667 315.306667 97.322667 377.344a113.92 113.92 0 0 0-30.677334 68.010667L42.666667 734.634667a114.773333 114.773333 0 0 0 29.354666 86.698666c19.157333 20.821333 44.629333 32 71.978667 32h632.021333c43.136 0 81.962667-29.866667 96-73.344C981.973333 440.021333 981.333333 410.154667 981.333333 398.677333 981.333333 331.178667 793.002667 170.666667 731.989333 170.666667zM280.021333 360.021333h69.333334v283.989334H469.333333v57.344H279.978667z m249.301334 0h105.344c109.482667 0 109.354667 77.482667 109.354666 93.312 0 53.674667-36.522667 69.973333-44.032 73.344 8.661333 2.474667 48 13.994667 48 74.666667 0 33.152-10.837333 100.010667-106.666666 100.010667h-112zM597.333333 417.28v85.333333h36.010667c36.693333 0 41.344-27.648 41.344-41.344 0-43.306667-26.026667-43.946667-40.021333-43.946666z m0 136.021333v90.666667h43.989334c37.845333 0 38.656-37.674667 38.656-43.989333 0-14.506667-2.304-46.677333-35.968-46.677334z" fill="#333" p-id="11703"></path></svg>',
-    RightShoulder: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107391970" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="12998" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M292.010667 170.666667C230.997333 170.666667 42.666667 331.178667 42.666667 398.677333c0 11.52-0.682667 41.344 109.354666 381.312C165.973333 823.509333 204.8 853.333333 248.021333 853.333333h631.978667c27.306667 0 52.821333-11.178667 72.021333-32A114.773333 114.773333 0 0 0 981.333333 734.677333l-24.021333-289.365333a113.92 113.92 0 0 0-30.634667-67.968C867.669333 315.178667 688 170.666667 292.010667 170.666667zM257.28 360.021333h109.354667c106.837333 0 109.312 87.125333 109.312 103.978667 0 70.997333-41.642667 90.496-49.322667 94.677333l58.666667 139.989334v2.688H411.989333L359.978667 577.28h-33.28v123.989333H257.28z m294.698667 0h105.301333c109.525333 0 109.354667 77.482667 109.354667 93.312 0 53.674667-35.157333 69.973333-42.666667 73.344 8.661333 2.474667 46.634667 13.994667 46.634667 74.666667 0 33.152-9.472 100.010667-105.301334 100.010667h-113.322666zM326.613333 417.28v102.656h38.698667c36.821333 0 41.301333-35.328 41.301333-50.645333 0-7.850667-0.64-52.010667-39.978666-52.010667z m294.698667 0v85.333333h35.968c36.693333 0 40.021333-27.648 40.021333-41.344 0-43.306667-26.026667-43.946667-40.021333-43.946666z m0 136.021333v90.666667h43.946667c37.845333 0 37.376-37.674667 37.376-43.989333 0-14.506667-2.346667-46.677333-36.010667-46.677334z" fill="#333" p-id="12999"></path></svg>',
-    LeftTrigger: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107378427" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="11860" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M85.333333 447.018667C85.333333 555.178667 194.133333 896 447.018667 896H896a42.666667 42.666667 0 0 0 38.186667-61.866667c-1.194667-2.133333-109.866667-220.458667-109.866667-365.482666 0-149.973333 31.36-286.976 31.658667-288.298667A42.837333 42.837333 0 0 0 814.378667 128H182.485333a42.666667 42.666667 0 0 0-40.832 30.293333C139.349333 165.888 85.333333 344.32 85.333333 447.061333zM488.533333 682.666667H298.666667V341.333333h68.821333v284.16h121.002667z m248.96-283.818667H653.226667V682.666667h-69.162667V398.848h-83.029333V341.333333h236.501333z" fill="#333" p-id="11861"></path></svg>',
-    RightTrigger: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107383697" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="12018" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M209.322667 128a42.368 42.368 0 0 0-41.301334 52.010667c0.298667 1.322667 32 137.984 32 288 0 144.981333-109.653333 364.501333-110.677333 366.677333a42.154667 42.154667 0 0 0 2.645333 41.301333c7.68 12.672 21.162667 20.010667 36.010667 20.010667h449.322667C830.165333 896 938.666667 554.837333 938.666667 446.677333c0-102.656-53.674667-280.490667-56.021334-288A43.605333 43.605333 0 0 0 841.386667 128z m106.666666 213.333333H425.386667c106.837333 0 107.989333 85.845333 107.989333 102.656 0 70.997333-41.685333 91.861333-49.322667 96l59.989334 138.666667V682.666667h-73.344l-52.010667-125.354667H384V682.666667H315.989333z m237.354667 0h237.312v57.344h-83.968V682.666667h-69.333333V398.677333h-84.053334zM384 398.677333v101.333334h40.021333c36.821333 0 41.301333-34.005333 41.301334-49.322667 0-7.850667-0.64-52.053333-39.978667-52.053333z" fill="#333" p-id="12019"></path></svg>',
-    LeftThumb: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719108099766" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="58053" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M427.446857 111.067429l66.56 88.722285c9.325714 12.544 26.331429 12.214857 35.364572 0l66.852571-88.722285c13.824-17.993143 6.4-41.142857-18.029714-41.142858h-133.046857c-23.478857 0-31.817143 22.491429-17.700572 41.142858z m84.224 569.270857c207.981714 0 341.028571-92.269714 341.028572-221.147429 0-128.914286-133.376-221.147429-341.357715-221.147428-207.323429 0-340.370286 92.233143-340.370285 221.147428 0 128.877714 133.046857 221.110857 340.699428 221.110857z m0-64.621715c-162.304 0-271.286857-63.305143-271.286857-156.525714 0-93.257143 108.982857-156.525714 270.994286-156.525714 162.633143 0 271.908571 63.268571 271.908571 156.525714 0 93.220571-108.982857 156.525714-271.616 156.525714z m-42.422857-56.576h97.060571c14.811429 0 24.429714-9.325714 24.429715-23.149714 0-14.116571-9.618286-23.149714-24.429715-23.149714h-69.412571v-135.606857c0-18.651429-10.605714-30.244571-27.648-30.244572-16.713143 0-27.648 11.593143-27.648 30.244572v151.698285c0 18.285714 10.605714 30.208 27.648 30.208z m42.422857 265.508572c83.273143 0 133.741714-38.912 133.741714-105.106286v-10.934857a621.238857 621.238857 0 0 1-133.741714 13.824c-47.908571 0-92.562286-4.827429-133.376-13.824v10.934857c0 66.194286 50.468571 105.106286 133.376 105.106286z" fill="#333" p-id="58054"></path></svg>',
-    RightThumb: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719108105732" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="58307" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M494.006857 199.789714c9.325714 12.544 26.331429 12.214857 35.364572 0l66.852571-88.722285c13.824-17.993143 6.4-41.142857-18.029714-41.142858h-133.046857c-23.478857 0-31.817143 22.491429-17.700572 41.142858l66.56 88.722285z m17.664 480.548572c207.981714 0 341.028571-92.269714 341.028572-221.147429 0-128.914286-133.376-221.147429-341.357715-221.147428-207.323429 0-340.370286 92.233143-340.370285 221.147428 0 128.877714 133.046857 221.110857 340.699428 221.110857z m0-64.621715c-162.304 0-271.286857-63.305143-271.286857-156.525714 0-93.257143 108.982857-156.525714 270.994286-156.525714 162.633143 0 271.908571 63.268571 271.908571 156.525714 0 93.220571-108.982857 156.525714-271.616 156.525714z m-52.370286-59.136c13.824 0 22.491429-9.654857 22.491429-24.758857V487.131429h29.257143l33.718857 54.966857c7.094857 10.971429 12.873143 14.774857 22.198857 14.774857 11.885714 0 21.211429-8.045714 21.211429-19.894857a25.6 25.6 0 0 0-4.827429-15.104l-27.940571-42.422857c23.771429-9.033143 38.217143-30.866286 38.217143-56.576 0-39.862857-28.598857-64.621714-73.581715-64.621715h-59.172571c-15.067429 0-23.771429 9.654857-23.771429 26.331429v147.236571c0 15.433143 8.374857 24.758857 22.198857 24.758857z m22.491429-104.155428v-58.806857h32.768c20.589714 0 33.133714 11.556571 33.133714 29.878857 0 18.322286-12.214857 28.928-33.462857 28.928h-32.438857z m29.878857 372.224c83.273143 0 133.741714-38.912 133.741714-105.106286v-10.934857a621.238857 621.238857 0 0 1-133.741714 13.824c-47.908571 0-92.562286-4.827429-133.376-13.824v10.934857c0 66.194286 50.468571 105.106286 133.376 105.106286z" fill="#333" p-id="58308"></path></svg>',
-    Menu: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107281413" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="7994" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M512 85.333333C276.352 85.333333 85.333333 276.352 85.333333 512s191.018667 426.666667 426.666667 426.666667 426.666667-191.018667 426.666667-426.666667S747.648 85.333333 512 85.333333zM256 298.666667h512v85.333333H256V298.666667z m0 170.666666h512v85.333334H256v-85.333334z m0 170.666667h512v85.333333H256v-85.333333z" p-id="7995" fill="#333"></path></svg>',
-    View: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107297080" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="9091" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M512 85.333333C276.053333 85.333333 85.333333 277.333333 85.333333 512c0 235.648 191.018667 426.666667 426.666667 426.666667s426.666667-191.018667 426.666667-426.666667S747.648 85.333333 512 85.333333zM256 298.666667h384v85.333333H341.333333v213.333333H256V298.666667z m128 128h384v298.666666H384v-298.666666z m85.333333 85.333333v128h213.333334v-128h-213.333334z" p-id="9092" fill="#333"></path></svg>',
-    Nexus: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107324261" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="10111" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M512 427.2c127.488 96.32 347.712 337.984 280.96 405.952A425.216 425.216 0 0 1 512 938.688a424.832 424.832 0 0 1-280.832-105.536C164.288 765.184 384.64 523.52 512 427.2z m286.784-221.696c3.456 0 6.848 0.512 10.048 1.664 1.28 0.448 2.304 0.96 2.88 1.472a424.896 424.896 0 0 1 126.976 303.488 424.64 424.64 0 0 1-94.656 267.904c50.048-92.352-127.168-353.792-216.064-459.072 100.288-99.968 149.76-115.456 170.88-115.456z m-573.504 0.064c20.928 0 70.592 15.36 170.88 115.392C307.2 426.24 130.048 687.36 179.904 779.968a424.96 424.96 0 0 1-94.656-267.84 425.088 425.088 0 0 1 126.848-303.424c0.192-0.064 1.024-0.768 3.072-1.536l4.992-1.28 5.056-0.32zM512 85.312c76.608 0 151.296 19.584 222.72 62.848l16.64 10.496-2.24-1.216a102.592 102.592 0 0 0-50.56-10.048c-54.528 1.92-116.736 23.296-186.56 64-69.76-40.64-131.968-62.08-186.432-64-28.928-1.024-47.68 8.32-52.864 11.328l-1.28 0.704c76.288-51.136 157.312-74.112 240-74.112z" p-id="10112" fill="#333"></path></svg>',
-    ConsoleLight: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1722480345023" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="56235" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="200"><path d="M405.333333 245.333333a32 32 0 1 1-64 0 32 32 0 0 1 64 0zM245.333333 85.333333a32 32 0 0 0-32 32v789.333334c0 17.664 14.336 32 32 32h533.333334a32 32 0 0 0 32-32V117.333333a32 32 0 0 0-32-32H245.333333zM405.333333 874.666667v-373.333334a32 32 0 0 0-64 0v373.333334H277.333333v-725.333334h469.333334v725.333334h-341.333334z" p-id="56236"></path></svg>',
-    ConsoleDark: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1722480011731" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="55913" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="200"><path d="M405.333333 245.333333a32 32 0 1 1-64 0 32 32 0 0 1 64 0zM245.333333 85.333333a32 32 0 0 0-32 32v789.333334c0 17.664 14.336 32 32 32h533.333334a32 32 0 0 0 32-32V117.333333a32 32 0 0 0-32-32H245.333333zM405.333333 874.666667v-373.333334a32 32 0 0 0-64 0v373.333334H277.333333v-725.333334h469.333334v725.333334h-341.333334z" p-id="55914" fill="#ffffff"></path></svg>',
-    ConsoleIcon: '<svg class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="11162" width="200" height="200"><path d="M1002.672 170.198H21.36C9.58 170.198 0.018 179.76 0.018 191.542V447.44c0 11.782 9.562 21.312 21.342 21.312h981.312a21.3 21.3 0 0 0 21.312-21.312V191.542c0-11.782-9.53-21.344-21.312-21.344z" fill="#656D78" p-id="11163"></path><path d="M490.688 319.474H0.016v42.654h490.672A21.3 21.3 0 0 0 512 340.818c0-11.78-9.532-21.344-21.312-21.344z" fill="#434A54" p-id="11164"></path><path d="M895.864 319.474c0 23.562-19.094 42.654-42.656 42.654-23.532 0-42.656-19.092-42.656-42.654s19.124-42.654 42.656-42.654c23.562 0 42.656 19.092 42.656 42.654z" fill="#A0D468" p-id="11165"></path><path d="M1018.984 177.822l-107.434-127.964a21.406 21.406 0 0 0-16.344-7.624H127.482a21.368 21.368 0 0 0-16.406 7.716L4.954 177.916a21.35 21.35 0 0 0-2.906 22.688 21.36 21.36 0 0 0 19.312 12.25h981.312c8.282 0 15.812-4.812 19.312-12.312a21.292 21.292 0 0 0-3-22.72z" fill="#434A54" p-id="11166"></path><path d="M512 47.794l503.484 125.81-46.75-55.624-302.956-75.746h-196.432v170.62H512v-79.78l319.176 79.78H1002.704l3.436-0.282L512 89.138z" opacity=".2" p-id="11167"></path><path d="M861.3 865.364c-3.75-85.342-76.528-276.46-79.622-284.554l-2.438-6.374-17.656-11.688v-26.718l-129.652-38.998-40.812 27.282h-158.212l-40.812-27.282-129.652 38.998v26.718l-17.656 11.688-2.438 6.374c-3.094 8.094-75.872 199.212-79.622 284.554-2.282 52.28 21.656 80.934 42.154 95.746 21.5 15.562 43.218 18.938 45.624 19.25l9.968 1.376 7.406-6.782c0.25-0.25 27.25-25.032 57.748-50.186 53.904-44.404 70.216-50.124 72.998-50.81h226.742c2.812 0.688 19.124 6.406 73.028 50.81 30.5 25.154 57.468 49.936 57.75 50.186l7.406 6.812 9.968-1.406c2.406-0.312 24.124-3.688 45.622-19.25 20.502-14.814 44.44-43.468 42.158-95.746z" fill="#656D78" p-id="11168"></path><path d="M362.724 639.372m-42.656 0a42.656 42.656 0 1 0 85.312 0 42.656 42.656 0 1 0-85.312 0Z" fill="#CCD1D9" p-id="11169"></path><path d="M362.724 703.336c-35.28 0-63.966-28.686-63.966-63.964 0-35.282 28.686-63.968 63.966-63.968s63.998 28.688 63.998 63.968c0 35.278-28.718 63.964-63.998 63.964z m0-85.308c-11.75 0-21.312 9.594-21.312 21.344 0 11.748 9.562 21.31 21.312 21.31 11.782 0 21.342-9.562 21.342-21.31 0-11.75-9.562-21.344-21.342-21.344z" fill="#AAB2BC" p-id="11170"></path><path d="M618.652 767.304c0 23.56-19.094 42.654-42.656 42.654-23.558 0-42.652-19.094-42.652-42.654 0-23.532 19.094-42.624 42.652-42.624 23.562 0 42.656 19.094 42.656 42.624z" fill="#CCD1D9" p-id="11171"></path><path d="M575.996 831.3c-35.278 0-63.996-28.716-63.996-63.996 0-35.25 28.718-63.968 63.996-63.968 35.282 0 63.968 28.718 63.968 63.968 0 35.28-28.686 63.996-63.968 63.996z m0-85.308c-11.782 0-21.34 9.562-21.34 21.312 0 11.782 9.558 21.342 21.34 21.342 11.75 0 21.312-9.56 21.312-21.342 0-11.75-9.562-21.312-21.312-21.312z" fill="#AAB2BC" p-id="11172"></path><path d="M676.372 697.086c-8.312 8.344-21.844 8.344-30.156 0-8.344-8.31-8.344-21.81 0-30.154 8.312-8.312 21.844-8.312 30.156 0 8.308 8.344 8.308 21.844 0 30.154z" fill="#A0D468" p-id="11173"></path><path d="M719.024 654.432c-8.344 8.344-21.844 8.344-30.156 0-8.34-8.31-8.34-21.81 0-30.154 8.312-8.312 21.812-8.312 30.156 0 8.312 8.344 8.312 21.844 0 30.154z" fill="#ED5564" p-id="11174"></path><path d="M676.372 611.778c-8.312 8.344-21.844 8.344-30.156 0-8.344-8.312-8.344-21.812 0-30.156 8.312-8.31 21.844-8.31 30.156 0 8.308 8.342 8.338 21.842 0 30.156z" fill="#FFCE54" p-id="11175"></path><path d="M633.714 654.432c-8.312 8.344-21.844 8.344-30.156 0-8.312-8.31-8.312-21.81 0-30.154 8.344-8.312 21.844-8.312 30.156 0 8.344 8.344 8.344 21.844 0 30.154z" fill="#5D9CEC" p-id="11176"></path><path d="M426.722 831.3c-11.782 0-21.342-9.562-21.342-21.342v-85.28c0-11.782 9.562-21.344 21.342-21.344s21.312 9.562 21.312 21.344v85.28c0 11.78-9.532 21.342-21.312 21.342z" fill="#CCD1D9" p-id="11177"></path><path d="M469.346 788.646h-85.28c-11.78 0-21.342-9.56-21.342-21.342 0-11.75 9.562-21.312 21.342-21.312h85.28c11.78 0 21.342 9.562 21.342 21.312 0 11.782-9.562 21.342-21.342 21.342z" fill="#CCD1D9" p-id="11178"></path></svg>'
-  };
-  var _default = exports.default = maping;
-},544,[],"src/common/svg.ts");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  Object.defineProperty(exports, "I18nContext", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[0], "./context.js").I18nContext;
-    }
-  });
-  Object.defineProperty(exports, "I18nextProvider", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[1], "./I18nextProvider.js").I18nextProvider;
-    }
-  });
-  Object.defineProperty(exports, "Trans", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[2], "./Trans.js").Trans;
-    }
-  });
-  Object.defineProperty(exports, "TransWithoutContext", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[3], "./TransWithoutContext.js").Trans;
-    }
-  });
-  Object.defineProperty(exports, "Translation", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[4], "./Translation.js").Translation;
-    }
-  });
-  Object.defineProperty(exports, "composeInitialProps", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[0], "./context.js").composeInitialProps;
-    }
-  });
-  exports.date = void 0;
-  Object.defineProperty(exports, "getDefaults", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[5], "./defaults.js").getDefaults;
-    }
-  });
-  Object.defineProperty(exports, "getI18n", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[6], "./i18nInstance.js").getI18n;
-    }
-  });
-  Object.defineProperty(exports, "getInitialProps", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[0], "./context.js").getInitialProps;
-    }
-  });
-  Object.defineProperty(exports, "initReactI18next", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[7], "./initReactI18next.js").initReactI18next;
-    }
-  });
-  exports.selectOrdinal = exports.select = exports.plural = exports.number = void 0;
-  Object.defineProperty(exports, "setDefaults", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[5], "./defaults.js").setDefaults;
-    }
-  });
-  Object.defineProperty(exports, "setI18n", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[6], "./i18nInstance.js").setI18n;
-    }
-  });
-  exports.time = void 0;
-  Object.defineProperty(exports, "useSSR", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[8], "./useSSR.js").useSSR;
-    }
-  });
-  Object.defineProperty(exports, "useTranslation", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[9], "./useTranslation.js").useTranslation;
-    }
-  });
-  Object.defineProperty(exports, "withSSR", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[10], "./withSSR.js").withSSR;
-    }
-  });
-  Object.defineProperty(exports, "withTranslation", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[11], "./withTranslation.js").withTranslation;
-    }
-  });
-  var date = function date() {
-    return '';
-  };
-  exports.date = date;
-  var time = function time() {
-    return '';
-  };
-  exports.time = time;
-  var number = function number() {
-    return '';
-  };
-  exports.number = number;
-  var select = function select() {
-    return '';
-  };
-  exports.select = select;
-  var plural = function plural() {
-    return '';
-  };
-  exports.plural = plural;
-  var selectOrdinal = function selectOrdinal() {
-    return '';
-  };
-  exports.selectOrdinal = selectOrdinal;
-},545,[546,551,552,553,557,547,549,550,559,558,560,561],"node_modules/react-i18next/dist/commonjs/index.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var _asyncToGenerator = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/asyncToGenerator");
-  var _classCallCheck = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck");
-  var _createClass = _$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.composeInitialProps = exports.ReportNamespaces = exports.I18nContext = void 0;
-  Object.defineProperty(exports, "getDefaults", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[3], "./defaults.js").getDefaults;
-    }
-  });
-  Object.defineProperty(exports, "getI18n", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[4], "./i18nInstance.js").getI18n;
-    }
-  });
-  exports.getInitialProps = void 0;
-  Object.defineProperty(exports, "initReactI18next", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[5], "./initReactI18next.js").initReactI18next;
-    }
-  });
-  Object.defineProperty(exports, "setDefaults", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[3], "./defaults.js").setDefaults;
-    }
-  });
-  Object.defineProperty(exports, "setI18n", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[4], "./i18nInstance.js").setI18n;
-    }
-  });
-  var _react = _$$_REQUIRE(_dependencyMap[6], "react");
-  var I18nContext = exports.I18nContext = (0, _react.createContext)();
-  var ReportNamespaces = /*#__PURE__*/function () {
-    function ReportNamespaces() {
-      var _this = this;
-      _classCallCheck(this, ReportNamespaces);
-      this.getUsedNamespaces = function () {
-        return Object.keys(_this.usedNamespaces);
-      };
-      this.usedNamespaces = {};
-    }
-    return _createClass(ReportNamespaces, [{
-      key: "addUsedNamespaces",
-      value: function addUsedNamespaces(namespaces) {
-        var _this2 = this;
-        namespaces.forEach(function (ns) {
-          if (!_this2.usedNamespaces[ns]) _this2.usedNamespaces[ns] = true;
-        });
-      }
-    }]);
-  }();
-  exports.ReportNamespaces = ReportNamespaces;
-  var composeInitialProps = function composeInitialProps(ForComponent) {
-    return /*#__PURE__*/function () {
-      var _ref = _asyncToGenerator(function* (ctx) {
-        var componentsInitialProps = ForComponent.getInitialProps ? yield ForComponent.getInitialProps(ctx) : {};
-        var i18nInitialProps = getInitialProps();
-        return Object.assign({}, componentsInitialProps, i18nInitialProps);
-      });
-      return function (_x) {
-        return _ref.apply(this, arguments);
-      };
-    }();
-  };
-  exports.composeInitialProps = composeInitialProps;
-  var getInitialProps = function getInitialProps() {
-    var i18n = (0, _$$_REQUIRE(_dependencyMap[4], "./i18nInstance.js").getI18n)();
-    var namespaces = i18n.reportNamespaces ? i18n.reportNamespaces.getUsedNamespaces() : [];
-    var ret = {};
-    var initialI18nStore = {};
-    i18n.languages.forEach(function (l) {
-      initialI18nStore[l] = {};
-      namespaces.forEach(function (ns) {
-        initialI18nStore[l][ns] = i18n.getResourceBundle(l, ns) || {};
-      });
-    });
-    ret.initialI18nStore = initialI18nStore;
-    ret.initialLanguage = i18n.language;
-    return ret;
-  };
-  exports.getInitialProps = getInitialProps;
-},546,[83,12,13,547,549,550,41],"node_modules/react-i18next/dist/commonjs/context.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.setDefaults = exports.getDefaults = void 0;
-  var defaultOptions = {
-    bindI18n: 'languageChanged',
-    bindI18nStore: '',
-    transEmptyNodeValue: '',
-    transSupportBasicHtmlNodes: true,
-    transWrapTextNodes: '',
-    transKeepBasicHtmlNodesFor: ['br', 'strong', 'i', 'p'],
-    useSuspense: true,
-    unescape: _$$_REQUIRE(_dependencyMap[0], "./unescape.js").unescape
-  };
-  var setDefaults = function setDefaults() {
-    var options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
-    defaultOptions = Object.assign({}, defaultOptions, options);
-  };
-  exports.setDefaults = setDefaults;
-  var getDefaults = function getDefaults() {
-    return defaultOptions;
-  };
-  exports.getDefaults = getDefaults;
-},547,[548],"node_modules/react-i18next/dist/commonjs/defaults.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.unescape = void 0;
-  var matchHtmlEntity = /&(?:amp|#38|lt|#60|gt|#62|apos|#39|quot|#34|nbsp|#160|copy|#169|reg|#174|hellip|#8230|#x2F|#47);/g;
-  var htmlEntities = {
-    '&amp;': '&',
-    '&#38;': '&',
-    '&lt;': '<',
-    '&#60;': '<',
-    '&gt;': '>',
-    '&#62;': '>',
-    '&apos;': "'",
-    '&#39;': "'",
-    '&quot;': '"',
-    '&#34;': '"',
-    '&nbsp;': ' ',
-    '&#160;': ' ',
-    '&copy;': '©',
-    '&#169;': '©',
-    '&reg;': '®',
-    '&#174;': '®',
-    '&hellip;': '…',
-    '&#8230;': '…',
-    '&#x2F;': '/',
-    '&#47;': '/'
-  };
-  var unescapeHtmlEntity = function unescapeHtmlEntity(m) {
-    return htmlEntities[m];
-  };
-  var unescape = function unescape(text) {
-    return text.replace(matchHtmlEntity, unescapeHtmlEntity);
-  };
-  exports.unescape = unescape;
-},548,[],"node_modules/react-i18next/dist/commonjs/unescape.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.setI18n = exports.getI18n = void 0;
-  var i18nInstance;
-  var setI18n = function setI18n(instance) {
-    i18nInstance = instance;
-  };
-  exports.setI18n = setI18n;
-  var getI18n = function getI18n() {
-    return i18nInstance;
-  };
-  exports.getI18n = getI18n;
-},549,[],"node_modules/react-i18next/dist/commonjs/i18nInstance.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.initReactI18next = void 0;
-  var initReactI18next = exports.initReactI18next = {
-    type: '3rdParty',
-    init: function init(instance) {
-      (0, _$$_REQUIRE(_dependencyMap[0], "./defaults.js").setDefaults)(instance.options.react);
-      (0, _$$_REQUIRE(_dependencyMap[1], "./i18nInstance.js").setI18n)(instance);
-    }
-  };
-},550,[547,549],"node_modules/react-i18next/dist/commonjs/initReactI18next.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.I18nextProvider = I18nextProvider;
-  var _react = _$$_REQUIRE(_dependencyMap[0], "react");
-  function I18nextProvider(_ref) {
-    var i18n = _ref.i18n,
-      defaultNS = _ref.defaultNS,
-      children = _ref.children;
-    var value = (0, _react.useMemo)(function () {
-      return {
-        i18n: i18n,
-        defaultNS: defaultNS
-      };
-    }, [i18n, defaultNS]);
-    return (0, _react.createElement)(_$$_REQUIRE(_dependencyMap[1], "./context.js").I18nContext.Provider, {
-      value: value
-    }, children);
-  }
-},551,[41,546],"node_modules/react-i18next/dist/commonjs/I18nextProvider.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var _objectWithoutProperties = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/objectWithoutProperties");
-  var _excluded = ["children", "count", "parent", "i18nKey", "context", "tOptions", "values", "defaults", "components", "ns", "i18n", "t", "shouldUnescape"];
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.Trans = Trans;
-  Object.defineProperty(exports, "nodesToString", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[1], "./TransWithoutContext.js").nodesToString;
-    }
-  });
-  var _react = _$$_REQUIRE(_dependencyMap[2], "react");
-  function Trans(_ref) {
-    var children = _ref.children,
-      count = _ref.count,
-      parent = _ref.parent,
-      i18nKey = _ref.i18nKey,
-      context = _ref.context,
-      _ref$tOptions = _ref.tOptions,
-      tOptions = _ref$tOptions === void 0 ? {} : _ref$tOptions,
-      values = _ref.values,
-      defaults = _ref.defaults,
-      components = _ref.components,
-      ns = _ref.ns,
-      i18nFromProps = _ref.i18n,
-      tFromProps = _ref.t,
-      shouldUnescape = _ref.shouldUnescape,
-      additionalProps = _objectWithoutProperties(_ref, _excluded);
-    var _ref2 = (0, _react.useContext)(_$$_REQUIRE(_dependencyMap[3], "./context.js").I18nContext) || {},
-      i18nFromContext = _ref2.i18n,
-      defaultNSFromContext = _ref2.defaultNS;
-    var i18n = i18nFromProps || i18nFromContext || (0, _$$_REQUIRE(_dependencyMap[3], "./context.js").getI18n)();
-    var t = tFromProps || i18n && i18n.t.bind(i18n);
-    return (0, _$$_REQUIRE(_dependencyMap[1], "./TransWithoutContext.js").Trans)(Object.assign({
-      children: children,
-      count: count,
-      parent: parent,
-      i18nKey: i18nKey,
-      context: context,
-      tOptions: tOptions,
-      values: values,
-      defaults: defaults,
-      components: components,
-      ns: ns || t && t.ns || defaultNSFromContext || i18n && i18n.options && i18n.options.defaultNS,
-      i18n: i18n,
-      t: tFromProps,
-      shouldUnescape: shouldUnescape
-    }, additionalProps));
-  }
-},552,[150,553,41,546],"node_modules/react-i18next/dist/commonjs/Trans.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var _toConsumableArray = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/toConsumableArray");
-  var _objectWithoutProperties = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties");
-  var _excluded = ["format"],
-    _excluded2 = ["children", "count", "parent", "i18nKey", "context", "tOptions", "values", "defaults", "components", "ns", "i18n", "t", "shouldUnescape"];
-  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/interopRequireDefault");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.Trans = Trans;
-  exports.nodesToString = void 0;
-  var _react = _$$_REQUIRE(_dependencyMap[3], "react");
-  var _htmlParseStringify = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "html-parse-stringify"));
-  var hasChildren = function hasChildren(node, checkLength) {
-    if (!node) return false;
-    var base = node.props ? node.props.children : node.children;
-    if (checkLength) return base.length > 0;
-    return !!base;
-  };
-  var getChildren = function getChildren(node) {
-    if (!node) return [];
-    var children = node.props ? node.props.children : node.children;
-    return node.props && node.props.i18nIsDynamicList ? getAsArray(children) : children;
-  };
-  var hasValidReactChildren = function hasValidReactChildren(children) {
-    return Array.isArray(children) && children.every(_react.isValidElement);
-  };
-  var getAsArray = function getAsArray(data) {
-    return Array.isArray(data) ? data : [data];
-  };
-  var mergeProps = function mergeProps(source, target) {
-    var newTarget = Object.assign({}, target);
-    newTarget.props = Object.assign(source.props, target.props);
-    return newTarget;
-  };
-  var _nodesToString = function nodesToString(children, i18nOptions) {
-    if (!children) return '';
-    var stringNode = '';
-    var childrenArray = getAsArray(children);
-    var keepArray = i18nOptions.transSupportBasicHtmlNodes && i18nOptions.transKeepBasicHtmlNodesFor ? i18nOptions.transKeepBasicHtmlNodesFor : [];
-    childrenArray.forEach(function (child, childIndex) {
-      if ((0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").isString)(child)) {
-        stringNode += `${child}`;
-      } else if ((0, _react.isValidElement)(child)) {
-        var props = child.props,
-          type = child.type;
-        var childPropsCount = Object.keys(props).length;
-        var shouldKeepChild = keepArray.indexOf(type) > -1;
-        var childChildren = props.children;
-        if (!childChildren && shouldKeepChild && !childPropsCount) {
-          stringNode += `<${type}/>`;
-        } else if (!childChildren && (!shouldKeepChild || childPropsCount) || props.i18nIsDynamicList) {
-          stringNode += `<${childIndex}></${childIndex}>`;
-        } else if (shouldKeepChild && childPropsCount === 1 && (0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").isString)(childChildren)) {
-          stringNode += `<${type}>${childChildren}</${type}>`;
-        } else {
-          var content = _nodesToString(childChildren, i18nOptions);
-          stringNode += `<${childIndex}>${content}</${childIndex}>`;
-        }
-      } else if (child === null) {
-        (0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").warn)(`Trans: the passed in value is invalid - seems you passed in a null child.`);
-      } else if ((0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").isObject)(child)) {
-        var format = child.format,
-          clone = _objectWithoutProperties(child, _excluded);
-        var keys = Object.keys(clone);
-        if (keys.length === 1) {
-          var value = format ? `${keys[0]}, ${format}` : keys[0];
-          stringNode += `{{${value}}}`;
-        } else {
-          (0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").warn)(`react-i18next: the passed in object contained more than one variable - the object should look like {{ value, format }} where format is optional.`, child);
-        }
-      } else {
-        (0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").warn)(`Trans: the passed in value is invalid - seems you passed in a variable like {number} - please pass in variables for interpolation as full objects like {{number}}.`, child);
-      }
-    });
-    return stringNode;
-  };
-  exports.nodesToString = _nodesToString;
-  var renderNodes = function renderNodes(children, targetString, i18n, i18nOptions, combinedTOpts, shouldUnescape) {
-    if (targetString === '') return [];
-    var keepArray = i18nOptions.transKeepBasicHtmlNodesFor || [];
-    var emptyChildrenButNeedsHandling = targetString && new RegExp(keepArray.map(function (keep) {
-      return `<${keep}`;
-    }).join('|')).test(targetString);
-    if (!children && !emptyChildrenButNeedsHandling && !shouldUnescape) return [targetString];
-    var data = {};
-    var _getData = function getData(childs) {
-      var childrenArray = getAsArray(childs);
-      childrenArray.forEach(function (child) {
-        if ((0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").isString)(child)) return;
-        if (hasChildren(child)) _getData(getChildren(child));else if ((0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").isObject)(child) && !(0, _react.isValidElement)(child)) Object.assign(data, child);
-      });
-    };
-    _getData(children);
-    var ast = _htmlParseStringify.default.parse(`<0>${targetString}</0>`);
-    var opts = Object.assign({}, data, combinedTOpts);
-    var renderInner = function renderInner(child, node, rootReactNode) {
-      var childs = getChildren(child);
-      var mappedChildren = _mapAST(childs, node.children, rootReactNode);
-      return hasValidReactChildren(childs) && mappedChildren.length === 0 || child.props && child.props.i18nIsDynamicList ? childs : mappedChildren;
-    };
-    var pushTranslatedJSX = function pushTranslatedJSX(child, inner, mem, i, isVoid) {
-      if (child.dummy) {
-        child.children = inner;
-        mem.push((0, _react.cloneElement)(child, {
-          key: i
-        }, isVoid ? undefined : inner));
-      } else {
-        mem.push.apply(mem, _toConsumableArray(_react.Children.map([child], function (c) {
-          var props = Object.assign({}, c.props);
-          delete props.i18nIsDynamicList;
-          return (0, _react.createElement)(c.type, Object.assign({}, props, {
-            key: i,
-            ref: c.ref
-          }), isVoid ? null : inner);
-        })));
-      }
-    };
-    var _mapAST = function mapAST(reactNode, astNode, rootReactNode) {
-      var reactNodes = getAsArray(reactNode);
-      var astNodes = getAsArray(astNode);
-      return astNodes.reduce(function (mem, node, i) {
-        var translationContent = node.children && node.children[0] && node.children[0].content && i18n.services.interpolator.interpolate(node.children[0].content, opts, i18n.language);
-        if (node.type === 'tag') {
-          var tmp = reactNodes[parseInt(node.name, 10)];
-          if (rootReactNode.length === 1 && !tmp) tmp = rootReactNode[0][node.name];
-          if (!tmp) tmp = {};
-          var child = Object.keys(node.attrs).length !== 0 ? mergeProps({
-            props: node.attrs
-          }, tmp) : tmp;
-          var isElement = (0, _react.isValidElement)(child);
-          var isValidTranslationWithChildren = isElement && hasChildren(node, true) && !node.voidElement;
-          var isEmptyTransWithHTML = emptyChildrenButNeedsHandling && (0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").isObject)(child) && child.dummy && !isElement;
-          var isKnownComponent = (0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").isObject)(children) && Object.hasOwnProperty.call(children, node.name);
-          if ((0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").isString)(child)) {
-            var value = i18n.services.interpolator.interpolate(child, opts, i18n.language);
-            mem.push(value);
-          } else if (hasChildren(child) || isValidTranslationWithChildren) {
-            var inner = renderInner(child, node, rootReactNode);
-            pushTranslatedJSX(child, inner, mem, i);
-          } else if (isEmptyTransWithHTML) {
-            var _inner = _mapAST(reactNodes, node.children, rootReactNode);
-            pushTranslatedJSX(child, _inner, mem, i);
-          } else if (Number.isNaN(parseFloat(node.name))) {
-            if (isKnownComponent) {
-              var _inner2 = renderInner(child, node, rootReactNode);
-              pushTranslatedJSX(child, _inner2, mem, i, node.voidElement);
-            } else if (i18nOptions.transSupportBasicHtmlNodes && keepArray.indexOf(node.name) > -1) {
-              if (node.voidElement) {
-                mem.push((0, _react.createElement)(node.name, {
-                  key: `${node.name}-${i}`
-                }));
-              } else {
-                var _inner3 = _mapAST(reactNodes, node.children, rootReactNode);
-                mem.push((0, _react.createElement)(node.name, {
-                  key: `${node.name}-${i}`
-                }, _inner3));
-              }
-            } else if (node.voidElement) {
-              mem.push(`<${node.name} />`);
-            } else {
-              var _inner4 = _mapAST(reactNodes, node.children, rootReactNode);
-              mem.push(`<${node.name}>${_inner4}</${node.name}>`);
-            }
-          } else if ((0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").isObject)(child) && !isElement) {
-            var content = node.children[0] ? translationContent : null;
-            if (content) mem.push(content);
-          } else {
-            pushTranslatedJSX(child, translationContent, mem, i, node.children.length !== 1 || !translationContent);
-          }
-        } else if (node.type === 'text') {
-          var wrapTextNodes = i18nOptions.transWrapTextNodes;
-          var _content = shouldUnescape ? i18nOptions.unescape(i18n.services.interpolator.interpolate(node.content, opts, i18n.language)) : i18n.services.interpolator.interpolate(node.content, opts, i18n.language);
-          if (wrapTextNodes) {
-            mem.push((0, _react.createElement)(wrapTextNodes, {
-              key: `${node.name}-${i}`
-            }, _content));
-          } else {
-            mem.push(_content);
-          }
-        }
-        return mem;
-      }, []);
-    };
-    var result = _mapAST([{
-      dummy: true,
-      children: children || []
-    }], ast, getAsArray(children || []));
-    return getChildren(result[0]);
-  };
-  function Trans(_ref) {
-    var children = _ref.children,
-      count = _ref.count,
-      parent = _ref.parent,
-      i18nKey = _ref.i18nKey,
-      context = _ref.context,
-      _ref$tOptions = _ref.tOptions,
-      tOptions = _ref$tOptions === void 0 ? {} : _ref$tOptions,
-      values = _ref.values,
-      defaults = _ref.defaults,
-      components = _ref.components,
-      ns = _ref.ns,
-      i18nFromProps = _ref.i18n,
-      tFromProps = _ref.t,
-      shouldUnescape = _ref.shouldUnescape,
-      additionalProps = _objectWithoutProperties(_ref, _excluded2);
-    var i18n = i18nFromProps || (0, _$$_REQUIRE(_dependencyMap[6], "./i18nInstance.js").getI18n)();
-    if (!i18n) {
-      (0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").warnOnce)('You will need to pass in an i18next instance by using i18nextReactModule');
-      return children;
-    }
-    var t = tFromProps || i18n.t.bind(i18n) || function (k) {
-      return k;
-    };
-    var reactI18nextOptions = Object.assign({}, (0, _$$_REQUIRE(_dependencyMap[7], "./defaults.js").getDefaults)(), i18n.options && i18n.options.react);
-    var namespaces = ns || t.ns || i18n.options && i18n.options.defaultNS;
-    namespaces = (0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").isString)(namespaces) ? [namespaces] : namespaces || ['translation'];
-    var nodeAsString = _nodesToString(children, reactI18nextOptions);
-    var defaultValue = defaults || nodeAsString || reactI18nextOptions.transEmptyNodeValue || i18nKey;
-    var hashTransKey = reactI18nextOptions.hashTransKey;
-    var key = i18nKey || (hashTransKey ? hashTransKey(nodeAsString || defaultValue) : nodeAsString || defaultValue);
-    if (i18n.options && i18n.options.interpolation && i18n.options.interpolation.defaultVariables) {
-      values = values && Object.keys(values).length > 0 ? Object.assign({}, values, i18n.options.interpolation.defaultVariables) : Object.assign({}, i18n.options.interpolation.defaultVariables);
-    }
-    var interpolationOverride = values || count !== undefined || !children ? tOptions.interpolation : {
-      interpolation: Object.assign({}, tOptions.interpolation, {
-        prefix: '#$?',
-        suffix: '?$#'
-      })
-    };
-    var combinedTOpts = Object.assign({}, tOptions, {
-      context: context || tOptions.context,
-      count: count
-    }, values, interpolationOverride, {
-      defaultValue: defaultValue,
-      ns: namespaces
-    });
-    var translation = key ? t(key, combinedTOpts) : defaultValue;
-    if (components) {
-      Object.keys(components).forEach(function (c) {
-        var comp = components[c];
-        if (typeof comp.type === 'function' || !comp.props || !comp.props.children || translation.indexOf(`${c}/>`) < 0 && translation.indexOf(`${c} />`) < 0) return;
-        function Componentized() {
-          return (0, _react.createElement)(_react.Fragment, null, comp);
-        }
-        components[c] = (0, _react.createElement)(Componentized);
-      });
-    }
-    var content = renderNodes(components || children, translation, i18n, reactI18nextOptions, combinedTOpts, shouldUnescape);
-    var useAsParent = parent !== undefined ? parent : reactI18nextOptions.defaultTransParent;
-    return useAsParent ? (0, _react.createElement)(useAsParent, additionalProps, content) : content;
-  }
-},553,[6,150,1,41,554,556,549,547],"node_modules/react-i18next/dist/commonjs/TransWithoutContext.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  var e,
-    t = (e = _$$_REQUIRE(_dependencyMap[0], "void-elements")) && "object" == typeof e && "default" in e ? e.default : e,
-    n = /\s([^'"/\s><]+?)[\s/>]|([^\s=]+)=\s?(".*?"|'.*?')/g;
-  function r(e) {
-    var r = {
-        type: "tag",
-        name: "",
-        voidElement: !1,
-        attrs: {},
-        children: []
-      },
-      i = e.match(/<\/?([^\s]+?)[/\s>]/);
-    if (i && (r.name = i[1], (t[i[1]] || "/" === e.charAt(e.length - 2)) && (r.voidElement = !0), r.name.startsWith("!--"))) {
-      var s = e.indexOf("--\x3e");
-      return {
-        type: "comment",
-        comment: -1 !== s ? e.slice(4, s) : ""
-      };
-    }
-    for (var c = new RegExp(n), a = null; null !== (a = c.exec(e));) if (a[0].trim()) if (a[1]) {
-      var o = a[1].trim(),
-        u = [o, ""];
-      o.indexOf("=") > -1 && (u = o.split("=")), r.attrs[u[0]] = u[1], c.lastIndex--;
-    } else a[2] && (r.attrs[a[2]] = a[3].trim().substring(1, a[3].length - 1));
-    return r;
-  }
-  var i = /<[a-zA-Z0-9\-\!\/](?:"[^"]*"|'[^']*'|[^'">])*>/g,
-    s = /^\s*$/,
-    c = Object.create(null);
-  function a(e, t) {
-    switch (t.type) {
-      case "text":
-        return e + t.content;
-      case "tag":
-        return e += "<" + t.name + (t.attrs ? function (e) {
-          var t = [];
-          for (var n in e) t.push(n + '="' + e[n] + '"');
-          return t.length ? " " + t.join(" ") : "";
-        }(t.attrs) : "") + (t.voidElement ? "/>" : ">"), t.voidElement ? e : e + t.children.reduce(a, "") + "</" + t.name + ">";
-      case "comment":
-        return e + "\x3c!--" + t.comment + "--\x3e";
-    }
-  }
-  module.exports = {
-    parse: function parse(e, t) {
-      t || (t = {}), t.components || (t.components = c);
-      var n,
-        a = [],
-        o = [],
-        u = -1,
-        l = !1;
-      if (0 !== e.indexOf("<")) {
-        var m = e.indexOf("<");
-        a.push({
-          type: "text",
-          content: -1 === m ? e : e.substring(0, m)
-        });
-      }
-      return e.replace(i, function (i, c) {
-        if (l) {
-          if (i !== "</" + n.name + ">") return;
-          l = !1;
-        }
-        var m,
-          d = "/" !== i.charAt(1),
-          f = i.startsWith("\x3c!--"),
-          h = c + i.length,
-          p = e.charAt(h);
-        if (f) {
-          var v = r(i);
-          return u < 0 ? (a.push(v), a) : ((m = o[u]).children.push(v), a);
-        }
-        if (d && (u++, "tag" === (n = r(i)).type && t.components[n.name] && (n.type = "component", l = !0), n.voidElement || l || !p || "<" === p || n.children.push({
-          type: "text",
-          content: e.slice(h, e.indexOf("<", h))
-        }), 0 === u && a.push(n), (m = o[u - 1]) && m.children.push(n), o[u] = n), (!d || n.voidElement) && (u > -1 && (n.voidElement || n.name === i.slice(2, -1)) && (u--, n = -1 === u ? a : o[u]), !l && "<" !== p && p)) {
-          m = -1 === u ? a : o[u].children;
-          var x = e.indexOf("<", h),
-            g = e.slice(h, -1 === x ? void 0 : x);
-          s.test(g) && (g = " "), (x > -1 && u + m.length >= 0 || " " !== g) && m.push({
-            type: "text",
-            content: g
-          });
-        }
-      }), a;
-    },
-    stringify: function stringify(e) {
-      return e.reduce(function (e, t) {
-        return e + a("", t);
-      }, "");
-    }
-  };
-},554,[555],"node_modules/html-parse-stringify/dist/html-parse-stringify.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  /**
-   * This file automatically generated from `pre-publish.js`.
-   * Do not manually edit.
-   */
-
-  module.exports = {
-    "area": true,
-    "base": true,
-    "br": true,
-    "col": true,
-    "embed": true,
-    "hr": true,
-    "img": true,
-    "input": true,
-    "link": true,
-    "meta": true,
-    "param": true,
-    "source": true,
-    "track": true,
-    "wbr": true
-  };
-},555,[],"node_modules/void-elements/index.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.loadNamespaces = exports.loadLanguages = exports.isString = exports.isObject = exports.hasLoadedNamespace = exports.getDisplayName = void 0;
-  exports.warn = warn;
-  exports.warnOnce = warnOnce;
-  function warn() {
-    if (console && console.warn) {
-      var _console;
-      for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-        args[_key] = arguments[_key];
-      }
-      if (isString(args[0])) args[0] = `react-i18next:: ${args[0]}`;
-      (_console = console).warn.apply(_console, args);
-    }
-  }
-  var alreadyWarned = {};
-  function warnOnce() {
-    for (var _len2 = arguments.length, args = new Array(_len2), _key2 = 0; _key2 < _len2; _key2++) {
-      args[_key2] = arguments[_key2];
-    }
-    if (isString(args[0]) && alreadyWarned[args[0]]) return;
-    if (isString(args[0])) alreadyWarned[args[0]] = new Date();
-    warn.apply(void 0, args);
-  }
-  var loadedClb = function loadedClb(i18n, cb) {
-    return function () {
-      if (i18n.isInitialized) {
-        cb();
-      } else {
-        var _initialized = function initialized() {
-          setTimeout(function () {
-            i18n.off('initialized', _initialized);
-          }, 0);
-          cb();
-        };
-        i18n.on('initialized', _initialized);
-      }
-    };
-  };
-  var loadNamespaces = function loadNamespaces(i18n, ns, cb) {
-    i18n.loadNamespaces(ns, loadedClb(i18n, cb));
-  };
-  exports.loadNamespaces = loadNamespaces;
-  var loadLanguages = function loadLanguages(i18n, lng, ns, cb) {
-    if (isString(ns)) ns = [ns];
-    ns.forEach(function (n) {
-      if (i18n.options.ns.indexOf(n) < 0) i18n.options.ns.push(n);
-    });
-    i18n.loadLanguages(lng, loadedClb(i18n, cb));
-  };
-  exports.loadLanguages = loadLanguages;
-  var oldI18nextHasLoadedNamespace = function oldI18nextHasLoadedNamespace(ns, i18n) {
-    var options = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
-    var lng = i18n.languages[0];
-    var fallbackLng = i18n.options ? i18n.options.fallbackLng : false;
-    var lastLng = i18n.languages[i18n.languages.length - 1];
-    if (lng.toLowerCase() === 'cimode') return true;
-    var loadNotPending = function loadNotPending(l, n) {
-      var loadState = i18n.services.backendConnector.state[`${l}|${n}`];
-      return loadState === -1 || loadState === 2;
-    };
-    if (options.bindI18n && options.bindI18n.indexOf('languageChanging') > -1 && i18n.services.backendConnector.backend && i18n.isLanguageChangingTo && !loadNotPending(i18n.isLanguageChangingTo, ns)) return false;
-    if (i18n.hasResourceBundle(lng, ns)) return true;
-    if (!i18n.services.backendConnector.backend || i18n.options.resources && !i18n.options.partialBundledLanguages) return true;
-    if (loadNotPending(lng, ns) && (!fallbackLng || loadNotPending(lastLng, ns))) return true;
-    return false;
-  };
-  var hasLoadedNamespace = function hasLoadedNamespace(ns, i18n) {
-    var options = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
-    if (!i18n.languages || !i18n.languages.length) {
-      warnOnce('i18n.languages were undefined or empty', i18n.languages);
-      return true;
-    }
-    var isNewerI18next = i18n.options.ignoreJSONStructure !== undefined;
-    if (!isNewerI18next) {
-      return oldI18nextHasLoadedNamespace(ns, i18n, options);
-    }
-    return i18n.hasLoadedNamespace(ns, {
-      lng: options.lng,
-      precheck: function precheck(i18nInstance, loadNotPending) {
-        if (options.bindI18n && options.bindI18n.indexOf('languageChanging') > -1 && i18nInstance.services.backendConnector.backend && i18nInstance.isLanguageChangingTo && !loadNotPending(i18nInstance.isLanguageChangingTo, ns)) return false;
-      }
-    });
-  };
-  exports.hasLoadedNamespace = hasLoadedNamespace;
-  var getDisplayName = function getDisplayName(Component) {
-    return Component.displayName || Component.name || (isString(Component) && Component.length > 0 ? Component : 'Unknown');
-  };
-  exports.getDisplayName = getDisplayName;
-  var isString = function isString(obj) {
-    return typeof obj === 'string';
-  };
-  exports.isString = isString;
-  var isObject = function isObject(obj) {
-    return typeof obj === 'object' && obj !== null;
-  };
-  exports.isObject = isObject;
-},556,[],"node_modules/react-i18next/dist/commonjs/utils.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var _slicedToArray = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/slicedToArray");
-  var _objectWithoutProperties = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties");
-  var _excluded = ["ns", "children"];
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.Translation = Translation;
-  function Translation(props) {
-    var ns = props.ns,
-      children = props.children,
-      options = _objectWithoutProperties(props, _excluded);
-    var _ref = (0, _$$_REQUIRE(_dependencyMap[2], "./useTranslation.js").useTranslation)(ns, options),
-      _ref2 = _slicedToArray(_ref, 3),
-      t = _ref2[0],
-      i18n = _ref2[1],
-      ready = _ref2[2];
-    return children(t, {
-      i18n: i18n,
-      lng: i18n.language
-    }, ready);
-  }
-},557,[24,150,558],"node_modules/react-i18next/dist/commonjs/Translation.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var _slicedToArray = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/slicedToArray");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.useTranslation = void 0;
-  var _react = _$$_REQUIRE(_dependencyMap[1], "react");
-  var usePrevious = function usePrevious(value, ignore) {
-    var ref = (0, _react.useRef)();
-    (0, _react.useEffect)(function () {
-      ref.current = ignore ? ref.current : value;
-    }, [value, ignore]);
-    return ref.current;
-  };
-  var alwaysNewT = function alwaysNewT(i18n, language, namespace, keyPrefix) {
-    return i18n.getFixedT(language, namespace, keyPrefix);
-  };
-  var useMemoizedT = function useMemoizedT(i18n, language, namespace, keyPrefix) {
-    return (0, _react.useCallback)(alwaysNewT(i18n, language, namespace, keyPrefix), [i18n, language, namespace, keyPrefix]);
-  };
-  var useTranslation = function useTranslation(ns) {
-    var props = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-    var i18nFromProps = props.i18n;
-    var _ref = (0, _react.useContext)(_$$_REQUIRE(_dependencyMap[2], "./context.js").I18nContext) || {},
-      i18nFromContext = _ref.i18n,
-      defaultNSFromContext = _ref.defaultNS;
-    var i18n = i18nFromProps || i18nFromContext || (0, _$$_REQUIRE(_dependencyMap[2], "./context.js").getI18n)();
-    if (i18n && !i18n.reportNamespaces) i18n.reportNamespaces = new (_$$_REQUIRE(_dependencyMap[2], "./context.js").ReportNamespaces)();
-    if (!i18n) {
-      (0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").warnOnce)('You will need to pass in an i18next instance by using initReactI18next');
-      var notReadyT = function notReadyT(k, optsOrDefaultValue) {
-        if ((0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").isString)(optsOrDefaultValue)) return optsOrDefaultValue;
-        if ((0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").isObject)(optsOrDefaultValue) && (0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").isString)(optsOrDefaultValue.defaultValue)) return optsOrDefaultValue.defaultValue;
-        return Array.isArray(k) ? k[k.length - 1] : k;
-      };
-      var retNotReady = [notReadyT, {}, false];
-      retNotReady.t = notReadyT;
-      retNotReady.i18n = {};
-      retNotReady.ready = false;
-      return retNotReady;
-    }
-    if (i18n.options.react && i18n.options.react.wait !== undefined) (0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").warnOnce)('It seems you are still using the old wait option, you may migrate to the new useSuspense behaviour.');
-    var i18nOptions = Object.assign({}, (0, _$$_REQUIRE(_dependencyMap[2], "./context.js").getDefaults)(), i18n.options.react, props);
-    var useSuspense = i18nOptions.useSuspense,
-      keyPrefix = i18nOptions.keyPrefix;
-    var namespaces = ns || defaultNSFromContext || i18n.options && i18n.options.defaultNS;
-    namespaces = (0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").isString)(namespaces) ? [namespaces] : namespaces || ['translation'];
-    if (i18n.reportNamespaces.addUsedNamespaces) i18n.reportNamespaces.addUsedNamespaces(namespaces);
-    var ready = (i18n.isInitialized || i18n.initializedStoreOnce) && namespaces.every(function (n) {
-      return (0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").hasLoadedNamespace)(n, i18n, i18nOptions);
-    });
-    var memoGetT = useMemoizedT(i18n, props.lng || null, i18nOptions.nsMode === 'fallback' ? namespaces : namespaces[0], keyPrefix);
-    var getT = function getT() {
-      return memoGetT;
-    };
-    var getNewT = function getNewT() {
-      return alwaysNewT(i18n, props.lng || null, i18nOptions.nsMode === 'fallback' ? namespaces : namespaces[0], keyPrefix);
-    };
-    var _ref2 = (0, _react.useState)(getT),
-      _ref3 = _slicedToArray(_ref2, 2),
-      t = _ref3[0],
-      setT = _ref3[1];
-    var joinedNS = namespaces.join();
-    if (props.lng) joinedNS = `${props.lng}${joinedNS}`;
-    var previousJoinedNS = usePrevious(joinedNS);
-    var isMounted = (0, _react.useRef)(true);
-    (0, _react.useEffect)(function () {
-      var bindI18n = i18nOptions.bindI18n,
-        bindI18nStore = i18nOptions.bindI18nStore;
-      isMounted.current = true;
-      if (!ready && !useSuspense) {
-        if (props.lng) {
-          (0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").loadLanguages)(i18n, props.lng, namespaces, function () {
-            if (isMounted.current) setT(getNewT);
-          });
-        } else {
-          (0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").loadNamespaces)(i18n, namespaces, function () {
-            if (isMounted.current) setT(getNewT);
-          });
-        }
-      }
-      if (ready && previousJoinedNS && previousJoinedNS !== joinedNS && isMounted.current) {
-        setT(getNewT);
-      }
-      var boundReset = function boundReset() {
-        if (isMounted.current) setT(getNewT);
-      };
-      if (bindI18n && i18n) i18n.on(bindI18n, boundReset);
-      if (bindI18nStore && i18n) i18n.store.on(bindI18nStore, boundReset);
-      return function () {
-        isMounted.current = false;
-        if (bindI18n && i18n) bindI18n.split(' ').forEach(function (e) {
-          return i18n.off(e, boundReset);
-        });
-        if (bindI18nStore && i18n) bindI18nStore.split(' ').forEach(function (e) {
-          return i18n.store.off(e, boundReset);
-        });
-      };
-    }, [i18n, joinedNS]);
-    (0, _react.useEffect)(function () {
-      if (isMounted.current && ready) {
-        setT(getT);
-      }
-    }, [i18n, keyPrefix, ready]);
-    var ret = [t, i18n, ready];
-    ret.t = t;
-    ret.i18n = i18n;
-    ret.ready = ready;
-    if (ready) return ret;
-    if (!ready && !useSuspense) return ret;
-    throw new Promise(function (resolve) {
-      if (props.lng) {
-        (0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").loadLanguages)(i18n, props.lng, namespaces, function () {
-          return resolve();
-        });
-      } else {
-        (0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").loadNamespaces)(i18n, namespaces, function () {
-          return resolve();
-        });
-      }
-    });
-  };
-  exports.useTranslation = useTranslation;
-},558,[24,41,546,556],"node_modules/react-i18next/dist/commonjs/useTranslation.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.useSSR = void 0;
-  var _react = _$$_REQUIRE(_dependencyMap[0], "react");
-  var useSSR = function useSSR(initialI18nStore, initialLanguage) {
-    var props = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
-    var i18nFromProps = props.i18n;
-    var _ref = (0, _react.useContext)(_$$_REQUIRE(_dependencyMap[1], "./context.js").I18nContext) || {},
-      i18nFromContext = _ref.i18n;
-    var i18n = i18nFromProps || i18nFromContext || (0, _$$_REQUIRE(_dependencyMap[1], "./context.js").getI18n)();
-    if (i18n.options && i18n.options.isClone) return;
-    if (initialI18nStore && !i18n.initializedStoreOnce) {
-      i18n.services.resourceStore.data = initialI18nStore;
-      i18n.options.ns = Object.values(initialI18nStore).reduce(function (mem, lngResources) {
-        Object.keys(lngResources).forEach(function (ns) {
-          if (mem.indexOf(ns) < 0) mem.push(ns);
-        });
-        return mem;
-      }, i18n.options.ns);
-      i18n.initializedStoreOnce = true;
-      i18n.isInitialized = true;
-    }
-    if (initialLanguage && !i18n.initializedLanguageOnce) {
-      i18n.changeLanguage(initialLanguage);
-      i18n.initializedLanguageOnce = true;
-    }
-  };
-  exports.useSSR = useSSR;
-},559,[41,546],"node_modules/react-i18next/dist/commonjs/useSSR.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var _objectWithoutProperties = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/objectWithoutProperties");
-  var _excluded = ["initialI18nStore", "initialLanguage"];
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.withSSR = void 0;
-  var _react = _$$_REQUIRE(_dependencyMap[1], "react");
-  var withSSR = function withSSR() {
-    return function Extend(WrappedComponent) {
-      function I18nextWithSSR(_ref) {
-        var initialI18nStore = _ref.initialI18nStore,
-          initialLanguage = _ref.initialLanguage,
-          rest = _objectWithoutProperties(_ref, _excluded);
-        (0, _$$_REQUIRE(_dependencyMap[2], "./useSSR.js").useSSR)(initialI18nStore, initialLanguage);
-        return (0, _react.createElement)(WrappedComponent, Object.assign({}, rest));
-      }
-      I18nextWithSSR.getInitialProps = (0, _$$_REQUIRE(_dependencyMap[3], "./context.js").composeInitialProps)(WrappedComponent);
-      I18nextWithSSR.displayName = `withI18nextSSR(${(0, _$$_REQUIRE(_dependencyMap[4], "./utils.js").getDisplayName)(WrappedComponent)})`;
-      I18nextWithSSR.WrappedComponent = WrappedComponent;
-      return I18nextWithSSR;
-    };
-  };
-  exports.withSSR = withSSR;
-},560,[150,41,559,546,556],"node_modules/react-i18next/dist/commonjs/withSSR.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var _slicedToArray = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/slicedToArray");
-  var _objectWithoutProperties = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties");
-  var _excluded = ["forwardedRef"];
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.withTranslation = void 0;
-  var _react = _$$_REQUIRE(_dependencyMap[2], "react");
-  var withTranslation = function withTranslation(ns) {
-    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-    return function Extend(WrappedComponent) {
-      function I18nextWithTranslation(_ref) {
-        var forwardedRef = _ref.forwardedRef,
-          rest = _objectWithoutProperties(_ref, _excluded);
-        var _ref2 = (0, _$$_REQUIRE(_dependencyMap[3], "./useTranslation.js").useTranslation)(ns, Object.assign({}, rest, {
-            keyPrefix: options.keyPrefix
-          })),
-          _ref3 = _slicedToArray(_ref2, 3),
-          t = _ref3[0],
-          i18n = _ref3[1],
-          ready = _ref3[2];
-        var passDownProps = Object.assign({}, rest, {
-          t: t,
-          i18n: i18n,
-          tReady: ready
-        });
-        if (options.withRef && forwardedRef) {
-          passDownProps.ref = forwardedRef;
-        } else if (!options.withRef && forwardedRef) {
-          passDownProps.forwardedRef = forwardedRef;
-        }
-        return (0, _react.createElement)(WrappedComponent, passDownProps);
-      }
-      I18nextWithTranslation.displayName = `withI18nextTranslation(${(0, _$$_REQUIRE(_dependencyMap[4], "./utils.js").getDisplayName)(WrappedComponent)})`;
-      I18nextWithTranslation.WrappedComponent = WrappedComponent;
-      var forwardRef = function forwardRef(props, ref) {
-        return (0, _react.createElement)(I18nextWithTranslation, Object.assign({}, props, {
-          forwardedRef: ref
-        }));
-      };
-      return options.withRef ? (0, _react.forwardRef)(forwardRef) : I18nextWithTranslation;
-    };
-  };
-  exports.withTranslation = withTranslation;
-},561,[24,150,41,558,556],"node_modules/react-i18next/dist/commonjs/withTranslation.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.saveSettings = exports.resetSettings = exports.getSettings = void 0;
-  var log = (0, _$$_REQUIRE(_dependencyMap[0], "../utils/debug").debugFactory)('settingStore');
-  var STORE_KEY = 'user.settings';
-  var defaultSettings = {
-    locale: 'zh',
-    resolution: 720,
-    render_engine: 'native',
-    xhome_bitrate_mode: 'auto',
-    xhome_bitrate: 20,
-    xcloud_bitrate_mode: 'auto',
-    xcloud_bitrate: 20,
-    audio_bitrate_mode: 'auto',
-    audio_bitrate: 20,
-    enable_audio_control: false,
-    preferred_game_language: 'en-US',
-    force_region_ip: '',
-    signaling_home_name: '',
-    signaling_cloud_name: '',
-    codec: '',
-    show_performance: false,
-    performance_style: true,
-    vibration: true,
-    vibration_mode: 'Device',
-    bind_usb_device: false,
-    rumble_intensity: 3,
-    gamepad_kernal: 'Web',
-    dead_zone: 0.1,
-    edge_compensation: 0,
-    short_trigger: false,
-    video_format: '',
-    show_virtual_gamead: true,
-    virtual_gamepad_opacity: 0.7,
-    custom_virtual_gamepad: '',
-    custom_canvas_virtual_gamepad: '',
-    virtual_gamepad_joystick: 1,
-    gamepad_maping: null,
-    native_gamepad_maping: null,
-    polling_rate: 62.5,
-    sensor: 0,
-    sensor_type: 1,
-    sensor_sensitivity_x: 15000,
-    sensor_sensitivity_y: 15000,
-    sensor_invert: 0,
-    left_trigger_type: 0,
-    left_trigger_effects: [],
-    right_trigger_type: 0,
-    right_trigger_effects: [],
-    ipv6: false,
-    check_update: true,
-    power_on: false,
-    use_inner_turn_server: false,
-    server_url: '',
-    server_username: '',
-    server_credential: '',
-    display_options: {
-      sharpness: 5,
-      saturation: 100,
-      contrast: 100,
-      brightness: 100
-    },
-    fsr_display_options: {
-      sharpness: 2,
-      saturation: 5,
-      contrast: 5,
-      brightness: 5
-    },
-    hold_buttons: [],
-    theme: 'dark',
-    xal_api_url: '',
-    show_menu: false,
-    fsr: false,
-    use_msal_login: false,
-    debug: false,
-    isDemo: false
-  };
-  var saveSettings = exports.saveSettings = function saveSettings(settings) {
-    log.info('SaveSettings:', settings);
-    var totalSettings = Object.assign({}, defaultSettings, settings);
-    // AsyncStorage.setItem(STORE_KEY, JSON.stringify(totalSettings));
-    _$$_REQUIRE(_dependencyMap[1], "./mmkv").storage.setString(STORE_KEY, JSON.stringify(totalSettings));
-  };
-  var getSettings = exports.getSettings = function getSettings() {
-    var settings = _$$_REQUIRE(_dependencyMap[1], "./mmkv").storage.getString(STORE_KEY);
-    if (!settings) {
-      return defaultSettings;
-    }
-    try {
-      var _settings = JSON.parse(settings);
-      return Object.assign({}, defaultSettings, _settings);
-    } catch (_unused) {
-      return defaultSettings;
-    }
-  };
-  var resetSettings = exports.resetSettings = function resetSettings() {
-    log.info('resetSettings');
-    _$$_REQUIRE(_dependencyMap[1], "./mmkv").storage.setString(STORE_KEY, JSON.stringify(defaultSettings));
-  };
-},562,[563,569],"src/store/settingStore.ts");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.debugFactory = void 0;
-  var debugFactory = exports.debugFactory = function debugFactory(namespace) {
-    var config = {
-      transport: _$$_REQUIRE(_dependencyMap[0], "react-native-logs").consoleTransport,
-      transportOptions: {
-        colors: {
-          debug: 'blueBright',
-          info: 'greenBright',
-          warn: 'yellowBright',
-          error: 'redBright'
-        }
-      },
-      enabledExtensions: [namespace]
-    };
-    var rootLog = _$$_REQUIRE(_dependencyMap[0], "react-native-logs").logger.createLogger(config);
-    var originalLog = rootLog.extend(namespace);
-    var prefix = 'XStreaming';
-    return {
-      debug: function debug(message) {
-        for (var _len = arguments.length, args = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
-          args[_key - 1] = arguments[_key];
-        }
-        return originalLog.debug.apply(originalLog, [`${prefix}${message}`].concat(args));
-      },
-      info: function info(message) {
-        for (var _len2 = arguments.length, args = new Array(_len2 > 1 ? _len2 - 1 : 0), _key2 = 1; _key2 < _len2; _key2++) {
-          args[_key2 - 1] = arguments[_key2];
-        }
-        return originalLog.info.apply(originalLog, [`${prefix}${message}`].concat(args));
-      },
-      warn: function warn(message) {
-        for (var _len3 = arguments.length, args = new Array(_len3 > 1 ? _len3 - 1 : 0), _key3 = 1; _key3 < _len3; _key3++) {
-          args[_key3 - 1] = arguments[_key3];
-        }
-        return originalLog.warn.apply(originalLog, [`${prefix}${message}`].concat(args));
-      },
-      error: function error(message) {
-        for (var _len4 = arguments.length, args = new Array(_len4 > 1 ? _len4 - 1 : 0), _key4 = 1; _key4 < _len4; _key4++) {
-          args[_key4 - 1] = arguments[_key4];
-        }
-        return originalLog.error.apply(originalLog, [`${prefix}${message}`].concat(args));
-      },
-      log: function log(message) {
-        for (var _len5 = arguments.length, args = new Array(_len5 > 1 ? _len5 - 1 : 0), _key5 = 1; _key5 < _len5; _key5++) {
-          args[_key5 - 1] = arguments[_key5];
-        }
-        return originalLog.log.apply(originalLog, [`${prefix}${message}`].concat(args));
-      }
-    };
-    // return log;
-  };
-},563,[564],"src/utils/debug.ts");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  /**
-   * REACT-NATIVE-LOGS
-   * Alessandro Bottamedi - a.bottamedi@me.com
-   *
-   * Performance-aware simple logger for React-Native with custom levels and transports (colored console, file writing, etc.)
-   *
-   * MIT license
-   *
-   * Copyright (c) 2021 Alessandro Bottamedi.
-   *
-   * Permission is hereby granted, free of charge, to any person obtaining a copy
-   * of this software and associated documentation files (the "Software"), to deal
-   * in the Software without restriction, including without limitation the rights
-   * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-   * copies of the Software, and to permit persons to whom the Software is
-   * furnished to do so, subject to the following conditions:
-   *
-   * The above copyright notice and this permission notice shall be included in all
-   * copies or substantial portions of the Software.
-   *
-   * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-   * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-   * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-   * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-   * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-   * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-   * SOFTWARE.
-   */
-  var _toConsumableArray = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/toConsumableArray");
-  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
-  var _classCallCheck = _$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.sentryTransport = exports.fileAsyncTransport = exports.mapConsoleTransport = exports.consoleTransport = exports.logger = void 0;
-  /** Import preset transports */
-
-  Object.defineProperty(exports, "consoleTransport", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[3], "./transports/consoleTransport").consoleTransport;
-    }
-  });
-  Object.defineProperty(exports, "mapConsoleTransport", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[4], "./transports/mapConsoleTransport").mapConsoleTransport;
-    }
-  });
-  Object.defineProperty(exports, "fileAsyncTransport", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[5], "./transports/fileAsyncTransport").fileAsyncTransport;
-    }
-  });
-  Object.defineProperty(exports, "sentryTransport", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[6], "./transports/sentryTransport").sentryTransport;
-    }
-  });
-  var asyncFunc = function asyncFunc(cb) {
-    setTimeout(function () {
-      return cb();
-    }, 0);
-  };
-  var stringifyFunc = function stringifyFunc(msg) {
-    var stringMsg = "";
-    if (typeof msg === "string") {
-      stringMsg = msg + " ";
-    } else if (typeof msg === "function") {
-      stringMsg = "[function " + msg.name + "()] ";
-    } else if (msg && msg.stack && msg.message) {
-      stringMsg = msg.message + " ";
-    } else {
-      try {
-        stringMsg = "\n" + JSON.stringify(msg, Object.getOwnPropertyNames(msg), 2) + "\n";
-      } catch (error) {
-        stringMsg += "Undefined Message";
-      }
-    }
-    return stringMsg;
-  };
-  /** Reserved key log string to avoid overwriting other methods or properties */
-  var reservedKey = ["extend", "enable", "disable", "getExtensions", "setSeverity", "getSeverity", "patchConsole", "getOriginalConsole"];
-  /** Default configuration parameters for logger */
-  var defaultLogger = {
-    severity: "debug",
-    transport: _$$_REQUIRE(_dependencyMap[3], "./transports/consoleTransport").consoleTransport,
-    transportOptions: {},
-    levels: {
-      debug: 0,
-      info: 1,
-      warn: 2,
-      error: 3
-    },
-    async: false,
-    asyncFunc: asyncFunc,
-    stringifyFunc: stringifyFunc,
-    formatFunc: null,
-    printLevel: true,
-    printDate: true,
-    dateFormat: "time",
-    fixedExtLvlLength: false,
-    enabled: true,
-    enabledExtensions: null,
-    printFileLine: false,
-    fileLineOffset: 0
-  };
-  /** Logger Main Class */
-  var logs = /*#__PURE__*/_createClass(function logs(config) {
-    var _this2 = this;
-    _classCallCheck(this, logs);
-    var _a;
-    this._enabledExtensions = null;
-    this._disabledExtensions = null;
-    this._extensions = [];
-    this._extendedLogs = {};
-    this._maxLevelsChars = 0;
-    this._maxExtensionsChars = 0;
-    /** Log messages methods and level filter */
-    this._log = function (level, extension) {
-      for (var _len = arguments.length, msgs = new Array(_len > 2 ? _len - 2 : 0), _key = 2; _key < _len; _key++) {
-        msgs[_key - 2] = arguments[_key];
-      }
-      if (_this2._async) {
-        return _this2._asyncFunc(function () {
-          _this2._sendToTransport(level, extension, msgs);
-        });
-      } else {
-        return _this2._sendToTransport(level, extension, msgs);
-      }
-    };
-    this._sendToTransport = function (level, extension, msgs) {
-      if (!_this2._enabled) return false;
-      if (!_this2._isLevelEnabled(level)) {
-        return false;
-      }
-      if (extension && !_this2._isExtensionEnabled(extension)) {
-        return false;
-      }
-      var msg = _this2._formatMsg(level, extension, msgs);
-      var transportProps = {
-        msg: msg,
-        rawMsg: msgs,
-        level: {
-          severity: _this2._levels[level],
-          text: level
-        },
-        extension: extension,
-        options: _this2._transportOptions
-      };
-      if (Array.isArray(_this2._transport)) {
-        for (var i = 0; i < _this2._transport.length; i++) {
-          if (typeof _this2._transport[i] !== "function") {
-            throw Error(`[react-native-logs] ERROR: transport is not a function`);
-          } else {
-            _this2._transport[i](transportProps);
-          }
-        }
-      } else {
-        if (typeof _this2._transport !== "function") {
-          throw Error(`[react-native-logs] ERROR: transport is not a function`);
-        } else {
-          _this2._transport(transportProps);
-        }
-      }
-      return true;
-    };
-    this._stringifyMsg = function (msg) {
-      return _this2._stringifyFunc(msg);
-    };
-    this._formatMsg = function (level, extension, msgs) {
-      if (typeof _this2._formatFunc === "function") {
-        return _this2._formatFunc(level, extension, msgs);
-      }
-      var nameTxt = "";
-      if (extension) {
-        var extStr = _this2._fixedExtLvlLength ? extension === null || extension === void 0 ? void 0 : extension.padEnd(_this2._maxExtensionsChars, " ") : extension;
-        nameTxt = `${extStr} | `;
-      }
-      var dateTxt = "";
-      if (_this2._printDate) {
-        if (typeof _this2._dateFormat === "string") {
-          switch (_this2._dateFormat) {
-            case "time":
-              dateTxt = `${new Date().toLocaleTimeString()} | `;
-              break;
-            case "local":
-              dateTxt = `${new Date().toLocaleString()} | `;
-              break;
-            case "utc":
-              dateTxt = `${new Date().toUTCString()} | `;
-              break;
-            case "iso":
-              dateTxt = `${new Date().toISOString()} | `;
-              break;
-            default:
-              break;
-          }
-        } else if (typeof _this2._dateFormat === "function") {
-          dateTxt = _this2._dateFormat(new Date());
-        }
-      }
-      var levelTxt = "";
-      if (_this2._printLevel) {
-        levelTxt = _this2._fixedExtLvlLength ? level.padEnd(_this2._maxLevelsChars, " ") : level;
-        levelTxt = `${levelTxt.toUpperCase()} : `;
-      }
-      var stringMsg = dateTxt + nameTxt + levelTxt;
-      if (Array.isArray(msgs)) {
-        for (var i = 0; i < msgs.length; ++i) {
-          stringMsg += _this2._stringifyMsg(msgs[i]);
-        }
-      } else {
-        stringMsg += _this2._stringifyMsg(msgs);
-      }
-      return stringMsg;
-    };
-    /** Return true if level is enabled */
-    this._isLevelEnabled = function (level) {
-      if (_this2._levels[level] < _this2._levels[_this2._level]) {
-        return false;
-      }
-      return true;
-    };
-    /** Return true if extension is enabled */
-    this._isExtensionEnabled = function (extension) {
-      var _a;
-      if ((_a = _this2._disabledExtensions) === null || _a === void 0 ? void 0 : _a.length) {
-        return !_this2._disabledExtensions.includes(extension);
-      }
-      if (!_this2._enabledExtensions || _this2._enabledExtensions.includes(extension)) {
-        return true;
-      }
-      return false;
-    };
-    /** Extend logger with a new extension */
-    this.extend = function (extension) {
-      if (extension === "console") {
-        throw Error(`[react-native-logs:extend] ERROR: you cannot set [console] as extension, use patchConsole instead`);
-      }
-      if (_this2._extensions.includes(extension)) {
-        return _this2._extendedLogs[extension];
-      }
-      _this2._extendedLogs[extension] = {};
-      _this2._extensions.push(extension);
-      var extendedLog = _this2._extendedLogs[extension];
-      Object.keys(_this2._levels).forEach(function (level) {
-        extendedLog[level] = function () {
-          for (var _len2 = arguments.length, msgs = new Array(_len2), _key2 = 0; _key2 < _len2; _key2++) {
-            msgs[_key2] = arguments[_key2];
-          }
-          _this2._log.apply(_this2, [level, extension].concat(msgs));
-        };
-        extendedLog["extend"] = function (extension) {
-          throw Error(`[react-native-logs] ERROR: you cannot extend a logger from an already extended logger`);
-        };
-        extendedLog["enable"] = function () {
-          throw Error(`[react-native-logs] ERROR: You cannot enable a logger from extended logger`);
-        };
-        extendedLog["disable"] = function () {
-          throw Error(`[react-native-logs] ERROR: You cannot disable a logger from extended logger`);
-        };
-        extendedLog["getExtensions"] = function () {
-          throw Error(`[react-native-logs] ERROR: You cannot get extensions from extended logger`);
-        };
-        extendedLog["setSeverity"] = function (level) {
-          throw Error(`[react-native-logs] ERROR: You cannot set severity from extended logger`);
-        };
-        extendedLog["getSeverity"] = function () {
-          throw Error(`[react-native-logs] ERROR: You cannot get severity from extended logger`);
-        };
-        extendedLog["patchConsole"] = function () {
-          throw Error(`[react-native-logs] ERROR: You cannot patch console from extended logger`);
-        };
-        extendedLog["getOriginalConsole"] = function () {
-          throw Error(`[react-native-logs] ERROR: You cannot get original console from extended logger`);
-        };
-      });
-      _this2._maxExtensionsChars = Math.max.apply(Math, _toConsumableArray(_this2._extensions.map(function (ext) {
-        return ext.length;
-      })));
-      return extendedLog;
-    };
-    /** Enable logger or extension */
-    this.enable = function (extension) {
-      var _a;
-      if (!extension) {
-        _this2._enabled = true;
-        return true;
-      }
-      if (_this2._extensions.includes(extension)) {
-        if (_this2._enabledExtensions) {
-          if (!_this2._enabledExtensions.includes(extension)) {
-            _this2._enabledExtensions.push(extension);
-          }
-        }
-      } else {
-        throw Error(`[react-native-logs:enable] ERROR: Extension [${extension}] not exist`);
-      }
-      if ((_a = _this2._disabledExtensions) === null || _a === void 0 ? void 0 : _a.includes(extension)) {
-        var extIndex = _this2._disabledExtensions.indexOf(extension);
-        if (extIndex > -1) {
-          _this2._disabledExtensions.splice(extIndex, 1);
-        }
-        if (!_this2._disabledExtensions.length) {
-          _this2._disabledExtensions = null;
-        }
-      }
-      return true;
-    };
-    /** Disable logger or extension */
-    this.disable = function (extension) {
-      if (!extension) {
-        _this2._enabled = false;
-        return true;
-      }
-      if (_this2._extensions.includes(extension)) {
-        if (_this2._enabledExtensions) {
-          var extIndex = _this2._enabledExtensions.indexOf(extension);
-          if (extIndex > -1) {
-            _this2._enabledExtensions.splice(extIndex, 1);
-          }
-          if (!_this2._enabledExtensions.length) {
-            _this2._enabledExtensions = null;
-          }
-        }
-      } else {
-        throw Error(`[react-native-logs:disable] ERROR: Extension [${extension}] not exist`);
-      }
-      if (!_this2._disabledExtensions) {
-        _this2._disabledExtensions = [];
-        _this2._disabledExtensions.push(extension);
-      } else if (!_this2._disabledExtensions.includes(extension)) {
-        _this2._disabledExtensions.push(extension);
-      }
-      return true;
-    };
-    /** Return all created extensions */
-    this.getExtensions = function () {
-      return _this2._extensions;
-    };
-    /** Set log severity API */
-    this.setSeverity = function (level) {
-      if (level in _this2._levels) {
-        _this2._level = level;
-      } else {
-        throw Error(`[react-native-logs:setSeverity] ERROR: Level [${level}] not exist`);
-      }
-      return _this2._level;
-    };
-    /** Get current log severity API */
-    this.getSeverity = function () {
-      return _this2._level;
-    };
-    /** Monkey Patch global console.log */
-    this.patchConsole = function () {
-      var extension = "console";
-      var levelKeys = Object.keys(_this2._levels);
-      if (!_this2._originalConsole) {
-        _this2._originalConsole = console;
-      }
-      if (!_this2._transportOptions.consoleFunc) {
-        _this2._transportOptions.consoleFunc = _this2._originalConsole.log;
-      }
-      console["log"] = function () {
-        for (var _len3 = arguments.length, msgs = new Array(_len3), _key3 = 0; _key3 < _len3; _key3++) {
-          msgs[_key3] = arguments[_key3];
-        }
-        _this2._log.apply(_this2, [levelKeys[0], extension].concat(msgs));
-      };
-      levelKeys.forEach(function (level) {
-        if (console[level]) {
-          console[level] = function () {
-            for (var _len4 = arguments.length, msgs = new Array(_len4), _key4 = 0; _key4 < _len4; _key4++) {
-              msgs[_key4] = arguments[_key4];
-            }
-            _this2._log.apply(_this2, [level, extension].concat(msgs));
-          };
-        } else {
-          _this2._originalConsole && _this2._originalConsole.log(`[react-native-logs:patchConsole] WARNING: "${level}" method does not exist in console and will not be available`);
-        }
-      });
-    };
-    this._levels = config.levels;
-    this._level = (_a = config.severity) !== null && _a !== void 0 ? _a : Object.keys(this._levels)[0];
-    this._transport = config.transport;
-    this._transportOptions = config.transportOptions;
-    this._asyncFunc = config.asyncFunc;
-    this._async = config.async;
-    this._stringifyFunc = config.stringifyFunc;
-    this._formatFunc = config.formatFunc;
-    this._dateFormat = config.dateFormat;
-    this._printLevel = config.printLevel;
-    this._printDate = config.printDate;
-    this._fixedExtLvlLength = config.fixedExtLvlLength;
-    this._enabled = config.enabled;
-    if (Array.isArray(config.enabledExtensions)) {
-      this._enabledExtensions = config.enabledExtensions;
-    } else if (typeof config.enabledExtensions === "string") {
-      this._enabledExtensions = [config.enabledExtensions];
-    }
-    /** find max levels characters */
-    if (this._fixedExtLvlLength) {
-      this._maxLevelsChars = Math.max.apply(Math, _toConsumableArray(Object.keys(this._levels).map(function (k) {
-        return k.length;
-      })));
-    }
-    /** Bind correct log levels methods */
-    var _this = this;
-    Object.keys(this._levels).forEach(function (level) {
-      if (typeof level !== "string") {
-        throw Error(`[react-native-logs] ERROR: levels must be strings`);
-      }
-      if (level[0] === "_") {
-        throw Error(`[react-native-logs] ERROR: keys with first char "_" is reserved and cannot be used as levels`);
-      }
-      if (reservedKey.indexOf(level) !== -1) {
-        throw Error(`[react-native-logs] ERROR: [${level}] is a reserved key, you cannot set it as custom level`);
-      }
-      if (typeof _this2._levels[level] === "number") {
-        _this[level] = _this2._log.bind(_this2, level, null);
-      } else {
-        throw Error(`[react-native-logs] ERROR: [${level}] wrong level config`);
-      }
-    }, this);
-  });
-  /**
-   * Create a logger object. All params will take default values if not passed.
-   * each levels has its level severity so we can filter logs with < and > operators
-   * all subsequent levels to the one selected will be exposed (ordered by severity asc)
-   * through the transport
-   */
-  var createLogger = function createLogger(config) {
-    var mergedConfig = Object.assign(Object.assign({}, defaultLogger), config);
-    return new logs(mergedConfig);
-  };
-  var logger = {
-    createLogger: createLogger
-  };
-  exports.logger = logger;
-},564,[6,13,12,565,566,567,568],"node_modules/react-native-logs/dist/index.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.consoleTransport = void 0;
-  var availableColors = {
-    default: null,
-    black: 30,
-    red: 31,
-    green: 32,
-    yellow: 33,
-    blue: 34,
-    magenta: 35,
-    cyan: 36,
-    white: 37,
-    grey: 90,
-    redBright: 91,
-    greenBright: 92,
-    yellowBright: 93,
-    blueBright: 94,
-    magentaBright: 95,
-    cyanBright: 96,
-    whiteBright: 97
-  };
-  var resetColors = "\x1b[0m";
-  var consoleTransport = function consoleTransport(props) {
-    var _a, _b, _c;
-    if (!props) return false;
-    var msg = props.msg;
-    var color;
-    if (((_a = props.options) === null || _a === void 0 ? void 0 : _a.colors) && props.options.colors[props.level.text] && availableColors[props.options.colors[props.level.text]]) {
-      color = `\x1b[${availableColors[props.options.colors[props.level.text]]}m`;
-      msg = `${color}${msg}${resetColors}`;
-    }
-    if (props.extension && ((_b = props.options) === null || _b === void 0 ? void 0 : _b.extensionColors)) {
-      var extensionColor = "\x1b[7m";
-      if (props.options.extensionColors[props.extension] && availableColors[props.options.extensionColors[props.extension]]) {
-        extensionColor = `\x1b[${availableColors[props.options.extensionColors[props.extension]] + 10}m`;
-      }
-      var extStart = color ? resetColors + extensionColor : extensionColor;
-      var extEnd = color ? resetColors + color : resetColors;
-      msg = msg.replace(props.extension, `${extStart} ${props.extension} ${extEnd}`);
-    }
-    if ((_c = props.options) === null || _c === void 0 ? void 0 : _c.consoleFunc) {
-      props.options.consoleFunc(msg.trim());
-    } else {
-      console.log(msg.trim());
-    }
-    return true;
-  };
-  exports.consoleTransport = consoleTransport;
-},565,[],"node_modules/react-native-logs/dist/transports/consoleTransport.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.mapConsoleTransport = void 0;
-  var mapConsoleTransport = function mapConsoleTransport(props) {
-    var _a;
-    if (!props) return false;
-    var logMethod = "log";
-    if (((_a = props.options) === null || _a === void 0 ? void 0 : _a.mapLevels) && props.options.mapLevels[props.level.text]) {
-      logMethod = props.options.mapLevels[props.level.text];
-    } else {
-      logMethod = props.level.text;
-    }
-    if (console[logMethod]) {
-      console[logMethod](props.msg);
-    } else {
-      console.log(props.msg);
-    }
-    return true;
-  };
-  exports.mapConsoleTransport = mapConsoleTransport;
-},566,[],"node_modules/react-native-logs/dist/transports/mapConsoleTransport.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
-    function adopt(value) {
-      return value instanceof P ? value : new P(function (resolve) {
-        resolve(value);
-      });
-    }
-    return new (P || (P = Promise))(function (resolve, reject) {
-      function fulfilled(value) {
-        try {
-          step(generator.next(value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function rejected(value) {
-        try {
-          step(generator["throw"](value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function step(result) {
-        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-      }
-      step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.fileAsyncTransport = void 0;
-  var EXPOqueue = [];
-  var EXPOelaborate = false;
-  var _EXPOFSreadwrite = function EXPOFSreadwrite() {
-    return __awaiter(void 0, void 0, void 0, function* () {
-      EXPOelaborate = true;
-      var item = EXPOqueue[0];
-      var prevFile = yield item.FS.readAsStringAsync(item.file);
-      var newMsg = prevFile + item.msg;
-      yield item.FS.writeAsStringAsync(item.file, newMsg);
-      EXPOelaborate = false;
-      EXPOqueue.shift();
-      if (EXPOqueue.length > 0) {
-        yield _EXPOFSreadwrite();
-      }
-    });
-  };
-  var EXPOcheckqueue = function EXPOcheckqueue(FS, file, msg) {
-    return __awaiter(void 0, void 0, void 0, function* () {
-      EXPOqueue.push({
-        FS: FS,
-        file: file,
-        msg: msg
-      });
-      if (!EXPOelaborate) {
-        yield _EXPOFSreadwrite();
-      }
-    });
-  };
-  var EXPOFSappend = function EXPOFSappend(FS, file, msg) {
-    return __awaiter(void 0, void 0, void 0, function* () {
-      try {
-        var fileInfo = yield FS.getInfoAsync(file);
-        if (!fileInfo.exists) {
-          yield FS.writeAsStringAsync(file, msg);
-          return true;
-        } else {
-          yield EXPOcheckqueue(FS, file, msg);
-          return true;
-        }
-      } catch (error) {
-        console.error(error);
-        return false;
-      }
-    });
-  };
-  var RNFSappend = function RNFSappend(FS, file, msg) {
-    return __awaiter(void 0, void 0, void 0, function* () {
-      try {
-        yield FS.appendFile(file, msg, "utf8");
-        return true;
-      } catch (error) {
-        console.error(error);
-        return false;
-      }
-    });
-  };
-  var fileAsyncTransport = function fileAsyncTransport(props) {
-    var _a, _b, _c;
-    if (!props) return false;
-    var WRITE;
-    var fileName = "log";
-    var filePath;
-    if (!((_a = props === null || props === void 0 ? void 0 : props.options) === null || _a === void 0 ? void 0 : _a.FS)) {
-      throw Error(`react-native-logs: fileAsyncTransport - No FileSystem instance provided`);
-    }
-    if (props.options.FS.DocumentDirectoryPath && props.options.FS.appendFile) {
-      WRITE = RNFSappend;
-      filePath = props.options.FS.DocumentDirectoryPath;
-    } else if (props.options.FS.documentDirectory && props.options.FS.writeAsStringAsync && props.options.FS.readAsStringAsync && props.options.FS.getInfoAsync) {
-      WRITE = EXPOFSappend;
-      filePath = props.options.FS.documentDirectory;
-    } else {
-      throw Error(`react-native-logs: fileAsyncTransport - FileSystem not supported`);
-    }
-    if ((_b = props === null || props === void 0 ? void 0 : props.options) === null || _b === void 0 ? void 0 : _b.fileName) {
-      var today = new Date();
-      var d = today.getDate();
-      var m = today.getMonth() + 1;
-      var y = today.getFullYear();
-      fileName = props.options.fileName;
-      fileName = fileName.replace("{date-today}", `${d}-${m}-${y}`);
-    }
-    if ((_c = props === null || props === void 0 ? void 0 : props.options) === null || _c === void 0 ? void 0 : _c.filePath) filePath = props.options.filePath;
-    var output = `${props === null || props === void 0 ? void 0 : props.msg}\n`;
-    var path = filePath + "/" + fileName;
-    WRITE(props.options.FS, path, output);
-  };
-  exports.fileAsyncTransport = fileAsyncTransport;
-},567,[],"node_modules/react-native-logs/dist/transports/fileAsyncTransport.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.sentryTransport = void 0;
-  var sentryTransport = function sentryTransport(props) {
-    var _a, _b, _c;
-    if (!props) return false;
-    if (!((_a = props === null || props === void 0 ? void 0 : props.options) === null || _a === void 0 ? void 0 : _a.SENTRY)) {
-      throw Error(`react-native-logs: sentryTransport - No sentry instance provided`);
-    }
-    var isError = true;
-    if ((_b = props === null || props === void 0 ? void 0 : props.options) === null || _b === void 0 ? void 0 : _b.errorLevels) {
-      isError = false;
-      if (Array.isArray((_c = props === null || props === void 0 ? void 0 : props.options) === null || _c === void 0 ? void 0 : _c.errorLevels)) {
-        if (props.options.errorLevels.includes(props.level.text)) {
-          isError = true;
-        }
-      } else {
-        if (props.options.errorLevels === props.level.text) {
-          isError = true;
-        }
-      }
-    }
-    try {
-      if (isError) {
-        props.options.SENTRY.captureException(props.msg);
-      } else {
-        props.options.SENTRY.addBreadcrumb(props.msg);
-      }
-      return true;
-    } catch (error) {
-      throw Error(`react-native-logs: sentryTransport - Error oon send msg to Sentry`);
-    }
-  };
-  exports.sentryTransport = sentryTransport;
-},568,[],"node_modules/react-native-logs/dist/transports/sentryTransport.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.storage = void 0;
-  var storage = exports.storage = new (_$$_REQUIRE(_dependencyMap[0], "react-native-mmkv-storage").MMKVLoader)().initialize();
-},569,[570],"src/store/mmkv.ts");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var __createBinding = this && this.__createBinding || (Object.create ? function (o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    var desc = Object.getOwnPropertyDescriptor(m, k);
-    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-      desc = {
-        enumerable: true,
-        get: function get() {
-          return m[k];
-        }
-      };
-    }
-    Object.defineProperty(o, k2, desc);
-  } : function (o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-  });
-  var __setModuleDefault = this && this.__setModuleDefault || (Object.create ? function (o, v) {
-    Object.defineProperty(o, "default", {
-      enumerable: true,
-      value: v
-    });
-  } : function (o, v) {
-    o["default"] = v;
-  });
-  var __importStar = this && this.__importStar || function (mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    __setModuleDefault(result, mod);
-    return result;
-  };
-  var __importDefault = this && this.__importDefault || function (mod) {
-    return mod && mod.__esModule ? mod : {
-      "default": mod
-    };
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.useMMKVRef = exports.createMMKVRefHookForStorage = exports.IDSTORE_ID = exports.getAllMMKVInstanceIDs = exports.getCurrentMMKVInstanceIDs = exports.IOSAccessibleStates = exports.ProcessingModes = exports.MMKVLoader = exports.MMKVInstance = exports.init = exports.isLoaded = exports.useIndex = exports.create = exports.useMMKVStorage = void 0;
-  var mmkvinstance_1 = __importDefault(_$$_REQUIRE(_dependencyMap[0], "./src/mmkvinstance"));
-  exports.MMKVInstance = mmkvinstance_1.default;
-  Object.defineProperty(exports, "useIndex", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[1], "./src/hooks/useIndex").useIndex;
-    }
-  });
-  Object.defineProperty(exports, "create", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[2], "./src/hooks/useMMKV").create;
-    }
-  });
-  Object.defineProperty(exports, "useMMKVStorage", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[2], "./src/hooks/useMMKV").useMMKVStorage;
-    }
-  });
-  Object.defineProperty(exports, "createMMKVRefHookForStorage", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[3], "./src/hooks/useMMKVRef").createMMKVRefHookForStorage;
-    }
-  });
-  Object.defineProperty(exports, "useMMKVRef", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[3], "./src/hooks/useMMKVRef").useMMKVRef;
-    }
-  });
-  Object.defineProperty(exports, "getCurrentMMKVInstanceIDs", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[4], "./src/initializer").getCurrentMMKVInstanceIDs;
-    }
-  });
-  var mmkvloader_1 = __importDefault(_$$_REQUIRE(_dependencyMap[5], "./src/mmkvloader"));
-  exports.MMKVLoader = mmkvloader_1.default;
-  var IDStore_1 = __importDefault(_$$_REQUIRE(_dependencyMap[6], "./src/mmkv/IDStore"));
-  Object.defineProperty(exports, "init", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[7], "./src/mmkv/init").init;
-    }
-  });
-  Object.defineProperty(exports, "isLoaded", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[7], "./src/mmkv/init").isLoaded;
-    }
-  });
-  var module_1 = __importStar(_$$_REQUIRE(_dependencyMap[8], "./src/module"));
-  Object.defineProperty(exports, "IOSAccessibleStates", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[9], "./src/utils").IOSAccessibleStates;
-    }
-  });
-  Object.defineProperty(exports, "ProcessingModes", {
-    enumerable: true,
-    get: function get() {
-      return _$$_REQUIRE(_dependencyMap[9], "./src/utils").ProcessingModes;
-    }
-  });
-  var MMKVStorage = {
-    /**
-     * @deprecated Use `import {MMKVLoader} from "react-native-mmkv-storage`"
-     */
-    Loader: mmkvloader_1.default,
-    /**
-     * @deprecated Use `import {MMKVInstance} from "react-native-mmkv-storage`"
-     */
-    API: mmkvinstance_1.default,
-    /**
-     * @deprecated Use `import {ProcessingModes} from "react-native-mmkv-storage`"
-     */
-    MODES: _$$_REQUIRE(_dependencyMap[9], "./src/utils").ProcessingModes,
-    /**
-     * @deprecated Use `import {IOSAccessibleStates} from "react-native-mmkv-storage`"
-     */
-    ACCESSIBLE: _$$_REQUIRE(_dependencyMap[9], "./src/utils").IOSAccessibleStates,
-    /**
-     * @deprecated Use `import {getAllMMKVInstanceIDs} from "react-native-mmkv-storage`"
-     */
-    getAllMMKVInstanceIDs: IDStore_1.default.getAllMMKVInstanceIDs,
-    /**
-     * @deprecated Use `import {getCurrentMMKVInstanceIDs} from "react-native-mmkv-storage`"
-     */
-    getCurrentMMKVInstanceIDs: _$$_REQUIRE(_dependencyMap[4], "./src/initializer").getCurrentMMKVInstanceIDs,
-    /**
-     * @deprecated Use `import {IDSTORE_ID} from "react-native-mmkv-storage`"
-     */
-    IDSTORE_ID: IDStore_1.default.STORE_ID,
-    _jsiModule: module_1.default,
-    _bridgeModule: module_1.mmkvBridgeModule
-  };
-  exports.default = MMKVStorage;
-  var _IDStore_1$default = IDStore_1.default,
-    getAllMMKVInstanceIDs = _IDStore_1$default.getAllMMKVInstanceIDs,
-    IDSTORE_ID = _IDStore_1$default.STORE_ID;
-  exports.getAllMMKVInstanceIDs = getAllMMKVInstanceIDs;
-  exports.IDSTORE_ID = IDSTORE_ID;
-},570,[571,588,590,592,578,593,574,594,575,577],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/index.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
-  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
-  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
-    function adopt(value) {
-      return value instanceof P ? value : new P(function (resolve) {
-        resolve(value);
-      });
-    }
-    return new (P || (P = Promise))(function (resolve, reject) {
-      function fulfilled(value) {
-        try {
-          step(generator.next(value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function rejected(value) {
-        try {
-          step(generator["throw"](value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function step(result) {
-        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-      }
-      step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-  };
-  var __importDefault = this && this.__importDefault || function (mod) {
-    return mod && mod.__esModule ? mod : {
-      "default": mod
-    };
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  var encryption_1 = __importDefault(_$$_REQUIRE(_dependencyMap[2], "./encryption"));
-  var eventmanager_1 = __importDefault(_$$_REQUIRE(_dependencyMap[3], "./eventmanager"));
-  var indexer_1 = __importDefault(_$$_REQUIRE(_dependencyMap[4], "./indexer/indexer"));
-  var IDStore_1 = __importDefault(_$$_REQUIRE(_dependencyMap[5], "./mmkv/IDStore"));
-  var module_1 = __importDefault(_$$_REQUIRE(_dependencyMap[6], "./module"));
-  var transactions_1 = __importDefault(_$$_REQUIRE(_dependencyMap[7], "./transactions"));
-  function assert(type, value) {
-    if (type === 'array') {
-      if (!Array.isArray(value)) throw new Error(`Trying to set ${typeof value} as a ${type}.`);
-    } else {
-      if (typeof value !== type) throw new Error(`Trying to set ${typeof value} as a ${type}.`);
-    }
-  }
-  var MMKVInstance = /*#__PURE__*/function () {
-    function MMKVInstance(id) {
-      var _this = this;
-      _classCallCheck(this, MMKVInstance);
-      /**
-       * Set a string value to storage for the given key.
-       */
-      this.setString = function (key, value) {
-        if (_this.transactions.beforewrite['string']) {
-          value = _this.transactions.transact('string', 'beforewrite', key, value);
-        }
-        if (_this.handleNullOrUndefined(key, value)) return true;
-        assert('string', value);
-        var result = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.setStringMMKV, key, value, _this.instanceID);
-        if (result) {
-          if (_this.isRegisterd(key)) {
-            _this.ev.publish(`${key}:onwrite`, {
-              key: key,
-              value: value
-            });
-          }
-          if (_this.transactions.onwrite['string']) {
-            _this.transactions.transact('string', 'onwrite', key, value);
-          }
-        }
-        return result;
-      };
-      /**
-       * Get the string value for the given key.
-       */
-      this.getString = function (key, callback) {
-        var string = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.getStringMMKV, key, _this.instanceID);
-        if (_this.transactions.onread['string']) {
-          string = _this.transactions.transact('string', 'onread', key, string);
-        }
-        callback && callback(null, string);
-        return string;
-      };
-      /**
-       * Set a number value to storage for the given key.
-       */
-      this.setInt = function (key, value) {
-        if (_this.transactions.beforewrite['number']) {
-          value = _this.transactions.transact('number', 'beforewrite', key, value);
-        }
-        if (_this.handleNullOrUndefined(key, value)) return true;
-        assert('number', value);
-        var result = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.setNumberMMKV, key, value, _this.instanceID);
-        if (result) {
-          if (_this.isRegisterd(key)) {
-            _this.ev.publish(`${key}:onwrite`, {
-              key: key,
-              value: value
-            });
-          }
-          _this.transactions.transact('number', 'onwrite', key, value);
-        }
-        return result;
-      };
-      /**
-       * Get the number value for the given key
-       */
-      this.getInt = function (key, callback) {
-        var int = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.getNumberMMKV, key, _this.instanceID);
-        if (_this.transactions.onread['number']) {
-          int = _this.transactions.transact('number', 'onread', key, int);
-        }
-        callback && callback(null, int);
-        return int;
-      };
-      /**
-       * Set a boolean value to storage for the given key
-       */
-      this.setBool = function (key, value) {
-        if (_this.transactions.beforewrite['boolean']) {
-          value = _this.transactions.transact('boolean', 'beforewrite', key, value);
-        }
-        if (_this.handleNullOrUndefined(key, value)) return true;
-        assert('boolean', value);
-        var result = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.setBoolMMKV, key, value, _this.instanceID);
-        if (result) {
-          if (_this.isRegisterd(key)) {
-            _this.ev.publish(`${key}:onwrite`, {
-              key: key,
-              value: value
-            });
-          }
-          _this.transactions.transact('boolean', 'onwrite', key, value);
-        }
-        return result;
-      };
-      /**
-       * Get the boolean value for the given key.
-       */
-      this.getBool = function (key, callback) {
-        var bool = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.getBoolMMKV, key, _this.instanceID);
-        if (_this.transactions.onread['boolean']) {
-          bool = _this.transactions.transact('boolean', 'onread', key, bool);
-        }
-        callback && callback(null, bool);
-        return bool;
-      };
-      /**
-       * Set an Object to storage for a given key.
-       *
-       * Note that this function does **not** work with the Map data type
-       */
-      this.setMap = function (key, value) {
-        if (_this.transactions.beforewrite['object']) {
-          value = _this.transactions.transact('object', 'beforewrite', key, value);
-        }
-        if (_this.handleNullOrUndefined(key, value)) return true;
-        assert('object', value);
-        var result = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.setMapMMKV, key, JSON.stringify(value), _this.instanceID);
-        if (result) {
-          if (_this.isRegisterd(key)) {
-            _this.ev.publish(`${key}:onwrite`, {
-              key: key,
-              value: value
-            });
-          }
-          if (_this.transactions.onwrite['object']) {
-            _this.transactions.transact('object', 'onwrite', key, value);
-          }
-        }
-        return result;
-      };
-      /**
-       * Get an Object from storage for a given key.
-       */
-      this.getMap = function (key, callback) {
-        var json = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.getMapMMKV, key, _this.instanceID);
-        try {
-          if (json) {
-            var map = JSON.parse(json);
-            if (_this.transactions.onread['object']) {
-              map = _this.transactions.transact('object', 'onread', key, map);
-            }
-            callback && callback(null, map);
-            return map;
-          }
-        } catch (e) {}
-        _this.transactions.transact('object', 'onread', key);
-        callback && callback(null, null);
-        return null;
-      };
-      /**
-       * Set an array to storage for the given key.
-       */
-      this.setArray = function (key, value) {
-        if (_this.transactions.beforewrite['array']) {
-          value = _this.transactions.transact('array', 'beforewrite', key, value);
-        }
-        if (_this.handleNullOrUndefined(key, value)) return true;
-        assert('array', value);
-        var result = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.setArrayMMKV, key, JSON.stringify(value), _this.instanceID);
-        if (result) {
-          if (_this.isRegisterd(key)) {
-            _this.ev.publish(`${key}:onwrite`, {
-              key: key,
-              value: value
-            });
-          }
-          if (_this.transactions.onwrite['array']) {
-            _this.transactions.transact('array', 'onwrite', key, value);
-          }
-        }
-        return result;
-      };
-      /**
-       * get an array from the storage for give key.
-       */
-      this.getArray = function (key, callback) {
-        var json = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.getMapMMKV, key, _this.instanceID);
-        try {
-          if (json) {
-            var array = JSON.parse(json);
-            if (_this.transactions.onread['array']) {
-              array = _this.transactions.transact('array', 'onread', key, array);
-            }
-            callback && callback(null, array);
-            return array;
-          }
-        } catch (e) {}
-        _this.transactions.transact('array', 'onread', key);
-        callback && callback(null, null);
-        return null;
-      };
-      /**
-       * Retrieve multiple items for the given array of keys.
-       *
-       */
-      this.getMultipleItems = function (keys, type) {
-        var items = [];
-        if (type === 'map') type = 'object';
-        if (type === 'string') {
-          for (var i = 0; i < keys.length; i++) {
-            var item = [keys[i], _this.getString(keys[i])];
-            if (_this.transactions.onread[type]) {
-              item[1] = _this.transactions.transact(type, 'onread', item[0], item[1]);
-            }
-            items.push(item);
-          }
-          return items;
-        } else if (type === 'array') {
-          for (var _i = 0; _i < keys.length; _i++) {
-            var _item = [keys[_i], _this.getArray(keys[_i])];
-            if (_this.transactions.onread[type]) {
-              _item[1] = _this.transactions.transact(type, 'onread', _item[0], _item[1]);
-            }
-            items.push(_item);
-          }
-          return items;
-        } else if (type === 'object') {
-          for (var _i2 = 0; _i2 < keys.length; _i2++) {
-            var _item2 = [keys[_i2], _this.getMap(keys[_i2])];
-            if (_this.transactions.onread[type]) {
-              _item2[1] = _this.transactions.transact(type, 'onread', _item2[0], _item2[1]);
-            }
-            items.push(_item2);
-          }
-          return items;
-        } else if (type === 'boolean') {
-          for (var _i3 = 0; _i3 < keys.length; _i3++) {
-            var _item3 = [keys[_i3], _this.getBool(keys[_i3])];
-            if (_this.transactions.onread[type]) {
-              _item3[1] = _this.transactions.transact(type, 'onread', _item3[0], _item3[1]);
-            }
-            items.push(_item3);
-          }
-          return items;
-        } else if (type === 'number') {
-          for (var _i4 = 0; _i4 < keys.length; _i4++) {
-            var _item4 = [keys[_i4], _this.getInt(keys[_i4])];
-            if (_this.transactions.onread[type]) {
-              _item4[1] = _this.transactions.transact(type, 'onread', _item4[0], _item4[1]);
-            }
-            items.push(_item4);
-          }
-          return items;
-        }
-      };
-      this.instanceID = id;
-      this.encryption = new encryption_1.default(id);
-      this.indexer = new indexer_1.default(id);
-      this.ev = new eventmanager_1.default();
-      this.transactions = new transactions_1.default();
-      this.options = _$$_REQUIRE(_dependencyMap[9], "./utils").options[id];
-    }
-    return _createClass(MMKVInstance, [{
-      key: "isRegisterd",
-      value: function isRegisterd(key) {
-        return this.ev._registry[`${key}:onwrite`];
-      }
-    }, {
-      key: "handleNullOrUndefined",
-      value: function handleNullOrUndefined(key, value) {
-        if (value === null || value === undefined) {
-          this.removeItem(key);
-          return true;
-        }
-        return false;
-      }
-      /**
-       * Set a string value to storage for the given key.
-       * This method is added for redux-persist/zustand support.
-       *
-       */
-    }, {
-      key: "setItem",
-      value: function setItem(key, value, callback) {
-        return __awaiter(this, void 0, void 0, function* () {
-          var _this2 = this;
-          return new Promise(function (resolve) {
-            var result = _this2.setString(key, value);
-            callback && callback(null);
-            resolve(result);
-          });
-        });
-      }
-      /**
-       * Get the string value for the given key.
-       * This method is added for redux-persist/zustand support.
-       */
-    }, {
-      key: "getItem",
-      value: function getItem(key, callback) {
-        return __awaiter(this, void 0, void 0, function* () {
-          var _this3 = this;
-          return new Promise(function (resolve) {
-            resolve(_this3.getString(key, callback));
-          });
-        });
-      }
-      /**
-       * Set a string value to storage for the given key.
-       */
-    }, {
-      key: "setStringAsync",
-      value: function setStringAsync(key, value) {
-        var _this4 = this;
-        return new Promise(function (resolve) {
-          resolve(_this4.setString(key, value));
-        });
-      }
-      /**
-       * Get the string value for the given key.
-       */
-    }, {
-      key: "getStringAsync",
-      value: function getStringAsync(key) {
-        var _this5 = this;
-        return new Promise(function (resolve) {
-          resolve(_this5.getString(key));
-        });
-      }
-      /**
-       * Set a number value to storage for the given key.
-       */
-    }, {
-      key: "setIntAsync",
-      value: function setIntAsync(key, value) {
-        var _this6 = this;
-        return new Promise(function (resolve) {
-          resolve(_this6.setInt(key, value));
-        });
-      }
-      /**
-       * Get the number value for the given key.
-       */
-    }, {
-      key: "getIntAsync",
-      value: function getIntAsync(key) {
-        var _this7 = this;
-        return new Promise(function (resolve) {
-          resolve(_this7.getInt(key));
-        });
-      }
-      /**
-       * Set a boolean value to storage for the given key.
-       *
-       */
-    }, {
-      key: "setBoolAsync",
-      value: function setBoolAsync(key, value) {
-        var _this8 = this;
-        return new Promise(function (resolve) {
-          resolve(_this8.setBool(key, value));
-        });
-      }
-      /**
-       * Get the boolean value for the given key.
-       */
-    }, {
-      key: "getBoolAsync",
-      value: function getBoolAsync(key) {
-        var _this9 = this;
-        return new Promise(function (resolve) {
-          resolve(_this9.getBool(key));
-        });
-      }
-      /**
-       * Set an Object to storage for the given key.
-       *
-       * Note that this function does **not** work with the Map data type.
-       *
-       */
-    }, {
-      key: "setMapAsync",
-      value: function setMapAsync(key, value) {
-        var _this0 = this;
-        return new Promise(function (resolve) {
-          resolve(_this0.setMap(key, value));
-        });
-      }
-      /**
-       * Get then Object from storage for the given key.
-       */
-    }, {
-      key: "getMapAsync",
-      value: function getMapAsync(key) {
-        var _this1 = this;
-        return new Promise(function (resolve) {
-          resolve(_this1.getMap(key));
-        });
-      }
-      /**
-       * Set items in bulk of same type at once
-       *
-       * If a value against a key is null/undefined, it will be
-       * set as null.
-       *
-       * @param keys Array of keys
-       * @param values Array of values
-       * @param type
-       */
-    }, {
-      key: "setMultipleItemsAsync",
-      value: function setMultipleItemsAsync(items, type) {
-        return __awaiter(this, void 0, void 0, function* () {
-          var _this10 = this;
-          if (type === 'object') type = 'map';
-          var values = [];
-          if (type === 'string' || type === 'array' || type === 'map') {
-            values = items.map(function (item) {
-              var value = item[1];
-              if (_this10.transactions.beforewrite[type]) {
-                value = _this10.transactions.transact(type, 'beforewrite', item[0], value);
-              }
-              if (type === 'string') return value;
-              return value ? JSON.stringify(value) : value;
-            });
-            (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.setMultiMMKV, items.map(function (item) {
-              return item[0];
-            }), values, `${type}Index`, this.instanceID);
-          } else {
-            if (type === 'boolean') {
-              for (var i = 0; i < items.length; i++) {
-                var item = items[i];
-                var value = item[1];
-                if (this.transactions.beforewrite[type]) {
-                  value = this.transactions.transact(type, 'beforewrite', item[0], value);
-                }
-                values[i] = value;
-                this.setBool(item[0], value);
-              }
-            } else if (type === 'number') {
-              for (var _i5 = 0; _i5 < items.length; _i5++) {
-                var _item5 = items[_i5];
-                var _value = _item5[1];
-                if (this.transactions.beforewrite[type]) {
-                  _value = this.transactions.transact(type, 'beforewrite', _item5[0], _value);
-                }
-                values[_i5] = _value;
-                this.setInt(_item5[0], _value);
-              }
-            }
-          }
-          queueMicrotask(function () {
-            items === null || items === void 0 ? void 0 : items.forEach(function (item, index) {
-              if (_this10.isRegisterd(item[0])) {
-                _this10.ev.publish(`${item[0]}:onwrite`, {
-                  key: item[0],
-                  value: values[index]
-                });
-              }
-              if (_this10.transactions.onwrite[type]) {
-                _this10.transactions.transact(type, 'onwrite', item[0], values[index]);
-              }
-            });
-          });
-          return true;
-        });
-      }
-      /**
-       * Retrieve multiple items for the given array of keys
-       */
-    }, {
-      key: "getMultipleItemsAsync",
-      value: function getMultipleItemsAsync(keys, type) {
-        return __awaiter(this, void 0, void 0, function* () {
-          var _this11 = this;
-          var items = [];
-          if (type === 'map') type = 'object';
-          if (type === 'array' || type === 'string' || type === 'object') {
-            var result = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.getMultiMMKV, keys, this.instanceID);
-            if (type === 'string') return keys.map(function (key, index) {
-              return [key, result[index]];
-            });
-            return keys.map(function (key, index) {
-              var value = result[index] ? JSON.parse(result[index]) : result[index];
-              if (_this11.transactions.onread[type]) {
-                value = _this11.transactions.transact(type, 'onread', key, value);
-              }
-              return [key, value];
-            });
-          }
-          if (type === 'boolean') {
-            for (var i = 0; i < keys.length; i++) {
-              var value = this.getBool(keys[i]);
-              if (this.transactions.onread[type]) {
-                value = this.transactions.transact(type, 'onread', keys[i], value);
-              }
-              var item = [keys[i], value];
-              items.push(item);
-            }
-            return items;
-          } else if (type === 'number') {
-            for (var _i6 = 0; _i6 < keys.length; _i6++) {
-              var _value2 = this.getInt(keys[_i6]);
-              if (this.transactions.onread[type]) {
-                _value2 = this.transactions.transact(type, 'onread', keys[_i6], _value2);
-              }
-              var _item6 = [keys[_i6], _value2];
-              items.push(_item6);
-            }
-            return items;
-          }
-        });
-      }
-      /**
-       * Set an array to storage for the given key.
-       */
-    }, {
-      key: "setArrayAsync",
-      value: function setArrayAsync(key, value) {
-        return __awaiter(this, void 0, void 0, function* () {
-          var _this12 = this;
-          return new Promise(function (resolve) {
-            resolve(_this12.setArray(key, value));
-          });
-        });
-      }
-      /**
-       * Get the array from the storage for the given key.
-       */
-    }, {
-      key: "getArrayAsync",
-      value: function getArrayAsync(key) {
-        return __awaiter(this, void 0, void 0, function* () {
-          var _this13 = this;
-          return new Promise(function (resolve) {
-            resolve(_this13.getArray(key));
-          });
-        });
-      }
-      /**
-       *
-       * Get all Storage Instance IDs that are currently loaded.
-       *
-       */
-    }, {
-      key: "getCurrentMMKVInstanceIDs",
-      value: function getCurrentMMKVInstanceIDs() {
-        return (0, _$$_REQUIRE(_dependencyMap[10], "./initializer").getCurrentMMKVInstanceIDs)();
-      }
-      /**
-       *
-       * Get all Storage Instance IDs.
-       *
-       */
-    }, {
-      key: "getAllMMKVInstanceIDs",
-      value: function getAllMMKVInstanceIDs() {
-        return IDStore_1.default.getAllMMKVInstanceIDs();
-      }
-      /**
-       * Remove an item from storage for a given key.
-       *
-       * If you are removing large number of keys, use `removeItems` instead.
-       */
-    }, {
-      key: "removeItem",
-      value: function removeItem(key) {
-        var result = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.removeValueMMKV, key, this.instanceID);
-        if (result) {
-          if (this.isRegisterd(key)) {
-            this.ev.publish(`${key}:onwrite`, {
-              key: key,
-              value: null
-            });
-          }
-        }
-        if (this.transactions.ondelete) {
-          this.transactions.transact('string', 'ondelete', key);
-        }
-        return result;
-      }
-      /**
-       * Remove multiple items from storage for given keys
-       *
-       */
-    }, {
-      key: "removeItems",
-      value: function removeItems(keys) {
-        var _this14 = this;
-        var result = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.removeValuesMMKV, keys.filter(function (key) {
-          return key !== _this14.instanceID;
-        }), this.instanceID);
-        for (var key of keys) {
-          if (result) {
-            if (this.isRegisterd(key)) {
-              this.ev.publish(`${key}:onwrite`, {
-                key: key,
-                value: null
-              });
-            }
-          }
-          if (this.transactions.ondelete) {
-            this.transactions.transact('string', 'ondelete', key);
-          }
-        }
-        return result;
-      }
-      /**
-       * Remove all keys and values from storage.
-       */
-    }, {
-      key: "clearStore",
-      value: function clearStore() {
-        var _this15 = this;
-        var keys = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.getAllKeysMMKV, this.instanceID);
-        var cleared = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.clearMMKV, this.instanceID);
-        module_1.default.setBoolMMKV(this.instanceID, true, this.instanceID);
-        queueMicrotask(function () {
-          keys === null || keys === void 0 ? void 0 : keys.forEach(function (key) {
-            if (_this15.isRegisterd(key)) {
-              _this15.ev.publish(`${key}:onwrite`, {
-                key: key
-              });
-            }
-            if (_this15.transactions.ondelete) {
-              _this15.transactions.transact('string', 'ondelete', key);
-            }
-          });
-        });
-        return cleared;
-      }
-      /**
-       * Get the key and alias for the encrypted storage
-       */
-    }, {
-      key: "getKey",
-      value: function getKey() {
-        var _utils_1$options$this = _$$_REQUIRE(_dependencyMap[9], "./utils").options[this.instanceID],
-          alias = _utils_1$options$this.alias,
-          key = _utils_1$options$this.key;
-        return {
-          alias: alias,
-          key: key
-        };
-      }
-      /**
-       * Clear memory cache of the current MMKV instance
-       */
-    }, {
-      key: "clearMemoryCache",
-      value: function clearMemoryCache() {
-        var cleared = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.clearMemoryCache, this.instanceID);
-        return cleared;
-      }
-    }]);
-  }();
-  exports.default = MMKVInstance;
-},571,[12,13,572,580,581,574,575,587,579,577,578],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/mmkvinstance.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
-  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
-  var __importDefault = this && this.__importDefault || function (mod) {
-    return mod && mod.__esModule ? mod : {
-      "default": mod
-    };
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  var keygen_1 = __importDefault(_$$_REQUIRE(_dependencyMap[2], "./keygen"));
-  var IDStore_1 = __importDefault(_$$_REQUIRE(_dependencyMap[3], "./mmkv/IDStore"));
-  var module_1 = __importDefault(_$$_REQUIRE(_dependencyMap[4], "./module"));
-  function encryptStorage(id, key) {
-    var secureKeyStorage = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
-    var alias = arguments.length > 3 ? arguments[3] : undefined;
-    var accessibleMode = arguments.length > 4 ? arguments[4] : undefined;
-    if (secureKeyStorage) {
-      module_1.default.setSecureKey(alias, key, accessibleMode);
-      module_1.default.encryptMMKV(key, id);
-      module_1.default.setBoolMMKV(id, true, id);
-      IDStore_1.default.add(id, true, alias);
-    } else {
-      module_1.default.encryptMMKV(key, id);
-      module_1.default.setBoolMMKV(id, true, id);
-      IDStore_1.default.add(id, true, null);
-    }
-    return true;
-  }
-  var encryption = /*#__PURE__*/function () {
-    function encryption(id) {
-      _classCallCheck(this, encryption);
-      var opts = _$$_REQUIRE(_dependencyMap[5], "./utils").options[id];
-      this.instanceID = opts.instanceID;
-      this.alias = opts.alias;
-      this.aliasPrefix = opts.aliasPrefix;
-      this.key = opts.key;
-      this.accessibleMode = opts.accessibleMode;
-      this.initialized = opts.initialized;
-    }
-    /**
-     * You can encrypt an MMKV instance anytime, even after it is created.
-     *
-     * Calling this without a key will generate a key itself & store it in secure storage.
-     * If no parameters are provided, a key is generated and securely stored in the storage with the default alias for later use.
-     *
-     * Note that you don't need to use this method if you use `withEncryption()` at initialization.
-     * This is only used for encrypting an unencrypted instance at runtime.
-     *
-     * @param key; Provide a custom key to encrypt the storage.
-     * @param secureKeyStorage Store the key in secure storage.
-     * @param alias Provide a custom alias to store the key with in secure storage
-     * @param accessibleMode Set accessible mode for secure storage on ios devices
-     * @returns An object with alias and key
-     */
-    return _createClass(encryption, [{
-      key: "encrypt",
-      value: function encrypt(key) {
-        var secureKeyStorage = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
-        var alias = arguments.length > 2 ? arguments[2] : undefined;
-        var accessibleMode = arguments.length > 3 ? arguments[3] : undefined;
-        if (accessibleMode) {
-          this.accessibleMode = accessibleMode;
-        }
-        this.alias = (0, _$$_REQUIRE(_dependencyMap[5], "./utils").stringToHex)(this.aliasPrefix + this.instanceID);
-        this.key = key || (0, keygen_1.default)();
-        _$$_REQUIRE(_dependencyMap[5], "./utils").options[this.instanceID].key = this.key;
-        if (secureKeyStorage) {
-          this.alias = (0, _$$_REQUIRE(_dependencyMap[5], "./utils").stringToHex)(alias ? this.aliasPrefix + alias : this.aliasPrefix + this.instanceID);
-        }
-        _$$_REQUIRE(_dependencyMap[5], "./utils").options[this.instanceID].alias = this.alias;
-        if (!_$$_REQUIRE(_dependencyMap[6], "./initializer").currentInstancesStatus[this.instanceID]) {
-          (0, _$$_REQUIRE(_dependencyMap[6], "./initializer").initialize)(this.instanceID);
-          _$$_REQUIRE(_dependencyMap[6], "./initializer").currentInstancesStatus[this.instanceID] = true;
-        }
-        return encryptStorage(this.instanceID, this.key, secureKeyStorage, this.alias, this.accessibleMode);
-      }
-      /**
-       * You can decrypt an encrypted MMKV instance anytime, even after it is created.
-       * Decrypting the storage will delete the key you encrypted it with
-       *
-       */
-    }, {
-      key: "decrypt",
-      value: function decrypt() {
-        (0, _$$_REQUIRE(_dependencyMap[7], "./handlers").handleAction)(module_1.default.decryptMMKV, this.instanceID);
-        module_1.default.setBoolMMKV(this.instanceID, true, this.instanceID);
-        IDStore_1.default.add(this.instanceID, false, null);
-        return true;
-      }
-      /**
-       * Change the encryption key incase the old one has been compromised.
-       * @param  key; Provide a custom key to encrypt the storage.
-       * @param secureKeyStorage Store the key in secure storage.
-       * @param alias Provide a custom alias to store the key with in secure storage
-       * @param accessibleMode Set accessible mode for secure storage on ios devices
-       */
-    }, {
-      key: "changeEncryptionKey",
-      value: function changeEncryptionKey(key) {
-        var secureKeyStorage = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
-        var alias = arguments.length > 2 ? arguments[2] : undefined;
-        var accessibleMode = arguments.length > 3 ? arguments[3] : undefined;
-        return this.encrypt(key, secureKeyStorage, alias, accessibleMode);
-      }
-    }]);
-  }();
-  exports.default = encryption;
-},572,[12,13,573,574,575,577,578,579],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/encryption.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  var lowercase = 'abcdefghijklmnopqrstuvwxyz';
-  var uppercase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  var numbers = '0123456789';
-  var all = lowercase + uppercase + numbers;
-  /**
-   * A utility function that generates a strong password
-   * @returns
-   */
-  function generatePassword() {
-    var password = '';
-    password += pick(password, lowercase, 1, 5);
-    password += pick(password, uppercase, 1, 5);
-    password += pick(password, all, 10);
-    return shuffle(password);
-  }
-  exports.default = generatePassword;
-  function pick(exclusions, string, min, max) {
-    var n,
-      chars = '';
-    if (max === undefined) {
-      n = min;
-    } else {
-      n = min + Math.floor(Math.random() * (max - min + 1));
-    }
-    var i = 0;
-    while (i < n) {
-      var character = string.charAt(Math.floor(Math.random() * string.length));
-      if (exclusions.indexOf(character) < 0 && chars.indexOf(character) < 0) {
-        chars += character;
-        i++;
-      }
-    }
-    return chars;
-  }
-  function shuffle(string) {
-    var array = string.split('');
-    var tmp,
-      current,
-      top = array.length;
-    if (top) while (--top) {
-      current = Math.floor(Math.random() * (top + 1));
-      tmp = array[current];
-      array[current] = array[top];
-      array[top] = tmp;
-    }
-    return array.join('');
-  }
-},573,[],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/keygen.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var __importDefault = this && this.__importDefault || function (mod) {
-    return mod && mod.__esModule ? mod : {
-      "default": mod
-    };
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  var react_native_1 = _$$_REQUIRE(_dependencyMap[0], "react-native");
-  var module_1 = __importDefault(_$$_REQUIRE(_dependencyMap[1], "../module"));
-  var STORE_ID = react_native_1.Platform.OS === 'ios' ? 'mmkvIdStore' : 'mmkvIDStore';
-  /**
-   *	Store instance properties that we will use later to
-   *  load the storage again.
-   */
-  function add(id, encrypted, alias) {
-    var storeUnit = {
-      id: id,
-      encrypted: encrypted,
-      alias: alias
-    };
-    module_1.default.setStringMMKV(id, JSON.stringify(storeUnit), STORE_ID);
-  }
-  /**
-   * Check if the storage instance with the given ID is encrypted or not.
-   */
-  function encrypted(id) {
-    var json = module_1.default.getStringMMKV(id, STORE_ID);
-    if (!json) {
-      return false;
-    }
-    var storeUnit = JSON.parse(json);
-    return storeUnit.encrypted;
-  }
-  /**
-   * Get the alias for the storage which we used
-   * to store the crypt key in secure storage.
-   * @param {string} id instance id
-   */
-  function getAlias(id) {
-    var json = module_1.default.getStringMMKV(id, STORE_ID);
-    if (!json) {
-      return null;
-    }
-    var storeUnit = JSON.parse(json);
-    return storeUnit.alias;
-  }
-  /**
-   * Check if an instance is already present in the store.
-   * @param {string} id instance id
-   */
-  function exists(id) {
-    var json = module_1.default.getStringMMKV(id, STORE_ID);
-    if (!json) {
-      return false;
-    }
-    return true;
-  }
-  var blacklist = ['stringIndex'];
-  /**
-   * Get all the available instances that
-   * were loaded since the app was installed.
-   */
-  function getAll() {
-    var keys = module_1.default.getAllKeysMMKV(STORE_ID);
-    if (!keys) return [];
-    var storeUnits = {};
-    keys.forEach(function (key) {
-      if (!blacklist.includes(key)) {
-        var json = module_1.default.getStringMMKV(key, STORE_ID);
-        if (json) {
-          var storeUnit = JSON.parse(json);
-          storeUnits[key] = storeUnit;
-        }
-      }
-    });
-    return storeUnits;
-  }
-  /**
-   * Get all the instance ids for instances
-   * that were loaded since the app was installed
-   */
-  function getAllMMKVInstanceIDs() {
-    return Object.keys(getAll());
-  }
-  exports.default = {
-    getAll: getAll,
-    getAlias: getAlias,
-    getAllMMKVInstanceIDs: getAllMMKVInstanceIDs,
-    add: add,
-    exists: exists,
-    encrypted: encrypted,
-    STORE_ID: STORE_ID
-  };
-},574,[2,575],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/mmkv/IDStore.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var rn = _$$_REQUIRE(_dependencyMap[0], "react-native");
-  var TurboModuleRegistry = rn.TurboModuleRegistry;
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.mmkvBridgeModule = void 0;
-  //@ts-ignore
-  var isDebugMode = global.location && global.location.pathname && global.location.pathname.includes('/debugger-ui');
-  exports.mmkvBridgeModule = !isDebugMode ? _$$_REQUIRE(_dependencyMap[0], "react-native").NativeModules.MMKVNative : {
-    install: function install() {
-      console.warn(`Remote debugging is not supported by JSI modules. MMKV is running with a memory adapter currently and is fully functional for testing only. Hence any values will not persist on App refresh/reload. `);
-      _$$_REQUIRE(_dependencyMap[1], "../../../jest/dist/jest/memoryStore.js").mock();
-      return true;
-    }
-  };
-  /**
-   * All jsi functions bound to global object.
-   *
-   * The last param `id` is the instance id of the storage instance we want to get/set the value.
-   *
-   * `undefined`: It means that instance is not loaded
-   *
-   * `null`: Value does not exist or some error occured while getting the value
-   *
-   */
-  //@ts-ignore
-  var mmkvModule = TurboModuleRegistry.get('MMKVNative');
-  mmkvModule.install();
-  var mmkvJsiModule = global;
-  exports.default = mmkvJsiModule;
-},575,[2,576],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/module/index.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.unmock = exports.mock = void 0;
-  //@ts-ignore
-  var mmkvJsiModule = global;
-  var SECURE_KEYSTORE = {};
-  var MEMORY_STORE = {};
-  var unmock = exports.unmock = function unmock() {
-    //@ts-ignore
-    mmkvJsiModule.getStringMMKV = undefined;
-    SECURE_KEYSTORE = {};
-    MEMORY_STORE = {};
-    return true;
-  };
-  var mock = exports.mock = function mock() {
-    SECURE_KEYSTORE = {};
-    MEMORY_STORE = {};
-    mmkvJsiModule.setupMMKVInstance = function (id) {
-      MEMORY_STORE[id] = {
-        indexes: {
-          stringIndex: [],
-          boolIndex: [],
-          numberIndex: [],
-          mapIndex: [],
-          arrayIndex: []
-        },
-        storage: {}
-      };
-      return true;
-    };
-    //@ts-ignore
-    mmkvJsiModule.setMMKVServiceName = function (alias, serviceName) {
-      return serviceName;
-    };
-    mmkvJsiModule.getSecureKey = function (alias) {
-      return SECURE_KEYSTORE[alias];
-    };
-    mmkvJsiModule.setSecureKey = function (alias, key) {
-      SECURE_KEYSTORE[alias] = key;
-      return true;
-    };
-    mmkvJsiModule.secureKeyExists = function (alias) {
-      return Object.keys(SECURE_KEYSTORE).includes(alias);
-    };
-    mmkvJsiModule.removeSecureKey = function (alias) {
-      delete SECURE_KEYSTORE[alias];
-      return true;
-    };
-    mmkvJsiModule.clearMMKV = function (id) {
-      mmkvJsiModule.setupMMKVInstance(id);
-      return true;
-    };
-    mmkvJsiModule.clearMemoryCache = function () {
-      return true;
-    };
-    mmkvJsiModule.decryptMMKV = function () {
-      return true;
-    };
-    mmkvJsiModule.encryptMMKV = function () {
-      return true;
-    };
-    mmkvJsiModule.containsKeyMMKV = function (key, id) {
-      if (!MEMORY_STORE[id]) return undefined;
-      return Object.keys(MEMORY_STORE[id].storage).includes(key);
-    };
-    mmkvJsiModule.getIndexMMKV = function (type, id) {
-      if (!MEMORY_STORE[id]) return [];
-      return MEMORY_STORE[id].indexes[type];
-    };
-    mmkvJsiModule.removeValueMMKV = function (key, id) {
-      if (!MEMORY_STORE[id]) return undefined;
-      delete MEMORY_STORE[id].storage[key];
-      Object.keys(MEMORY_STORE[id].indexes).forEach(function (indexKey) {
-        //@ts-ignore
-        var index = MEMORY_STORE[id].indexes[indexKey];
-        if (index.includes(key)) {
-          index.splice(index.indexOf(key), 1);
-        }
-      });
-      return true;
-    };
-    var updateIndex = function updateIndex(key, indexType, id) {
-      var index = MEMORY_STORE[id].indexes[indexType];
-      if (!index.includes(key)) {
-        index.push(key);
-      }
-    };
-    mmkvJsiModule.setStringMMKV = function (key, value, id) {
-      if (!MEMORY_STORE[id]) return undefined;
-      MEMORY_STORE[id].storage[key] = value;
-      updateIndex(key, 'stringIndex', id);
-      return true;
-    };
-    mmkvJsiModule.getStringMMKV = function (key, id) {
-      if (!MEMORY_STORE[id]) return undefined;
-      var value = MEMORY_STORE[id].storage[key];
-      if (!value) return null;
-      return value;
-    };
-    mmkvJsiModule.setNumberMMKV = function (key, value, id) {
-      if (!MEMORY_STORE[id]) return undefined;
-      MEMORY_STORE[id].storage[key] = value;
-      updateIndex(key, 'numberIndex', id);
-      return true;
-    };
-    mmkvJsiModule.getNumberMMKV = function (key, id) {
-      if (!MEMORY_STORE[id]) return undefined;
-      var value = MEMORY_STORE[id].storage[key];
-      if (!value) return null;
-      return value;
-    };
-    mmkvJsiModule.setBoolMMKV = function (key, value, id) {
-      if (!MEMORY_STORE[id]) return undefined;
-      MEMORY_STORE[id].storage[key] = value;
-      updateIndex(key, 'boolIndex', id);
-      return true;
-    };
-    mmkvJsiModule.getBoolMMKV = function (key, id) {
-      if (!MEMORY_STORE[id]) return undefined;
-      var value = MEMORY_STORE[id].storage[key];
-      if (!value) return null;
-      return value;
-    };
-    mmkvJsiModule.setMapMMKV = function (key, value, id) {
-      if (!MEMORY_STORE[id]) return undefined;
-      MEMORY_STORE[id].storage[key] = value;
-      updateIndex(key, 'mapIndex', id);
-      return true;
-    };
-    mmkvJsiModule.getMapMMKV = function (key, id) {
-      if (!MEMORY_STORE[id]) return undefined;
-      var value = MEMORY_STORE[id].storage[key];
-      if (!value) return null;
-      return value;
-    };
-    mmkvJsiModule.setArrayMMKV = function (key, value, id) {
-      if (!MEMORY_STORE[id]) return undefined;
-      MEMORY_STORE[id].storage[key] = value;
-      updateIndex(key, 'arrayIndex', id);
-      return true;
-    };
-    mmkvJsiModule.getArrayMMKV = function (key, id) {
-      if (!MEMORY_STORE[id]) return undefined;
-      var value = MEMORY_STORE[id].storage[key];
-      if (!value) return null;
-      return value;
-    };
-    mmkvJsiModule.getAllKeysMMKV = function (id) {
-      if (!MEMORY_STORE[id]) return undefined;
-      return Object.keys(MEMORY_STORE[id].storage);
-    };
-    mmkvJsiModule.setupMMKVInstance('mmkvIdStore');
-    return true;
-  };
-},576,[],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/jest/dist/jest/memoryStore.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.stringToHex = exports.options = exports.DATA_TYPES = exports.ProcessingModes = exports.IOSAccessibleStates = exports.promisify = void 0;
-  function promisify(fn) {
-    return function () {
-      for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-        args[_key] = arguments[_key];
-      }
-      return new Promise(function (resolve) {
-        resolve(fn.apply(void 0, args));
-      });
-    };
-  }
-  exports.promisify = promisify;
-  /**
-   * Accessible modes for iOS Keychain
-   */
-  exports.IOSAccessibleStates = {
-    WHEN_UNLOCKED: 'AccessibleWhenUnlocked',
-    AFTER_FIRST_UNLOCK: 'AccessibleAfterFirstUnlock',
-    /** @deprected in iOS 16+ */
-    ALWAYS: 'AccessibleAlways',
-    WHEN_PASSCODE_SET_THIS_DEVICE_ONLY: 'AccessibleWhenPasscodeSetThisDeviceOnly',
-    WHEN_UNLOCKED_THIS_DEVICE_ONLY: 'AccessibleWhenUnlockedThisDeviceOnly',
-    AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY: 'AccessibleAfterFirstUnlockThisDeviceOnly',
-    /** @deprected in iOS 16+ */
-    ALWAYS_THIS_DEVICE_ONLY: 'AccessibleAlwaysThisDeviceOnly'
-  };
-  /**
-   * Processing modes for storage.
-   */
-  exports.ProcessingModes = {
-    SINGLE_PROCESS: 1,
-    MULTI_PROCESS: 2
-  };
-  exports.DATA_TYPES = Object.freeze({
-    STRING: 1,
-    NUMBER: 2,
-    BOOL: 3,
-    MAP: 4,
-    ARRAY: 5
-  });
-  /**
-   * Information about all storage instances
-   */
-  exports.options = {};
-  var stringToHex = function stringToHex(input) {
-    var str = '';
-    //@ts-ignore
-    for (var char of input) {
-      str += char.charCodeAt(0).toString(16);
-    }
-    return str;
-  };
-  exports.stringToHex = stringToHex;
-},577,[],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/utils.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var __importDefault = this && this.__importDefault || function (mod) {
-    return mod && mod.__esModule ? mod : {
-      "default": mod
-    };
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.initialize = exports.getCurrentMMKVInstanceIDs = exports.currentInstancesStatus = void 0;
-  var IDStore_1 = __importDefault(_$$_REQUIRE(_dependencyMap[0], "./mmkv/IDStore"));
-  var module_1 = __importDefault(_$$_REQUIRE(_dependencyMap[1], "./module"));
-  exports.currentInstancesStatus = {};
-  /**
-   * Get current instance ID status for instances
-   * loaded since application started
-   */
-  function getCurrentMMKVInstanceIDs() {
-    return Object.assign({}, exports.currentInstancesStatus);
-  }
-  exports.getCurrentMMKVInstanceIDs = getCurrentMMKVInstanceIDs;
-  /**
-   *
-   * Initialize function is used to create
-   * the storage or load the storage if
-   * it already exists with the given options.
-   *
-   */
-  function initialize(id) {
-    var opts = _$$_REQUIRE(_dependencyMap[2], "./utils").options[id];
-    if (!module_1.default.setupMMKVInstance) return false;
-    if (opts.serviceName && opts.alias && module_1.default.setMMKVServiceName) {
-      module_1.default.setMMKVServiceName(opts.alias, opts.serviceName);
-    }
-    if (IDStore_1.default.exists(id)) {
-      if (!IDStore_1.default.encrypted(id)) {
-        return initWithoutEncryption(opts);
-      }
-      opts.alias = IDStore_1.default.getAlias(id);
-      return initWithEncryptionUsingOldKey(opts);
-    }
-    if (!opts.initWithEncryption) {
-      return initWithoutEncryption(opts);
-    }
-    if (!opts.secureKeyStorage) {
-      return initWithEncryptionWithoutSecureStorage(opts);
-    }
-    if (opts.alias && !module_1.default.secureKeyExists(opts.alias)) {
-      return initWithEncryptionUsingNewKey(opts);
-    }
-    return initWithEncryptionUsingOldKey(opts);
-  }
-  exports.initialize = initialize;
-  /**
-   * Usually after first creation of the
-   * storage, your database will be
-   * initialized with its old key stored
-   * in the secure storage.
-   *
-   */
-  function initWithEncryptionUsingOldKey(options) {
-    if (!options.alias) return false;
-    var key = !options.secureKeyStorage ? options.key : module_1.default.getSecureKey(options.alias);
-    if (key) {
-      return setupWithEncryption(options.instanceID, options.processingMode, key, options.alias);
-    }
-    return false;
-  }
-  /**
-   * For first creation of storage
-   * this function is called when
-   * you are encrypting it on initialzation
-   *
-   */
-  function initWithEncryptionUsingNewKey(options) {
-    if (!options.key || options.key.length < 3) throw new Error('Key is null or too short');
-    if (!options.alias) return false;
-    module_1.default.setSecureKey(options.alias, options.key, options.accessibleMode);
-    return setupWithEncryption(options.instanceID, options.processingMode, options.key, options.alias);
-  }
-  /**
-   * It is possible that the user does not
-   * want to store the key in secure storage.
-   * In such a case, this function will
-   * be called to encrypt the storage.
-   *
-   */
-  function initWithEncryptionWithoutSecureStorage(options) {
-    if (!options.key || options.key.length < 3) throw new Error('Key is null or too short');
-    if (!options.alias) return false;
-    return setupWithEncryption(options.instanceID, options.processingMode, options.key, options.alias);
-  }
-  /**
-   *
-   * When you want to initialize the storage
-   * without encryption this function is called.
-   *
-   */
-  function initWithoutEncryption(options) {
-    return setup(options.instanceID, options.processingMode);
-  }
-  function setup(id, mode) {
-    module_1.default.setupMMKVInstance(id, mode, '', '', _$$_REQUIRE(_dependencyMap[2], "./utils").options[id].enableIndexing);
-    if (!IDStore_1.default.exists(id)) {
-      module_1.default.setBoolMMKV(id, true, id);
-      IDStore_1.default.add(id, false, null);
-      return true;
-    } else {
-      if (module_1.default.containsKeyMMKV(id, id)) {
-        return true;
-      } else {
-        return encryptionHandler(id, mode);
-      }
-    }
-  }
-  function setupWithEncryption(id, mode, key, alias) {
-    module_1.default.setupMMKVInstance(id, mode, key, '', _$$_REQUIRE(_dependencyMap[2], "./utils").options[id].enableIndexing);
-    if (!IDStore_1.default.exists(id)) {
-      module_1.default.setBoolMMKV(id, true, id);
-      IDStore_1.default.add(id, true, alias);
-      return true;
-    } else {
-      if (module_1.default.containsKeyMMKV(id, id)) {
-        _$$_REQUIRE(_dependencyMap[2], "./utils").options[id].key = key;
-        return true;
-      } else {
-        return encryptionHandler(id, mode);
-      }
-    }
-  }
-  /**
-   * When a storage instance is encrypted at runtime, this functions
-   * helps in detecting and loading the instance properly.
-   */
-  function encryptionHandler(id, mode) {
-    var alias = IDStore_1.default.getAlias(id);
-    if (!alias) return module_1.default.setupMMKVInstance(id, mode, '', '', _$$_REQUIRE(_dependencyMap[2], "./utils").options[id].enableIndexing);
-    var exists = module_1.default.secureKeyExists(alias);
-    var key = exists && module_1.default.getSecureKey(alias);
-    if (IDStore_1.default.encrypted(id) && key) {
-      _$$_REQUIRE(_dependencyMap[2], "./utils").options[id].key = key;
-      return module_1.default.setupMMKVInstance(id, mode, key, '', _$$_REQUIRE(_dependencyMap[2], "./utils").options[id].enableIndexing);
-    } else {
-      return module_1.default.setupMMKVInstance(id, mode, '', '', _$$_REQUIRE(_dependencyMap[2], "./utils").options[id].enableIndexing);
-    }
-  }
-},578,[574,575,577],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/initializer.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
-    function adopt(value) {
-      return value instanceof P ? value : new P(function (resolve) {
-        resolve(value);
-      });
-    }
-    return new (P || (P = Promise))(function (resolve, reject) {
-      function fulfilled(value) {
-        try {
-          step(generator.next(value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function rejected(value) {
-        try {
-          step(generator["throw"](value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function step(result) {
-        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-      }
-      step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.handlePromise = exports.handleActionAsync = exports.handleAction = void 0;
-  /**
-   *
-   * A handler function used to handle all the
-   * calls made to native code. The purpose is
-   * to make sure that the storage is initialized
-   * before any read/write requests are sent to the
-   * MMKV instance.
-   *
-   *
-   * @param action The native function that will be called
-   * @param args Arguments for the native function
-   */
-  function handleAction(action) {
-    for (var _len = arguments.length, args = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
-      args[_key - 1] = arguments[_key];
-    }
-    // The last argument is always the instance id.
-    var id = args[args.length - 1];
-    if (!_$$_REQUIRE(_dependencyMap[0], "./initializer").currentInstancesStatus[id]) {
-      _$$_REQUIRE(_dependencyMap[0], "./initializer").currentInstancesStatus[id] = (0, _$$_REQUIRE(_dependencyMap[0], "./initializer").initialize)(id);
-    }
-    if (!action) return undefined;
-    var result = action.apply(void 0, args);
-    if (result === undefined) _$$_REQUIRE(_dependencyMap[0], "./initializer").currentInstancesStatus[id] = (0, _$$_REQUIRE(_dependencyMap[0], "./initializer").initialize)(id);
-    result = action.apply(void 0, args);
-    return result;
-  }
-  exports.handleAction = handleAction;
-  /**
-   *
-   * A handler function used to handle all the
-   * calls made to native code. The purpose is
-   * to make sure that the storage is initialized
-   * before any read/write requests are sent to the
-   * MMKV instance.
-   *
-   *
-   * @param action The native function that will be called
-   * @param args Arguments for the native function
-   */
-  function handleActionAsync(action) {
-    for (var _len2 = arguments.length, args = new Array(_len2 > 1 ? _len2 - 1 : 0), _key2 = 1; _key2 < _len2; _key2++) {
-      args[_key2 - 1] = arguments[_key2];
-    }
-    return __awaiter(this, void 0, void 0, function* () {
-      var id = args[args.length - 1];
-      return new Promise(function (resolve) {
-        if (!_$$_REQUIRE(_dependencyMap[0], "./initializer").currentInstancesStatus[id]) {
-          _$$_REQUIRE(_dependencyMap[0], "./initializer").currentInstancesStatus[id] = (0, _$$_REQUIRE(_dependencyMap[0], "./initializer").initialize)(id);
-        }
-        if (!action) return resolve(undefined);
-        var result = action.apply(void 0, args);
-        if (result === undefined) _$$_REQUIRE(_dependencyMap[0], "./initializer").currentInstancesStatus[id] = (0, _$$_REQUIRE(_dependencyMap[0], "./initializer").initialize)(id);
-        result = action.apply(void 0, args);
-        resolve(result);
-      });
-    });
-  }
-  exports.handleActionAsync = handleActionAsync;
-  function handlePromise(action) {
-    for (var _len3 = arguments.length, args = new Array(_len3 > 1 ? _len3 - 1 : 0), _key3 = 1; _key3 < _len3; _key3++) {
-      args[_key3 - 1] = arguments[_key3];
-    }
-    return __awaiter(this, void 0, void 0, function* () {
-      // The last argument is always the instance id.
-      var id = args[args.length - 1];
-      if (!_$$_REQUIRE(_dependencyMap[0], "./initializer").currentInstancesStatus[id]) {
-        _$$_REQUIRE(_dependencyMap[0], "./initializer").currentInstancesStatus[id] = (0, _$$_REQUIRE(_dependencyMap[0], "./initializer").initialize)(id);
-      }
-      if (!action) return undefined;
-      var result = yield action.apply(void 0, args);
-      if (result === undefined) _$$_REQUIRE(_dependencyMap[0], "./initializer").currentInstancesStatus[id] = (0, _$$_REQUIRE(_dependencyMap[0], "./initializer").initialize)(id);
-      result = yield action.apply(void 0, args);
-      return result;
-    });
-  }
-  exports.handlePromise = handlePromise;
-},579,[578],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/handlers.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
-  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
-  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
-    function adopt(value) {
-      return value instanceof P ? value : new P(function (resolve) {
-        resolve(value);
-      });
-    }
-    return new (P || (P = Promise))(function (resolve, reject) {
-      function fulfilled(value) {
-        try {
-          step(generator.next(value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function rejected(value) {
-        try {
-          step(generator["throw"](value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function step(result) {
-        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-      }
-      step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  var EventManager = /*#__PURE__*/function () {
-    function EventManager() {
-      _classCallCheck(this, EventManager);
-      this._registry = {};
-    }
-    return _createClass(EventManager, [{
-      key: "unsubscribeAll",
-      value: function unsubscribeAll() {
-        this._registry = {};
-      }
-    }, {
-      key: "subscribeMulti",
-      value: function subscribeMulti(names, handler) {
-        var _this = this;
-        names.forEach(function (name) {
-          _this.subscribe(name, handler);
-        });
-      }
-    }, {
-      key: "subscribe",
-      value: function subscribe(name, handler) {
-        if (!name || !handler) throw new Error('name and handler are required.');
-        if (!this._registry[name]) this._registry[name] = [];
-        this._registry[name].push(handler);
-      }
-    }, {
-      key: "unsubscribe",
-      value: function unsubscribe(name, handler) {
-        if (!this._registry[name]) return;
-        var index = this._registry[name].indexOf(handler);
-        if (index <= -1) return;
-        this._registry[name].splice(index, 1);
-      }
-    }, {
-      key: "publish",
-      value: function publish(name) {
-        for (var _len = arguments.length, args = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
-          args[_key - 1] = arguments[_key];
-        }
-        if (!this._registry[name]) return;
-        var handlers = this._registry[name];
-        handlers.forEach(function (handler) {
-          handler.apply(void 0, args);
-        });
-      }
-    }, {
-      key: "publishWithResult",
-      value: function publishWithResult(name) {
-        for (var _len2 = arguments.length, args = new Array(_len2 > 1 ? _len2 - 1 : 0), _key2 = 1; _key2 < _len2; _key2++) {
-          args[_key2 - 1] = arguments[_key2];
-        }
-        return __awaiter(this, void 0, void 0, function* () {
-          if (!this._registry[name]) return true;
-          var handlers = this._registry[name];
-          if (handlers.length <= 0) return true;
-          return yield Promise.all(handlers.map(function (handler) {
-            return handler.apply(void 0, args);
-          }));
-        });
-      }
-    }]);
-  }();
-  exports.default = EventManager;
-},580,[12,13],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/eventmanager.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
-  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
-  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
-    function adopt(value) {
-      return value instanceof P ? value : new P(function (resolve) {
-        resolve(value);
-      });
-    }
-    return new (P || (P = Promise))(function (resolve, reject) {
-      function fulfilled(value) {
-        try {
-          step(generator.next(value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function rejected(value) {
-        try {
-          step(generator["throw"](value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function step(result) {
-        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-      }
-      step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-  };
-  var __importDefault = this && this.__importDefault || function (mod) {
-    return mod && mod.__esModule ? mod : {
-      "default": mod
-    };
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  var strings_1 = __importDefault(_$$_REQUIRE(_dependencyMap[2], "./strings"));
-  var numbers_1 = __importDefault(_$$_REQUIRE(_dependencyMap[3], "./numbers"));
-  var booleans_1 = __importDefault(_$$_REQUIRE(_dependencyMap[4], "./booleans"));
-  var maps_1 = __importDefault(_$$_REQUIRE(_dependencyMap[5], "./maps"));
-  var arrays_1 = __importDefault(_$$_REQUIRE(_dependencyMap[6], "./arrays"));
-  var module_1 = __importDefault(_$$_REQUIRE(_dependencyMap[7], "../module"));
-  var indexer = /*#__PURE__*/function () {
-    function indexer(id) {
-      _classCallCheck(this, indexer);
-      this.instanceID = id;
-      this.strings = new strings_1.default(id);
-      this.numbers = new numbers_1.default(id);
-      this.booleans = new booleans_1.default(id);
-      this.maps = new maps_1.default(id);
-      this.arrays = new arrays_1.default(id);
-    }
-    /**
-     * Get all keys from storage.
-     *
-     */
-    return _createClass(indexer, [{
-      key: "getKeys",
-      value: function getKeys() {
-        return __awaiter(this, void 0, void 0, function* () {
-          return yield (0, _$$_REQUIRE(_dependencyMap[8], "../handlers").handleActionAsync)(module_1.default.getAllKeysMMKV, this.instanceID);
-        });
-      }
-      /**
-       * Check if a key exists in storage.
-       */
-    }, {
-      key: "hasKey",
-      value: function hasKey(key) {
-        return (0, _$$_REQUIRE(_dependencyMap[8], "../handlers").handleAction)(module_1.default.containsKeyMMKV, key, this.instanceID);
-      }
-    }]);
-  }();
-  exports.default = indexer;
-},581,[12,13,582,583,584,585,586,575,579],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/indexer/indexer.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
-  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
-  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
-    function adopt(value) {
-      return value instanceof P ? value : new P(function (resolve) {
-        resolve(value);
-      });
-    }
-    return new (P || (P = Promise))(function (resolve, reject) {
-      function fulfilled(value) {
-        try {
-          step(generator.next(value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function rejected(value) {
-        try {
-          step(generator["throw"](value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function step(result) {
-        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-      }
-      step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-  };
-  var __importDefault = this && this.__importDefault || function (mod) {
-    return mod && mod.__esModule ? mod : {
-      "default": mod
-    };
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  var module_1 = __importDefault(_$$_REQUIRE(_dependencyMap[2], "../module"));
-  var INDEX_TYPE = 'stringIndex';
-  /**
-   * Index of all string values in storage
-   */
-  var stringsIndex = /*#__PURE__*/function () {
-    function stringsIndex(id) {
-      _classCallCheck(this, stringsIndex);
-      this.instanceID = id;
-    }
-    /**
-     * Get all keys
-     */
-    return _createClass(stringsIndex, [{
-      key: "getKeys",
-      value: function getKeys() {
-        return __awaiter(this, void 0, void 0, function* () {
-          return yield (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleActionAsync)(module_1.default.getIndexMMKV, INDEX_TYPE, this.instanceID);
-        });
-      }
-      /**
-       * Checck if a key exists
-       */
-    }, {
-      key: "hasKey",
-      value: function hasKey(key) {
-        var keys = (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleAction)(module_1.default.getIndexMMKV, INDEX_TYPE, this.instanceID);
-        return keys && keys.indexOf(key) > -1;
-      }
-      /**
-       * Get all string values from storage
-       */
-    }, {
-      key: "getAll",
-      value: function getAll() {
-        return __awaiter(this, void 0, void 0, function* () {
-          var _this = this;
-          return new Promise(function (resolve) {
-            var keys = (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleAction)(module_1.default.getIndexMMKV, INDEX_TYPE, _this.instanceID);
-            if (!keys) keys = [];
-            var items = [];
-            for (var i = 0; i < keys.length; i++) {
-              var item = [];
-              item[0] = keys[i];
-              item[1] = module_1.default.getStringMMKV(keys[i], _this.instanceID);
-              items.push(item);
-            }
-            resolve(items);
-          });
-        });
-      }
-    }]);
-  }();
-  exports.default = stringsIndex;
-},582,[12,13,575,579],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/indexer/strings.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
-  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
-  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
-    function adopt(value) {
-      return value instanceof P ? value : new P(function (resolve) {
-        resolve(value);
-      });
-    }
-    return new (P || (P = Promise))(function (resolve, reject) {
-      function fulfilled(value) {
-        try {
-          step(generator.next(value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function rejected(value) {
-        try {
-          step(generator["throw"](value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function step(result) {
-        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-      }
-      step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-  };
-  var __importDefault = this && this.__importDefault || function (mod) {
-    return mod && mod.__esModule ? mod : {
-      "default": mod
-    };
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  var module_1 = __importDefault(_$$_REQUIRE(_dependencyMap[2], "../module"));
-  var INDEX_TYPE = 'numberIndex';
-  /**
-   * Index of all numbers stored in storage.
-   */
-  var numbersIndex = /*#__PURE__*/function () {
-    function numbersIndex(id) {
-      _classCallCheck(this, numbersIndex);
-      this.instanceID = id;
-    }
-    /**
-     *
-     * Get all keys
-     */
-    return _createClass(numbersIndex, [{
-      key: "getKeys",
-      value: function getKeys() {
-        return __awaiter(this, void 0, void 0, function* () {
-          return yield (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleActionAsync)(module_1.default.getIndexMMKV, INDEX_TYPE, this.instanceID);
-        });
-      }
-      /**
-       * Check if a key exists
-       */
-    }, {
-      key: "hasKey",
-      value: function hasKey(key) {
-        var keys = (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleAction)(module_1.default.getIndexMMKV, INDEX_TYPE, this.instanceID);
-        return keys && keys.indexOf(key) > -1;
-      }
-      /**
-       * Get all numbers from storage
-       */
-    }, {
-      key: "getAll",
-      value: function getAll() {
-        return __awaiter(this, void 0, void 0, function* () {
-          var _this = this;
-          return new Promise(function (resolve) {
-            var keys = (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleAction)(module_1.default.getIndexMMKV, INDEX_TYPE, _this.instanceID);
-            if (!keys) keys = [];
-            var items = [];
-            for (var i = 0; i < keys.length; i++) {
-              var item = [];
-              item[0] = keys[i];
-              item[1] = module_1.default.getNumberMMKV(keys[i], _this.instanceID);
-              items.push(item);
-            }
-            resolve(items);
-          });
-        });
-      }
-    }]);
-  }();
-  exports.default = numbersIndex;
-},583,[12,13,575,579],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/indexer/numbers.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
-  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
-  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
-    function adopt(value) {
-      return value instanceof P ? value : new P(function (resolve) {
-        resolve(value);
-      });
-    }
-    return new (P || (P = Promise))(function (resolve, reject) {
-      function fulfilled(value) {
-        try {
-          step(generator.next(value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function rejected(value) {
-        try {
-          step(generator["throw"](value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function step(result) {
-        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-      }
-      step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-  };
-  var __importDefault = this && this.__importDefault || function (mod) {
-    return mod && mod.__esModule ? mod : {
-      "default": mod
-    };
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  var module_1 = __importDefault(_$$_REQUIRE(_dependencyMap[2], "../module"));
-  var INDEX_TYPE = 'boolIndex';
-  /**
-   * Index of all boolean values stored in storage.
-   */
-  var boolIndex = /*#__PURE__*/function () {
-    function boolIndex(id) {
-      _classCallCheck(this, boolIndex);
-      this.instanceID = id;
-    }
-    /**
-     * Get all keys
-     */
-    return _createClass(boolIndex, [{
-      key: "getKeys",
-      value: function getKeys() {
-        return __awaiter(this, void 0, void 0, function* () {
-          return yield (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleActionAsync)(module_1.default.getIndexMMKV, INDEX_TYPE, this.instanceID);
-        });
-      }
-      /**
-       * Check if a key exists.
-       */
-    }, {
-      key: "hasKey",
-      value: function hasKey(key) {
-        var keys = (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleAction)(module_1.default.getIndexMMKV, INDEX_TYPE, this.instanceID);
-        return keys && keys.indexOf(key) > -1;
-      }
-      /**
-       * Get all boolean values from storage
-       */
-    }, {
-      key: "getAll",
-      value: function getAll() {
-        return __awaiter(this, void 0, void 0, function* () {
-          var _this = this;
-          return new Promise(function (resolve) {
-            var keys = (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleAction)(module_1.default.getIndexMMKV, INDEX_TYPE, _this.instanceID);
-            if (!keys) keys = [];
-            var items = [];
-            for (var i = 0; i < keys.length; i++) {
-              var item = [];
-              item[0] = keys[i];
-              item[1] = module_1.default.getBoolMMKV(keys[i], _this.instanceID);
-              items.push(item);
-            }
-            resolve(items);
-          });
-        });
-      }
-    }]);
-  }();
-  exports.default = boolIndex;
-},584,[12,13,575,579],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/indexer/booleans.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
-  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
-  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
-    function adopt(value) {
-      return value instanceof P ? value : new P(function (resolve) {
-        resolve(value);
-      });
-    }
-    return new (P || (P = Promise))(function (resolve, reject) {
-      function fulfilled(value) {
-        try {
-          step(generator.next(value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function rejected(value) {
-        try {
-          step(generator["throw"](value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function step(result) {
-        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-      }
-      step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-  };
-  var __importDefault = this && this.__importDefault || function (mod) {
-    return mod && mod.__esModule ? mod : {
-      "default": mod
-    };
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  var module_1 = __importDefault(_$$_REQUIRE(_dependencyMap[2], "../module"));
-  var INDEX_TYPE = 'mapIndex';
-  /**
-   * Index of all objects stored in storage.
-   */
-  var mapsIndex = /*#__PURE__*/function () {
-    function mapsIndex(id) {
-      _classCallCheck(this, mapsIndex);
-      this.instanceID = id;
-    }
-    /**
-     *
-     * Get all keys
-     */
-    return _createClass(mapsIndex, [{
-      key: "getKeys",
-      value: function getKeys() {
-        return __awaiter(this, void 0, void 0, function* () {
-          return yield (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleActionAsync)(module_1.default.getIndexMMKV, INDEX_TYPE, this.instanceID);
-        });
-      }
-      /**
-       * Check if a key exists.
-       */
-    }, {
-      key: "hasKey",
-      value: function hasKey(key) {
-        var keys = (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleAction)(module_1.default.getIndexMMKV, INDEX_TYPE, this.instanceID);
-        return keys && keys.indexOf(key) > -1;
-      }
-      /**
-       * Get all objects stored in storage.
-       */
-    }, {
-      key: "getAll",
-      value: function getAll() {
-        return __awaiter(this, void 0, void 0, function* () {
-          var _this = this;
-          return new Promise(function (resolve) {
-            var keys = (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleAction)(module_1.default.getIndexMMKV, INDEX_TYPE, _this.instanceID);
-            if (!keys) keys = [];
-            var items = [];
-            for (var i = 0; i < keys.length; i++) {
-              //@ts-ignore
-              var item = [];
-              item[0] = keys[i];
-              var map = module_1.default.getMapMMKV(keys[i], _this.instanceID);
-              item[1] = map ? JSON.parse(map) : null;
-              items.push(item);
-            }
-            resolve(items);
-          });
-        });
-      }
-    }]);
-  }();
-  exports.default = mapsIndex;
-},585,[12,13,575,579],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/indexer/maps.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
-  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
-  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
-    function adopt(value) {
-      return value instanceof P ? value : new P(function (resolve) {
-        resolve(value);
-      });
-    }
-    return new (P || (P = Promise))(function (resolve, reject) {
-      function fulfilled(value) {
-        try {
-          step(generator.next(value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function rejected(value) {
-        try {
-          step(generator["throw"](value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function step(result) {
-        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-      }
-      step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-  };
-  var __importDefault = this && this.__importDefault || function (mod) {
-    return mod && mod.__esModule ? mod : {
-      "default": mod
-    };
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  var module_1 = __importDefault(_$$_REQUIRE(_dependencyMap[2], "../module"));
-  var INDEX_TYPE = 'arrayIndex';
-  /**
-   * Index of all array values stored in storage
-   */
-  var arrayIndex = /*#__PURE__*/function () {
-    function arrayIndex(id) {
-      _classCallCheck(this, arrayIndex);
-      this.instanceID = id;
-    }
-    /**
-     *
-     * Get all keys
-     */
-    return _createClass(arrayIndex, [{
-      key: "getKeys",
-      value: function getKeys() {
-        return __awaiter(this, void 0, void 0, function* () {
-          return yield (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleActionAsync)(module_1.default.getIndexMMKV, INDEX_TYPE, this.instanceID);
-        });
-      }
-      /**
-       * Check if a key exists.
-       */
-    }, {
-      key: "hasKey",
-      value: function hasKey(key) {
-        var keys = (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleAction)(module_1.default.getIndexMMKV, INDEX_TYPE, this.instanceID);
-        return keys && keys.indexOf(key) > -1;
-      }
-      /**
-       * Get all arrays from storage.
-       */
-    }, {
-      key: "getAll",
-      value: function getAll() {
-        return __awaiter(this, void 0, void 0, function* () {
-          var _this = this;
-          return new Promise(function (resolve) {
-            var keys = (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleAction)(module_1.default.getIndexMMKV, INDEX_TYPE, _this.instanceID);
-            if (!keys) keys = [];
-            var items = [];
-            for (var i = 0; i < keys.length; i++) {
-              //@ts-ignore
-              var item = [];
-              item[0] = keys[i];
-              var array = module_1.default.getArrayMMKV(keys[i], _this.instanceID);
-              item[1] = array ? JSON.parse(array) : null;
-              items.push(item);
-            }
-            resolve(items);
-          });
-        });
-      }
-    }]);
-  }();
-  exports.default = arrayIndex;
-},586,[12,13,575,579],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/indexer/arrays.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
-  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  /**
-   * Listen to a value’s lifecycle and mutate it on the go.
-   * Transactions lets you register lifecycle functions
-   * with your storage instance such as `onwrite`,
-   * `beforewrite`, `onread`, `ondelete`. This allows for a
-   * better and more managed control over the storage and
-   * also let’s you build custom indexes with a few lines of code.
-   *
-   * Example:
-   * ```tsx
-   * import MMKVStorage from "react-native-mmkv-storage";
-   *
-   * const MMKV = new MMKVStorage.Loader().initialize();
-   *
-   * MMKV.transactions.register("object", "onwrite", ({ key, value }) => {
-   *    console.log(MMKV.instanceID, "object:onwrite: ", key, value)
-   * });
-   * ```
-   *
-   * Documentation: https://rnmmkv.vercel.app/#/transactionmanager
-   */
-  var transactions = /*#__PURE__*/function () {
-    function transactions() {
-      _classCallCheck(this, transactions);
-      this.beforewrite = {};
-      this.onwrite = {};
-      this.onread = {};
-      this.ondelete = null;
-    }
-    /**
-     * Register a lifecycle function for a given data type.
-     *
-     * @param type Type of data to register a mutator function for
-     * @param transaction Type of transaction to listen to
-     * @param mutator The mutator function
-     */
-    return _createClass(transactions, [{
-      key: "register",
-      value: function register(type, transaction, mutator) {
-        var _this = this;
-        if (!transaction || !type || !mutator) throw new Error('All parameters are required');
-        if (transaction === 'ondelete') {
-          this.ondelete = mutator;
-        } else {
-          this[transaction][type] = mutator;
-        }
-        return function () {
-          return _this.unregister(type, transaction);
-        };
-      }
-      /**
-       * Register a lifecycle function for a given data type.
-       * @param type Type of data to register a mutator function for
-       * @param transaction Type of transaction to listen to
-       */
-    }, {
-      key: "unregister",
-      value: function unregister(type, transaction) {
-        if (!type || !transaction) throw new Error('All parameters are required');
-        if (transaction === 'ondelete') {
-          this.ondelete = null;
-          return;
-        }
-        this[transaction][type] = null;
-      }
-      /**
-       * Clear all registered functions.
-       */
-    }, {
-      key: "clear",
-      value: function clear() {
-        this.beforewrite = {};
-        this.onread = {};
-        this.onwrite = {};
-        this.ondelete = null;
-      }
-    }, {
-      key: "transact",
-      value: function transact(type, transaction, key, value) {
-        var mutator = transaction === 'ondelete' ? this.ondelete : this[transaction][type];
-        if (!mutator) return value;
-        var _value = mutator(key, value);
-        // In case a mutator function does not return a value or returns undefined, we will return the original value.
-        return _value === undefined || _value === null ? value : _value;
-      }
-    }]);
-  }();
-  exports.default = transactions;
-},587,[12,13],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/transactions.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var _toConsumableArray = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/toConsumableArray");
-  var _slicedToArray = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/slicedToArray");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.useIndex = void 0;
-  var react_1 = _$$_REQUIRE(_dependencyMap[2], "react");
-  /**
-   * A hook that will take an array of keys and returns an array of values for those keys.
-   * This is supposed to work in combination with `Transactions`s. When you have build your custom index,
-   * you will need an easy and quick way to load values for your index. useIndex hook actively listens
-   * to all read/write changes and updates the values accordingly.
-   *
-   * ```tsx
-   * import MMKVStorage from "react-native-mmkv-storage"
-   *
-   * const storage = new MMKVStorage.Loader().initialize();
-   *
-   * const App = () => {
-      const postsIndex = useMMKVStorage("postsIndex",MMKV,[]);
-      const [posts] = useIndex(postsIndex,"object" MMKV);
-  
-      return <View>
-      <FlatList
-      data={posts}
-      renderItem={...}
-      >
-  </View>
-  
-  }
-   * ```
-   *
-   * Documentation: https://rnmmkv.vercel.app/#/useindex
-   *
-   * @param keys Array of keys against which the hook should load values
-   * @param type Type of values
-   * @param storage The storage instance
-   *
-   * @returns `[values, update, remove]`
-   */
-  var useIndex = function useIndex(keys, type, storage) {
-    var _ref = (0, react_1.useState)(storage.getMultipleItems(keys || [], type)),
-      _ref2 = _slicedToArray(_ref, 2),
-      values = _ref2[0],
-      setValues = _ref2[1];
-    var onChange = (0, react_1.useCallback)(function (_ref3) {
-      var key = _ref3.key;
-      setValues(function (values) {
-        var index = values.findIndex(function (v) {
-          return v[0] === key;
-        });
-        //@ts-ignore
-        var value = storage[_$$_REQUIRE(_dependencyMap[3], "./constants").methods[type]['get']](key);
-        if (value) {
-          if (index !== -1) {
-            values[index][1] = value;
-          } else {
-            storage.getMultipleItemsAsync(keys || [], type).then(function (data) {
-              setValues(data);
-            });
-          }
-        } else {
-          values.splice(index);
-        }
-        return _toConsumableArray(values);
-      });
-    }, []);
-    (0, react_1.useEffect)(function () {
-      var names = keys.map(function (v) {
-        return `${v}:onwrite`;
-      });
-      storage.ev.subscribeMulti(names, onChange);
-      return function () {
-        names.forEach(function (name) {
-          storage.ev.unsubscribe(name, onChange);
-        });
-      };
-    }, [keys, type]);
-    var update = (0, react_1.useCallback)(function (key, value) {
-      if (!value) return remove(key);
-      //@ts-ignore
-      storage[_$$_REQUIRE(_dependencyMap[3], "./constants").methods[type]['set']](key, value);
-    }, []);
-    var remove = (0, react_1.useCallback)(function (key) {
-      storage.removeItem(key);
-    }, []);
-    return [values.map(function (v) {
-      return v[1];
-    }).filter(function (v) {
-      return v !== null;
-    }), update, remove];
-  };
-  exports.useIndex = useIndex;
-},588,[6,24,41,589],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/hooks/useIndex.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var _toConsumableArray = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/toConsumableArray");
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.methods = exports.types = void 0;
-  exports.types = ['string', 'number', 'boolean', 'object', 'array'];
-  exports.methods = {
-    string: {
-      indexer: 'strings',
-      get: 'getString',
-      set: 'setString',
-      copy: function copy(value) {
-        return value;
-      }
-    },
-    number: {
-      indexer: 'numbers',
-      get: 'getInt',
-      set: 'setInt',
-      copy: function copy(value) {
-        return value;
-      }
-    },
-    boolean: {
-      indexer: 'booleans',
-      get: 'getBool',
-      set: 'setBool',
-      copy: function copy(value) {
-        return value;
-      }
-    },
-    object: {
-      indexer: 'maps',
-      get: 'getMap',
-      set: 'setMap',
-      copy: function copy(value) {
-        return Object.assign({}, value);
-      }
-    },
-    array: {
-      indexer: 'arrays',
-      get: 'getArray',
-      set: 'setArray',
-      copy: function copy(value) {
-        return _toConsumableArray(value);
-      }
-    }
-  };
-},589,[6],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/hooks/constants.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var _slicedToArray = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/slicedToArray");
-  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
-    function adopt(value) {
-      return value instanceof P ? value : new P(function (resolve) {
-        resolve(value);
-      });
-    }
-    return new (P || (P = Promise))(function (resolve, reject) {
-      function fulfilled(value) {
-        try {
-          step(generator.next(value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function rejected(value) {
-        try {
-          step(generator["throw"](value));
-        } catch (e) {
-          reject(e);
-        }
-      }
-      function step(result) {
-        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
-      }
-      step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.useMMKVStorage = exports.create = void 0;
-  var react_1 = _$$_REQUIRE(_dependencyMap[1], "react");
-  /**
-   * A helper function which returns `useMMKVStorage` hook with a storage instance set.
-   *
-   * ```tsx
-   * import MMKVStorage, {create} from "react-native-mmkv-storage"
-   *
-   * const storage = new MMKVStorage.Loader().initialize();
-   * const useStorage = create(storage);
-   *
-   * // Then later in your component
-   * const App = () => {
-   *  const [value, setValue] = useStorage("key");
-   *
-   * ...
-   * }
-   * ```
-   * Documentation: https://rnmmkv.vercel.app/#/usemmkvstorage
-   *
-   * @param storage The storage instance
-   * @returns `useMMKVStorage` hook
-   */
-  var create = function create(storage) {
-    return function (key, defaultValue, equalityFn) {
-      if (!key || typeof key !== 'string' || !storage) throw new Error('Key and Storage are required parameters.');
-      return (0, exports.useMMKVStorage)(key, storage, defaultValue, equalityFn);
-    };
-  };
-  exports.create = create;
-  /**
-   *
-   * useMMKVStorage Hook is like a persisted state that will always write every change in storage and update your app UI instantly.
-   * It doesn’t matter if you reload the app or restart it. Everything will be in place on app load.
-   *
-   * ```tsx
-   * import MMKVStorage from "react-native-mmkv-storage"
-   *
-   * const MMKV = new MMKVStorage.Loader().initialize();
-   *
-   * // Then later in your component
-   * const App = () => {
-   * const [user, setUser] = useMMKVStorage("user", MMKV, "robert");
-   *
-   * ...
-   * };
-   * ```
-   * Documentation: https://rnmmkv.vercel.app/#/usemmkvstorage
-   *
-   * @param key The key against which the hook should update
-   * @param storage The storage instance
-   * @param defaultValue Default value if any
-   * @param equalityFn Provide a custom function to handle state update if value has changed.
-   *
-   * @returns `[value,setValue]`
-   */
-  var useMMKVStorage = function useMMKVStorage(key, storage, defaultValue, equalityFn) {
-    var getValue = (0, react_1.useCallback)((0, _$$_REQUIRE(_dependencyMap[2], "./functions").getInitialValue)(key, storage, 'value'), [key, storage]);
-    var getValueType = (0, react_1.useCallback)((0, _$$_REQUIRE(_dependencyMap[2], "./functions").getInitialValue)(key, storage, 'type'), [key, storage]);
-    var _ref = (0, react_1.useState)(getValue),
-      _ref2 = _slicedToArray(_ref, 2),
-      value = _ref2[0],
-      setValue = _ref2[1];
-    var _ref3 = (0, react_1.useState)(getValueType),
-      _ref4 = _slicedToArray(_ref3, 2),
-      valueType = _ref4[0],
-      setValueType = _ref4[1];
-    var prevKey = usePrevious(key);
-    var prevStorage = usePrevious(storage);
-    var prevValue = (0, react_1.useRef)(value);
-    (0, react_1.useEffect)(function () {
-      prevValue.current = value;
-      if (storage.options.persistDefaults && defaultValue !== undefined && defaultValue !== null && (value === null || value === undefined)) {
-        setNewValue(defaultValue);
-      }
-    }, [value]);
-    (0, react_1.useEffect)(function () {
-      if (storage !== null) {
-        // This check prevents getInitialValue from being called twice when this hook intially loads
-        if (prevKey !== key || prevStorage !== storage) {
-          setValue(getValue);
-          setValueType(getValueType);
-        }
-        storage.ev.subscribe(`${key}:onwrite`, updateValue);
-      }
-      return function () {
-        if (storage != null) {
-          storage.ev.unsubscribe(`${key}:onwrite`, updateValue);
-        }
-      };
-    }, [prevKey, key, prevStorage, storage, getValue, getValueType]);
-    var updateValue = (0, react_1.useCallback)(function (event) {
-      var type = (0, _$$_REQUIRE(_dependencyMap[2], "./functions").getDataType)(event.value);
-      //@ts-ignore
-      var _value = event.value ? _$$_REQUIRE(_dependencyMap[3], "./constants").methods[type]['copy'](event.value) : event.value;
-      if (prevValue.current === _value || (equalityFn === null || equalityFn === void 0 ? void 0 : equalityFn(prevValue.current, _value))) return;
-      setValue(_value);
-      setValueType(type);
-    }, []);
-    var setNewValue = (0, react_1.useCallback)(function (nextValue) {
-      return __awaiter(void 0, void 0, void 0, function* () {
-        var updatedValue = nextValue;
-        if (typeof nextValue === 'function') {
-          if (nextValue.constructor.name === 'AsyncFunction') {
-            __DEV__ && console.warn(`Attempting to use an async function as state setter is not allowed.`);
-            return;
-          }
-          updatedValue = nextValue(prevValue.current || defaultValue);
-        }
-        var _value;
-        var _valueType = valueType;
-        if (updatedValue === null || updatedValue === undefined) {
-          storage.removeItem(key);
-          _valueType = null;
-        } else {
-          var _dataType = (0, _$$_REQUIRE(_dependencyMap[2], "./functions").getDataType)(updatedValue);
-          if (_valueType && _dataType !== valueType) {
-            __DEV__ && console.warn(`Trying to set a ${_dataType} value to hook for type ${_valueType} is not allowed.`);
-            return;
-          }
-          if (!valueType) {
-            _valueType = _dataType;
-          }
-          _value = updatedValue;
-          //@ts-ignore
-          storage[_$$_REQUIRE(_dependencyMap[3], "./constants").methods[_valueType]['set']](key, _value);
-        }
-      });
-    }, [key, storage, valueType]);
-    return [valueType === 'boolean' || valueType === 'number' ? value : value || defaultValue, setNewValue];
-  };
-  exports.useMMKVStorage = useMMKVStorage;
-  function usePrevious(value) {
-    var ref = (0, react_1.useRef)(value);
-    (0, react_1.useEffect)(function () {
-      ref.current = value;
-    }, [value]);
-    return ref.current;
-  }
-},590,[24,41,591,589],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/hooks/useMMKV.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.getInitialValue = exports.getDataType = void 0;
-  var getDataType = function getDataType(value) {
-    if (value === null || value === undefined) return null;
-    var type = Array.isArray(value) ? 'array' : typeof value;
-    return type;
-  };
-  exports.getDataType = getDataType;
-  var getInitialValue = function getInitialValue(key, storage, initialValueType) {
-    return function () {
-      if (!(storage === null || storage === void 0 ? void 0 : storage.indexer)) {
-        return null;
-      }
-      var indexer = storage.indexer;
-      if (indexer.hasKey(key)) {
-        for (var i = 0; i < _$$_REQUIRE(_dependencyMap[0], "./constants").types.length; i++) {
-          var type = _$$_REQUIRE(_dependencyMap[0], "./constants").types[i];
-          //@ts-ignore
-          if (indexer[_$$_REQUIRE(_dependencyMap[0], "./constants").methods[type].indexer].hasKey(key)) {
-            if (initialValueType === 'value') {
-              //@ts-ignore
-              return storage[_$$_REQUIRE(_dependencyMap[0], "./constants").methods[type]['get']](key);
-            }
-            if (initialValueType === 'type') {
-              return type;
-            }
-          }
-        }
-      }
-      return null;
-    };
-  };
-  exports.getInitialValue = getInitialValue;
-},591,[589],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/hooks/functions.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.createMMKVRefHookForStorage = exports.useMMKVRef = void 0;
-  /*
-  This file is part of the Notesnook project (https://notesnook.com/)
-  
-  Copyright (C) 2023 Streetwriters (Private) Limited
-  
-  This program is free software: you can redistribute it and/or modify
-  it under the terms of the GNU General Public License as published by
-  the Free Software Foundation, either version 3 of the License, or
-  (at your option) any later version.
-  
-  This program is distributed in the hope that it will be useful,
-  but WITHOUT ANY WARRANTY; without even the implied warranty of
-  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-  GNU General Public License for more details.
-  
-  You should have received a copy of the GNU General Public License
-  along with this program.  If not, see <http://www.gnu.org/licenses/>.
-  */
-  var react_1 = _$$_REQUIRE(_dependencyMap[0], "react");
-  function useMMKVRef(key, storage, defaultValue) {
-    var _a;
-    var refKey = `__mmkvref:${key}`;
-    var value = (0, react_1.useRef)(((_a = storage.getMap(refKey)) === null || _a === void 0 ? void 0 : _a.current) || defaultValue);
-    var frameRef = (0, react_1.useRef)(0);
-    (0, react_1.useEffect)(function () {
-      var onWrite = function onWrite(event) {
-        value.current = event.value;
-      };
-      if (storage !== null) {
-        storage.ev.subscribe(`${key}:onwrite`, onWrite);
-      }
-      return function () {
-        if (storage != null) {
-          storage.ev.unsubscribe(`${key}:onwrite`, onWrite);
-        }
-      };
-    }, [key, storage]);
-    return {
-      get current() {
-        return value.current;
-      },
-      set current(next) {
-        value.current = next;
-        cancelAnimationFrame(frameRef.current);
-        frameRef.current = requestAnimationFrame(function () {
-          storage.setMap(refKey, {
-            current: value.current
-          });
-        });
-      },
-      reset: function reset() {
-        storage.removeItem(refKey);
-      }
-    };
-  }
-  exports.useMMKVRef = useMMKVRef;
-  var createMMKVRefHookForStorage = function createMMKVRefHookForStorage(storage) {
-    return function (key, defaultValue) {
-      if (!key || typeof key !== 'string' || !storage) throw new Error('Key and Storage are required parameters.');
-      return useMMKVRef(key, storage, defaultValue);
-    };
-  };
-  exports.createMMKVRefHookForStorage = createMMKVRefHookForStorage;
-},592,[41],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/hooks/useMMKVRef.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
-  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
-  var __importDefault = this && this.__importDefault || function (mod) {
-    return mod && mod.__esModule ? mod : {
-      "default": mod
-    };
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  var mmkvinstance_1 = __importDefault(_$$_REQUIRE(_dependencyMap[2], "./mmkvinstance"));
-  var keygen_1 = __importDefault(_$$_REQUIRE(_dependencyMap[3], "./keygen"));
-  var MMKVLoader = /*#__PURE__*/function () {
-    function MMKVLoader() {
-      _classCallCheck(this, MMKVLoader);
-      this.options = {
-        instanceID: 'default',
-        initWithEncryption: false,
-        secureKeyStorage: false,
-        accessibleMode: _$$_REQUIRE(_dependencyMap[4], "./utils").IOSAccessibleStates.AFTER_FIRST_UNLOCK,
-        processingMode: _$$_REQUIRE(_dependencyMap[4], "./utils").ProcessingModes.SINGLE_PROCESS,
-        aliasPrefix: 'com.MMKV.',
-        alias: null,
-        key: null,
-        serviceName: null,
-        initialized: false,
-        persistDefaults: false,
-        enableIndexing: true
-      };
-    }
-    /**
-     * Load MMKV with the specified ID. If instance does not exist, a new instance will be created.
-     */
-    return _createClass(MMKVLoader, [{
-      key: "withInstanceID",
-      value: function withInstanceID(id) {
-        this.options.instanceID = id;
-        return this;
-      }
-      /**
-       * Persist default values in hooks.
-       * Normally hooks do not persist default values in storage,
-       * so for example calling `getItem` will return `null`.
-       * Setting this to true, the defaultValue will be returned instead.
-       *
-       */
-    }, {
-      key: "withPersistedDefaultValues",
-      value: function withPersistedDefaultValues() {
-        this.options.persistDefaults = true;
-        return this;
-      }
-      /**
-       * Encrypt MMKV Instance and store the creditials in secured storage for later use.
-       * The key for encryption is automatically generated and the default alias for key storage is 'com.MMKV.ammarahmed' which is converted to HEX for usage.
-       *
-       * Requires an ID to be specified.
-       *
-       */
-    }, {
-      key: "withEncryption",
-      value: function withEncryption() {
-        this.options.initWithEncryption = true;
-        this.options.key = (0, keygen_1.default)();
-        this.options.alias = (0, _$$_REQUIRE(_dependencyMap[4], "./utils").stringToHex)(this.options.aliasPrefix + this.options.instanceID);
-        this.options.secureKeyStorage = true;
-        return this;
-      }
-      /**
-       * (iOS only) Sets the kSecAttrService attribute in the key chain (https://developer.apple.com/documentation/security/ksecattrservice).
-       * Addresses https://github.com/ammarahm-ed/react-native-mmkv-storage/issues/156#issuecomment-934046177 issue.
-       */
-    }, {
-      key: "withServiceName",
-      value: function withServiceName(serviceName) {
-        this.options.serviceName = serviceName;
-        return this;
-      }
-      /**
-       * Set accessible mode for secure storage on ios devices
-       *
-       * @param accessible `MMKVStorage.ACCESSIBLE`
-       */
-    }, {
-      key: "setAccessibleIOS",
-      value: function setAccessibleIOS(accessible) {
-        this.options.accessibleMode = accessible;
-        return this;
-      }
-      /**
-       * Provide a custom key to encrypt the storage. Use this if you dont want to generate the key automatically.
-       * You must call withEncryption() to use this.
-       *
-       * @param key the key to encrypt the storage with
-       * @param secureKeyStorage Should the key be stored securely.
-       * @param alias Provide an alias for key storage. Default alias is aliasPrefix + instanceID
-       */
-    }, {
-      key: "encryptWithCustomKey",
-      value: function encryptWithCustomKey(key, secureKeyStorage, alias) {
-        this.options.key = key;
-        this.options.secureKeyStorage = false;
-        if (secureKeyStorage) {
-          this.options.secureKeyStorage = true;
-          if (alias) {
-            this.options.alias = (0, _$$_REQUIRE(_dependencyMap[4], "./utils").stringToHex)(this.options.aliasPrefix + alias);
-          } else {
-            this.options.alias = (0, _$$_REQUIRE(_dependencyMap[4], "./utils").stringToHex)(this.options.aliasPrefix + this.options.instanceID);
-          }
-        }
-        return this;
-      }
-      /**
-       * Set the processing mode for storage.
-       *
-       * Will recieve the following values.
-       * MMKV.MULTI_PROCESS
-       * MMKV.SINGLE_PROCESS
-       *
-       * @param {number} mode Set processing mode for storage
-       */
-    }, {
-      key: "setProcessingMode",
-      value: function setProcessingMode(mode) {
-        this.options.processingMode = mode;
-        return this;
-      }
-      /**
-       * Create the instance with the given options.
-       */
-    }, {
-      key: "initialize",
-      value: function initialize() {
-        if (!(0, _$$_REQUIRE(_dependencyMap[5], "./mmkv/init").init)()) throw new Error('MMKVNative bindings not installed');
-        _$$_REQUIRE(_dependencyMap[6], "./initializer").currentInstancesStatus[this.options.instanceID] = false;
-        _$$_REQUIRE(_dependencyMap[4], "./utils").options[this.options.instanceID] = this.options;
-        var instance = new mmkvinstance_1.default(this.options.instanceID);
-        //@ts-ignore
-        (0, _$$_REQUIRE(_dependencyMap[7], "./handlers").handleAction)(null, this.options.instanceID);
-        return instance;
-      }
-      /**
-       * Disable indexing values by data type.
-       */
-    }, {
-      key: "disableIndexing",
-      value: function disableIndexing() {
-        this.options.enableIndexing = false;
-        return this;
-      }
-    }, {
-      key: "generateKey",
-      value: function generateKey() {
-        this.options.key = (0, keygen_1.default)();
-        return this;
-      }
-    }]);
-  }();
-  exports.default = MMKVLoader;
-},593,[12,13,571,573,577,594,578,579],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/mmkvloader.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  "use strict";
-
-  var __createBinding = this && this.__createBinding || (Object.create ? function (o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    var desc = Object.getOwnPropertyDescriptor(m, k);
-    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-      desc = {
-        enumerable: true,
-        get: function get() {
-          return m[k];
-        }
-      };
-    }
-    Object.defineProperty(o, k2, desc);
-  } : function (o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-  });
-  var __setModuleDefault = this && this.__setModuleDefault || (Object.create ? function (o, v) {
-    Object.defineProperty(o, "default", {
-      enumerable: true,
-      value: v
-    });
-  } : function (o, v) {
-    o["default"] = v;
-  });
-  var __importStar = this && this.__importStar || function (mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    __setModuleDefault(result, mod);
-    return result;
-  };
-  Object.defineProperty(exports, "__esModule", {
-    value: true
-  });
-  exports.init = exports.isLoaded = void 0;
-  var index_1 = __importStar(_$$_REQUIRE(_dependencyMap[0], "../module/index"));
-  // Installing JSI Bindings as done by
-  // https://github.com/mrousavy/react-native-mmkv
-  /**
-   * Check if functions installed from JSI are present in global object.
-   */
-  function isLoaded() {
-    return typeof (index_1.default === null || index_1.default === void 0 ? void 0 : index_1.default.getStringMMKV) === 'function';
-  }
-  exports.isLoaded = isLoaded;
-  /**
-   * Install bindings lazily.
-   *
-   * Note: You don't need to call this normally.
-   */
-  function init() {
-    try {
-      if (!isLoaded()) {
-        var installed = index_1.mmkvBridgeModule.install();
-        if (!installed) throw new Error('JSI bindings were not installed for: MMKVNative');
-        if (!isLoaded()) {
-          throw new Error('JSI bindings installation failed for: MMKVNative');
-        }
-        return installed;
-      }
-      return true;
-    } catch (e) {
-      console.log('JSI bindings were not installed for: MMKVNative');
-      return false;
-    }
-  }
-  exports.init = init;
-},594,[575],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/mmkv/init.js");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
-    "__packager_asset": true,
-    "httpServerLocation": "/assets/src/assets/console",
-    "width": 540,
-    "height": 540,
-    "scales": [1],
-    "hash": "6ab38b13cb685d00196bc6f629b00bb5",
-    "name": "series-x",
-    "type": "png"
-  });
-},595,[442],"src/assets/console/series-x.png");
-__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
-  module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
-    "__packager_asset": true,
-    "httpServerLocation": "/assets/src/assets/console",
-    "width": 1300,
-    "height": 1381,
-    "scales": [1],
-    "hash": "b19dc709e92a6f3a2726ca0fcf335edd",
-    "name": "series-s",
-    "type": "png"
-  });
-},596,[442],"src/assets/console/series-s.png");
+},523,[1,83,24,41,2,524,596,615,863,864,968,970,972,866,88,635,617,984,988,1084,634,669],"src/pages/Home.jsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -135055,7 +128278,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   });
   function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
-},597,[598],"node_modules/@react-native-oh-tpl/react-native-svg/src/index.tsx");
+},524,[525],"node_modules/@react-native-oh-tpl/react-native-svg/src/index.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135549,7 +128772,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   });
   var _default = exports.default = _Svg.default;
-},598,[1,599,600,623,625,624,639,640,641,644,645,646,642,648,651,652,653,654,655,656,657,658,661,662,663,664,665,666,667,668],"node_modules/react-native-svg/src/ReactNativeSVG.ts");
+},525,[1,526,527,550,552,551,566,567,568,571,572,573,569,575,578,579,580,581,582,583,584,585,588,589,590,591,592,593,594,595],"node_modules/react-native-svg/src/ReactNativeSVG.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -135590,7 +128813,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   function loadLocalRawResource() {
     showErrorCSS('loadLocalRawResource', 'function');
   }
-},599,[],"node_modules/react-native-svg/src/deprecated.tsx");
+},526,[],"node_modules/react-native-svg/src/deprecated.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135750,7 +128973,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _TextPathNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[20], "./TextPathNativeComponent"));
   var _TSpanNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[21], "./TSpanNativeComponent"));
   var _UseNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[22], "./UseNativeComponent"));
-},600,[1,601,602,603,604,605,606,607,608,609,610,611,612,613,614,615,616,617,618,619,620,621,622],"node_modules/react-native-svg/src/fabric/index.ts");
+},527,[1,528,529,530,531,532,533,534,535,536,537,538,539,540,541,542,543,544,545,546,547,548,549],"node_modules/react-native-svg/src/fabric/index.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135759,7 +128982,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGCircle');
-},601,[1,269],"node_modules/react-native-svg/src/fabric/CircleNativeComponent.ts");
+},528,[1,269],"node_modules/react-native-svg/src/fabric/CircleNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135768,7 +128991,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGClipPath');
-},602,[1,269],"node_modules/react-native-svg/src/fabric/ClipPathNativeComponent.ts");
+},529,[1,269],"node_modules/react-native-svg/src/fabric/ClipPathNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135777,7 +129000,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGDefs');
-},603,[1,269],"node_modules/react-native-svg/src/fabric/DefsNativeComponent.ts");
+},530,[1,269],"node_modules/react-native-svg/src/fabric/DefsNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135786,7 +129009,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGEllipse');
-},604,[1,269],"node_modules/react-native-svg/src/fabric/EllipseNativeComponent.ts");
+},531,[1,269],"node_modules/react-native-svg/src/fabric/EllipseNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135795,7 +129018,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGForeignObject');
-},605,[1,269],"node_modules/react-native-svg/src/fabric/ForeignObjectNativeComponent.ts");
+},532,[1,269],"node_modules/react-native-svg/src/fabric/ForeignObjectNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135804,7 +129027,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGGroup');
-},606,[1,269],"node_modules/react-native-svg/src/fabric/GroupNativeComponent.ts");
+},533,[1,269],"node_modules/react-native-svg/src/fabric/GroupNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135816,7 +129039,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGImage', {
     interfaceOnly: true
   });
-},607,[1,269],"node_modules/react-native-svg/src/fabric/ImageNativeComponent.ts");
+},534,[1,269],"node_modules/react-native-svg/src/fabric/ImageNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135825,7 +129048,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGLinearGradient');
-},608,[1,269],"node_modules/react-native-svg/src/fabric/LinearGradientNativeComponent.ts");
+},535,[1,269],"node_modules/react-native-svg/src/fabric/LinearGradientNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135834,7 +129057,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGLine');
-},609,[1,269],"node_modules/react-native-svg/src/fabric/LineNativeComponent.ts");
+},536,[1,269],"node_modules/react-native-svg/src/fabric/LineNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135843,7 +129066,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGMarker');
-},610,[1,269],"node_modules/react-native-svg/src/fabric/MarkerNativeComponent.ts");
+},537,[1,269],"node_modules/react-native-svg/src/fabric/MarkerNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135852,7 +129075,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGMask');
-},611,[1,269],"node_modules/react-native-svg/src/fabric/MaskNativeComponent.ts");
+},538,[1,269],"node_modules/react-native-svg/src/fabric/MaskNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135861,7 +129084,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGPath');
-},612,[1,269],"node_modules/react-native-svg/src/fabric/PathNativeComponent.ts");
+},539,[1,269],"node_modules/react-native-svg/src/fabric/PathNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135870,7 +129093,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGPattern');
-},613,[1,269],"node_modules/react-native-svg/src/fabric/PatternNativeComponent.ts");
+},540,[1,269],"node_modules/react-native-svg/src/fabric/PatternNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135879,7 +129102,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGRadialGradient');
-},614,[1,269],"node_modules/react-native-svg/src/fabric/RadialGradientNativeComponent.ts");
+},541,[1,269],"node_modules/react-native-svg/src/fabric/RadialGradientNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135888,7 +129111,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGRect');
-},615,[1,269],"node_modules/react-native-svg/src/fabric/RectNativeComponent.ts");
+},542,[1,269],"node_modules/react-native-svg/src/fabric/RectNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135899,7 +129122,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGSvgViewAndroid', {
     excludedPlatforms: ['iOS']
   });
-},616,[1,269],"node_modules/react-native-svg/src/fabric/AndroidSvgViewNativeComponent.ts");
+},543,[1,269],"node_modules/react-native-svg/src/fabric/AndroidSvgViewNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135910,7 +129133,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGSvgView', {
     excludedPlatforms: ['android']
   });
-},617,[1,269],"node_modules/react-native-svg/src/fabric/IOSSvgViewNativeComponent.ts");
+},544,[1,269],"node_modules/react-native-svg/src/fabric/IOSSvgViewNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135919,7 +129142,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGSymbol');
-},618,[1,269],"node_modules/react-native-svg/src/fabric/SymbolNativeComponent.ts");
+},545,[1,269],"node_modules/react-native-svg/src/fabric/SymbolNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135928,7 +129151,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGText');
-},619,[1,269],"node_modules/react-native-svg/src/fabric/TextNativeComponent.ts");
+},546,[1,269],"node_modules/react-native-svg/src/fabric/TextNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135937,7 +129160,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGTextPath');
-},620,[1,269],"node_modules/react-native-svg/src/fabric/TextPathNativeComponent.ts");
+},547,[1,269],"node_modules/react-native-svg/src/fabric/TextPathNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135946,7 +129169,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGTSpan');
-},621,[1,269],"node_modules/react-native-svg/src/fabric/TSpanNativeComponent.ts");
+},548,[1,269],"node_modules/react-native-svg/src/fabric/TSpanNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -135955,7 +129178,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   exports.default = void 0;
   var _codegenNativeComponent = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react-native/Libraries/Utilities/codegenNativeComponent"));
   var _default = exports.default = (0, _codegenNativeComponent.default)('RNSVGUse');
-},622,[1,269],"node_modules/react-native-svg/src/fabric/UseNativeComponent.ts");
+},549,[1,269],"node_modules/react-native-svg/src/fabric/UseNativeComponent.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -136518,7 +129741,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
     return null;
   }
-},623,[1,12,13,49,51,52,24,83,41,624,639,640,641,644,645,646,642,648,651,652,653,654,655,656,657,658,661,662,663,664,665,666,88],"node_modules/react-native-svg/src/xml.tsx");
+},550,[1,12,13,49,51,52,24,83,41,551,566,567,568,571,572,573,569,575,578,579,580,581,582,583,584,585,588,589,590,591,592,593,88],"node_modules/react-native-svg/src/xml.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -136578,7 +129801,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     width: 0,
     height: 0
   };
-},624,[1,12,13,49,51,52,41,625,615,88,629],"node_modules/react-native-svg/src/elements/Rect.tsx");
+},551,[1,12,13,49,51,52,41,552,542,88,556],"node_modules/react-native-svg/src/elements/Rect.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -136925,7 +130148,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }]);
   }(_react.Component);
   Shape.prototype.ownerSVGElement = ownerSVGElement;
-},625,[1,49,51,52,12,13,41,626,627,2,628],"node_modules/react-native-svg/src/elements/Shape.tsx");
+},552,[1,49,51,52,12,13,41,553,554,2,555],"node_modules/react-native-svg/src/elements/Shape.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -137050,7 +130273,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
     target.state = touchableGetInitialState();
   };
-},626,[2],"node_modules/react-native-svg/src/lib/SvgTouchableMixin.ts");
+},553,[2],"node_modules/react-native-svg/src/lib/SvgTouchableMixin.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -137106,7 +130329,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     console.warn(`"${String(color)}" is not a valid color or brush`);
     return null;
   }
-},627,[2],"node_modules/react-native-svg/src/lib/extract/extractBrush.ts");
+},554,[2],"node_modules/react-native-svg/src/lib/extract/extractBrush.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -137116,7 +130339,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   /* eslint-disable @typescript-eslint/ban-types */
   // its needed for codegen to work
   var _default = exports.default = _reactNative.TurboModuleRegistry.getEnforcing('RNSVGRenderableModule');
-},628,[2],"node_modules/react-native-svg/src/fabric/NativeSvgRenderableModule.ts");
+},555,[2],"node_modules/react-native-svg/src/fabric/NativeSvgRenderableModule.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -137247,7 +130470,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       y: null
     }), instance);
   }
-},629,[1,6,630,632,634,637,631,638],"node_modules/react-native-svg/src/lib/extract/extractProps.ts");
+},556,[1,6,557,559,561,564,558,565],"node_modules/react-native-svg/src/lib/extract/extractProps.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -137285,7 +130508,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       o.fillRule = fillRule && fillRules[fillRule] === 0 ? 0 : 1;
     }
   }
-},630,[1,627,631,2],"node_modules/react-native-svg/src/lib/extract/extractFill.ts");
+},557,[1,554,558,2],"node_modules/react-native-svg/src/lib/extract/extractFill.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -137295,7 +130518,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     var value = +opacity;
     return isNaN(value) ? 1 : value;
   }
-},631,[],"node_modules/react-native-svg/src/lib/extract/extractOpacity.ts");
+},558,[],"node_modules/react-native-svg/src/lib/extract/extractOpacity.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -137370,7 +130593,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       o.vectorEffect = vectorEffect && vectorEffects[vectorEffect] || 0;
     }
   }
-},632,[1,627,631,633],"node_modules/react-native-svg/src/lib/extract/extractStroke.ts");
+},559,[1,554,558,560],"node_modules/react-native-svg/src/lib/extract/extractStroke.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -137391,7 +130614,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       return [];
     }
   }
-},633,[],"node_modules/react-native-svg/src/lib/extract/extractLengthList.ts");
+},560,[],"node_modules/react-native-svg/src/lib/extract/extractLengthList.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -137544,7 +130767,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     var transformProps = props;
     return transformToMatrix(props2transform(transformProps), transformProps == null ? void 0 : transformProps.transform);
   }
-},634,[635,636],"node_modules/react-native-svg/src/lib/extract/extractTransform.ts");
+},561,[562,563],"node_modules/react-native-svg/src/lib/extract/extractTransform.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -137698,7 +130921,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       hasInitialState = false;
     }
   }
-},635,[],"node_modules/react-native-svg/src/lib/Matrix2D.ts");
+},562,[],"node_modules/react-native-svg/src/lib/Matrix2D.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   /*
    * Generated by PEG.js 0.10.0.
@@ -139184,7 +132407,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     SyntaxError: peg$SyntaxError,
     parse: peg$parse
   };
-},636,[],"node_modules/react-native-svg/src/lib/extract/transform.js");
+},563,[],"node_modules/react-native-svg/src/lib/extract/transform.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -139231,7 +132454,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       o.responsible = true;
     }
   }
-},637,[2],"node_modules/react-native-svg/src/lib/extract/extractResponder.ts");
+},564,[2],"node_modules/react-native-svg/src/lib/extract/extractResponder.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -139251,7 +132474,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     return result;
   }
   var idPattern = exports.idPattern = /#([^)]+)\)?$/;
-},638,[],"node_modules/react-native-svg/src/lib/util.ts");
+},565,[],"node_modules/react-native-svg/src/lib/util.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -139304,7 +132527,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     cy: 0,
     r: 0
   };
-},639,[1,12,13,49,51,52,41,625,601,88,629],"node_modules/react-native-svg/src/elements/Circle.tsx");
+},566,[1,12,13,49,51,52,41,552,528,88,556],"node_modules/react-native-svg/src/elements/Circle.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -139360,7 +132583,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     rx: 0,
     ry: 0
   };
-},640,[1,12,13,49,51,52,41,625,604,88,629],"node_modules/react-native-svg/src/elements/Ellipse.tsx");
+},567,[1,12,13,49,51,52,41,552,531,88,556],"node_modules/react-native-svg/src/elements/Ellipse.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -139415,7 +132638,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   Polygon.defaultProps = {
     points: ''
   };
-},641,[1,12,13,49,51,52,41,642,625,643,88],"node_modules/react-native-svg/src/elements/Polygon.tsx");
+},568,[1,12,13,49,51,52,41,569,552,570,88],"node_modules/react-native-svg/src/elements/Polygon.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -139459,7 +132682,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }]);
   }(_Shape2.default);
   Path.displayName = 'Path';
-},642,[1,12,13,49,51,52,41,625,612,88,629],"node_modules/react-native-svg/src/elements/Path.tsx");
+},569,[1,12,13,49,51,52,41,552,539,88,556],"node_modules/react-native-svg/src/elements/Path.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -139469,7 +132692,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     var polyPoints = Array.isArray(points) ? points.join(',') : points;
     return polyPoints.replace(/[^eE]-/, ' -').split(/(?:\s+|\s*,\s*)/g).join(' ');
   }
-},643,[],"node_modules/react-native-svg/src/lib/extract/extractPolyPoints.ts");
+},570,[],"node_modules/react-native-svg/src/lib/extract/extractPolyPoints.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -139524,7 +132747,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   Polyline.defaultProps = {
     points: ''
   };
-},644,[1,12,13,49,51,52,41,642,625,643,88],"node_modules/react-native-svg/src/elements/Polyline.tsx");
+},571,[1,12,13,49,51,52,41,569,552,570,88],"node_modules/react-native-svg/src/elements/Polyline.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -139580,7 +132803,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     x2: 0,
     y2: 0
   };
-},645,[1,12,13,49,51,52,41,625,609,88,629],"node_modules/react-native-svg/src/elements/Line.tsx");
+},572,[1,12,13,49,51,52,41,552,536,88,556],"node_modules/react-native-svg/src/elements/Line.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -139780,7 +133003,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   Svg.defaultProps = {
     preserveAspectRatio: 'xMidYMid meet'
   };
-},646,[1,6,150,12,13,49,51,52,41,2,637,647,625,648,616,617,88,650],"node_modules/react-native-svg/src/elements/Svg.tsx");
+},573,[1,6,150,12,13,49,51,52,41,2,564,574,552,575,543,544,88,577],"node_modules/react-native-svg/src/elements/Svg.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -139821,7 +133044,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       meetOrSlice: meetOrSliceTypes[meetOrSlice] || 0
     };
   }
-},647,[],"node_modules/react-native-svg/src/lib/extract/extractViewBox.ts");
+},574,[],"node_modules/react-native-svg/src/lib/extract/extractViewBox.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -139891,7 +133114,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
     return false;
   };
-},648,[1,12,13,49,51,52,41,629,634,625,606,88,649],"node_modules/react-native-svg/src/elements/G.tsx");
+},575,[1,12,13,49,51,52,41,556,561,552,533,88,576],"node_modules/react-native-svg/src/elements/G.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -140023,7 +133246,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       rotate: (0, _extractLengthList.default)(rotate)
     });
   }
-},649,[1,41,633,88,638,629],"node_modules/react-native-svg/src/lib/extract/extractText.tsx");
+},576,[1,41,560,88,565,556],"node_modules/react-native-svg/src/lib/extract/extractText.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -140033,7 +133256,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   /* eslint-disable @typescript-eslint/ban-types */
   // its needed for codegen to work
   var _default = exports.default = _reactNative.TurboModuleRegistry.getEnforcing('RNSVGSvgViewModule');
-},650,[2],"node_modules/react-native-svg/src/fabric/NativeSvgViewModule.ts");
+},577,[2],"node_modules/react-native-svg/src/fabric/NativeSvgViewModule.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -140092,7 +133315,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }]);
   }(_Shape2.default);
   Text.displayName = 'Text';
-},651,[1,12,13,49,51,52,41,649,629,634,625,652,619,88,638],"node_modules/react-native-svg/src/elements/Text.tsx");
+},578,[1,12,13,49,51,52,41,576,556,561,552,579,546,88,565],"node_modules/react-native-svg/src/elements/Text.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -140151,7 +133374,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   }(_Shape2.default);
   TSpan.displayName = 'TSpan';
   (0, _extractText.setTSpan)(TSpan);
-},652,[1,12,13,49,51,52,41,629,634,649,625,621,88,638],"node_modules/react-native-svg/src/elements/TSpan.tsx");
+},579,[1,12,13,49,51,52,41,556,561,576,552,548,88,565],"node_modules/react-native-svg/src/elements/TSpan.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -140238,7 +133461,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }]);
   }(_Shape2.default);
   TextPath.displayName = 'TextPath';
-},653,[1,150,12,13,49,51,52,41,634,649,625,652,620,88,638,629],"node_modules/react-native-svg/src/elements/TextPath.tsx");
+},580,[1,150,12,13,49,51,52,41,561,576,552,579,547,88,565,556],"node_modules/react-native-svg/src/elements/TextPath.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -140306,7 +133529,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     width: 0,
     height: 0
   };
-},654,[1,12,13,49,51,52,41,625,622,88,638,629],"node_modules/react-native-svg/src/elements/Use.tsx");
+},581,[1,12,13,49,51,52,41,552,549,88,565,556],"node_modules/react-native-svg/src/elements/Use.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -140379,7 +133602,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     height: 0,
     preserveAspectRatio: 'xMidYMid meet'
   };
-},655,[1,12,13,49,51,52,41,2,625,607,88,629,647],"node_modules/react-native-svg/src/elements/Image.tsx");
+},582,[1,12,13,49,51,52,41,2,552,534,88,556,574],"node_modules/react-native-svg/src/elements/Image.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -140427,7 +133650,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }]);
   }(_Shape2.default);
   Symbol.displayName = 'Symbol';
-},656,[1,12,13,49,51,52,41,647,625,618,88],"node_modules/react-native-svg/src/elements/Symbol.tsx");
+},583,[1,12,13,49,51,52,41,574,552,545,88],"node_modules/react-native-svg/src/elements/Symbol.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -140463,7 +133686,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }]);
   }(_react.Component);
   Defs.displayName = 'Defs';
-},657,[1,12,13,49,51,52,41,603,88],"node_modules/react-native-svg/src/elements/Defs.tsx");
+},584,[1,12,13,49,51,52,41,530,88],"node_modules/react-native-svg/src/elements/Defs.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -140520,7 +133743,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     x2: '100%',
     y2: '0%'
   };
-},658,[1,12,13,49,51,52,41,659,625,608,88,629],"node_modules/react-native-svg/src/elements/LinearGradient.tsx");
+},585,[1,12,13,49,51,52,41,586,552,535,88,556],"node_modules/react-native-svg/src/elements/LinearGradient.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -140601,7 +133824,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       gradientTransform: (0, _extractTransform.default)(gradientTransform || transform || props)
     };
   }
-},659,[1,41,2,631,634,660],"node_modules/react-native-svg/src/lib/extract/extractGradient.ts");
+},586,[1,41,2,558,561,587],"node_modules/react-native-svg/src/lib/extract/extractGradient.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -140612,7 +133835,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     userSpaceOnUse: 1
   };
   var _default = exports.default = units;
-},660,[],"node_modules/react-native-svg/src/lib/units.ts");
+},587,[],"node_modules/react-native-svg/src/lib/units.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -140675,7 +133898,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     cy: '50%',
     r: '50%'
   };
-},661,[1,12,13,49,51,52,41,659,625,614,88,629],"node_modules/react-native-svg/src/elements/RadialGradient.tsx");
+},588,[1,12,13,49,51,52,41,586,552,541,88,556],"node_modules/react-native-svg/src/elements/RadialGradient.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -140715,7 +133938,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }]);
   }(_react.Component);
   Stop.displayName = 'Stop';
-},662,[1,12,13,49,51,52,41],"node_modules/react-native-svg/src/elements/Stop.tsx");
+},589,[1,12,13,49,51,52,41],"node_modules/react-native-svg/src/elements/Stop.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -140754,7 +133977,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }]);
   }(_Shape2.default);
   ClipPath.displayName = 'ClipPath';
-},663,[1,12,13,49,51,52,41,625,602,88,629],"node_modules/react-native-svg/src/elements/ClipPath.tsx");
+},590,[1,12,13,49,51,52,41,552,529,88,556],"node_modules/react-native-svg/src/elements/ClipPath.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -140834,7 +134057,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     width: '100%',
     height: '100%'
   };
-},664,[1,12,13,49,51,52,41,634,647,660,625,613,88,629],"node_modules/react-native-svg/src/elements/Pattern.tsx");
+},591,[1,12,13,49,51,52,41,561,574,587,552,540,88,556],"node_modules/react-native-svg/src/elements/Pattern.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -140900,7 +134123,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     width: '100%',
     height: '100%'
   };
-},665,[1,12,13,49,51,52,41,660,625,611,88,629],"node_modules/react-native-svg/src/elements/Mask.tsx");
+},592,[1,12,13,49,51,52,41,587,552,538,88,556],"node_modules/react-native-svg/src/elements/Mask.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -140973,7 +134196,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     markerHeight: 3,
     markerUnits: 'strokeWidth'
   };
-},666,[1,12,13,49,51,52,41,647,625,610,88,629],"node_modules/react-native-svg/src/elements/Marker.tsx");
+},593,[1,12,13,49,51,52,41,574,552,537,88,556],"node_modules/react-native-svg/src/elements/Marker.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -141032,12 +134255,6830 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     width: '100%',
     height: '100%'
   };
-},667,[1,12,13,49,51,52,41,648,605,88,629],"node_modules/react-native-svg/src/elements/ForeignObject.tsx");
+},594,[1,12,13,49,51,52,41,575,532,88,556],"node_modules/react-native-svg/src/elements/ForeignObject.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
   });
-},668,[],"node_modules/react-native-svg/src/lib/extract/types.ts");
+},595,[],"node_modules/react-native-svg/src/lib/extract/types.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[2], "react-native");
+  var _reactNativeLoadingSpinnerOverlay = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "react-native-loading-spinner-overlay"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[4], "react/jsx-runtime");
+  var _this = this,
+    _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/src/components/Spinner.tsx";
+  var COLOR = '#107C10';
+  var Loading = function Loading(_ref) {
+    var loading = _ref.loading,
+      _ref$cancelable = _ref.cancelable,
+      cancelable = _ref$cancelable === void 0 ? false : _ref$cancelable,
+      text = _ref.text,
+      closeCb = _ref.closeCb;
+    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNativeLoadingSpinnerOverlay.default, {
+      visible: loading,
+      cancelable: cancelable,
+      color: COLOR,
+      overlayColor: 'rgba(0, 0, 0, 0)',
+      textContent: text,
+      textStyle: styles.spinnerTextStyle,
+      animation: 'fade',
+      customIndicator: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[5], "react-native-animated-spinkit").Wander, {
+        size: 50,
+        color: COLOR
+      }),
+      closeCb: closeCb
+    });
+  };
+  var styles = _reactNative.StyleSheet.create({
+    spinnerTextStyle: {
+      color: COLOR
+    }
+  });
+  var _default = exports.default = Loading;
+},596,[1,41,2,597,88,599],"src/components/Spinner.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _slicedToArray2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/slicedToArray"));
+  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[2], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[3], "react-native");
+  var _style = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "./style"));
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  var transparent = 'transparent';
+  var Spinner = function Spinner(_ref) {
+    var _ref$cancelable = _ref.cancelable,
+      cancelable = _ref$cancelable === void 0 ? false : _ref$cancelable,
+      _ref$color = _ref.color,
+      color = _ref$color === void 0 ? 'white' : _ref$color,
+      _ref$animation = _ref.animation,
+      animation = _ref$animation === void 0 ? 'none' : _ref$animation,
+      _ref$overlayColor = _ref.overlayColor,
+      overlayColor = _ref$overlayColor === void 0 ? 'rgba(0, 0, 0, 0.25)' : _ref$overlayColor,
+      _ref$size = _ref.size,
+      size = _ref$size === void 0 ? 'large' : _ref$size,
+      _ref$textContent = _ref.textContent,
+      textContent = _ref$textContent === void 0 ? '' : _ref$textContent,
+      textStyle = _ref.textStyle,
+      _ref$visible = _ref.visible,
+      visible = _ref$visible === void 0 ? false : _ref$visible,
+      indicatorStyle = _ref.indicatorStyle,
+      customIndicator = _ref.customIndicator,
+      children = _ref.children,
+      spinnerKey = _ref.spinnerKey;
+    var _React$useState = React.useState(visible),
+      _React$useState2 = (0, _slicedToArray2.default)(_React$useState, 2),
+      spinnerVisible = _React$useState2[0],
+      setSpinnerVisibility = _React$useState2[1];
+    var close = function close() {
+      setSpinnerVisibility(false);
+    };
+    var _handleOnRequestClose = function _handleOnRequestClose() {
+      if (cancelable) {
+        close();
+      }
+    };
+    React.useEffect(function () {
+      setSpinnerVisibility(visible);
+    }, [visible]);
+    var _renderDefaultContent = function _renderDefaultContent() {
+      return React.createElement(_reactNative.View, {
+        style: _style.default.background
+      }, customIndicator || React.createElement(_reactNative.ActivityIndicator, {
+        color: color,
+        size: size,
+        style: [_style.default.activityIndicator, Object.assign({}, indicatorStyle)]
+      }), React.createElement(_reactNative.View, {
+        style: [_style.default.textContainer, Object.assign({}, indicatorStyle)]
+      }, React.createElement(_reactNative.Text, {
+        style: [_style.default.textContent, textStyle]
+      }, textContent)));
+    };
+    var _renderSpinner = function _renderSpinner() {
+      var spinner = React.createElement(_reactNative.View, {
+        style: [_style.default.container, {
+          backgroundColor: overlayColor
+        }],
+        key: spinnerKey || `spinner_${Date.now()}`
+      }, children || _renderDefaultContent());
+      return React.createElement(_reactNative.Modal, {
+        animationType: animation,
+        onRequestClose: function onRequestClose() {
+          return _handleOnRequestClose();
+        },
+        supportedOrientations: ['landscape', 'portrait'],
+        transparent: true,
+        visible: spinnerVisible,
+        statusBarTranslucent: true
+      }, spinner);
+    };
+    return _renderSpinner();
+  };
+  var _default = exports.default = Spinner;
+},597,[1,24,41,2,598],"node_modules/react-native-loading-spinner-overlay/lib/index.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
+  var transparent = 'transparent';
+  var styles = _reactNative.StyleSheet.create({
+    activityIndicator: {
+      flex: 1
+    },
+    background: {
+      alignItems: 'center',
+      bottom: 0,
+      justifyContent: 'center',
+      left: 0,
+      position: 'absolute',
+      right: 0,
+      top: 0
+    },
+    container: {
+      backgroundColor: transparent,
+      bottom: 0,
+      flex: 1,
+      left: 0,
+      position: 'absolute',
+      right: 0,
+      top: 0
+    },
+    textContainer: {
+      alignItems: 'center',
+      bottom: 0,
+      flex: 1,
+      justifyContent: 'center',
+      left: 0,
+      position: 'absolute',
+      right: 0,
+      top: 0
+    },
+    textContent: {
+      fontSize: 20,
+      fontWeight: 'bold',
+      height: 50,
+      top: 80
+    }
+  });
+  var _default = exports.default = styles;
+},598,[2],"node_modules/react-native-loading-spinner-overlay/lib/style.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(exports, "Bounce", {
+    enumerable: true,
+    get: function get() {
+      return _Bounce.default;
+    }
+  });
+  Object.defineProperty(exports, "Chase", {
+    enumerable: true,
+    get: function get() {
+      return _Chase.default;
+    }
+  });
+  Object.defineProperty(exports, "Circle", {
+    enumerable: true,
+    get: function get() {
+      return _Circle.default;
+    }
+  });
+  Object.defineProperty(exports, "CircleFade", {
+    enumerable: true,
+    get: function get() {
+      return _CircleFade.default;
+    }
+  });
+  Object.defineProperty(exports, "Flow", {
+    enumerable: true,
+    get: function get() {
+      return _Flow.default;
+    }
+  });
+  Object.defineProperty(exports, "Fold", {
+    enumerable: true,
+    get: function get() {
+      return _Fold.default;
+    }
+  });
+  Object.defineProperty(exports, "Grid", {
+    enumerable: true,
+    get: function get() {
+      return _Grid.default;
+    }
+  });
+  Object.defineProperty(exports, "Plane", {
+    enumerable: true,
+    get: function get() {
+      return _Plane.default;
+    }
+  });
+  Object.defineProperty(exports, "Pulse", {
+    enumerable: true,
+    get: function get() {
+      return _Pulse.default;
+    }
+  });
+  Object.defineProperty(exports, "Swing", {
+    enumerable: true,
+    get: function get() {
+      return _Swing.default;
+    }
+  });
+  Object.defineProperty(exports, "Wander", {
+    enumerable: true,
+    get: function get() {
+      return _Wander.default;
+    }
+  });
+  Object.defineProperty(exports, "Wave", {
+    enumerable: true,
+    get: function get() {
+      return _Wave.default;
+    }
+  });
+  var _Plane = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "./Plane"));
+  var _Bounce = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "./Bounce"));
+  var _Pulse = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "./Pulse"));
+  var _Swing = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "./Swing"));
+  var _Chase = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "./Chase"));
+  var _Wave = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "./Wave"));
+  var _Flow = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[7], "./Flow"));
+  var _Circle = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[8], "./Circle"));
+  var _CircleFade = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./CircleFade"));
+  var _Grid = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[10], "./Grid"));
+  var _Fold = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[11], "./Fold"));
+  var _Wander = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[12], "./Wander"));
+},599,[1,600,604,605,606,607,608,609,610,611,612,613,614],"node_modules/react-native-animated-spinkit/src/index.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
+  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
+  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
+  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Plane.tsx";
+  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  var Plane = exports.default = /*#__PURE__*/function (_React$Component) {
+    function Plane() {
+      (0, _classCallCheck2.default)(this, Plane);
+      return _callSuper(this, Plane, arguments);
+    }
+    (0, _inherits2.default)(Plane, _React$Component);
+    return (0, _createClass2.default)(Plane, [{
+      key: "render",
+      value: function render() {
+        var _this = this;
+        var _this$props = this.props,
+          size = _this$props.size,
+          color = _this$props.color,
+          style = _this$props.style,
+          animating = _this$props.animating,
+          hidesWhenStopped = _this$props.hidesWhenStopped,
+          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
+        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
+          initAnimation: function initAnimation() {
+            return {
+              plane: function plane(value) {
+                return {
+                  values: [value],
+                  animation: (0, _$$_REQUIRE(_dependencyMap[11], "./utils").loop)({
+                    duration: 1200,
+                    value: value,
+                    keyframes: [0, 50, 100]
+                  })
+                };
+              }
+            };
+          },
+          animating: animating,
+          children: function children(values) {
+            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, Object.assign({
+              style: [{
+                width: size,
+                height: size,
+                backgroundColor: color,
+                opacity: !animating && hidesWhenStopped ? 0 : 1,
+                transform: [{
+                  perspective: size * 3
+                }, {
+                  rotateX: values.plane[0].interpolate({
+                    inputRange: [0, 50, 100],
+                    outputRange: ['0.1deg', '-179.9deg', '-179.9deg']
+                  })
+                }, {
+                  rotateY: values.plane[0].interpolate({
+                    inputRange: [0, 50, 100],
+                    outputRange: ['0.1deg', '0.1deg', '-179.9deg']
+                  })
+                }]
+              }, style]
+            }, rest));
+          }
+        });
+      }
+    }]);
+  }(React.Component);
+  Plane.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
+},600,[1,150,12,13,49,51,52,41,2,601,88,602,603],"node_modules/react-native-animated-spinkit/src/Plane.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/inherits"));
+  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[6], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[7], "react-native");
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  var AnimationContainer = exports.default = /*#__PURE__*/function (_React$Component) {
+    function AnimationContainer(props) {
+      var _this;
+      (0, _classCallCheck2.default)(this, AnimationContainer);
+      _this = _callSuper(this, AnimationContainer, [props]);
+      _this.animatedValuesByKey = {};
+      _this.interpolationsByKey = {};
+      _this.startAnimation = function () {
+        _this.animation.start();
+      };
+      _this.stopAnimation = function () {
+        _this.animation.reset();
+        for (var key in _this.animatedValuesByKey) {
+          _this.animatedValuesByKey[key].setValue(0);
+        }
+      };
+      var initAnimation = props.initAnimation;
+      var animationInitializersByKey = initAnimation();
+      var animations = [];
+      for (var key in animationInitializersByKey) {
+        var animationInitializer = animationInitializersByKey[key];
+        var animationValue = new _reactNative.Animated.Value(0);
+        _this.animatedValuesByKey[key] = animationValue;
+        var _animationInitializer = animationInitializer(animationValue),
+          animation = _animationInitializer.animation,
+          values = _animationInitializer.values;
+        animations.push(animation);
+        _this.interpolationsByKey[key] = values;
+      }
+      if (animations.length === 1) {
+        _this.animation = animations[0];
+      } else {
+        _this.animation = _reactNative.Animated.parallel(animations);
+      }
+      return _this;
+    }
+    (0, _inherits2.default)(AnimationContainer, _React$Component);
+    return (0, _createClass2.default)(AnimationContainer, [{
+      key: "componentDidMount",
+      value: function componentDidMount() {
+        if (this.props.animating) {
+          this.startAnimation();
+        }
+      }
+    }, {
+      key: "componentDidUpdate",
+      value: function componentDidUpdate(prevProps) {
+        var animating = this.props.animating;
+        if (animating !== prevProps.animating) {
+          if (animating) {
+            this.startAnimation();
+          } else {
+            this.stopAnimation();
+          }
+        }
+      }
+    }, {
+      key: "componentWillUnmount",
+      value: function componentWillUnmount() {
+        this.animation.stop();
+      }
+    }, {
+      key: "render",
+      value: function render() {
+        var children = this.props.children;
+        return children ? children(this.interpolationsByKey) : null;
+      }
+    }]);
+  }(React.Component);
+  AnimationContainer.defaultProps = {
+    animating: true
+  };
+},601,[1,12,13,49,51,52,41,2],"node_modules/react-native-animated-spinkit/src/AnimationContainer.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.loop = loop;
+  exports.stagger = stagger;
+  var _reactNative = _$$_REQUIRE(_dependencyMap[0], "react-native");
+  function createKeyframeEasingFunction(keyframes, easing) {
+    return function (t) {
+      for (var keyframeIndex = 1; keyframeIndex < keyframes.length; keyframeIndex++) {
+        if (t < keyframes[keyframeIndex] / 100) {
+          var prev = keyframes[keyframeIndex - 1] / 100;
+          var current = (keyframes[keyframeIndex] - keyframes[keyframeIndex - 1]) / 100;
+          return prev + easing((t - prev) / current) * current;
+        }
+      }
+      return t;
+    };
+  }
+  function loop(_ref) {
+    var duration = _ref.duration,
+      value = _ref.value,
+      _ref$keyframes = _ref.keyframes,
+      keyframes = _ref$keyframes === void 0 ? [0, 100] : _ref$keyframes,
+      _ref$easing = _ref.easing,
+      easing = _ref$easing === void 0 ? _reactNative.Easing.bezier(0.42, 0.0, 0.58, 1.0) : _ref$easing,
+      _ref$toValue = _ref.toValue,
+      toValue = _ref$toValue === void 0 ? 100 : _ref$toValue;
+    var timing = _reactNative.Animated.timing(value, {
+      duration: duration,
+      easing: createKeyframeEasingFunction(keyframes, easing),
+      toValue: toValue,
+      useNativeDriver: _reactNative.Platform.OS !== 'web'
+    });
+    return _reactNative.Animated.loop(timing);
+  }
+  function stagger(time, amount, animationConfig) {
+    var duration = animationConfig.duration,
+      value = animationConfig.value,
+      _animationConfig$keyf = animationConfig.keyframes,
+      keyframes = _animationConfig$keyf === void 0 ? [0, 100] : _animationConfig$keyf,
+      _animationConfig$easi = animationConfig.easing,
+      easing = _animationConfig$easi === void 0 ? _reactNative.Easing.bezier(0.42, 0.0, 0.58, 1.0) : _animationConfig$easi,
+      _animationConfig$toVa = animationConfig.toValue,
+      toValue = _animationConfig$toVa === void 0 ? 100 : _animationConfig$toVa;
+    var easingFunction = createKeyframeEasingFunction(keyframes, easing);
+    if (_reactNative.Platform.OS === 'web') {
+      var _values = new Array(amount).fill(null).map(function (_) {
+        return new _reactNative.Animated.Value(0);
+      });
+      var animations = _values.map(function (value) {
+        return loop({
+          value: value,
+          duration: duration,
+          easing: easing,
+          toValue: toValue,
+          keyframes: keyframes
+        });
+      });
+      var _animation = _reactNative.Animated.stagger(time, animations);
+      return {
+        animation: _animation,
+        values: _values
+      };
+    }
+    var timing = _reactNative.Animated.timing(value, {
+      duration: duration,
+      easing: easingFunction,
+      toValue: toValue,
+      useNativeDriver: true
+    });
+    var animation = _reactNative.Animated.loop(timing);
+
+    // React Native only does 60fps
+    // https://github.com/facebook/react-native/blob/d3980dceab90b118cc7f69696967aa7f8d4388d9/Libraries/Animated/src/animations/TimingAnimation.js#L78
+    var frameDuration = 1000.0 / 60.0;
+    var inputRange = [];
+    var numFrames = Math.round(animationConfig.duration / frameDuration);
+    for (var frame = 0; frame < numFrames; frame++) {
+      inputRange.push(easingFunction(frame / numFrames) * 100);
+    }
+    var values = [];
+    for (var index = amount - 1; index >= 0; index--) {
+      var delayedFrames = Math.round(index * time / animationConfig.duration * numFrames);
+      var outputRange = inputRange.slice(delayedFrames).concat(inputRange.slice(0, delayedFrames));
+      var _value = index === 0 ? animationConfig.value : animationConfig.value.interpolate({
+        inputRange: inputRange,
+        outputRange: outputRange
+      });
+      values.push(_value);
+    }
+    return {
+      animation: animation,
+      values: values
+    };
+  }
+},602,[2],"node_modules/react-native-animated-spinkit/src/utils.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.defaultProps = void 0;
+  var defaultProps = exports.defaultProps = {
+    size: 48,
+    color: '#000',
+    animating: true,
+    hidesWhenStopped: true
+  };
+},603,[],"node_modules/react-native-animated-spinkit/src/SpinnerProps.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
+  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
+  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
+  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Bounce.tsx";
+  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  var Bounce = exports.default = /*#__PURE__*/function (_React$Component) {
+    function Bounce() {
+      (0, _classCallCheck2.default)(this, Bounce);
+      return _callSuper(this, Bounce, arguments);
+    }
+    (0, _inherits2.default)(Bounce, _React$Component);
+    return (0, _createClass2.default)(Bounce, [{
+      key: "render",
+      value: function render() {
+        var _this = this;
+        var _this$props = this.props,
+          size = _this$props.size,
+          color = _this$props.color,
+          style = _this$props.style,
+          animating = _this$props.animating,
+          hidesWhenStopped = _this$props.hidesWhenStopped,
+          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
+        var circleStyle = {
+          position: 'absolute',
+          width: size,
+          height: size,
+          backgroundColor: color,
+          borderRadius: size / 2,
+          opacity: 0.6
+        };
+        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
+          initAnimation: function initAnimation() {
+            return {
+              bounce: function bounce(value) {
+                return (0, _$$_REQUIRE(_dependencyMap[11], "./utils").stagger)(1000, 2, {
+                  duration: 2000,
+                  value: value,
+                  keyframes: [0, 45, 55, 100]
+                });
+              }
+            };
+          },
+          animating: animating,
+          children: function children(values) {
+            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, Object.assign({
+              style: [{
+                width: size,
+                height: size,
+                opacity: !animating && hidesWhenStopped ? 0 : 1
+              }, style]
+            }, rest, {
+              children: values.bounce.map(function (value, index) {
+                return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
+                  style: [circleStyle, {
+                    transform: [{
+                      scale: value.interpolate({
+                        inputRange: [0, 45, 55, 100],
+                        outputRange: [0.01, 1, 1, 0.01]
+                      })
+                    }]
+                  }]
+                }, index);
+              })
+            }));
+          }
+        });
+      }
+    }]);
+  }(React.Component);
+  Bounce.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
+},604,[1,150,12,13,49,51,52,41,2,601,88,602,603],"node_modules/react-native-animated-spinkit/src/Bounce.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
+  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
+  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
+  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Pulse.tsx";
+  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  var Pulse = exports.default = /*#__PURE__*/function (_React$Component) {
+    function Pulse() {
+      (0, _classCallCheck2.default)(this, Pulse);
+      return _callSuper(this, Pulse, arguments);
+    }
+    (0, _inherits2.default)(Pulse, _React$Component);
+    return (0, _createClass2.default)(Pulse, [{
+      key: "render",
+      value: function render() {
+        var _this = this;
+        var _this$props = this.props,
+          size = _this$props.size,
+          color = _this$props.color,
+          style = _this$props.style,
+          animating = _this$props.animating,
+          hidesWhenStopped = _this$props.hidesWhenStopped,
+          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
+        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
+          initAnimation: function initAnimation() {
+            return {
+              pulse: function pulse(value) {
+                return {
+                  values: [value],
+                  animation: (0, _$$_REQUIRE(_dependencyMap[11], "./utils").loop)({
+                    duration: 1200,
+                    value: value,
+                    easing: _reactNative.Easing.bezier(0.455, 0.03, 0.515, 0.955)
+                  })
+                };
+              }
+            };
+          },
+          animating: animating,
+          children: function children(values) {
+            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, Object.assign({
+              style: [{
+                width: size,
+                height: size,
+                backgroundColor: color,
+                borderRadius: size / 2,
+                opacity: !animating && hidesWhenStopped ? 0 : values.pulse[0].interpolate({
+                  inputRange: [0, 100],
+                  outputRange: [1, 0]
+                }),
+                transform: [{
+                  scale: values.pulse[0].interpolate({
+                    inputRange: [0, 100],
+                    outputRange: [0.01, 1]
+                  })
+                }]
+              }, style]
+            }, rest));
+          }
+        });
+      }
+    }]);
+  }(React.Component);
+  Pulse.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
+},605,[1,150,12,13,49,51,52,41,2,601,88,602,603],"node_modules/react-native-animated-spinkit/src/Pulse.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
+  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
+  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
+  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Swing.tsx";
+  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  var Swing = exports.default = /*#__PURE__*/function (_React$Component) {
+    function Swing() {
+      (0, _classCallCheck2.default)(this, Swing);
+      return _callSuper(this, Swing, arguments);
+    }
+    (0, _inherits2.default)(Swing, _React$Component);
+    return (0, _createClass2.default)(Swing, [{
+      key: "render",
+      value: function render() {
+        var _this = this;
+        var _this$props = this.props,
+          size = _this$props.size,
+          color = _this$props.color,
+          style = _this$props.style,
+          animating = _this$props.animating,
+          hidesWhenStopped = _this$props.hidesWhenStopped,
+          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
+        var circleStyle = {
+          width: size * 0.45,
+          height: size * 0.45,
+          backgroundColor: color,
+          borderRadius: size * 0.45 / 2
+        };
+        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
+          initAnimation: function initAnimation() {
+            return {
+              swing: function swing(value) {
+                return {
+                  values: [value],
+                  animation: (0, _$$_REQUIRE(_dependencyMap[11], "./utils").loop)({
+                    duration: 1800,
+                    value: value,
+                    easing: _reactNative.Easing.linear,
+                    keyframes: [0, 100]
+                  })
+                };
+              },
+              swingDot: function swingDot(value) {
+                return {
+                  values: [value],
+                  animation: (0, _$$_REQUIRE(_dependencyMap[11], "./utils").loop)({
+                    duration: 2000,
+                    value: value,
+                    keyframes: [0, 50, 100]
+                  })
+                };
+              }
+            };
+          },
+          animating: animating,
+          children: function children(values) {
+            return /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.Animated.View, Object.assign({
+              style: [{
+                width: size,
+                height: size,
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                opacity: !animating && hidesWhenStopped ? 0 : 1,
+                transform: [{
+                  rotate: values.swing[0].interpolate({
+                    inputRange: [0, 100],
+                    outputRange: ['0deg', '360deg']
+                  })
+                }]
+              }, style]
+            }, rest, {
+              children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
+                style: [circleStyle, {
+                  transform: [{
+                    scale: values.swingDot[0].interpolate({
+                      inputRange: [0, 50, 100],
+                      outputRange: [0.2, 1, 0.2]
+                    })
+                  }]
+                }]
+              }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
+                style: [circleStyle, {
+                  transform: [{
+                    scale: values.swingDot[0].interpolate({
+                      inputRange: [0, 50, 100],
+                      outputRange: [1, 0.2, 1]
+                    })
+                  }]
+                }]
+              })]
+            }));
+          }
+        });
+      }
+    }]);
+  }(React.Component);
+  Swing.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
+},606,[1,150,12,13,49,51,52,41,2,601,88,602,603],"node_modules/react-native-animated-spinkit/src/Swing.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
+  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
+  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
+  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Chase.tsx";
+  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  var Chase = exports.default = /*#__PURE__*/function (_React$Component) {
+    function Chase() {
+      (0, _classCallCheck2.default)(this, Chase);
+      return _callSuper(this, Chase, arguments);
+    }
+    (0, _inherits2.default)(Chase, _React$Component);
+    return (0, _createClass2.default)(Chase, [{
+      key: "render",
+      value: function render() {
+        var _this = this;
+        var _this$props = this.props,
+          size = _this$props.size,
+          color = _this$props.color,
+          style = _this$props.style,
+          animating = _this$props.animating,
+          hidesWhenStopped = _this$props.hidesWhenStopped,
+          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
+        var circleStyle = {
+          position: 'absolute',
+          width: size / 4,
+          height: size / 4,
+          backgroundColor: color,
+          borderRadius: size / 8
+        };
+        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
+          initAnimation: function initAnimation() {
+            return {
+              chase: function chase(value) {
+                return {
+                  values: [value],
+                  animation: (0, _$$_REQUIRE(_dependencyMap[11], "./utils").loop)({
+                    duration: 2500,
+                    easing: _reactNative.Easing.linear,
+                    value: value
+                  })
+                };
+              },
+              chaseDot: function chaseDot(value) {
+                return (0, _$$_REQUIRE(_dependencyMap[11], "./utils").stagger)(100, 6, {
+                  duration: 2000,
+                  value: value,
+                  keyframes: [0, 80, 100]
+                });
+              },
+              chaseDotBefore: function chaseDotBefore(value) {
+                return (0, _$$_REQUIRE(_dependencyMap[11], "./utils").stagger)(100, 6, {
+                  duration: 2000,
+                  value: value,
+                  keyframes: [0, 50, 100]
+                });
+              }
+            };
+          },
+          animating: animating,
+          children: function children(values) {
+            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, Object.assign({
+              style: [{
+                width: size,
+                height: size,
+                alignItems: 'center',
+                justifyContent: 'center',
+                opacity: !animating && hidesWhenStopped ? 0 : 1,
+                transform: [{
+                  rotate: values.chase[0].interpolate({
+                    inputRange: [0, 100],
+                    outputRange: ['0deg', '360deg']
+                  })
+                }]
+              }, style]
+            }, rest, {
+              children: values.chaseDot.map(function (value, index) {
+                return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
+                  style: [circleStyle, {
+                    transform: [{
+                      rotate: value.interpolate({
+                        inputRange: [0, 80, 100],
+                        outputRange: ['0deg', '360deg', '360deg']
+                      })
+                    }, {
+                      translateY: -size / 2 + size / 8
+                    }, {
+                      scale: values.chaseDotBefore[index].interpolate({
+                        inputRange: [0, 50, 100],
+                        outputRange: [1, 0.4, 1]
+                      })
+                    }]
+                  }]
+                }, index);
+              })
+            }));
+          }
+        });
+      }
+    }]);
+  }(React.Component);
+  Chase.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
+},607,[1,150,12,13,49,51,52,41,2,601,88,602,603],"node_modules/react-native-animated-spinkit/src/Chase.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
+  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
+  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
+  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Wave.tsx";
+  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  var Wave = exports.default = /*#__PURE__*/function (_React$Component) {
+    function Wave() {
+      (0, _classCallCheck2.default)(this, Wave);
+      return _callSuper(this, Wave, arguments);
+    }
+    (0, _inherits2.default)(Wave, _React$Component);
+    return (0, _createClass2.default)(Wave, [{
+      key: "render",
+      value: function render() {
+        var _this = this;
+        var _this$props = this.props,
+          size = _this$props.size,
+          color = _this$props.color,
+          style = _this$props.style,
+          animating = _this$props.animating,
+          hidesWhenStopped = _this$props.hidesWhenStopped,
+          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
+        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
+          initAnimation: function initAnimation() {
+            return {
+              wave: function wave(value) {
+                return (0, _$$_REQUIRE(_dependencyMap[11], "./utils").stagger)(100, 5, {
+                  duration: 1200,
+                  value: value,
+                  keyframes: [0, 20, 40, 100]
+                });
+              }
+            };
+          },
+          animating: animating,
+          children: function children(values) {
+            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, Object.assign({
+              style: [{
+                width: size,
+                height: size,
+                justifyContent: 'space-between',
+                flexDirection: 'row',
+                opacity: !animating && hidesWhenStopped ? 0 : 1
+              }, style]
+            }, rest, {
+              children: values.wave.map(function (value, index) {
+                return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
+                  style: {
+                    width: size * 0.15,
+                    backgroundColor: color,
+                    height: size,
+                    transform: [{
+                      scaleY: value.interpolate({
+                        inputRange: [0, 20, 40, 100],
+                        outputRange: [0.4, 1, 0.4, 0.4]
+                      })
+                    }]
+                  }
+                }, index);
+              })
+            }));
+          }
+        });
+      }
+    }]);
+  }(React.Component);
+  Wave.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
+},608,[1,150,12,13,49,51,52,41,2,601,88,602,603],"node_modules/react-native-animated-spinkit/src/Wave.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
+  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
+  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
+  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Flow.tsx";
+  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  var Flow = exports.default = /*#__PURE__*/function (_React$Component) {
+    function Flow() {
+      (0, _classCallCheck2.default)(this, Flow);
+      return _callSuper(this, Flow, arguments);
+    }
+    (0, _inherits2.default)(Flow, _React$Component);
+    return (0, _createClass2.default)(Flow, [{
+      key: "render",
+      value: function render() {
+        var _this = this;
+        var _this$props = this.props,
+          size = _this$props.size,
+          color = _this$props.color,
+          style = _this$props.style,
+          animating = _this$props.animating,
+          hidesWhenStopped = _this$props.hidesWhenStopped,
+          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
+        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
+          initAnimation: function initAnimation() {
+            return {
+              flow: function flow(value) {
+                return (0, _$$_REQUIRE(_dependencyMap[11], "./utils").stagger)(150, 3, {
+                  duration: 1400,
+                  value: value,
+                  easing: _reactNative.Easing.bezier(0.455, 0.03, 0.515, 0.955),
+                  keyframes: [0, 40, 80, 100]
+                });
+              }
+            };
+          },
+          animating: animating,
+          children: function children(values) {
+            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, Object.assign({
+              style: [{
+                width: size,
+                height: size * 0.25,
+                justifyContent: 'space-between',
+                flexDirection: 'row',
+                opacity: !animating && hidesWhenStopped ? 0 : 1
+              }, style]
+            }, rest, {
+              children: values.flow.map(function (value, index) {
+                return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
+                  style: {
+                    width: size * 0.25,
+                    height: size * 0.25,
+                    borderRadius: size * 0.25 / 2,
+                    backgroundColor: color,
+                    transform: [{
+                      scale: value.interpolate({
+                        inputRange: [0, 40, 80, 100],
+                        outputRange: [0.3, 1, 0.3, 0.3]
+                      })
+                    }]
+                  }
+                }, index);
+              })
+            }));
+          }
+        });
+      }
+    }]);
+  }(React.Component);
+  Flow.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
+},609,[1,150,12,13,49,51,52,41,2,601,88,602,603],"node_modules/react-native-animated-spinkit/src/Flow.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
+  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
+  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
+  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Circle.tsx";
+  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  var Circle = exports.default = /*#__PURE__*/function (_React$Component) {
+    function Circle() {
+      (0, _classCallCheck2.default)(this, Circle);
+      return _callSuper(this, Circle, arguments);
+    }
+    (0, _inherits2.default)(Circle, _React$Component);
+    return (0, _createClass2.default)(Circle, [{
+      key: "render",
+      value: function render() {
+        var _this = this;
+        var _this$props = this.props,
+          size = _this$props.size,
+          color = _this$props.color,
+          style = _this$props.style,
+          animating = _this$props.animating,
+          hidesWhenStopped = _this$props.hidesWhenStopped,
+          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
+        var circleStyle = {
+          position: 'absolute',
+          width: size * 0.15,
+          height: size * 0.15,
+          backgroundColor: color,
+          borderRadius: size * 0.15 / 2
+        };
+        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
+          initAnimation: function initAnimation() {
+            return {
+              circle: function circle(value) {
+                return (0, _$$_REQUIRE(_dependencyMap[11], "./utils").stagger)(100, 12, {
+                  duration: 1200,
+                  value: value,
+                  keyframes: [0, 40, 80, 100]
+                });
+              }
+            };
+          },
+          animating: animating,
+          children: function children(values) {
+            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, Object.assign({
+              style: [{
+                width: size,
+                height: size,
+                alignItems: 'center',
+                justifyContent: 'center',
+                opacity: !animating && hidesWhenStopped ? 0 : 1
+              }, style]
+            }, rest, {
+              children: values.circle.map(function (value, index) {
+                return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
+                  style: [circleStyle, {
+                    transform: [{
+                      rotate: `${index * 30}deg`
+                    }, {
+                      translateY: -size / 2 + size * 0.15 / 2
+                    }, {
+                      scale: value.interpolate({
+                        inputRange: [0, 40, 80, 100],
+                        outputRange: [0.01, 1, 0.01, 0.01]
+                      })
+                    }]
+                  }]
+                }, index);
+              })
+            }));
+          }
+        });
+      }
+    }]);
+  }(React.Component);
+  Circle.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
+},610,[1,150,12,13,49,51,52,41,2,601,88,602,603],"node_modules/react-native-animated-spinkit/src/Circle.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
+  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
+  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
+  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/CircleFade.tsx";
+  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  var CircleFade = exports.default = /*#__PURE__*/function (_React$Component) {
+    function CircleFade() {
+      (0, _classCallCheck2.default)(this, CircleFade);
+      return _callSuper(this, CircleFade, arguments);
+    }
+    (0, _inherits2.default)(CircleFade, _React$Component);
+    return (0, _createClass2.default)(CircleFade, [{
+      key: "render",
+      value: function render() {
+        var _this = this;
+        var _this$props = this.props,
+          size = _this$props.size,
+          color = _this$props.color,
+          style = _this$props.style,
+          animating = _this$props.animating,
+          hidesWhenStopped = _this$props.hidesWhenStopped,
+          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
+        var circleStyle = {
+          position: 'absolute',
+          width: size * 0.15,
+          height: size * 0.15,
+          backgroundColor: color,
+          borderRadius: size * 0.15 / 2
+        };
+        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
+          initAnimation: function initAnimation() {
+            return {
+              circleFade: function circleFade(value) {
+                return (0, _$$_REQUIRE(_dependencyMap[11], "./utils").stagger)(100, 12, {
+                  duration: 1200,
+                  value: value,
+                  keyframes: [0, 39, 40, 100]
+                });
+              }
+            };
+          },
+          animating: animating,
+          children: function children(values) {
+            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, Object.assign({
+              style: [{
+                width: size,
+                height: size,
+                alignItems: 'center',
+                justifyContent: 'center',
+                opacity: !animating && hidesWhenStopped ? 0 : 1
+              }, style]
+            }, rest, {
+              children: values.circleFade.map(function (value, index) {
+                return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
+                  style: [circleStyle, {
+                    opacity: value.interpolate({
+                      inputRange: [0, 39, 40, 100],
+                      outputRange: [0, 0, 1, 0]
+                    }),
+                    transform: [{
+                      rotate: `${index * 30}deg`
+                    }, {
+                      translateY: -size / 2 + size * 0.15 / 2
+                    }, {
+                      scale: value.interpolate({
+                        inputRange: [0, 39, 40, 100],
+                        outputRange: [0.6, 0.6, 1, 0.6]
+                      })
+                    }]
+                  }]
+                }, index);
+              })
+            }));
+          }
+        });
+      }
+    }]);
+  }(React.Component);
+  CircleFade.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
+},611,[1,150,12,13,49,51,52,41,2,601,88,602,603],"node_modules/react-native-animated-spinkit/src/CircleFade.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
+  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
+  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
+  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Grid.tsx";
+  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  var values = [2, 3, 4, 1, 2, 3, 0, 1, 2];
+  var Grid = exports.default = /*#__PURE__*/function (_React$Component) {
+    function Grid() {
+      (0, _classCallCheck2.default)(this, Grid);
+      return _callSuper(this, Grid, arguments);
+    }
+    (0, _inherits2.default)(Grid, _React$Component);
+    return (0, _createClass2.default)(Grid, [{
+      key: "render",
+      value: function render() {
+        var _this = this;
+        var _this$props = this.props,
+          size = _this$props.size,
+          color = _this$props.color,
+          style = _this$props.style,
+          animating = _this$props.animating,
+          hidesWhenStopped = _this$props.hidesWhenStopped,
+          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
+        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
+          initAnimation: function initAnimation() {
+            return {
+              grid: function grid(value) {
+                return (0, _$$_REQUIRE(_dependencyMap[11], "./utils").stagger)(100, 5, {
+                  duration: 1300,
+                  value: value,
+                  keyframes: [0, 35, 70, 100]
+                });
+              }
+            };
+          },
+          animating: animating,
+          children: function children(interpolations) {
+            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, Object.assign({
+              style: [{
+                width: size,
+                height: size,
+                flexWrap: 'wrap',
+                flexDirection: 'row',
+                opacity: !animating && hidesWhenStopped ? 0 : 1
+              }, style]
+            }, rest, {
+              children: values.map(function (value) {
+                return interpolations.grid[value];
+              }).map(function (value, index) {
+                return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
+                  style: {
+                    width: size / 3,
+                    height: size / 3,
+                    backgroundColor: color,
+                    transform: [{
+                      scale: value.interpolate({
+                        inputRange: [0, 35, 70, 100],
+                        outputRange: [1, 0.01, 1, 1]
+                      })
+                    }]
+                  }
+                }, index);
+              })
+            }));
+          }
+        });
+      }
+    }]);
+  }(React.Component);
+  Grid.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
+},612,[1,150,12,13,49,51,52,41,2,601,88,602,603],"node_modules/react-native-animated-spinkit/src/Grid.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
+  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
+  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
+  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Fold.tsx";
+  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  var Fold = exports.default = /*#__PURE__*/function (_React$Component) {
+    function Fold() {
+      (0, _classCallCheck2.default)(this, Fold);
+      return _callSuper(this, Fold, arguments);
+    }
+    (0, _inherits2.default)(Fold, _React$Component);
+    return (0, _createClass2.default)(Fold, [{
+      key: "render",
+      value: function render() {
+        var _this = this;
+        var _this$props = this.props,
+          size = _this$props.size,
+          color = _this$props.color,
+          style = _this$props.style,
+          animating = _this$props.animating,
+          hidesWhenStopped = _this$props.hidesWhenStopped,
+          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
+        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
+          initAnimation: function initAnimation() {
+            return {
+              fold: function fold(value) {
+                return (0, _$$_REQUIRE(_dependencyMap[11], "./utils").stagger)(300, 4, {
+                  duration: 2400,
+                  value: value,
+                  keyframes: [0, 10, 25, 75, 90, 100],
+                  easing: _reactNative.Easing.linear
+                });
+              }
+            };
+          },
+          animating: animating,
+          children: function children(values) {
+            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, Object.assign({
+              style: [{
+                width: size,
+                height: size,
+                alignItems: 'center',
+                justifyContent: 'center',
+                opacity: !animating && hidesWhenStopped ? 0 : 1,
+                transform: [{
+                  rotate: '45deg'
+                }]
+              }, style]
+            }, rest, {
+              children: values.fold.map(function (value, index) {
+                return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
+                  renderToHardwareTextureAndroid: true,
+                  style: {
+                    width: size / 2,
+                    height: size / 2,
+                    backgroundColor: color,
+                    position: 'absolute',
+                    opacity: value.interpolate({
+                      inputRange: [0, 10, 25, 75, 90, 100],
+                      outputRange: [0, 0, 1, 1, 0, 0]
+                    }),
+                    transform: [{
+                      rotate: `${index * 90}deg`
+                    }, {
+                      perspective: size * 3.6
+                    }, {
+                      rotateX: value.interpolate({
+                        inputRange: [0, 10, 25, 75, 90, 100],
+                        outputRange: ['-180deg', '-180deg', '0deg', '0deg', '0deg', '0deg']
+                      })
+                    }, {
+                      rotateY: value.interpolate({
+                        inputRange: [0, 10, 25, 75, 90, 100],
+                        outputRange: ['0deg', '0deg', '0deg', '0deg', '180deg', '180deg']
+                      })
+                    }, {
+                      translateX: -size / 4
+                    }, {
+                      translateY: -size / 4
+                    }]
+                  }
+                }, index);
+              })
+            }));
+          }
+        });
+      }
+    }]);
+  }(React.Component);
+  Fold.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
+},613,[1,150,12,13,49,51,52,41,2,601,88,602,603],"node_modules/react-native-animated-spinkit/src/Fold.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _objectWithoutProperties2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
+  var _possibleConstructorReturn2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/possibleConstructorReturn"));
+  var _getPrototypeOf2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "@babel/runtime/helpers/getPrototypeOf"));
+  var _inherits2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[6], "@babel/runtime/helpers/inherits"));
+  var React = _interopRequireWildcard(_$$_REQUIRE(_dependencyMap[7], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[8], "react-native");
+  var _AnimationContainer = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[9], "./AnimationContainer"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[10], "react/jsx-runtime");
+  var _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/node_modules/react-native-animated-spinkit/src/Wander.tsx";
+  var _excluded = ["size", "color", "style", "animating", "hidesWhenStopped"];
+  function _interopRequireWildcard(e, t) { if ("function" == typeof WeakMap) var r = new WeakMap(), n = new WeakMap(); return (_interopRequireWildcard = function _interopRequireWildcard(e, t) { if (!t && e && e.__esModule) return e; var o, i, f = { __proto__: null, default: e }; if (null === e || "object" != typeof e && "function" != typeof e) return f; if (o = t ? n : r) { if (o.has(e)) return o.get(e); o.set(e, f); } for (var _t in e) "default" !== _t && {}.hasOwnProperty.call(e, _t) && ((i = (o = Object.defineProperty) && Object.getOwnPropertyDescriptor(e, _t)) && (i.get || i.set) ? o(f, _t, i) : f[_t] = e[_t]); return f; })(e, t); }
+  function _callSuper(t, o, e) { return o = (0, _getPrototypeOf2.default)(o), (0, _possibleConstructorReturn2.default)(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], (0, _getPrototypeOf2.default)(t).constructor) : o.apply(t, e)); }
+  function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
+  var Wander = exports.default = /*#__PURE__*/function (_React$Component) {
+    function Wander() {
+      (0, _classCallCheck2.default)(this, Wander);
+      return _callSuper(this, Wander, arguments);
+    }
+    (0, _inherits2.default)(Wander, _React$Component);
+    return (0, _createClass2.default)(Wander, [{
+      key: "render",
+      value: function render() {
+        var _this = this;
+        var _this$props = this.props,
+          size = _this$props.size,
+          color = _this$props.color,
+          style = _this$props.style,
+          animating = _this$props.animating,
+          hidesWhenStopped = _this$props.hidesWhenStopped,
+          rest = (0, _objectWithoutProperties2.default)(_this$props, _excluded);
+        var wanderDistance = size * 0.75;
+        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_AnimationContainer.default, {
+          initAnimation: function initAnimation() {
+            return {
+              wander: function wander(value) {
+                return {
+                  values: [value],
+                  animation: (0, _$$_REQUIRE(_dependencyMap[11], "./utils").loop)({
+                    duration: 2000,
+                    value: value,
+                    keyframes: [0, 25, 50, 75, 100]
+                  })
+                };
+              }
+            };
+          },
+          animating: animating,
+          children: function children(values) {
+            return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, Object.assign({
+              style: [{
+                width: size,
+                height: size,
+                opacity: !animating && hidesWhenStopped ? 0 : 1
+              }, style]
+            }, rest, {
+              children: Array(3).fill(null).map(function (_, index) {
+                return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
+                  style: {
+                    width: size,
+                    height: size,
+                    position: 'absolute',
+                    transform: [{
+                      rotate: `${index * 90}deg`
+                    }]
+                  },
+                  children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Animated.View, {
+                    style: {
+                      width: size / 5,
+                      height: size / 5,
+                      backgroundColor: color,
+                      position: 'absolute',
+                      transform: [{
+                        translateX: values.wander[0].interpolate({
+                          inputRange: [0, 25, 50, 75, 100],
+                          outputRange: [0, wanderDistance, wanderDistance, 0, 0]
+                        })
+                      }, {
+                        translateY: values.wander[0].interpolate({
+                          inputRange: [0, 25, 50, 75, 100],
+                          outputRange: [0, 0, wanderDistance, wanderDistance, 0]
+                        })
+                      }, {
+                        scale: values.wander[0].interpolate({
+                          inputRange: [0, 25, 50, 75, 100],
+                          outputRange: index % 2 === 0 ? [1, 0.6, 1, 0.6, 1] : [0.6, 1, 0.6, 1, 0.6]
+                        })
+                      }, {
+                        rotate: values.wander[0].interpolate({
+                          inputRange: [0, 25, 50, 75, 100],
+                          outputRange: ['0deg', '-90deg', '-180deg', '-270deg', '-360deg']
+                        })
+                      }]
+                    }
+                  })
+                }, index);
+              })
+            }));
+          }
+        });
+      }
+    }]);
+  }(React.Component);
+  Wander.defaultProps = _$$_REQUIRE(_dependencyMap[12], "./SpinnerProps").defaultProps;
+},614,[1,150,12,13,49,51,52,41,2,601,88,602,603],"node_modules/react-native-animated-spinkit/src/Wander.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var _react = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "react"));
+  var _reactNative = _$$_REQUIRE(_dependencyMap[2], "react-native");
+  var _svg = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "../common/svg"));
+  var _jsxRuntime = _$$_REQUIRE(_dependencyMap[4], "react/jsx-runtime");
+  var _this = this,
+    _jsxFileName = "/Users/lijiahao/Desktop/lijiahao/my-git/XStreaming-harmony/src/components/ConsoleItem.tsx";
+  var ConsoleItem = function ConsoleItem(props) {
+    var _useTranslation = (0, _$$_REQUIRE(_dependencyMap[5], "react-i18next").useTranslation)(),
+      t = _useTranslation.t;
+    var settings = (0, _$$_REQUIRE(_dependencyMap[6], "../store/settingStore").getSettings)();
+    var consoleItem = props.consoleItem;
+    var _Dimensions$get = _reactNative.Dimensions.get('window'),
+      width = _Dimensions$get.width;
+    var renderImage = function renderImage() {
+      var type = consoleItem.consoleType;
+      if (type === 'XboxSeriesX') {
+        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Image, {
+          source: _$$_REQUIRE(_dependencyMap[7], "../assets/console/series-x.png"),
+          style: {
+            width: '100%',
+            height: width > 600 ? 150 : 130
+          },
+          resizeMode: "contain"
+        });
+      } else if (type === 'XboxSeriesS') {
+        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.Image, {
+          source: _$$_REQUIRE(_dependencyMap[8], "../assets/console/series-s.png"),
+          style: {
+            width: '100%',
+            height: width > 600 ? 150 : 130
+          },
+          resizeMode: "contain"
+        });
+      } else {
+        return /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[9], "react-native-svg").SvgXml, {
+          xml: _svg.default.ConsoleIcon,
+          width: '100%',
+          height: 80
+        });
+      }
+    };
+    return /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[10], "react-native-paper").Card, {
+      children: /*#__PURE__*/(0, _jsxRuntime.jsxs)(_$$_REQUIRE(_dependencyMap[10], "react-native-paper").Card.Content, {
+        children: [/*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
+          style: styles.consoleInfos,
+          children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[10], "react-native-paper").Text, {
+            variant: "titleLarge",
+            style: styles.textCenter,
+            children: consoleItem.deviceName
+          }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
+            style: styles.image,
+            children: renderImage()
+          }), /*#__PURE__*/(0, _jsxRuntime.jsxs)(_reactNative.View, {
+            children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[10], "react-native-paper").Text, {
+              variant: "titleMedium",
+              style: styles.textCenter,
+              children: consoleItem.consoleType
+            }), /*#__PURE__*/(0, _jsxRuntime.jsxs)(_$$_REQUIRE(_dependencyMap[10], "react-native-paper").Text, {
+              variant: "labelSmall",
+              style: [styles.textCenter, {
+                color: '#999'
+              }],
+              children: ["(", consoleItem.serverId, ")"]
+            }), consoleItem.powerState === 'On' ? /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[10], "react-native-paper").Text, {
+              style: [styles.green, styles.textCenter],
+              children: t('Powered on')
+            }) : consoleItem.powerState === 'ConnectedStandby' ? /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[10], "react-native-paper").Text, {
+              style: [styles.yellow, styles.textCenter],
+              children: t('Standby')
+            }) : /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[10], "react-native-paper").Text, {
+              style: [styles.red, styles.textCenter],
+              children: consoleItem.powerState
+            })]
+          })]
+        }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
+          style: styles.footer,
+          children: settings.power_on && consoleItem.powerState === 'ConnectedStandby' ? /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[10], "react-native-paper").Button, {
+            mode: _reactNative.Platform.isTV ? 'elevated' : 'outlined',
+            labelStyle: {
+              marginHorizontal: 0
+            },
+            onPress: props.onPoweronStream,
+            children: t('Power on and start stream')
+          }) : /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[10], "react-native-paper").Button, {
+            mode: _reactNative.Platform.isTV ? 'elevated' : 'outlined',
+            labelStyle: {
+              marginHorizontal: 0
+            },
+            onPress: props.onPress,
+            children: t('Start stream')
+          })
+        })]
+      })
+    });
+  };
+  var styles = _reactNative.StyleSheet.create({
+    green: {
+      color: '#36B728'
+    },
+    yellow: {
+      color: '#D1BE02'
+    },
+    red: {
+      color: '#dc2626'
+    },
+    image: {},
+    textCenter: {
+      textAlign: 'center'
+    },
+    consoleInfos: {},
+    footer: {
+      paddingTop: 10
+    },
+    footerControl: {
+      marginHorizontal: 2,
+      backgroundColor: 'red'
+    },
+    menuContainer: {
+      position: 'absolute',
+      top: 0,
+      right: 0,
+      zIndex: 1
+    }
+  });
+  var _default = exports.default = ConsoleItem;
+},615,[1,41,2,616,88,617,634,667,668,524,669],"src/components/ConsoleItem.tsx");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.default = void 0;
+  var maping = {
+    A: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107543604" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="20854" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M512 972.8C260.266667 972.8 51.2 763.733333 51.2 512S260.266667 51.2 512 51.2 972.8 260.266667 972.8 512 763.733333 972.8 512 972.8z m0-853.333333c-217.6 0-392.533333 174.933333-392.533333 392.533333s174.933333 392.533333 392.533333 392.533333 392.533333-174.933333 392.533333-392.533333-174.933333-392.533333-392.533333-392.533333z" p-id="20855" fill="#333333"></path><path d="M640 716.8c-12.8 0-25.6-8.533333-29.866667-21.333333L512 430.933333l-98.133333 260.266667c-4.266667 17.066667-25.6 25.6-42.666667 17.066667-17.066667-4.266667-25.6-25.6-17.066667-42.666667l128-341.333333c4.266667-12.8 17.066667-21.333333 29.866667-21.333334s25.6 8.533333 29.866667 21.333334l128 341.333333c4.266667 17.066667-4.266667 34.133333-17.066667 42.666667-4.266667 4.266667-8.533333 8.533333-12.8 8.533333z" p-id="20856" fill="#333333"></path><path d="M597.333333 631.466667h-170.666666c-17.066667 0-34.133333-12.8-34.133334-34.133334s12.8-34.133333 34.133334-34.133333h170.666666c17.066667 0 34.133333 12.8 34.133334 34.133333s-17.066667 34.133333-34.133334 34.133334z" p-id="20857" fill="#333333"></path></svg>',
+    B: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107501416" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="19583" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M512 972.8C260.266667 972.8 51.2 763.733333 51.2 512S260.266667 51.2 512 51.2 972.8 260.266667 972.8 512 763.733333 972.8 512 972.8z m0-853.333333c-217.6 0-392.533333 174.933333-392.533333 392.533333s174.933333 392.533333 392.533333 392.533333 392.533333-174.933333 392.533333-392.533333-174.933333-392.533333-392.533333-392.533333z" p-id="19584" fill="#333"></path><path d="M537.6 716.8H405.333333c-17.066667 0-34.133333-12.8-34.133333-34.133333V341.333333c0-17.066667 12.8-34.133333 34.133333-34.133333h132.266667c72.533333 0 115.2 55.466667 115.2 115.2 0 29.866667-8.533333 55.466667-29.866667 76.8l-4.266666 4.266667c21.333333 21.333333 34.133333 55.466667 34.133333 89.6 0 29.866667-8.533333 59.733333-25.6 81.066666-25.6 25.6-55.466667 42.666667-89.6 42.666667z m-102.4-68.266667h98.133333c17.066667 0 25.6-4.266667 34.133334-17.066666 8.533333-8.533333 12.8-25.6 12.8-42.666667 0-4.266667 0-55.466667-51.2-55.466667h-98.133334l4.266667 115.2z m0-174.933333h98.133333c34.133333 0 51.2-25.6 51.2-51.2s-12.8-51.2-51.2-51.2h-98.133333v102.4z" p-id="19585" fill="#333"></path></svg>',
+    X: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107551806" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="21128" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M512 972.8C260.266667 972.8 51.2 763.733333 51.2 512S260.266667 51.2 512 51.2 972.8 260.266667 972.8 512 763.733333 972.8 512 972.8z m0-853.333333c-217.6 0-392.533333 174.933333-392.533333 392.533333s174.933333 392.533333 392.533333 392.533333 392.533333-174.933333 392.533333-392.533333-174.933333-392.533333-392.533333-392.533333z" p-id="21129" fill="#333"></path><path d="M640 716.8c-8.533333 0-21.333333-4.266667-25.6-12.8l-256-341.333333c-8.533333-17.066667-8.533333-38.4 4.266667-46.933334s34.133333-8.533333 46.933333 4.266667l256 341.333333c8.533333 12.8 8.533333 34.133333-4.266667 42.666667-8.533333 8.533333-12.8 12.8-21.333333 12.8z" p-id="21130" fill="#333"></path><path d="M384 716.8c-8.533333 0-12.8 0-17.066667-8.533333-12.8-8.533333-17.066667-29.866667-4.266666-42.666667l256-341.333333c8.533333-12.8 29.866667-17.066667 42.666666-4.266667 12.8 8.533333 17.066667 29.866667 4.266667 46.933333l-256 341.333334c-4.266667 0-17.066667 8.533333-25.6 8.533333z" p-id="21131" fill="#333"></path></svg>',
+    Y: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107567468" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="21402" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M512 972.8C260.266667 972.8 51.2 763.733333 51.2 512S260.266667 51.2 512 51.2 972.8 260.266667 972.8 512 763.733333 972.8 512 972.8z m0-853.333333c-217.6 0-392.533333 174.933333-392.533333 392.533333s174.933333 392.533333 392.533333 392.533333 392.533333-174.933333 392.533333-392.533333-174.933333-392.533333-392.533333-392.533333z" p-id="21403" fill="#333"></path><path d="M512 588.8c-12.8 0-21.333333-4.266667-25.6-17.066667l-128-213.333333c-12.8-17.066667-4.266667-34.133333 8.533333-42.666667 17.066667-8.533333 34.133333-4.266667 42.666667 12.8l128 213.333334c8.533333 17.066667 4.266667 34.133333-12.8 42.666666 0 0-8.533333 4.266667-12.8 4.266667z" p-id="21404" fill="#333"></path><path d="M512 716.8c-17.066667 0-34.133333-12.8-34.133333-34.133333v-128c0-4.266667 0-12.8 4.266666-17.066667l128-213.333333c8.533333-17.066667 29.866667-21.333333 42.666667-12.8 17.066667 8.533333 21.333333 29.866667 12.8 42.666666l-123.733333 204.8V682.666667c4.266667 17.066667-12.8 34.133333-29.866667 34.133333z" p-id="21405" fill="#333"></path></svg>',
+    DPadUp: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107868413" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="37982" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M384 86.016v234.016l128 128 128-128V86.016h-256z m86.016 84h84v86.016h-84V170.016zM86.016 384v256h234.016l128-128-128-128H86.016zM704 384l-128 128 128 128h234.016v-256H704z m-192 192l-128 128v234.016h256V704l-128-128z" p-id="37983" fill="#333"></path></svg>',
+    DPadDown: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107890809" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="39106" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M384 85.333333v234.666667l128 128 128-128V85.333333H384M85.333333 384v256h234.666667l128-128-128-128H85.333333m618.666667 0l-128 128 128 128H938.666667V384h-234.666667M512 576l-128 128V938.666667h256v-234.666667l-128-128M469.333333 768h85.333334v85.333333h-85.333334v-85.333333z" p-id="39107" fill="#333"></path></svg>',
+    DPadLeft: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107906395" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="40219" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M384 85.333333v234.666667l128 128 128-128V85.333333H384M85.333333 384v256h234.666667l128-128-128-128H85.333333m618.666667 0l-128 128 128 128H938.666667V384h-234.666667M170.666667 469.333333h85.333333v85.333334H170.666667v-85.333334m341.333333 106.666667l-128 128V938.666667h256v-234.666667l-128-128z" p-id="40220" fill="#333"></path></svg>',
+    DPadRight: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107920163" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="41363" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M384 85.333333v234.666667l128 128 128-128V85.333333H384zM85.333333 384v256h234.666667l128-128-128-128H85.333333z m618.666667 0l-128 128 128 128H938.666667V384h-234.666667z m64 85.333333h85.333333v85.333334h-85.333333v-85.333334z m-256 106.666667l-128 128V938.666667h256v-234.666667l-128-128z" p-id="41364" fill="#333"></path></svg>',
+    LeftShoulder: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107372605" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="11702" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M731.989333 170.666667C336 170.666667 156.330667 315.306667 97.322667 377.344a113.92 113.92 0 0 0-30.677334 68.010667L42.666667 734.634667a114.773333 114.773333 0 0 0 29.354666 86.698666c19.157333 20.821333 44.629333 32 71.978667 32h632.021333c43.136 0 81.962667-29.866667 96-73.344C981.973333 440.021333 981.333333 410.154667 981.333333 398.677333 981.333333 331.178667 793.002667 170.666667 731.989333 170.666667zM280.021333 360.021333h69.333334v283.989334H469.333333v57.344H279.978667z m249.301334 0h105.344c109.482667 0 109.354667 77.482667 109.354666 93.312 0 53.674667-36.522667 69.973333-44.032 73.344 8.661333 2.474667 48 13.994667 48 74.666667 0 33.152-10.837333 100.010667-106.666666 100.010667h-112zM597.333333 417.28v85.333333h36.010667c36.693333 0 41.344-27.648 41.344-41.344 0-43.306667-26.026667-43.946667-40.021333-43.946666z m0 136.021333v90.666667h43.989334c37.845333 0 38.656-37.674667 38.656-43.989333 0-14.506667-2.304-46.677333-35.968-46.677334z" fill="#333" p-id="11703"></path></svg>',
+    RightShoulder: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107391970" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="12998" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M292.010667 170.666667C230.997333 170.666667 42.666667 331.178667 42.666667 398.677333c0 11.52-0.682667 41.344 109.354666 381.312C165.973333 823.509333 204.8 853.333333 248.021333 853.333333h631.978667c27.306667 0 52.821333-11.178667 72.021333-32A114.773333 114.773333 0 0 0 981.333333 734.677333l-24.021333-289.365333a113.92 113.92 0 0 0-30.634667-67.968C867.669333 315.178667 688 170.666667 292.010667 170.666667zM257.28 360.021333h109.354667c106.837333 0 109.312 87.125333 109.312 103.978667 0 70.997333-41.642667 90.496-49.322667 94.677333l58.666667 139.989334v2.688H411.989333L359.978667 577.28h-33.28v123.989333H257.28z m294.698667 0h105.301333c109.525333 0 109.354667 77.482667 109.354667 93.312 0 53.674667-35.157333 69.973333-42.666667 73.344 8.661333 2.474667 46.634667 13.994667 46.634667 74.666667 0 33.152-9.472 100.010667-105.301334 100.010667h-113.322666zM326.613333 417.28v102.656h38.698667c36.821333 0 41.301333-35.328 41.301333-50.645333 0-7.850667-0.64-52.010667-39.978666-52.010667z m294.698667 0v85.333333h35.968c36.693333 0 40.021333-27.648 40.021333-41.344 0-43.306667-26.026667-43.946667-40.021333-43.946666z m0 136.021333v90.666667h43.946667c37.845333 0 37.376-37.674667 37.376-43.989333 0-14.506667-2.346667-46.677333-36.010667-46.677334z" fill="#333" p-id="12999"></path></svg>',
+    LeftTrigger: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107378427" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="11860" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M85.333333 447.018667C85.333333 555.178667 194.133333 896 447.018667 896H896a42.666667 42.666667 0 0 0 38.186667-61.866667c-1.194667-2.133333-109.866667-220.458667-109.866667-365.482666 0-149.973333 31.36-286.976 31.658667-288.298667A42.837333 42.837333 0 0 0 814.378667 128H182.485333a42.666667 42.666667 0 0 0-40.832 30.293333C139.349333 165.888 85.333333 344.32 85.333333 447.061333zM488.533333 682.666667H298.666667V341.333333h68.821333v284.16h121.002667z m248.96-283.818667H653.226667V682.666667h-69.162667V398.848h-83.029333V341.333333h236.501333z" fill="#333" p-id="11861"></path></svg>',
+    RightTrigger: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107383697" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="12018" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M209.322667 128a42.368 42.368 0 0 0-41.301334 52.010667c0.298667 1.322667 32 137.984 32 288 0 144.981333-109.653333 364.501333-110.677333 366.677333a42.154667 42.154667 0 0 0 2.645333 41.301333c7.68 12.672 21.162667 20.010667 36.010667 20.010667h449.322667C830.165333 896 938.666667 554.837333 938.666667 446.677333c0-102.656-53.674667-280.490667-56.021334-288A43.605333 43.605333 0 0 0 841.386667 128z m106.666666 213.333333H425.386667c106.837333 0 107.989333 85.845333 107.989333 102.656 0 70.997333-41.685333 91.861333-49.322667 96l59.989334 138.666667V682.666667h-73.344l-52.010667-125.354667H384V682.666667H315.989333z m237.354667 0h237.312v57.344h-83.968V682.666667h-69.333333V398.677333h-84.053334zM384 398.677333v101.333334h40.021333c36.821333 0 41.301333-34.005333 41.301334-49.322667 0-7.850667-0.64-52.053333-39.978667-52.053333z" fill="#333" p-id="12019"></path></svg>',
+    LeftThumb: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719108099766" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="58053" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M427.446857 111.067429l66.56 88.722285c9.325714 12.544 26.331429 12.214857 35.364572 0l66.852571-88.722285c13.824-17.993143 6.4-41.142857-18.029714-41.142858h-133.046857c-23.478857 0-31.817143 22.491429-17.700572 41.142858z m84.224 569.270857c207.981714 0 341.028571-92.269714 341.028572-221.147429 0-128.914286-133.376-221.147429-341.357715-221.147428-207.323429 0-340.370286 92.233143-340.370285 221.147428 0 128.877714 133.046857 221.110857 340.699428 221.110857z m0-64.621715c-162.304 0-271.286857-63.305143-271.286857-156.525714 0-93.257143 108.982857-156.525714 270.994286-156.525714 162.633143 0 271.908571 63.268571 271.908571 156.525714 0 93.220571-108.982857 156.525714-271.616 156.525714z m-42.422857-56.576h97.060571c14.811429 0 24.429714-9.325714 24.429715-23.149714 0-14.116571-9.618286-23.149714-24.429715-23.149714h-69.412571v-135.606857c0-18.651429-10.605714-30.244571-27.648-30.244572-16.713143 0-27.648 11.593143-27.648 30.244572v151.698285c0 18.285714 10.605714 30.208 27.648 30.208z m42.422857 265.508572c83.273143 0 133.741714-38.912 133.741714-105.106286v-10.934857a621.238857 621.238857 0 0 1-133.741714 13.824c-47.908571 0-92.562286-4.827429-133.376-13.824v10.934857c0 66.194286 50.468571 105.106286 133.376 105.106286z" fill="#333" p-id="58054"></path></svg>',
+    RightThumb: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719108105732" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="58307" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M494.006857 199.789714c9.325714 12.544 26.331429 12.214857 35.364572 0l66.852571-88.722285c13.824-17.993143 6.4-41.142857-18.029714-41.142858h-133.046857c-23.478857 0-31.817143 22.491429-17.700572 41.142858l66.56 88.722285z m17.664 480.548572c207.981714 0 341.028571-92.269714 341.028572-221.147429 0-128.914286-133.376-221.147429-341.357715-221.147428-207.323429 0-340.370286 92.233143-340.370285 221.147428 0 128.877714 133.046857 221.110857 340.699428 221.110857z m0-64.621715c-162.304 0-271.286857-63.305143-271.286857-156.525714 0-93.257143 108.982857-156.525714 270.994286-156.525714 162.633143 0 271.908571 63.268571 271.908571 156.525714 0 93.220571-108.982857 156.525714-271.616 156.525714z m-52.370286-59.136c13.824 0 22.491429-9.654857 22.491429-24.758857V487.131429h29.257143l33.718857 54.966857c7.094857 10.971429 12.873143 14.774857 22.198857 14.774857 11.885714 0 21.211429-8.045714 21.211429-19.894857a25.6 25.6 0 0 0-4.827429-15.104l-27.940571-42.422857c23.771429-9.033143 38.217143-30.866286 38.217143-56.576 0-39.862857-28.598857-64.621714-73.581715-64.621715h-59.172571c-15.067429 0-23.771429 9.654857-23.771429 26.331429v147.236571c0 15.433143 8.374857 24.758857 22.198857 24.758857z m22.491429-104.155428v-58.806857h32.768c20.589714 0 33.133714 11.556571 33.133714 29.878857 0 18.322286-12.214857 28.928-33.462857 28.928h-32.438857z m29.878857 372.224c83.273143 0 133.741714-38.912 133.741714-105.106286v-10.934857a621.238857 621.238857 0 0 1-133.741714 13.824c-47.908571 0-92.562286-4.827429-133.376-13.824v10.934857c0 66.194286 50.468571 105.106286 133.376 105.106286z" fill="#333" p-id="58308"></path></svg>',
+    Menu: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107281413" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="7994" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M512 85.333333C276.352 85.333333 85.333333 276.352 85.333333 512s191.018667 426.666667 426.666667 426.666667 426.666667-191.018667 426.666667-426.666667S747.648 85.333333 512 85.333333zM256 298.666667h512v85.333333H256V298.666667z m0 170.666666h512v85.333334H256v-85.333334z m0 170.666667h512v85.333333H256v-85.333333z" p-id="7995" fill="#333"></path></svg>',
+    View: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107297080" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="9091" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M512 85.333333C276.053333 85.333333 85.333333 277.333333 85.333333 512c0 235.648 191.018667 426.666667 426.666667 426.666667s426.666667-191.018667 426.666667-426.666667S747.648 85.333333 512 85.333333zM256 298.666667h384v85.333333H341.333333v213.333333H256V298.666667z m128 128h384v298.666666H384v-298.666666z m85.333333 85.333333v128h213.333334v-128h-213.333334z" p-id="9092" fill="#333"></path></svg>',
+    Nexus: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1719107324261" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="10111" xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16"><path d="M512 427.2c127.488 96.32 347.712 337.984 280.96 405.952A425.216 425.216 0 0 1 512 938.688a424.832 424.832 0 0 1-280.832-105.536C164.288 765.184 384.64 523.52 512 427.2z m286.784-221.696c3.456 0 6.848 0.512 10.048 1.664 1.28 0.448 2.304 0.96 2.88 1.472a424.896 424.896 0 0 1 126.976 303.488 424.64 424.64 0 0 1-94.656 267.904c50.048-92.352-127.168-353.792-216.064-459.072 100.288-99.968 149.76-115.456 170.88-115.456z m-573.504 0.064c20.928 0 70.592 15.36 170.88 115.392C307.2 426.24 130.048 687.36 179.904 779.968a424.96 424.96 0 0 1-94.656-267.84 425.088 425.088 0 0 1 126.848-303.424c0.192-0.064 1.024-0.768 3.072-1.536l4.992-1.28 5.056-0.32zM512 85.312c76.608 0 151.296 19.584 222.72 62.848l16.64 10.496-2.24-1.216a102.592 102.592 0 0 0-50.56-10.048c-54.528 1.92-116.736 23.296-186.56 64-69.76-40.64-131.968-62.08-186.432-64-28.928-1.024-47.68 8.32-52.864 11.328l-1.28 0.704c76.288-51.136 157.312-74.112 240-74.112z" p-id="10112" fill="#333"></path></svg>',
+    ConsoleLight: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1722480345023" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="56235" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="200"><path d="M405.333333 245.333333a32 32 0 1 1-64 0 32 32 0 0 1 64 0zM245.333333 85.333333a32 32 0 0 0-32 32v789.333334c0 17.664 14.336 32 32 32h533.333334a32 32 0 0 0 32-32V117.333333a32 32 0 0 0-32-32H245.333333zM405.333333 874.666667v-373.333334a32 32 0 0 0-64 0v373.333334H277.333333v-725.333334h469.333334v725.333334h-341.333334z" p-id="56236"></path></svg>',
+    ConsoleDark: '<?xml version="1.0" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg t="1722480011731" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="55913" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="200"><path d="M405.333333 245.333333a32 32 0 1 1-64 0 32 32 0 0 1 64 0zM245.333333 85.333333a32 32 0 0 0-32 32v789.333334c0 17.664 14.336 32 32 32h533.333334a32 32 0 0 0 32-32V117.333333a32 32 0 0 0-32-32H245.333333zM405.333333 874.666667v-373.333334a32 32 0 0 0-64 0v373.333334H277.333333v-725.333334h469.333334v725.333334h-341.333334z" p-id="55914" fill="#ffffff"></path></svg>',
+    ConsoleIcon: '<svg class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="11162" width="200" height="200"><path d="M1002.672 170.198H21.36C9.58 170.198 0.018 179.76 0.018 191.542V447.44c0 11.782 9.562 21.312 21.342 21.312h981.312a21.3 21.3 0 0 0 21.312-21.312V191.542c0-11.782-9.53-21.344-21.312-21.344z" fill="#656D78" p-id="11163"></path><path d="M490.688 319.474H0.016v42.654h490.672A21.3 21.3 0 0 0 512 340.818c0-11.78-9.532-21.344-21.312-21.344z" fill="#434A54" p-id="11164"></path><path d="M895.864 319.474c0 23.562-19.094 42.654-42.656 42.654-23.532 0-42.656-19.092-42.656-42.654s19.124-42.654 42.656-42.654c23.562 0 42.656 19.092 42.656 42.654z" fill="#A0D468" p-id="11165"></path><path d="M1018.984 177.822l-107.434-127.964a21.406 21.406 0 0 0-16.344-7.624H127.482a21.368 21.368 0 0 0-16.406 7.716L4.954 177.916a21.35 21.35 0 0 0-2.906 22.688 21.36 21.36 0 0 0 19.312 12.25h981.312c8.282 0 15.812-4.812 19.312-12.312a21.292 21.292 0 0 0-3-22.72z" fill="#434A54" p-id="11166"></path><path d="M512 47.794l503.484 125.81-46.75-55.624-302.956-75.746h-196.432v170.62H512v-79.78l319.176 79.78H1002.704l3.436-0.282L512 89.138z" opacity=".2" p-id="11167"></path><path d="M861.3 865.364c-3.75-85.342-76.528-276.46-79.622-284.554l-2.438-6.374-17.656-11.688v-26.718l-129.652-38.998-40.812 27.282h-158.212l-40.812-27.282-129.652 38.998v26.718l-17.656 11.688-2.438 6.374c-3.094 8.094-75.872 199.212-79.622 284.554-2.282 52.28 21.656 80.934 42.154 95.746 21.5 15.562 43.218 18.938 45.624 19.25l9.968 1.376 7.406-6.782c0.25-0.25 27.25-25.032 57.748-50.186 53.904-44.404 70.216-50.124 72.998-50.81h226.742c2.812 0.688 19.124 6.406 73.028 50.81 30.5 25.154 57.468 49.936 57.75 50.186l7.406 6.812 9.968-1.406c2.406-0.312 24.124-3.688 45.622-19.25 20.502-14.814 44.44-43.468 42.158-95.746z" fill="#656D78" p-id="11168"></path><path d="M362.724 639.372m-42.656 0a42.656 42.656 0 1 0 85.312 0 42.656 42.656 0 1 0-85.312 0Z" fill="#CCD1D9" p-id="11169"></path><path d="M362.724 703.336c-35.28 0-63.966-28.686-63.966-63.964 0-35.282 28.686-63.968 63.966-63.968s63.998 28.688 63.998 63.968c0 35.278-28.718 63.964-63.998 63.964z m0-85.308c-11.75 0-21.312 9.594-21.312 21.344 0 11.748 9.562 21.31 21.312 21.31 11.782 0 21.342-9.562 21.342-21.31 0-11.75-9.562-21.344-21.342-21.344z" fill="#AAB2BC" p-id="11170"></path><path d="M618.652 767.304c0 23.56-19.094 42.654-42.656 42.654-23.558 0-42.652-19.094-42.652-42.654 0-23.532 19.094-42.624 42.652-42.624 23.562 0 42.656 19.094 42.656 42.624z" fill="#CCD1D9" p-id="11171"></path><path d="M575.996 831.3c-35.278 0-63.996-28.716-63.996-63.996 0-35.25 28.718-63.968 63.996-63.968 35.282 0 63.968 28.718 63.968 63.968 0 35.28-28.686 63.996-63.968 63.996z m0-85.308c-11.782 0-21.34 9.562-21.34 21.312 0 11.782 9.558 21.342 21.34 21.342 11.75 0 21.312-9.56 21.312-21.342 0-11.75-9.562-21.312-21.312-21.312z" fill="#AAB2BC" p-id="11172"></path><path d="M676.372 697.086c-8.312 8.344-21.844 8.344-30.156 0-8.344-8.31-8.344-21.81 0-30.154 8.312-8.312 21.844-8.312 30.156 0 8.308 8.344 8.308 21.844 0 30.154z" fill="#A0D468" p-id="11173"></path><path d="M719.024 654.432c-8.344 8.344-21.844 8.344-30.156 0-8.34-8.31-8.34-21.81 0-30.154 8.312-8.312 21.812-8.312 30.156 0 8.312 8.344 8.312 21.844 0 30.154z" fill="#ED5564" p-id="11174"></path><path d="M676.372 611.778c-8.312 8.344-21.844 8.344-30.156 0-8.344-8.312-8.344-21.812 0-30.156 8.312-8.31 21.844-8.31 30.156 0 8.308 8.342 8.338 21.842 0 30.156z" fill="#FFCE54" p-id="11175"></path><path d="M633.714 654.432c-8.312 8.344-21.844 8.344-30.156 0-8.312-8.31-8.312-21.81 0-30.154 8.344-8.312 21.844-8.312 30.156 0 8.344 8.344 8.344 21.844 0 30.154z" fill="#5D9CEC" p-id="11176"></path><path d="M426.722 831.3c-11.782 0-21.342-9.562-21.342-21.342v-85.28c0-11.782 9.562-21.344 21.342-21.344s21.312 9.562 21.312 21.344v85.28c0 11.78-9.532 21.342-21.312 21.342z" fill="#CCD1D9" p-id="11177"></path><path d="M469.346 788.646h-85.28c-11.78 0-21.342-9.56-21.342-21.342 0-11.75 9.562-21.312 21.342-21.312h85.28c11.78 0 21.342 9.562 21.342 21.312 0 11.782-9.562 21.342-21.342 21.342z" fill="#CCD1D9" p-id="11178"></path></svg>'
+  };
+  var _default = exports.default = maping;
+},616,[],"src/common/svg.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(exports, "I18nContext", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[0], "./context.js").I18nContext;
+    }
+  });
+  Object.defineProperty(exports, "I18nextProvider", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[1], "./I18nextProvider.js").I18nextProvider;
+    }
+  });
+  Object.defineProperty(exports, "Trans", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[2], "./Trans.js").Trans;
+    }
+  });
+  Object.defineProperty(exports, "TransWithoutContext", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[3], "./TransWithoutContext.js").Trans;
+    }
+  });
+  Object.defineProperty(exports, "Translation", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[4], "./Translation.js").Translation;
+    }
+  });
+  Object.defineProperty(exports, "composeInitialProps", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[0], "./context.js").composeInitialProps;
+    }
+  });
+  exports.date = void 0;
+  Object.defineProperty(exports, "getDefaults", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[5], "./defaults.js").getDefaults;
+    }
+  });
+  Object.defineProperty(exports, "getI18n", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[6], "./i18nInstance.js").getI18n;
+    }
+  });
+  Object.defineProperty(exports, "getInitialProps", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[0], "./context.js").getInitialProps;
+    }
+  });
+  Object.defineProperty(exports, "initReactI18next", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[7], "./initReactI18next.js").initReactI18next;
+    }
+  });
+  exports.selectOrdinal = exports.select = exports.plural = exports.number = void 0;
+  Object.defineProperty(exports, "setDefaults", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[5], "./defaults.js").setDefaults;
+    }
+  });
+  Object.defineProperty(exports, "setI18n", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[6], "./i18nInstance.js").setI18n;
+    }
+  });
+  exports.time = void 0;
+  Object.defineProperty(exports, "useSSR", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[8], "./useSSR.js").useSSR;
+    }
+  });
+  Object.defineProperty(exports, "useTranslation", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[9], "./useTranslation.js").useTranslation;
+    }
+  });
+  Object.defineProperty(exports, "withSSR", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[10], "./withSSR.js").withSSR;
+    }
+  });
+  Object.defineProperty(exports, "withTranslation", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[11], "./withTranslation.js").withTranslation;
+    }
+  });
+  var date = function date() {
+    return '';
+  };
+  exports.date = date;
+  var time = function time() {
+    return '';
+  };
+  exports.time = time;
+  var number = function number() {
+    return '';
+  };
+  exports.number = number;
+  var select = function select() {
+    return '';
+  };
+  exports.select = select;
+  var plural = function plural() {
+    return '';
+  };
+  exports.plural = plural;
+  var selectOrdinal = function selectOrdinal() {
+    return '';
+  };
+  exports.selectOrdinal = selectOrdinal;
+},617,[618,623,624,625,629,619,621,622,631,630,632,633],"node_modules/react-i18next/dist/commonjs/index.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var _asyncToGenerator = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/asyncToGenerator");
+  var _classCallCheck = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/classCallCheck");
+  var _createClass = _$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/createClass");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.composeInitialProps = exports.ReportNamespaces = exports.I18nContext = void 0;
+  Object.defineProperty(exports, "getDefaults", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[3], "./defaults.js").getDefaults;
+    }
+  });
+  Object.defineProperty(exports, "getI18n", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[4], "./i18nInstance.js").getI18n;
+    }
+  });
+  exports.getInitialProps = void 0;
+  Object.defineProperty(exports, "initReactI18next", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[5], "./initReactI18next.js").initReactI18next;
+    }
+  });
+  Object.defineProperty(exports, "setDefaults", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[3], "./defaults.js").setDefaults;
+    }
+  });
+  Object.defineProperty(exports, "setI18n", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[4], "./i18nInstance.js").setI18n;
+    }
+  });
+  var _react = _$$_REQUIRE(_dependencyMap[6], "react");
+  var I18nContext = exports.I18nContext = (0, _react.createContext)();
+  var ReportNamespaces = /*#__PURE__*/function () {
+    function ReportNamespaces() {
+      var _this = this;
+      _classCallCheck(this, ReportNamespaces);
+      this.getUsedNamespaces = function () {
+        return Object.keys(_this.usedNamespaces);
+      };
+      this.usedNamespaces = {};
+    }
+    return _createClass(ReportNamespaces, [{
+      key: "addUsedNamespaces",
+      value: function addUsedNamespaces(namespaces) {
+        var _this2 = this;
+        namespaces.forEach(function (ns) {
+          if (!_this2.usedNamespaces[ns]) _this2.usedNamespaces[ns] = true;
+        });
+      }
+    }]);
+  }();
+  exports.ReportNamespaces = ReportNamespaces;
+  var composeInitialProps = function composeInitialProps(ForComponent) {
+    return /*#__PURE__*/function () {
+      var _ref = _asyncToGenerator(function* (ctx) {
+        var componentsInitialProps = ForComponent.getInitialProps ? yield ForComponent.getInitialProps(ctx) : {};
+        var i18nInitialProps = getInitialProps();
+        return Object.assign({}, componentsInitialProps, i18nInitialProps);
+      });
+      return function (_x) {
+        return _ref.apply(this, arguments);
+      };
+    }();
+  };
+  exports.composeInitialProps = composeInitialProps;
+  var getInitialProps = function getInitialProps() {
+    var i18n = (0, _$$_REQUIRE(_dependencyMap[4], "./i18nInstance.js").getI18n)();
+    var namespaces = i18n.reportNamespaces ? i18n.reportNamespaces.getUsedNamespaces() : [];
+    var ret = {};
+    var initialI18nStore = {};
+    i18n.languages.forEach(function (l) {
+      initialI18nStore[l] = {};
+      namespaces.forEach(function (ns) {
+        initialI18nStore[l][ns] = i18n.getResourceBundle(l, ns) || {};
+      });
+    });
+    ret.initialI18nStore = initialI18nStore;
+    ret.initialLanguage = i18n.language;
+    return ret;
+  };
+  exports.getInitialProps = getInitialProps;
+},618,[83,12,13,619,621,622,41],"node_modules/react-i18next/dist/commonjs/context.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.setDefaults = exports.getDefaults = void 0;
+  var defaultOptions = {
+    bindI18n: 'languageChanged',
+    bindI18nStore: '',
+    transEmptyNodeValue: '',
+    transSupportBasicHtmlNodes: true,
+    transWrapTextNodes: '',
+    transKeepBasicHtmlNodesFor: ['br', 'strong', 'i', 'p'],
+    useSuspense: true,
+    unescape: _$$_REQUIRE(_dependencyMap[0], "./unescape.js").unescape
+  };
+  var setDefaults = function setDefaults() {
+    var options = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+    defaultOptions = Object.assign({}, defaultOptions, options);
+  };
+  exports.setDefaults = setDefaults;
+  var getDefaults = function getDefaults() {
+    return defaultOptions;
+  };
+  exports.getDefaults = getDefaults;
+},619,[620],"node_modules/react-i18next/dist/commonjs/defaults.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.unescape = void 0;
+  var matchHtmlEntity = /&(?:amp|#38|lt|#60|gt|#62|apos|#39|quot|#34|nbsp|#160|copy|#169|reg|#174|hellip|#8230|#x2F|#47);/g;
+  var htmlEntities = {
+    '&amp;': '&',
+    '&#38;': '&',
+    '&lt;': '<',
+    '&#60;': '<',
+    '&gt;': '>',
+    '&#62;': '>',
+    '&apos;': "'",
+    '&#39;': "'",
+    '&quot;': '"',
+    '&#34;': '"',
+    '&nbsp;': ' ',
+    '&#160;': ' ',
+    '&copy;': '©',
+    '&#169;': '©',
+    '&reg;': '®',
+    '&#174;': '®',
+    '&hellip;': '…',
+    '&#8230;': '…',
+    '&#x2F;': '/',
+    '&#47;': '/'
+  };
+  var unescapeHtmlEntity = function unescapeHtmlEntity(m) {
+    return htmlEntities[m];
+  };
+  var unescape = function unescape(text) {
+    return text.replace(matchHtmlEntity, unescapeHtmlEntity);
+  };
+  exports.unescape = unescape;
+},620,[],"node_modules/react-i18next/dist/commonjs/unescape.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.setI18n = exports.getI18n = void 0;
+  var i18nInstance;
+  var setI18n = function setI18n(instance) {
+    i18nInstance = instance;
+  };
+  exports.setI18n = setI18n;
+  var getI18n = function getI18n() {
+    return i18nInstance;
+  };
+  exports.getI18n = getI18n;
+},621,[],"node_modules/react-i18next/dist/commonjs/i18nInstance.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.initReactI18next = void 0;
+  var initReactI18next = exports.initReactI18next = {
+    type: '3rdParty',
+    init: function init(instance) {
+      (0, _$$_REQUIRE(_dependencyMap[0], "./defaults.js").setDefaults)(instance.options.react);
+      (0, _$$_REQUIRE(_dependencyMap[1], "./i18nInstance.js").setI18n)(instance);
+    }
+  };
+},622,[619,621],"node_modules/react-i18next/dist/commonjs/initReactI18next.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.I18nextProvider = I18nextProvider;
+  var _react = _$$_REQUIRE(_dependencyMap[0], "react");
+  function I18nextProvider(_ref) {
+    var i18n = _ref.i18n,
+      defaultNS = _ref.defaultNS,
+      children = _ref.children;
+    var value = (0, _react.useMemo)(function () {
+      return {
+        i18n: i18n,
+        defaultNS: defaultNS
+      };
+    }, [i18n, defaultNS]);
+    return (0, _react.createElement)(_$$_REQUIRE(_dependencyMap[1], "./context.js").I18nContext.Provider, {
+      value: value
+    }, children);
+  }
+},623,[41,618],"node_modules/react-i18next/dist/commonjs/I18nextProvider.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var _objectWithoutProperties = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/objectWithoutProperties");
+  var _excluded = ["children", "count", "parent", "i18nKey", "context", "tOptions", "values", "defaults", "components", "ns", "i18n", "t", "shouldUnescape"];
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.Trans = Trans;
+  Object.defineProperty(exports, "nodesToString", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[1], "./TransWithoutContext.js").nodesToString;
+    }
+  });
+  var _react = _$$_REQUIRE(_dependencyMap[2], "react");
+  function Trans(_ref) {
+    var children = _ref.children,
+      count = _ref.count,
+      parent = _ref.parent,
+      i18nKey = _ref.i18nKey,
+      context = _ref.context,
+      _ref$tOptions = _ref.tOptions,
+      tOptions = _ref$tOptions === void 0 ? {} : _ref$tOptions,
+      values = _ref.values,
+      defaults = _ref.defaults,
+      components = _ref.components,
+      ns = _ref.ns,
+      i18nFromProps = _ref.i18n,
+      tFromProps = _ref.t,
+      shouldUnescape = _ref.shouldUnescape,
+      additionalProps = _objectWithoutProperties(_ref, _excluded);
+    var _ref2 = (0, _react.useContext)(_$$_REQUIRE(_dependencyMap[3], "./context.js").I18nContext) || {},
+      i18nFromContext = _ref2.i18n,
+      defaultNSFromContext = _ref2.defaultNS;
+    var i18n = i18nFromProps || i18nFromContext || (0, _$$_REQUIRE(_dependencyMap[3], "./context.js").getI18n)();
+    var t = tFromProps || i18n && i18n.t.bind(i18n);
+    return (0, _$$_REQUIRE(_dependencyMap[1], "./TransWithoutContext.js").Trans)(Object.assign({
+      children: children,
+      count: count,
+      parent: parent,
+      i18nKey: i18nKey,
+      context: context,
+      tOptions: tOptions,
+      values: values,
+      defaults: defaults,
+      components: components,
+      ns: ns || t && t.ns || defaultNSFromContext || i18n && i18n.options && i18n.options.defaultNS,
+      i18n: i18n,
+      t: tFromProps,
+      shouldUnescape: shouldUnescape
+    }, additionalProps));
+  }
+},624,[150,625,41,618],"node_modules/react-i18next/dist/commonjs/Trans.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var _toConsumableArray = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/toConsumableArray");
+  var _objectWithoutProperties = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties");
+  var _excluded = ["format"],
+    _excluded2 = ["children", "count", "parent", "i18nKey", "context", "tOptions", "values", "defaults", "components", "ns", "i18n", "t", "shouldUnescape"];
+  var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/interopRequireDefault");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.Trans = Trans;
+  exports.nodesToString = void 0;
+  var _react = _$$_REQUIRE(_dependencyMap[3], "react");
+  var _htmlParseStringify = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "html-parse-stringify"));
+  var hasChildren = function hasChildren(node, checkLength) {
+    if (!node) return false;
+    var base = node.props ? node.props.children : node.children;
+    if (checkLength) return base.length > 0;
+    return !!base;
+  };
+  var getChildren = function getChildren(node) {
+    if (!node) return [];
+    var children = node.props ? node.props.children : node.children;
+    return node.props && node.props.i18nIsDynamicList ? getAsArray(children) : children;
+  };
+  var hasValidReactChildren = function hasValidReactChildren(children) {
+    return Array.isArray(children) && children.every(_react.isValidElement);
+  };
+  var getAsArray = function getAsArray(data) {
+    return Array.isArray(data) ? data : [data];
+  };
+  var mergeProps = function mergeProps(source, target) {
+    var newTarget = Object.assign({}, target);
+    newTarget.props = Object.assign(source.props, target.props);
+    return newTarget;
+  };
+  var _nodesToString = function nodesToString(children, i18nOptions) {
+    if (!children) return '';
+    var stringNode = '';
+    var childrenArray = getAsArray(children);
+    var keepArray = i18nOptions.transSupportBasicHtmlNodes && i18nOptions.transKeepBasicHtmlNodesFor ? i18nOptions.transKeepBasicHtmlNodesFor : [];
+    childrenArray.forEach(function (child, childIndex) {
+      if ((0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").isString)(child)) {
+        stringNode += `${child}`;
+      } else if ((0, _react.isValidElement)(child)) {
+        var props = child.props,
+          type = child.type;
+        var childPropsCount = Object.keys(props).length;
+        var shouldKeepChild = keepArray.indexOf(type) > -1;
+        var childChildren = props.children;
+        if (!childChildren && shouldKeepChild && !childPropsCount) {
+          stringNode += `<${type}/>`;
+        } else if (!childChildren && (!shouldKeepChild || childPropsCount) || props.i18nIsDynamicList) {
+          stringNode += `<${childIndex}></${childIndex}>`;
+        } else if (shouldKeepChild && childPropsCount === 1 && (0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").isString)(childChildren)) {
+          stringNode += `<${type}>${childChildren}</${type}>`;
+        } else {
+          var content = _nodesToString(childChildren, i18nOptions);
+          stringNode += `<${childIndex}>${content}</${childIndex}>`;
+        }
+      } else if (child === null) {
+        (0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").warn)(`Trans: the passed in value is invalid - seems you passed in a null child.`);
+      } else if ((0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").isObject)(child)) {
+        var format = child.format,
+          clone = _objectWithoutProperties(child, _excluded);
+        var keys = Object.keys(clone);
+        if (keys.length === 1) {
+          var value = format ? `${keys[0]}, ${format}` : keys[0];
+          stringNode += `{{${value}}}`;
+        } else {
+          (0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").warn)(`react-i18next: the passed in object contained more than one variable - the object should look like {{ value, format }} where format is optional.`, child);
+        }
+      } else {
+        (0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").warn)(`Trans: the passed in value is invalid - seems you passed in a variable like {number} - please pass in variables for interpolation as full objects like {{number}}.`, child);
+      }
+    });
+    return stringNode;
+  };
+  exports.nodesToString = _nodesToString;
+  var renderNodes = function renderNodes(children, targetString, i18n, i18nOptions, combinedTOpts, shouldUnescape) {
+    if (targetString === '') return [];
+    var keepArray = i18nOptions.transKeepBasicHtmlNodesFor || [];
+    var emptyChildrenButNeedsHandling = targetString && new RegExp(keepArray.map(function (keep) {
+      return `<${keep}`;
+    }).join('|')).test(targetString);
+    if (!children && !emptyChildrenButNeedsHandling && !shouldUnescape) return [targetString];
+    var data = {};
+    var _getData = function getData(childs) {
+      var childrenArray = getAsArray(childs);
+      childrenArray.forEach(function (child) {
+        if ((0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").isString)(child)) return;
+        if (hasChildren(child)) _getData(getChildren(child));else if ((0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").isObject)(child) && !(0, _react.isValidElement)(child)) Object.assign(data, child);
+      });
+    };
+    _getData(children);
+    var ast = _htmlParseStringify.default.parse(`<0>${targetString}</0>`);
+    var opts = Object.assign({}, data, combinedTOpts);
+    var renderInner = function renderInner(child, node, rootReactNode) {
+      var childs = getChildren(child);
+      var mappedChildren = _mapAST(childs, node.children, rootReactNode);
+      return hasValidReactChildren(childs) && mappedChildren.length === 0 || child.props && child.props.i18nIsDynamicList ? childs : mappedChildren;
+    };
+    var pushTranslatedJSX = function pushTranslatedJSX(child, inner, mem, i, isVoid) {
+      if (child.dummy) {
+        child.children = inner;
+        mem.push((0, _react.cloneElement)(child, {
+          key: i
+        }, isVoid ? undefined : inner));
+      } else {
+        mem.push.apply(mem, _toConsumableArray(_react.Children.map([child], function (c) {
+          var props = Object.assign({}, c.props);
+          delete props.i18nIsDynamicList;
+          return (0, _react.createElement)(c.type, Object.assign({}, props, {
+            key: i,
+            ref: c.ref
+          }), isVoid ? null : inner);
+        })));
+      }
+    };
+    var _mapAST = function mapAST(reactNode, astNode, rootReactNode) {
+      var reactNodes = getAsArray(reactNode);
+      var astNodes = getAsArray(astNode);
+      return astNodes.reduce(function (mem, node, i) {
+        var translationContent = node.children && node.children[0] && node.children[0].content && i18n.services.interpolator.interpolate(node.children[0].content, opts, i18n.language);
+        if (node.type === 'tag') {
+          var tmp = reactNodes[parseInt(node.name, 10)];
+          if (rootReactNode.length === 1 && !tmp) tmp = rootReactNode[0][node.name];
+          if (!tmp) tmp = {};
+          var child = Object.keys(node.attrs).length !== 0 ? mergeProps({
+            props: node.attrs
+          }, tmp) : tmp;
+          var isElement = (0, _react.isValidElement)(child);
+          var isValidTranslationWithChildren = isElement && hasChildren(node, true) && !node.voidElement;
+          var isEmptyTransWithHTML = emptyChildrenButNeedsHandling && (0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").isObject)(child) && child.dummy && !isElement;
+          var isKnownComponent = (0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").isObject)(children) && Object.hasOwnProperty.call(children, node.name);
+          if ((0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").isString)(child)) {
+            var value = i18n.services.interpolator.interpolate(child, opts, i18n.language);
+            mem.push(value);
+          } else if (hasChildren(child) || isValidTranslationWithChildren) {
+            var inner = renderInner(child, node, rootReactNode);
+            pushTranslatedJSX(child, inner, mem, i);
+          } else if (isEmptyTransWithHTML) {
+            var _inner = _mapAST(reactNodes, node.children, rootReactNode);
+            pushTranslatedJSX(child, _inner, mem, i);
+          } else if (Number.isNaN(parseFloat(node.name))) {
+            if (isKnownComponent) {
+              var _inner2 = renderInner(child, node, rootReactNode);
+              pushTranslatedJSX(child, _inner2, mem, i, node.voidElement);
+            } else if (i18nOptions.transSupportBasicHtmlNodes && keepArray.indexOf(node.name) > -1) {
+              if (node.voidElement) {
+                mem.push((0, _react.createElement)(node.name, {
+                  key: `${node.name}-${i}`
+                }));
+              } else {
+                var _inner3 = _mapAST(reactNodes, node.children, rootReactNode);
+                mem.push((0, _react.createElement)(node.name, {
+                  key: `${node.name}-${i}`
+                }, _inner3));
+              }
+            } else if (node.voidElement) {
+              mem.push(`<${node.name} />`);
+            } else {
+              var _inner4 = _mapAST(reactNodes, node.children, rootReactNode);
+              mem.push(`<${node.name}>${_inner4}</${node.name}>`);
+            }
+          } else if ((0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").isObject)(child) && !isElement) {
+            var content = node.children[0] ? translationContent : null;
+            if (content) mem.push(content);
+          } else {
+            pushTranslatedJSX(child, translationContent, mem, i, node.children.length !== 1 || !translationContent);
+          }
+        } else if (node.type === 'text') {
+          var wrapTextNodes = i18nOptions.transWrapTextNodes;
+          var _content = shouldUnescape ? i18nOptions.unescape(i18n.services.interpolator.interpolate(node.content, opts, i18n.language)) : i18n.services.interpolator.interpolate(node.content, opts, i18n.language);
+          if (wrapTextNodes) {
+            mem.push((0, _react.createElement)(wrapTextNodes, {
+              key: `${node.name}-${i}`
+            }, _content));
+          } else {
+            mem.push(_content);
+          }
+        }
+        return mem;
+      }, []);
+    };
+    var result = _mapAST([{
+      dummy: true,
+      children: children || []
+    }], ast, getAsArray(children || []));
+    return getChildren(result[0]);
+  };
+  function Trans(_ref) {
+    var children = _ref.children,
+      count = _ref.count,
+      parent = _ref.parent,
+      i18nKey = _ref.i18nKey,
+      context = _ref.context,
+      _ref$tOptions = _ref.tOptions,
+      tOptions = _ref$tOptions === void 0 ? {} : _ref$tOptions,
+      values = _ref.values,
+      defaults = _ref.defaults,
+      components = _ref.components,
+      ns = _ref.ns,
+      i18nFromProps = _ref.i18n,
+      tFromProps = _ref.t,
+      shouldUnescape = _ref.shouldUnescape,
+      additionalProps = _objectWithoutProperties(_ref, _excluded2);
+    var i18n = i18nFromProps || (0, _$$_REQUIRE(_dependencyMap[6], "./i18nInstance.js").getI18n)();
+    if (!i18n) {
+      (0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").warnOnce)('You will need to pass in an i18next instance by using i18nextReactModule');
+      return children;
+    }
+    var t = tFromProps || i18n.t.bind(i18n) || function (k) {
+      return k;
+    };
+    var reactI18nextOptions = Object.assign({}, (0, _$$_REQUIRE(_dependencyMap[7], "./defaults.js").getDefaults)(), i18n.options && i18n.options.react);
+    var namespaces = ns || t.ns || i18n.options && i18n.options.defaultNS;
+    namespaces = (0, _$$_REQUIRE(_dependencyMap[5], "./utils.js").isString)(namespaces) ? [namespaces] : namespaces || ['translation'];
+    var nodeAsString = _nodesToString(children, reactI18nextOptions);
+    var defaultValue = defaults || nodeAsString || reactI18nextOptions.transEmptyNodeValue || i18nKey;
+    var hashTransKey = reactI18nextOptions.hashTransKey;
+    var key = i18nKey || (hashTransKey ? hashTransKey(nodeAsString || defaultValue) : nodeAsString || defaultValue);
+    if (i18n.options && i18n.options.interpolation && i18n.options.interpolation.defaultVariables) {
+      values = values && Object.keys(values).length > 0 ? Object.assign({}, values, i18n.options.interpolation.defaultVariables) : Object.assign({}, i18n.options.interpolation.defaultVariables);
+    }
+    var interpolationOverride = values || count !== undefined || !children ? tOptions.interpolation : {
+      interpolation: Object.assign({}, tOptions.interpolation, {
+        prefix: '#$?',
+        suffix: '?$#'
+      })
+    };
+    var combinedTOpts = Object.assign({}, tOptions, {
+      context: context || tOptions.context,
+      count: count
+    }, values, interpolationOverride, {
+      defaultValue: defaultValue,
+      ns: namespaces
+    });
+    var translation = key ? t(key, combinedTOpts) : defaultValue;
+    if (components) {
+      Object.keys(components).forEach(function (c) {
+        var comp = components[c];
+        if (typeof comp.type === 'function' || !comp.props || !comp.props.children || translation.indexOf(`${c}/>`) < 0 && translation.indexOf(`${c} />`) < 0) return;
+        function Componentized() {
+          return (0, _react.createElement)(_react.Fragment, null, comp);
+        }
+        components[c] = (0, _react.createElement)(Componentized);
+      });
+    }
+    var content = renderNodes(components || children, translation, i18n, reactI18nextOptions, combinedTOpts, shouldUnescape);
+    var useAsParent = parent !== undefined ? parent : reactI18nextOptions.defaultTransParent;
+    return useAsParent ? (0, _react.createElement)(useAsParent, additionalProps, content) : content;
+  }
+},625,[6,150,1,41,626,628,621,619],"node_modules/react-i18next/dist/commonjs/TransWithoutContext.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  var e,
+    t = (e = _$$_REQUIRE(_dependencyMap[0], "void-elements")) && "object" == typeof e && "default" in e ? e.default : e,
+    n = /\s([^'"/\s><]+?)[\s/>]|([^\s=]+)=\s?(".*?"|'.*?')/g;
+  function r(e) {
+    var r = {
+        type: "tag",
+        name: "",
+        voidElement: !1,
+        attrs: {},
+        children: []
+      },
+      i = e.match(/<\/?([^\s]+?)[/\s>]/);
+    if (i && (r.name = i[1], (t[i[1]] || "/" === e.charAt(e.length - 2)) && (r.voidElement = !0), r.name.startsWith("!--"))) {
+      var s = e.indexOf("--\x3e");
+      return {
+        type: "comment",
+        comment: -1 !== s ? e.slice(4, s) : ""
+      };
+    }
+    for (var c = new RegExp(n), a = null; null !== (a = c.exec(e));) if (a[0].trim()) if (a[1]) {
+      var o = a[1].trim(),
+        u = [o, ""];
+      o.indexOf("=") > -1 && (u = o.split("=")), r.attrs[u[0]] = u[1], c.lastIndex--;
+    } else a[2] && (r.attrs[a[2]] = a[3].trim().substring(1, a[3].length - 1));
+    return r;
+  }
+  var i = /<[a-zA-Z0-9\-\!\/](?:"[^"]*"|'[^']*'|[^'">])*>/g,
+    s = /^\s*$/,
+    c = Object.create(null);
+  function a(e, t) {
+    switch (t.type) {
+      case "text":
+        return e + t.content;
+      case "tag":
+        return e += "<" + t.name + (t.attrs ? function (e) {
+          var t = [];
+          for (var n in e) t.push(n + '="' + e[n] + '"');
+          return t.length ? " " + t.join(" ") : "";
+        }(t.attrs) : "") + (t.voidElement ? "/>" : ">"), t.voidElement ? e : e + t.children.reduce(a, "") + "</" + t.name + ">";
+      case "comment":
+        return e + "\x3c!--" + t.comment + "--\x3e";
+    }
+  }
+  module.exports = {
+    parse: function parse(e, t) {
+      t || (t = {}), t.components || (t.components = c);
+      var n,
+        a = [],
+        o = [],
+        u = -1,
+        l = !1;
+      if (0 !== e.indexOf("<")) {
+        var m = e.indexOf("<");
+        a.push({
+          type: "text",
+          content: -1 === m ? e : e.substring(0, m)
+        });
+      }
+      return e.replace(i, function (i, c) {
+        if (l) {
+          if (i !== "</" + n.name + ">") return;
+          l = !1;
+        }
+        var m,
+          d = "/" !== i.charAt(1),
+          f = i.startsWith("\x3c!--"),
+          h = c + i.length,
+          p = e.charAt(h);
+        if (f) {
+          var v = r(i);
+          return u < 0 ? (a.push(v), a) : ((m = o[u]).children.push(v), a);
+        }
+        if (d && (u++, "tag" === (n = r(i)).type && t.components[n.name] && (n.type = "component", l = !0), n.voidElement || l || !p || "<" === p || n.children.push({
+          type: "text",
+          content: e.slice(h, e.indexOf("<", h))
+        }), 0 === u && a.push(n), (m = o[u - 1]) && m.children.push(n), o[u] = n), (!d || n.voidElement) && (u > -1 && (n.voidElement || n.name === i.slice(2, -1)) && (u--, n = -1 === u ? a : o[u]), !l && "<" !== p && p)) {
+          m = -1 === u ? a : o[u].children;
+          var x = e.indexOf("<", h),
+            g = e.slice(h, -1 === x ? void 0 : x);
+          s.test(g) && (g = " "), (x > -1 && u + m.length >= 0 || " " !== g) && m.push({
+            type: "text",
+            content: g
+          });
+        }
+      }), a;
+    },
+    stringify: function stringify(e) {
+      return e.reduce(function (e, t) {
+        return e + a("", t);
+      }, "");
+    }
+  };
+},626,[627],"node_modules/html-parse-stringify/dist/html-parse-stringify.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  /**
+   * This file automatically generated from `pre-publish.js`.
+   * Do not manually edit.
+   */
+
+  module.exports = {
+    "area": true,
+    "base": true,
+    "br": true,
+    "col": true,
+    "embed": true,
+    "hr": true,
+    "img": true,
+    "input": true,
+    "link": true,
+    "meta": true,
+    "param": true,
+    "source": true,
+    "track": true,
+    "wbr": true
+  };
+},627,[],"node_modules/void-elements/index.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.loadNamespaces = exports.loadLanguages = exports.isString = exports.isObject = exports.hasLoadedNamespace = exports.getDisplayName = void 0;
+  exports.warn = warn;
+  exports.warnOnce = warnOnce;
+  function warn() {
+    if (console && console.warn) {
+      var _console;
+      for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+        args[_key] = arguments[_key];
+      }
+      if (isString(args[0])) args[0] = `react-i18next:: ${args[0]}`;
+      (_console = console).warn.apply(_console, args);
+    }
+  }
+  var alreadyWarned = {};
+  function warnOnce() {
+    for (var _len2 = arguments.length, args = new Array(_len2), _key2 = 0; _key2 < _len2; _key2++) {
+      args[_key2] = arguments[_key2];
+    }
+    if (isString(args[0]) && alreadyWarned[args[0]]) return;
+    if (isString(args[0])) alreadyWarned[args[0]] = new Date();
+    warn.apply(void 0, args);
+  }
+  var loadedClb = function loadedClb(i18n, cb) {
+    return function () {
+      if (i18n.isInitialized) {
+        cb();
+      } else {
+        var _initialized = function initialized() {
+          setTimeout(function () {
+            i18n.off('initialized', _initialized);
+          }, 0);
+          cb();
+        };
+        i18n.on('initialized', _initialized);
+      }
+    };
+  };
+  var loadNamespaces = function loadNamespaces(i18n, ns, cb) {
+    i18n.loadNamespaces(ns, loadedClb(i18n, cb));
+  };
+  exports.loadNamespaces = loadNamespaces;
+  var loadLanguages = function loadLanguages(i18n, lng, ns, cb) {
+    if (isString(ns)) ns = [ns];
+    ns.forEach(function (n) {
+      if (i18n.options.ns.indexOf(n) < 0) i18n.options.ns.push(n);
+    });
+    i18n.loadLanguages(lng, loadedClb(i18n, cb));
+  };
+  exports.loadLanguages = loadLanguages;
+  var oldI18nextHasLoadedNamespace = function oldI18nextHasLoadedNamespace(ns, i18n) {
+    var options = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+    var lng = i18n.languages[0];
+    var fallbackLng = i18n.options ? i18n.options.fallbackLng : false;
+    var lastLng = i18n.languages[i18n.languages.length - 1];
+    if (lng.toLowerCase() === 'cimode') return true;
+    var loadNotPending = function loadNotPending(l, n) {
+      var loadState = i18n.services.backendConnector.state[`${l}|${n}`];
+      return loadState === -1 || loadState === 2;
+    };
+    if (options.bindI18n && options.bindI18n.indexOf('languageChanging') > -1 && i18n.services.backendConnector.backend && i18n.isLanguageChangingTo && !loadNotPending(i18n.isLanguageChangingTo, ns)) return false;
+    if (i18n.hasResourceBundle(lng, ns)) return true;
+    if (!i18n.services.backendConnector.backend || i18n.options.resources && !i18n.options.partialBundledLanguages) return true;
+    if (loadNotPending(lng, ns) && (!fallbackLng || loadNotPending(lastLng, ns))) return true;
+    return false;
+  };
+  var hasLoadedNamespace = function hasLoadedNamespace(ns, i18n) {
+    var options = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+    if (!i18n.languages || !i18n.languages.length) {
+      warnOnce('i18n.languages were undefined or empty', i18n.languages);
+      return true;
+    }
+    var isNewerI18next = i18n.options.ignoreJSONStructure !== undefined;
+    if (!isNewerI18next) {
+      return oldI18nextHasLoadedNamespace(ns, i18n, options);
+    }
+    return i18n.hasLoadedNamespace(ns, {
+      lng: options.lng,
+      precheck: function precheck(i18nInstance, loadNotPending) {
+        if (options.bindI18n && options.bindI18n.indexOf('languageChanging') > -1 && i18nInstance.services.backendConnector.backend && i18nInstance.isLanguageChangingTo && !loadNotPending(i18nInstance.isLanguageChangingTo, ns)) return false;
+      }
+    });
+  };
+  exports.hasLoadedNamespace = hasLoadedNamespace;
+  var getDisplayName = function getDisplayName(Component) {
+    return Component.displayName || Component.name || (isString(Component) && Component.length > 0 ? Component : 'Unknown');
+  };
+  exports.getDisplayName = getDisplayName;
+  var isString = function isString(obj) {
+    return typeof obj === 'string';
+  };
+  exports.isString = isString;
+  var isObject = function isObject(obj) {
+    return typeof obj === 'object' && obj !== null;
+  };
+  exports.isObject = isObject;
+},628,[],"node_modules/react-i18next/dist/commonjs/utils.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var _slicedToArray = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/slicedToArray");
+  var _objectWithoutProperties = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties");
+  var _excluded = ["ns", "children"];
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.Translation = Translation;
+  function Translation(props) {
+    var ns = props.ns,
+      children = props.children,
+      options = _objectWithoutProperties(props, _excluded);
+    var _ref = (0, _$$_REQUIRE(_dependencyMap[2], "./useTranslation.js").useTranslation)(ns, options),
+      _ref2 = _slicedToArray(_ref, 3),
+      t = _ref2[0],
+      i18n = _ref2[1],
+      ready = _ref2[2];
+    return children(t, {
+      i18n: i18n,
+      lng: i18n.language
+    }, ready);
+  }
+},629,[24,150,630],"node_modules/react-i18next/dist/commonjs/Translation.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var _slicedToArray = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/slicedToArray");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.useTranslation = void 0;
+  var _react = _$$_REQUIRE(_dependencyMap[1], "react");
+  var usePrevious = function usePrevious(value, ignore) {
+    var ref = (0, _react.useRef)();
+    (0, _react.useEffect)(function () {
+      ref.current = ignore ? ref.current : value;
+    }, [value, ignore]);
+    return ref.current;
+  };
+  var alwaysNewT = function alwaysNewT(i18n, language, namespace, keyPrefix) {
+    return i18n.getFixedT(language, namespace, keyPrefix);
+  };
+  var useMemoizedT = function useMemoizedT(i18n, language, namespace, keyPrefix) {
+    return (0, _react.useCallback)(alwaysNewT(i18n, language, namespace, keyPrefix), [i18n, language, namespace, keyPrefix]);
+  };
+  var useTranslation = function useTranslation(ns) {
+    var props = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    var i18nFromProps = props.i18n;
+    var _ref = (0, _react.useContext)(_$$_REQUIRE(_dependencyMap[2], "./context.js").I18nContext) || {},
+      i18nFromContext = _ref.i18n,
+      defaultNSFromContext = _ref.defaultNS;
+    var i18n = i18nFromProps || i18nFromContext || (0, _$$_REQUIRE(_dependencyMap[2], "./context.js").getI18n)();
+    if (i18n && !i18n.reportNamespaces) i18n.reportNamespaces = new (_$$_REQUIRE(_dependencyMap[2], "./context.js").ReportNamespaces)();
+    if (!i18n) {
+      (0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").warnOnce)('You will need to pass in an i18next instance by using initReactI18next');
+      var notReadyT = function notReadyT(k, optsOrDefaultValue) {
+        if ((0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").isString)(optsOrDefaultValue)) return optsOrDefaultValue;
+        if ((0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").isObject)(optsOrDefaultValue) && (0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").isString)(optsOrDefaultValue.defaultValue)) return optsOrDefaultValue.defaultValue;
+        return Array.isArray(k) ? k[k.length - 1] : k;
+      };
+      var retNotReady = [notReadyT, {}, false];
+      retNotReady.t = notReadyT;
+      retNotReady.i18n = {};
+      retNotReady.ready = false;
+      return retNotReady;
+    }
+    if (i18n.options.react && i18n.options.react.wait !== undefined) (0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").warnOnce)('It seems you are still using the old wait option, you may migrate to the new useSuspense behaviour.');
+    var i18nOptions = Object.assign({}, (0, _$$_REQUIRE(_dependencyMap[2], "./context.js").getDefaults)(), i18n.options.react, props);
+    var useSuspense = i18nOptions.useSuspense,
+      keyPrefix = i18nOptions.keyPrefix;
+    var namespaces = ns || defaultNSFromContext || i18n.options && i18n.options.defaultNS;
+    namespaces = (0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").isString)(namespaces) ? [namespaces] : namespaces || ['translation'];
+    if (i18n.reportNamespaces.addUsedNamespaces) i18n.reportNamespaces.addUsedNamespaces(namespaces);
+    var ready = (i18n.isInitialized || i18n.initializedStoreOnce) && namespaces.every(function (n) {
+      return (0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").hasLoadedNamespace)(n, i18n, i18nOptions);
+    });
+    var memoGetT = useMemoizedT(i18n, props.lng || null, i18nOptions.nsMode === 'fallback' ? namespaces : namespaces[0], keyPrefix);
+    var getT = function getT() {
+      return memoGetT;
+    };
+    var getNewT = function getNewT() {
+      return alwaysNewT(i18n, props.lng || null, i18nOptions.nsMode === 'fallback' ? namespaces : namespaces[0], keyPrefix);
+    };
+    var _ref2 = (0, _react.useState)(getT),
+      _ref3 = _slicedToArray(_ref2, 2),
+      t = _ref3[0],
+      setT = _ref3[1];
+    var joinedNS = namespaces.join();
+    if (props.lng) joinedNS = `${props.lng}${joinedNS}`;
+    var previousJoinedNS = usePrevious(joinedNS);
+    var isMounted = (0, _react.useRef)(true);
+    (0, _react.useEffect)(function () {
+      var bindI18n = i18nOptions.bindI18n,
+        bindI18nStore = i18nOptions.bindI18nStore;
+      isMounted.current = true;
+      if (!ready && !useSuspense) {
+        if (props.lng) {
+          (0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").loadLanguages)(i18n, props.lng, namespaces, function () {
+            if (isMounted.current) setT(getNewT);
+          });
+        } else {
+          (0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").loadNamespaces)(i18n, namespaces, function () {
+            if (isMounted.current) setT(getNewT);
+          });
+        }
+      }
+      if (ready && previousJoinedNS && previousJoinedNS !== joinedNS && isMounted.current) {
+        setT(getNewT);
+      }
+      var boundReset = function boundReset() {
+        if (isMounted.current) setT(getNewT);
+      };
+      if (bindI18n && i18n) i18n.on(bindI18n, boundReset);
+      if (bindI18nStore && i18n) i18n.store.on(bindI18nStore, boundReset);
+      return function () {
+        isMounted.current = false;
+        if (bindI18n && i18n) bindI18n.split(' ').forEach(function (e) {
+          return i18n.off(e, boundReset);
+        });
+        if (bindI18nStore && i18n) bindI18nStore.split(' ').forEach(function (e) {
+          return i18n.store.off(e, boundReset);
+        });
+      };
+    }, [i18n, joinedNS]);
+    (0, _react.useEffect)(function () {
+      if (isMounted.current && ready) {
+        setT(getT);
+      }
+    }, [i18n, keyPrefix, ready]);
+    var ret = [t, i18n, ready];
+    ret.t = t;
+    ret.i18n = i18n;
+    ret.ready = ready;
+    if (ready) return ret;
+    if (!ready && !useSuspense) return ret;
+    throw new Promise(function (resolve) {
+      if (props.lng) {
+        (0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").loadLanguages)(i18n, props.lng, namespaces, function () {
+          return resolve();
+        });
+      } else {
+        (0, _$$_REQUIRE(_dependencyMap[3], "./utils.js").loadNamespaces)(i18n, namespaces, function () {
+          return resolve();
+        });
+      }
+    });
+  };
+  exports.useTranslation = useTranslation;
+},630,[24,41,618,628],"node_modules/react-i18next/dist/commonjs/useTranslation.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.useSSR = void 0;
+  var _react = _$$_REQUIRE(_dependencyMap[0], "react");
+  var useSSR = function useSSR(initialI18nStore, initialLanguage) {
+    var props = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+    var i18nFromProps = props.i18n;
+    var _ref = (0, _react.useContext)(_$$_REQUIRE(_dependencyMap[1], "./context.js").I18nContext) || {},
+      i18nFromContext = _ref.i18n;
+    var i18n = i18nFromProps || i18nFromContext || (0, _$$_REQUIRE(_dependencyMap[1], "./context.js").getI18n)();
+    if (i18n.options && i18n.options.isClone) return;
+    if (initialI18nStore && !i18n.initializedStoreOnce) {
+      i18n.services.resourceStore.data = initialI18nStore;
+      i18n.options.ns = Object.values(initialI18nStore).reduce(function (mem, lngResources) {
+        Object.keys(lngResources).forEach(function (ns) {
+          if (mem.indexOf(ns) < 0) mem.push(ns);
+        });
+        return mem;
+      }, i18n.options.ns);
+      i18n.initializedStoreOnce = true;
+      i18n.isInitialized = true;
+    }
+    if (initialLanguage && !i18n.initializedLanguageOnce) {
+      i18n.changeLanguage(initialLanguage);
+      i18n.initializedLanguageOnce = true;
+    }
+  };
+  exports.useSSR = useSSR;
+},631,[41,618],"node_modules/react-i18next/dist/commonjs/useSSR.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var _objectWithoutProperties = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/objectWithoutProperties");
+  var _excluded = ["initialI18nStore", "initialLanguage"];
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.withSSR = void 0;
+  var _react = _$$_REQUIRE(_dependencyMap[1], "react");
+  var withSSR = function withSSR() {
+    return function Extend(WrappedComponent) {
+      function I18nextWithSSR(_ref) {
+        var initialI18nStore = _ref.initialI18nStore,
+          initialLanguage = _ref.initialLanguage,
+          rest = _objectWithoutProperties(_ref, _excluded);
+        (0, _$$_REQUIRE(_dependencyMap[2], "./useSSR.js").useSSR)(initialI18nStore, initialLanguage);
+        return (0, _react.createElement)(WrappedComponent, Object.assign({}, rest));
+      }
+      I18nextWithSSR.getInitialProps = (0, _$$_REQUIRE(_dependencyMap[3], "./context.js").composeInitialProps)(WrappedComponent);
+      I18nextWithSSR.displayName = `withI18nextSSR(${(0, _$$_REQUIRE(_dependencyMap[4], "./utils.js").getDisplayName)(WrappedComponent)})`;
+      I18nextWithSSR.WrappedComponent = WrappedComponent;
+      return I18nextWithSSR;
+    };
+  };
+  exports.withSSR = withSSR;
+},632,[150,41,631,618,628],"node_modules/react-i18next/dist/commonjs/withSSR.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var _slicedToArray = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/slicedToArray");
+  var _objectWithoutProperties = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/objectWithoutProperties");
+  var _excluded = ["forwardedRef"];
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.withTranslation = void 0;
+  var _react = _$$_REQUIRE(_dependencyMap[2], "react");
+  var withTranslation = function withTranslation(ns) {
+    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    return function Extend(WrappedComponent) {
+      function I18nextWithTranslation(_ref) {
+        var forwardedRef = _ref.forwardedRef,
+          rest = _objectWithoutProperties(_ref, _excluded);
+        var _ref2 = (0, _$$_REQUIRE(_dependencyMap[3], "./useTranslation.js").useTranslation)(ns, Object.assign({}, rest, {
+            keyPrefix: options.keyPrefix
+          })),
+          _ref3 = _slicedToArray(_ref2, 3),
+          t = _ref3[0],
+          i18n = _ref3[1],
+          ready = _ref3[2];
+        var passDownProps = Object.assign({}, rest, {
+          t: t,
+          i18n: i18n,
+          tReady: ready
+        });
+        if (options.withRef && forwardedRef) {
+          passDownProps.ref = forwardedRef;
+        } else if (!options.withRef && forwardedRef) {
+          passDownProps.forwardedRef = forwardedRef;
+        }
+        return (0, _react.createElement)(WrappedComponent, passDownProps);
+      }
+      I18nextWithTranslation.displayName = `withI18nextTranslation(${(0, _$$_REQUIRE(_dependencyMap[4], "./utils.js").getDisplayName)(WrappedComponent)})`;
+      I18nextWithTranslation.WrappedComponent = WrappedComponent;
+      var forwardRef = function forwardRef(props, ref) {
+        return (0, _react.createElement)(I18nextWithTranslation, Object.assign({}, props, {
+          forwardedRef: ref
+        }));
+      };
+      return options.withRef ? (0, _react.forwardRef)(forwardRef) : I18nextWithTranslation;
+    };
+  };
+  exports.withTranslation = withTranslation;
+},633,[24,150,41,630,628],"node_modules/react-i18next/dist/commonjs/withTranslation.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.saveSettings = exports.resetSettings = exports.getSettings = void 0;
+  var log = (0, _$$_REQUIRE(_dependencyMap[0], "../utils/debug").debugFactory)('settingStore');
+  var STORE_KEY = 'user.settings';
+  var defaultSettings = {
+    locale: 'zh',
+    resolution: 720,
+    render_engine: 'native',
+    xhome_bitrate_mode: 'auto',
+    xhome_bitrate: 20,
+    xcloud_bitrate_mode: 'auto',
+    xcloud_bitrate: 20,
+    audio_bitrate_mode: 'auto',
+    audio_bitrate: 20,
+    enable_audio_control: false,
+    preferred_game_language: 'en-US',
+    force_region_ip: '',
+    signaling_home_name: '',
+    signaling_cloud_name: '',
+    codec: '',
+    show_performance: false,
+    performance_style: true,
+    vibration: true,
+    vibration_mode: 'Device',
+    bind_usb_device: false,
+    rumble_intensity: 3,
+    gamepad_kernal: 'Web',
+    dead_zone: 0.1,
+    edge_compensation: 0,
+    short_trigger: false,
+    video_format: '',
+    show_virtual_gamead: true,
+    virtual_gamepad_opacity: 0.7,
+    custom_virtual_gamepad: '',
+    custom_canvas_virtual_gamepad: '',
+    virtual_gamepad_joystick: 1,
+    gamepad_maping: null,
+    native_gamepad_maping: null,
+    polling_rate: 62.5,
+    sensor: 0,
+    sensor_type: 1,
+    sensor_sensitivity_x: 15000,
+    sensor_sensitivity_y: 15000,
+    sensor_invert: 0,
+    left_trigger_type: 0,
+    left_trigger_effects: [],
+    right_trigger_type: 0,
+    right_trigger_effects: [],
+    ipv6: false,
+    check_update: true,
+    power_on: false,
+    use_inner_turn_server: false,
+    server_url: '',
+    server_username: '',
+    server_credential: '',
+    display_options: {
+      sharpness: 5,
+      saturation: 100,
+      contrast: 100,
+      brightness: 100
+    },
+    fsr_display_options: {
+      sharpness: 2,
+      saturation: 5,
+      contrast: 5,
+      brightness: 5
+    },
+    hold_buttons: [],
+    theme: 'dark',
+    xal_api_url: '',
+    show_menu: false,
+    fsr: false,
+    use_msal_login: false,
+    debug: false,
+    isDemo: false
+  };
+  var saveSettings = exports.saveSettings = function saveSettings(settings) {
+    log.info('SaveSettings:', settings);
+    var totalSettings = Object.assign({}, defaultSettings, settings);
+    // AsyncStorage.setItem(STORE_KEY, JSON.stringify(totalSettings));
+    _$$_REQUIRE(_dependencyMap[1], "./mmkv").storage.setString(STORE_KEY, JSON.stringify(totalSettings));
+  };
+  var getSettings = exports.getSettings = function getSettings() {
+    var settings = _$$_REQUIRE(_dependencyMap[1], "./mmkv").storage.getString(STORE_KEY);
+    if (!settings) {
+      return defaultSettings;
+    }
+    try {
+      var _settings = JSON.parse(settings);
+      return Object.assign({}, defaultSettings, _settings);
+    } catch (_unused) {
+      return defaultSettings;
+    }
+  };
+  var resetSettings = exports.resetSettings = function resetSettings() {
+    log.info('resetSettings');
+    _$$_REQUIRE(_dependencyMap[1], "./mmkv").storage.setString(STORE_KEY, JSON.stringify(defaultSettings));
+  };
+},634,[635,641],"src/store/settingStore.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.debugFactory = void 0;
+  var debugFactory = exports.debugFactory = function debugFactory(namespace) {
+    var config = {
+      transport: _$$_REQUIRE(_dependencyMap[0], "react-native-logs").consoleTransport,
+      transportOptions: {
+        colors: {
+          debug: 'blueBright',
+          info: 'greenBright',
+          warn: 'yellowBright',
+          error: 'redBright'
+        }
+      },
+      enabledExtensions: [namespace]
+    };
+    var rootLog = _$$_REQUIRE(_dependencyMap[0], "react-native-logs").logger.createLogger(config);
+    var originalLog = rootLog.extend(namespace);
+    var prefix = 'XStreaming';
+    return {
+      debug: function debug(message) {
+        for (var _len = arguments.length, args = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
+          args[_key - 1] = arguments[_key];
+        }
+        return originalLog.debug.apply(originalLog, [`${prefix}${message}`].concat(args));
+      },
+      info: function info(message) {
+        for (var _len2 = arguments.length, args = new Array(_len2 > 1 ? _len2 - 1 : 0), _key2 = 1; _key2 < _len2; _key2++) {
+          args[_key2 - 1] = arguments[_key2];
+        }
+        return originalLog.info.apply(originalLog, [`${prefix}${message}`].concat(args));
+      },
+      warn: function warn(message) {
+        for (var _len3 = arguments.length, args = new Array(_len3 > 1 ? _len3 - 1 : 0), _key3 = 1; _key3 < _len3; _key3++) {
+          args[_key3 - 1] = arguments[_key3];
+        }
+        return originalLog.warn.apply(originalLog, [`${prefix}${message}`].concat(args));
+      },
+      error: function error(message) {
+        for (var _len4 = arguments.length, args = new Array(_len4 > 1 ? _len4 - 1 : 0), _key4 = 1; _key4 < _len4; _key4++) {
+          args[_key4 - 1] = arguments[_key4];
+        }
+        return originalLog.error.apply(originalLog, [`${prefix}${message}`].concat(args));
+      },
+      log: function log(message) {
+        for (var _len5 = arguments.length, args = new Array(_len5 > 1 ? _len5 - 1 : 0), _key5 = 1; _key5 < _len5; _key5++) {
+          args[_key5 - 1] = arguments[_key5];
+        }
+        return originalLog.log.apply(originalLog, [`${prefix}${message}`].concat(args));
+      }
+    };
+    // return log;
+  };
+},635,[636],"src/utils/debug.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  /**
+   * REACT-NATIVE-LOGS
+   * Alessandro Bottamedi - a.bottamedi@me.com
+   *
+   * Performance-aware simple logger for React-Native with custom levels and transports (colored console, file writing, etc.)
+   *
+   * MIT license
+   *
+   * Copyright (c) 2021 Alessandro Bottamedi.
+   *
+   * Permission is hereby granted, free of charge, to any person obtaining a copy
+   * of this software and associated documentation files (the "Software"), to deal
+   * in the Software without restriction, including without limitation the rights
+   * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   * copies of the Software, and to permit persons to whom the Software is
+   * furnished to do so, subject to the following conditions:
+   *
+   * The above copyright notice and this permission notice shall be included in all
+   * copies or substantial portions of the Software.
+   *
+   * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   * SOFTWARE.
+   */
+  var _toConsumableArray = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/toConsumableArray");
+  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
+  var _classCallCheck = _$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.sentryTransport = exports.fileAsyncTransport = exports.mapConsoleTransport = exports.consoleTransport = exports.logger = void 0;
+  /** Import preset transports */
+
+  Object.defineProperty(exports, "consoleTransport", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[3], "./transports/consoleTransport").consoleTransport;
+    }
+  });
+  Object.defineProperty(exports, "mapConsoleTransport", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[4], "./transports/mapConsoleTransport").mapConsoleTransport;
+    }
+  });
+  Object.defineProperty(exports, "fileAsyncTransport", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[5], "./transports/fileAsyncTransport").fileAsyncTransport;
+    }
+  });
+  Object.defineProperty(exports, "sentryTransport", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[6], "./transports/sentryTransport").sentryTransport;
+    }
+  });
+  var asyncFunc = function asyncFunc(cb) {
+    setTimeout(function () {
+      return cb();
+    }, 0);
+  };
+  var stringifyFunc = function stringifyFunc(msg) {
+    var stringMsg = "";
+    if (typeof msg === "string") {
+      stringMsg = msg + " ";
+    } else if (typeof msg === "function") {
+      stringMsg = "[function " + msg.name + "()] ";
+    } else if (msg && msg.stack && msg.message) {
+      stringMsg = msg.message + " ";
+    } else {
+      try {
+        stringMsg = "\n" + JSON.stringify(msg, Object.getOwnPropertyNames(msg), 2) + "\n";
+      } catch (error) {
+        stringMsg += "Undefined Message";
+      }
+    }
+    return stringMsg;
+  };
+  /** Reserved key log string to avoid overwriting other methods or properties */
+  var reservedKey = ["extend", "enable", "disable", "getExtensions", "setSeverity", "getSeverity", "patchConsole", "getOriginalConsole"];
+  /** Default configuration parameters for logger */
+  var defaultLogger = {
+    severity: "debug",
+    transport: _$$_REQUIRE(_dependencyMap[3], "./transports/consoleTransport").consoleTransport,
+    transportOptions: {},
+    levels: {
+      debug: 0,
+      info: 1,
+      warn: 2,
+      error: 3
+    },
+    async: false,
+    asyncFunc: asyncFunc,
+    stringifyFunc: stringifyFunc,
+    formatFunc: null,
+    printLevel: true,
+    printDate: true,
+    dateFormat: "time",
+    fixedExtLvlLength: false,
+    enabled: true,
+    enabledExtensions: null,
+    printFileLine: false,
+    fileLineOffset: 0
+  };
+  /** Logger Main Class */
+  var logs = /*#__PURE__*/_createClass(function logs(config) {
+    var _this2 = this;
+    _classCallCheck(this, logs);
+    var _a;
+    this._enabledExtensions = null;
+    this._disabledExtensions = null;
+    this._extensions = [];
+    this._extendedLogs = {};
+    this._maxLevelsChars = 0;
+    this._maxExtensionsChars = 0;
+    /** Log messages methods and level filter */
+    this._log = function (level, extension) {
+      for (var _len = arguments.length, msgs = new Array(_len > 2 ? _len - 2 : 0), _key = 2; _key < _len; _key++) {
+        msgs[_key - 2] = arguments[_key];
+      }
+      if (_this2._async) {
+        return _this2._asyncFunc(function () {
+          _this2._sendToTransport(level, extension, msgs);
+        });
+      } else {
+        return _this2._sendToTransport(level, extension, msgs);
+      }
+    };
+    this._sendToTransport = function (level, extension, msgs) {
+      if (!_this2._enabled) return false;
+      if (!_this2._isLevelEnabled(level)) {
+        return false;
+      }
+      if (extension && !_this2._isExtensionEnabled(extension)) {
+        return false;
+      }
+      var msg = _this2._formatMsg(level, extension, msgs);
+      var transportProps = {
+        msg: msg,
+        rawMsg: msgs,
+        level: {
+          severity: _this2._levels[level],
+          text: level
+        },
+        extension: extension,
+        options: _this2._transportOptions
+      };
+      if (Array.isArray(_this2._transport)) {
+        for (var i = 0; i < _this2._transport.length; i++) {
+          if (typeof _this2._transport[i] !== "function") {
+            throw Error(`[react-native-logs] ERROR: transport is not a function`);
+          } else {
+            _this2._transport[i](transportProps);
+          }
+        }
+      } else {
+        if (typeof _this2._transport !== "function") {
+          throw Error(`[react-native-logs] ERROR: transport is not a function`);
+        } else {
+          _this2._transport(transportProps);
+        }
+      }
+      return true;
+    };
+    this._stringifyMsg = function (msg) {
+      return _this2._stringifyFunc(msg);
+    };
+    this._formatMsg = function (level, extension, msgs) {
+      if (typeof _this2._formatFunc === "function") {
+        return _this2._formatFunc(level, extension, msgs);
+      }
+      var nameTxt = "";
+      if (extension) {
+        var extStr = _this2._fixedExtLvlLength ? extension === null || extension === void 0 ? void 0 : extension.padEnd(_this2._maxExtensionsChars, " ") : extension;
+        nameTxt = `${extStr} | `;
+      }
+      var dateTxt = "";
+      if (_this2._printDate) {
+        if (typeof _this2._dateFormat === "string") {
+          switch (_this2._dateFormat) {
+            case "time":
+              dateTxt = `${new Date().toLocaleTimeString()} | `;
+              break;
+            case "local":
+              dateTxt = `${new Date().toLocaleString()} | `;
+              break;
+            case "utc":
+              dateTxt = `${new Date().toUTCString()} | `;
+              break;
+            case "iso":
+              dateTxt = `${new Date().toISOString()} | `;
+              break;
+            default:
+              break;
+          }
+        } else if (typeof _this2._dateFormat === "function") {
+          dateTxt = _this2._dateFormat(new Date());
+        }
+      }
+      var levelTxt = "";
+      if (_this2._printLevel) {
+        levelTxt = _this2._fixedExtLvlLength ? level.padEnd(_this2._maxLevelsChars, " ") : level;
+        levelTxt = `${levelTxt.toUpperCase()} : `;
+      }
+      var stringMsg = dateTxt + nameTxt + levelTxt;
+      if (Array.isArray(msgs)) {
+        for (var i = 0; i < msgs.length; ++i) {
+          stringMsg += _this2._stringifyMsg(msgs[i]);
+        }
+      } else {
+        stringMsg += _this2._stringifyMsg(msgs);
+      }
+      return stringMsg;
+    };
+    /** Return true if level is enabled */
+    this._isLevelEnabled = function (level) {
+      if (_this2._levels[level] < _this2._levels[_this2._level]) {
+        return false;
+      }
+      return true;
+    };
+    /** Return true if extension is enabled */
+    this._isExtensionEnabled = function (extension) {
+      var _a;
+      if ((_a = _this2._disabledExtensions) === null || _a === void 0 ? void 0 : _a.length) {
+        return !_this2._disabledExtensions.includes(extension);
+      }
+      if (!_this2._enabledExtensions || _this2._enabledExtensions.includes(extension)) {
+        return true;
+      }
+      return false;
+    };
+    /** Extend logger with a new extension */
+    this.extend = function (extension) {
+      if (extension === "console") {
+        throw Error(`[react-native-logs:extend] ERROR: you cannot set [console] as extension, use patchConsole instead`);
+      }
+      if (_this2._extensions.includes(extension)) {
+        return _this2._extendedLogs[extension];
+      }
+      _this2._extendedLogs[extension] = {};
+      _this2._extensions.push(extension);
+      var extendedLog = _this2._extendedLogs[extension];
+      Object.keys(_this2._levels).forEach(function (level) {
+        extendedLog[level] = function () {
+          for (var _len2 = arguments.length, msgs = new Array(_len2), _key2 = 0; _key2 < _len2; _key2++) {
+            msgs[_key2] = arguments[_key2];
+          }
+          _this2._log.apply(_this2, [level, extension].concat(msgs));
+        };
+        extendedLog["extend"] = function (extension) {
+          throw Error(`[react-native-logs] ERROR: you cannot extend a logger from an already extended logger`);
+        };
+        extendedLog["enable"] = function () {
+          throw Error(`[react-native-logs] ERROR: You cannot enable a logger from extended logger`);
+        };
+        extendedLog["disable"] = function () {
+          throw Error(`[react-native-logs] ERROR: You cannot disable a logger from extended logger`);
+        };
+        extendedLog["getExtensions"] = function () {
+          throw Error(`[react-native-logs] ERROR: You cannot get extensions from extended logger`);
+        };
+        extendedLog["setSeverity"] = function (level) {
+          throw Error(`[react-native-logs] ERROR: You cannot set severity from extended logger`);
+        };
+        extendedLog["getSeverity"] = function () {
+          throw Error(`[react-native-logs] ERROR: You cannot get severity from extended logger`);
+        };
+        extendedLog["patchConsole"] = function () {
+          throw Error(`[react-native-logs] ERROR: You cannot patch console from extended logger`);
+        };
+        extendedLog["getOriginalConsole"] = function () {
+          throw Error(`[react-native-logs] ERROR: You cannot get original console from extended logger`);
+        };
+      });
+      _this2._maxExtensionsChars = Math.max.apply(Math, _toConsumableArray(_this2._extensions.map(function (ext) {
+        return ext.length;
+      })));
+      return extendedLog;
+    };
+    /** Enable logger or extension */
+    this.enable = function (extension) {
+      var _a;
+      if (!extension) {
+        _this2._enabled = true;
+        return true;
+      }
+      if (_this2._extensions.includes(extension)) {
+        if (_this2._enabledExtensions) {
+          if (!_this2._enabledExtensions.includes(extension)) {
+            _this2._enabledExtensions.push(extension);
+          }
+        }
+      } else {
+        throw Error(`[react-native-logs:enable] ERROR: Extension [${extension}] not exist`);
+      }
+      if ((_a = _this2._disabledExtensions) === null || _a === void 0 ? void 0 : _a.includes(extension)) {
+        var extIndex = _this2._disabledExtensions.indexOf(extension);
+        if (extIndex > -1) {
+          _this2._disabledExtensions.splice(extIndex, 1);
+        }
+        if (!_this2._disabledExtensions.length) {
+          _this2._disabledExtensions = null;
+        }
+      }
+      return true;
+    };
+    /** Disable logger or extension */
+    this.disable = function (extension) {
+      if (!extension) {
+        _this2._enabled = false;
+        return true;
+      }
+      if (_this2._extensions.includes(extension)) {
+        if (_this2._enabledExtensions) {
+          var extIndex = _this2._enabledExtensions.indexOf(extension);
+          if (extIndex > -1) {
+            _this2._enabledExtensions.splice(extIndex, 1);
+          }
+          if (!_this2._enabledExtensions.length) {
+            _this2._enabledExtensions = null;
+          }
+        }
+      } else {
+        throw Error(`[react-native-logs:disable] ERROR: Extension [${extension}] not exist`);
+      }
+      if (!_this2._disabledExtensions) {
+        _this2._disabledExtensions = [];
+        _this2._disabledExtensions.push(extension);
+      } else if (!_this2._disabledExtensions.includes(extension)) {
+        _this2._disabledExtensions.push(extension);
+      }
+      return true;
+    };
+    /** Return all created extensions */
+    this.getExtensions = function () {
+      return _this2._extensions;
+    };
+    /** Set log severity API */
+    this.setSeverity = function (level) {
+      if (level in _this2._levels) {
+        _this2._level = level;
+      } else {
+        throw Error(`[react-native-logs:setSeverity] ERROR: Level [${level}] not exist`);
+      }
+      return _this2._level;
+    };
+    /** Get current log severity API */
+    this.getSeverity = function () {
+      return _this2._level;
+    };
+    /** Monkey Patch global console.log */
+    this.patchConsole = function () {
+      var extension = "console";
+      var levelKeys = Object.keys(_this2._levels);
+      if (!_this2._originalConsole) {
+        _this2._originalConsole = console;
+      }
+      if (!_this2._transportOptions.consoleFunc) {
+        _this2._transportOptions.consoleFunc = _this2._originalConsole.log;
+      }
+      console["log"] = function () {
+        for (var _len3 = arguments.length, msgs = new Array(_len3), _key3 = 0; _key3 < _len3; _key3++) {
+          msgs[_key3] = arguments[_key3];
+        }
+        _this2._log.apply(_this2, [levelKeys[0], extension].concat(msgs));
+      };
+      levelKeys.forEach(function (level) {
+        if (console[level]) {
+          console[level] = function () {
+            for (var _len4 = arguments.length, msgs = new Array(_len4), _key4 = 0; _key4 < _len4; _key4++) {
+              msgs[_key4] = arguments[_key4];
+            }
+            _this2._log.apply(_this2, [level, extension].concat(msgs));
+          };
+        } else {
+          _this2._originalConsole && _this2._originalConsole.log(`[react-native-logs:patchConsole] WARNING: "${level}" method does not exist in console and will not be available`);
+        }
+      });
+    };
+    this._levels = config.levels;
+    this._level = (_a = config.severity) !== null && _a !== void 0 ? _a : Object.keys(this._levels)[0];
+    this._transport = config.transport;
+    this._transportOptions = config.transportOptions;
+    this._asyncFunc = config.asyncFunc;
+    this._async = config.async;
+    this._stringifyFunc = config.stringifyFunc;
+    this._formatFunc = config.formatFunc;
+    this._dateFormat = config.dateFormat;
+    this._printLevel = config.printLevel;
+    this._printDate = config.printDate;
+    this._fixedExtLvlLength = config.fixedExtLvlLength;
+    this._enabled = config.enabled;
+    if (Array.isArray(config.enabledExtensions)) {
+      this._enabledExtensions = config.enabledExtensions;
+    } else if (typeof config.enabledExtensions === "string") {
+      this._enabledExtensions = [config.enabledExtensions];
+    }
+    /** find max levels characters */
+    if (this._fixedExtLvlLength) {
+      this._maxLevelsChars = Math.max.apply(Math, _toConsumableArray(Object.keys(this._levels).map(function (k) {
+        return k.length;
+      })));
+    }
+    /** Bind correct log levels methods */
+    var _this = this;
+    Object.keys(this._levels).forEach(function (level) {
+      if (typeof level !== "string") {
+        throw Error(`[react-native-logs] ERROR: levels must be strings`);
+      }
+      if (level[0] === "_") {
+        throw Error(`[react-native-logs] ERROR: keys with first char "_" is reserved and cannot be used as levels`);
+      }
+      if (reservedKey.indexOf(level) !== -1) {
+        throw Error(`[react-native-logs] ERROR: [${level}] is a reserved key, you cannot set it as custom level`);
+      }
+      if (typeof _this2._levels[level] === "number") {
+        _this[level] = _this2._log.bind(_this2, level, null);
+      } else {
+        throw Error(`[react-native-logs] ERROR: [${level}] wrong level config`);
+      }
+    }, this);
+  });
+  /**
+   * Create a logger object. All params will take default values if not passed.
+   * each levels has its level severity so we can filter logs with < and > operators
+   * all subsequent levels to the one selected will be exposed (ordered by severity asc)
+   * through the transport
+   */
+  var createLogger = function createLogger(config) {
+    var mergedConfig = Object.assign(Object.assign({}, defaultLogger), config);
+    return new logs(mergedConfig);
+  };
+  var logger = {
+    createLogger: createLogger
+  };
+  exports.logger = logger;
+},636,[6,13,12,637,638,639,640],"node_modules/react-native-logs/dist/index.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.consoleTransport = void 0;
+  var availableColors = {
+    default: null,
+    black: 30,
+    red: 31,
+    green: 32,
+    yellow: 33,
+    blue: 34,
+    magenta: 35,
+    cyan: 36,
+    white: 37,
+    grey: 90,
+    redBright: 91,
+    greenBright: 92,
+    yellowBright: 93,
+    blueBright: 94,
+    magentaBright: 95,
+    cyanBright: 96,
+    whiteBright: 97
+  };
+  var resetColors = "\x1b[0m";
+  var consoleTransport = function consoleTransport(props) {
+    var _a, _b, _c;
+    if (!props) return false;
+    var msg = props.msg;
+    var color;
+    if (((_a = props.options) === null || _a === void 0 ? void 0 : _a.colors) && props.options.colors[props.level.text] && availableColors[props.options.colors[props.level.text]]) {
+      color = `\x1b[${availableColors[props.options.colors[props.level.text]]}m`;
+      msg = `${color}${msg}${resetColors}`;
+    }
+    if (props.extension && ((_b = props.options) === null || _b === void 0 ? void 0 : _b.extensionColors)) {
+      var extensionColor = "\x1b[7m";
+      if (props.options.extensionColors[props.extension] && availableColors[props.options.extensionColors[props.extension]]) {
+        extensionColor = `\x1b[${availableColors[props.options.extensionColors[props.extension]] + 10}m`;
+      }
+      var extStart = color ? resetColors + extensionColor : extensionColor;
+      var extEnd = color ? resetColors + color : resetColors;
+      msg = msg.replace(props.extension, `${extStart} ${props.extension} ${extEnd}`);
+    }
+    if ((_c = props.options) === null || _c === void 0 ? void 0 : _c.consoleFunc) {
+      props.options.consoleFunc(msg.trim());
+    } else {
+      console.log(msg.trim());
+    }
+    return true;
+  };
+  exports.consoleTransport = consoleTransport;
+},637,[],"node_modules/react-native-logs/dist/transports/consoleTransport.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.mapConsoleTransport = void 0;
+  var mapConsoleTransport = function mapConsoleTransport(props) {
+    var _a;
+    if (!props) return false;
+    var logMethod = "log";
+    if (((_a = props.options) === null || _a === void 0 ? void 0 : _a.mapLevels) && props.options.mapLevels[props.level.text]) {
+      logMethod = props.options.mapLevels[props.level.text];
+    } else {
+      logMethod = props.level.text;
+    }
+    if (console[logMethod]) {
+      console[logMethod](props.msg);
+    } else {
+      console.log(props.msg);
+    }
+    return true;
+  };
+  exports.mapConsoleTransport = mapConsoleTransport;
+},638,[],"node_modules/react-native-logs/dist/transports/mapConsoleTransport.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.fileAsyncTransport = void 0;
+  var EXPOqueue = [];
+  var EXPOelaborate = false;
+  var _EXPOFSreadwrite = function EXPOFSreadwrite() {
+    return __awaiter(void 0, void 0, void 0, function* () {
+      EXPOelaborate = true;
+      var item = EXPOqueue[0];
+      var prevFile = yield item.FS.readAsStringAsync(item.file);
+      var newMsg = prevFile + item.msg;
+      yield item.FS.writeAsStringAsync(item.file, newMsg);
+      EXPOelaborate = false;
+      EXPOqueue.shift();
+      if (EXPOqueue.length > 0) {
+        yield _EXPOFSreadwrite();
+      }
+    });
+  };
+  var EXPOcheckqueue = function EXPOcheckqueue(FS, file, msg) {
+    return __awaiter(void 0, void 0, void 0, function* () {
+      EXPOqueue.push({
+        FS: FS,
+        file: file,
+        msg: msg
+      });
+      if (!EXPOelaborate) {
+        yield _EXPOFSreadwrite();
+      }
+    });
+  };
+  var EXPOFSappend = function EXPOFSappend(FS, file, msg) {
+    return __awaiter(void 0, void 0, void 0, function* () {
+      try {
+        var fileInfo = yield FS.getInfoAsync(file);
+        if (!fileInfo.exists) {
+          yield FS.writeAsStringAsync(file, msg);
+          return true;
+        } else {
+          yield EXPOcheckqueue(FS, file, msg);
+          return true;
+        }
+      } catch (error) {
+        console.error(error);
+        return false;
+      }
+    });
+  };
+  var RNFSappend = function RNFSappend(FS, file, msg) {
+    return __awaiter(void 0, void 0, void 0, function* () {
+      try {
+        yield FS.appendFile(file, msg, "utf8");
+        return true;
+      } catch (error) {
+        console.error(error);
+        return false;
+      }
+    });
+  };
+  var fileAsyncTransport = function fileAsyncTransport(props) {
+    var _a, _b, _c;
+    if (!props) return false;
+    var WRITE;
+    var fileName = "log";
+    var filePath;
+    if (!((_a = props === null || props === void 0 ? void 0 : props.options) === null || _a === void 0 ? void 0 : _a.FS)) {
+      throw Error(`react-native-logs: fileAsyncTransport - No FileSystem instance provided`);
+    }
+    if (props.options.FS.DocumentDirectoryPath && props.options.FS.appendFile) {
+      WRITE = RNFSappend;
+      filePath = props.options.FS.DocumentDirectoryPath;
+    } else if (props.options.FS.documentDirectory && props.options.FS.writeAsStringAsync && props.options.FS.readAsStringAsync && props.options.FS.getInfoAsync) {
+      WRITE = EXPOFSappend;
+      filePath = props.options.FS.documentDirectory;
+    } else {
+      throw Error(`react-native-logs: fileAsyncTransport - FileSystem not supported`);
+    }
+    if ((_b = props === null || props === void 0 ? void 0 : props.options) === null || _b === void 0 ? void 0 : _b.fileName) {
+      var today = new Date();
+      var d = today.getDate();
+      var m = today.getMonth() + 1;
+      var y = today.getFullYear();
+      fileName = props.options.fileName;
+      fileName = fileName.replace("{date-today}", `${d}-${m}-${y}`);
+    }
+    if ((_c = props === null || props === void 0 ? void 0 : props.options) === null || _c === void 0 ? void 0 : _c.filePath) filePath = props.options.filePath;
+    var output = `${props === null || props === void 0 ? void 0 : props.msg}\n`;
+    var path = filePath + "/" + fileName;
+    WRITE(props.options.FS, path, output);
+  };
+  exports.fileAsyncTransport = fileAsyncTransport;
+},639,[],"node_modules/react-native-logs/dist/transports/fileAsyncTransport.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.sentryTransport = void 0;
+  var sentryTransport = function sentryTransport(props) {
+    var _a, _b, _c;
+    if (!props) return false;
+    if (!((_a = props === null || props === void 0 ? void 0 : props.options) === null || _a === void 0 ? void 0 : _a.SENTRY)) {
+      throw Error(`react-native-logs: sentryTransport - No sentry instance provided`);
+    }
+    var isError = true;
+    if ((_b = props === null || props === void 0 ? void 0 : props.options) === null || _b === void 0 ? void 0 : _b.errorLevels) {
+      isError = false;
+      if (Array.isArray((_c = props === null || props === void 0 ? void 0 : props.options) === null || _c === void 0 ? void 0 : _c.errorLevels)) {
+        if (props.options.errorLevels.includes(props.level.text)) {
+          isError = true;
+        }
+      } else {
+        if (props.options.errorLevels === props.level.text) {
+          isError = true;
+        }
+      }
+    }
+    try {
+      if (isError) {
+        props.options.SENTRY.captureException(props.msg);
+      } else {
+        props.options.SENTRY.addBreadcrumb(props.msg);
+      }
+      return true;
+    } catch (error) {
+      throw Error(`react-native-logs: sentryTransport - Error oon send msg to Sentry`);
+    }
+  };
+  exports.sentryTransport = sentryTransport;
+},640,[],"node_modules/react-native-logs/dist/transports/sentryTransport.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.storage = void 0;
+  var storage = exports.storage = new (_$$_REQUIRE(_dependencyMap[0], "react-native-mmkv-storage").MMKVLoader)().initialize();
+},641,[642],"src/store/mmkv.ts");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var __createBinding = this && this.__createBinding || (Object.create ? function (o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = {
+        enumerable: true,
+        get: function get() {
+          return m[k];
+        }
+      };
+    }
+    Object.defineProperty(o, k2, desc);
+  } : function (o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+  });
+  var __setModuleDefault = this && this.__setModuleDefault || (Object.create ? function (o, v) {
+    Object.defineProperty(o, "default", {
+      enumerable: true,
+      value: v
+    });
+  } : function (o, v) {
+    o["default"] = v;
+  });
+  var __importStar = this && this.__importStar || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+  };
+  var __importDefault = this && this.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.useMMKVRef = exports.createMMKVRefHookForStorage = exports.IDSTORE_ID = exports.getAllMMKVInstanceIDs = exports.getCurrentMMKVInstanceIDs = exports.IOSAccessibleStates = exports.ProcessingModes = exports.MMKVLoader = exports.MMKVInstance = exports.init = exports.isLoaded = exports.useIndex = exports.create = exports.useMMKVStorage = void 0;
+  var mmkvinstance_1 = __importDefault(_$$_REQUIRE(_dependencyMap[0], "./src/mmkvinstance"));
+  exports.MMKVInstance = mmkvinstance_1.default;
+  Object.defineProperty(exports, "useIndex", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[1], "./src/hooks/useIndex").useIndex;
+    }
+  });
+  Object.defineProperty(exports, "create", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[2], "./src/hooks/useMMKV").create;
+    }
+  });
+  Object.defineProperty(exports, "useMMKVStorage", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[2], "./src/hooks/useMMKV").useMMKVStorage;
+    }
+  });
+  Object.defineProperty(exports, "createMMKVRefHookForStorage", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[3], "./src/hooks/useMMKVRef").createMMKVRefHookForStorage;
+    }
+  });
+  Object.defineProperty(exports, "useMMKVRef", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[3], "./src/hooks/useMMKVRef").useMMKVRef;
+    }
+  });
+  Object.defineProperty(exports, "getCurrentMMKVInstanceIDs", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[4], "./src/initializer").getCurrentMMKVInstanceIDs;
+    }
+  });
+  var mmkvloader_1 = __importDefault(_$$_REQUIRE(_dependencyMap[5], "./src/mmkvloader"));
+  exports.MMKVLoader = mmkvloader_1.default;
+  var IDStore_1 = __importDefault(_$$_REQUIRE(_dependencyMap[6], "./src/mmkv/IDStore"));
+  Object.defineProperty(exports, "init", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[7], "./src/mmkv/init").init;
+    }
+  });
+  Object.defineProperty(exports, "isLoaded", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[7], "./src/mmkv/init").isLoaded;
+    }
+  });
+  var module_1 = __importStar(_$$_REQUIRE(_dependencyMap[8], "./src/module"));
+  Object.defineProperty(exports, "IOSAccessibleStates", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[9], "./src/utils").IOSAccessibleStates;
+    }
+  });
+  Object.defineProperty(exports, "ProcessingModes", {
+    enumerable: true,
+    get: function get() {
+      return _$$_REQUIRE(_dependencyMap[9], "./src/utils").ProcessingModes;
+    }
+  });
+  var MMKVStorage = {
+    /**
+     * @deprecated Use `import {MMKVLoader} from "react-native-mmkv-storage`"
+     */
+    Loader: mmkvloader_1.default,
+    /**
+     * @deprecated Use `import {MMKVInstance} from "react-native-mmkv-storage`"
+     */
+    API: mmkvinstance_1.default,
+    /**
+     * @deprecated Use `import {ProcessingModes} from "react-native-mmkv-storage`"
+     */
+    MODES: _$$_REQUIRE(_dependencyMap[9], "./src/utils").ProcessingModes,
+    /**
+     * @deprecated Use `import {IOSAccessibleStates} from "react-native-mmkv-storage`"
+     */
+    ACCESSIBLE: _$$_REQUIRE(_dependencyMap[9], "./src/utils").IOSAccessibleStates,
+    /**
+     * @deprecated Use `import {getAllMMKVInstanceIDs} from "react-native-mmkv-storage`"
+     */
+    getAllMMKVInstanceIDs: IDStore_1.default.getAllMMKVInstanceIDs,
+    /**
+     * @deprecated Use `import {getCurrentMMKVInstanceIDs} from "react-native-mmkv-storage`"
+     */
+    getCurrentMMKVInstanceIDs: _$$_REQUIRE(_dependencyMap[4], "./src/initializer").getCurrentMMKVInstanceIDs,
+    /**
+     * @deprecated Use `import {IDSTORE_ID} from "react-native-mmkv-storage`"
+     */
+    IDSTORE_ID: IDStore_1.default.STORE_ID,
+    _jsiModule: module_1.default,
+    _bridgeModule: module_1.mmkvBridgeModule
+  };
+  exports.default = MMKVStorage;
+  var _IDStore_1$default = IDStore_1.default,
+    getAllMMKVInstanceIDs = _IDStore_1$default.getAllMMKVInstanceIDs,
+    IDSTORE_ID = _IDStore_1$default.STORE_ID;
+  exports.getAllMMKVInstanceIDs = getAllMMKVInstanceIDs;
+  exports.IDSTORE_ID = IDSTORE_ID;
+},642,[643,660,662,664,650,665,646,666,647,649],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/index.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
+  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
+  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  var __importDefault = this && this.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  var encryption_1 = __importDefault(_$$_REQUIRE(_dependencyMap[2], "./encryption"));
+  var eventmanager_1 = __importDefault(_$$_REQUIRE(_dependencyMap[3], "./eventmanager"));
+  var indexer_1 = __importDefault(_$$_REQUIRE(_dependencyMap[4], "./indexer/indexer"));
+  var IDStore_1 = __importDefault(_$$_REQUIRE(_dependencyMap[5], "./mmkv/IDStore"));
+  var module_1 = __importDefault(_$$_REQUIRE(_dependencyMap[6], "./module"));
+  var transactions_1 = __importDefault(_$$_REQUIRE(_dependencyMap[7], "./transactions"));
+  function assert(type, value) {
+    if (type === 'array') {
+      if (!Array.isArray(value)) throw new Error(`Trying to set ${typeof value} as a ${type}.`);
+    } else {
+      if (typeof value !== type) throw new Error(`Trying to set ${typeof value} as a ${type}.`);
+    }
+  }
+  var MMKVInstance = /*#__PURE__*/function () {
+    function MMKVInstance(id) {
+      var _this = this;
+      _classCallCheck(this, MMKVInstance);
+      /**
+       * Set a string value to storage for the given key.
+       */
+      this.setString = function (key, value) {
+        if (_this.transactions.beforewrite['string']) {
+          value = _this.transactions.transact('string', 'beforewrite', key, value);
+        }
+        if (_this.handleNullOrUndefined(key, value)) return true;
+        assert('string', value);
+        var result = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.setStringMMKV, key, value, _this.instanceID);
+        if (result) {
+          if (_this.isRegisterd(key)) {
+            _this.ev.publish(`${key}:onwrite`, {
+              key: key,
+              value: value
+            });
+          }
+          if (_this.transactions.onwrite['string']) {
+            _this.transactions.transact('string', 'onwrite', key, value);
+          }
+        }
+        return result;
+      };
+      /**
+       * Get the string value for the given key.
+       */
+      this.getString = function (key, callback) {
+        var string = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.getStringMMKV, key, _this.instanceID);
+        if (_this.transactions.onread['string']) {
+          string = _this.transactions.transact('string', 'onread', key, string);
+        }
+        callback && callback(null, string);
+        return string;
+      };
+      /**
+       * Set a number value to storage for the given key.
+       */
+      this.setInt = function (key, value) {
+        if (_this.transactions.beforewrite['number']) {
+          value = _this.transactions.transact('number', 'beforewrite', key, value);
+        }
+        if (_this.handleNullOrUndefined(key, value)) return true;
+        assert('number', value);
+        var result = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.setNumberMMKV, key, value, _this.instanceID);
+        if (result) {
+          if (_this.isRegisterd(key)) {
+            _this.ev.publish(`${key}:onwrite`, {
+              key: key,
+              value: value
+            });
+          }
+          _this.transactions.transact('number', 'onwrite', key, value);
+        }
+        return result;
+      };
+      /**
+       * Get the number value for the given key
+       */
+      this.getInt = function (key, callback) {
+        var int = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.getNumberMMKV, key, _this.instanceID);
+        if (_this.transactions.onread['number']) {
+          int = _this.transactions.transact('number', 'onread', key, int);
+        }
+        callback && callback(null, int);
+        return int;
+      };
+      /**
+       * Set a boolean value to storage for the given key
+       */
+      this.setBool = function (key, value) {
+        if (_this.transactions.beforewrite['boolean']) {
+          value = _this.transactions.transact('boolean', 'beforewrite', key, value);
+        }
+        if (_this.handleNullOrUndefined(key, value)) return true;
+        assert('boolean', value);
+        var result = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.setBoolMMKV, key, value, _this.instanceID);
+        if (result) {
+          if (_this.isRegisterd(key)) {
+            _this.ev.publish(`${key}:onwrite`, {
+              key: key,
+              value: value
+            });
+          }
+          _this.transactions.transact('boolean', 'onwrite', key, value);
+        }
+        return result;
+      };
+      /**
+       * Get the boolean value for the given key.
+       */
+      this.getBool = function (key, callback) {
+        var bool = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.getBoolMMKV, key, _this.instanceID);
+        if (_this.transactions.onread['boolean']) {
+          bool = _this.transactions.transact('boolean', 'onread', key, bool);
+        }
+        callback && callback(null, bool);
+        return bool;
+      };
+      /**
+       * Set an Object to storage for a given key.
+       *
+       * Note that this function does **not** work with the Map data type
+       */
+      this.setMap = function (key, value) {
+        if (_this.transactions.beforewrite['object']) {
+          value = _this.transactions.transact('object', 'beforewrite', key, value);
+        }
+        if (_this.handleNullOrUndefined(key, value)) return true;
+        assert('object', value);
+        var result = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.setMapMMKV, key, JSON.stringify(value), _this.instanceID);
+        if (result) {
+          if (_this.isRegisterd(key)) {
+            _this.ev.publish(`${key}:onwrite`, {
+              key: key,
+              value: value
+            });
+          }
+          if (_this.transactions.onwrite['object']) {
+            _this.transactions.transact('object', 'onwrite', key, value);
+          }
+        }
+        return result;
+      };
+      /**
+       * Get an Object from storage for a given key.
+       */
+      this.getMap = function (key, callback) {
+        var json = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.getMapMMKV, key, _this.instanceID);
+        try {
+          if (json) {
+            var map = JSON.parse(json);
+            if (_this.transactions.onread['object']) {
+              map = _this.transactions.transact('object', 'onread', key, map);
+            }
+            callback && callback(null, map);
+            return map;
+          }
+        } catch (e) {}
+        _this.transactions.transact('object', 'onread', key);
+        callback && callback(null, null);
+        return null;
+      };
+      /**
+       * Set an array to storage for the given key.
+       */
+      this.setArray = function (key, value) {
+        if (_this.transactions.beforewrite['array']) {
+          value = _this.transactions.transact('array', 'beforewrite', key, value);
+        }
+        if (_this.handleNullOrUndefined(key, value)) return true;
+        assert('array', value);
+        var result = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.setArrayMMKV, key, JSON.stringify(value), _this.instanceID);
+        if (result) {
+          if (_this.isRegisterd(key)) {
+            _this.ev.publish(`${key}:onwrite`, {
+              key: key,
+              value: value
+            });
+          }
+          if (_this.transactions.onwrite['array']) {
+            _this.transactions.transact('array', 'onwrite', key, value);
+          }
+        }
+        return result;
+      };
+      /**
+       * get an array from the storage for give key.
+       */
+      this.getArray = function (key, callback) {
+        var json = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.getMapMMKV, key, _this.instanceID);
+        try {
+          if (json) {
+            var array = JSON.parse(json);
+            if (_this.transactions.onread['array']) {
+              array = _this.transactions.transact('array', 'onread', key, array);
+            }
+            callback && callback(null, array);
+            return array;
+          }
+        } catch (e) {}
+        _this.transactions.transact('array', 'onread', key);
+        callback && callback(null, null);
+        return null;
+      };
+      /**
+       * Retrieve multiple items for the given array of keys.
+       *
+       */
+      this.getMultipleItems = function (keys, type) {
+        var items = [];
+        if (type === 'map') type = 'object';
+        if (type === 'string') {
+          for (var i = 0; i < keys.length; i++) {
+            var item = [keys[i], _this.getString(keys[i])];
+            if (_this.transactions.onread[type]) {
+              item[1] = _this.transactions.transact(type, 'onread', item[0], item[1]);
+            }
+            items.push(item);
+          }
+          return items;
+        } else if (type === 'array') {
+          for (var _i = 0; _i < keys.length; _i++) {
+            var _item = [keys[_i], _this.getArray(keys[_i])];
+            if (_this.transactions.onread[type]) {
+              _item[1] = _this.transactions.transact(type, 'onread', _item[0], _item[1]);
+            }
+            items.push(_item);
+          }
+          return items;
+        } else if (type === 'object') {
+          for (var _i2 = 0; _i2 < keys.length; _i2++) {
+            var _item2 = [keys[_i2], _this.getMap(keys[_i2])];
+            if (_this.transactions.onread[type]) {
+              _item2[1] = _this.transactions.transact(type, 'onread', _item2[0], _item2[1]);
+            }
+            items.push(_item2);
+          }
+          return items;
+        } else if (type === 'boolean') {
+          for (var _i3 = 0; _i3 < keys.length; _i3++) {
+            var _item3 = [keys[_i3], _this.getBool(keys[_i3])];
+            if (_this.transactions.onread[type]) {
+              _item3[1] = _this.transactions.transact(type, 'onread', _item3[0], _item3[1]);
+            }
+            items.push(_item3);
+          }
+          return items;
+        } else if (type === 'number') {
+          for (var _i4 = 0; _i4 < keys.length; _i4++) {
+            var _item4 = [keys[_i4], _this.getInt(keys[_i4])];
+            if (_this.transactions.onread[type]) {
+              _item4[1] = _this.transactions.transact(type, 'onread', _item4[0], _item4[1]);
+            }
+            items.push(_item4);
+          }
+          return items;
+        }
+      };
+      this.instanceID = id;
+      this.encryption = new encryption_1.default(id);
+      this.indexer = new indexer_1.default(id);
+      this.ev = new eventmanager_1.default();
+      this.transactions = new transactions_1.default();
+      this.options = _$$_REQUIRE(_dependencyMap[9], "./utils").options[id];
+    }
+    return _createClass(MMKVInstance, [{
+      key: "isRegisterd",
+      value: function isRegisterd(key) {
+        return this.ev._registry[`${key}:onwrite`];
+      }
+    }, {
+      key: "handleNullOrUndefined",
+      value: function handleNullOrUndefined(key, value) {
+        if (value === null || value === undefined) {
+          this.removeItem(key);
+          return true;
+        }
+        return false;
+      }
+      /**
+       * Set a string value to storage for the given key.
+       * This method is added for redux-persist/zustand support.
+       *
+       */
+    }, {
+      key: "setItem",
+      value: function setItem(key, value, callback) {
+        return __awaiter(this, void 0, void 0, function* () {
+          var _this2 = this;
+          return new Promise(function (resolve) {
+            var result = _this2.setString(key, value);
+            callback && callback(null);
+            resolve(result);
+          });
+        });
+      }
+      /**
+       * Get the string value for the given key.
+       * This method is added for redux-persist/zustand support.
+       */
+    }, {
+      key: "getItem",
+      value: function getItem(key, callback) {
+        return __awaiter(this, void 0, void 0, function* () {
+          var _this3 = this;
+          return new Promise(function (resolve) {
+            resolve(_this3.getString(key, callback));
+          });
+        });
+      }
+      /**
+       * Set a string value to storage for the given key.
+       */
+    }, {
+      key: "setStringAsync",
+      value: function setStringAsync(key, value) {
+        var _this4 = this;
+        return new Promise(function (resolve) {
+          resolve(_this4.setString(key, value));
+        });
+      }
+      /**
+       * Get the string value for the given key.
+       */
+    }, {
+      key: "getStringAsync",
+      value: function getStringAsync(key) {
+        var _this5 = this;
+        return new Promise(function (resolve) {
+          resolve(_this5.getString(key));
+        });
+      }
+      /**
+       * Set a number value to storage for the given key.
+       */
+    }, {
+      key: "setIntAsync",
+      value: function setIntAsync(key, value) {
+        var _this6 = this;
+        return new Promise(function (resolve) {
+          resolve(_this6.setInt(key, value));
+        });
+      }
+      /**
+       * Get the number value for the given key.
+       */
+    }, {
+      key: "getIntAsync",
+      value: function getIntAsync(key) {
+        var _this7 = this;
+        return new Promise(function (resolve) {
+          resolve(_this7.getInt(key));
+        });
+      }
+      /**
+       * Set a boolean value to storage for the given key.
+       *
+       */
+    }, {
+      key: "setBoolAsync",
+      value: function setBoolAsync(key, value) {
+        var _this8 = this;
+        return new Promise(function (resolve) {
+          resolve(_this8.setBool(key, value));
+        });
+      }
+      /**
+       * Get the boolean value for the given key.
+       */
+    }, {
+      key: "getBoolAsync",
+      value: function getBoolAsync(key) {
+        var _this9 = this;
+        return new Promise(function (resolve) {
+          resolve(_this9.getBool(key));
+        });
+      }
+      /**
+       * Set an Object to storage for the given key.
+       *
+       * Note that this function does **not** work with the Map data type.
+       *
+       */
+    }, {
+      key: "setMapAsync",
+      value: function setMapAsync(key, value) {
+        var _this0 = this;
+        return new Promise(function (resolve) {
+          resolve(_this0.setMap(key, value));
+        });
+      }
+      /**
+       * Get then Object from storage for the given key.
+       */
+    }, {
+      key: "getMapAsync",
+      value: function getMapAsync(key) {
+        var _this1 = this;
+        return new Promise(function (resolve) {
+          resolve(_this1.getMap(key));
+        });
+      }
+      /**
+       * Set items in bulk of same type at once
+       *
+       * If a value against a key is null/undefined, it will be
+       * set as null.
+       *
+       * @param keys Array of keys
+       * @param values Array of values
+       * @param type
+       */
+    }, {
+      key: "setMultipleItemsAsync",
+      value: function setMultipleItemsAsync(items, type) {
+        return __awaiter(this, void 0, void 0, function* () {
+          var _this10 = this;
+          if (type === 'object') type = 'map';
+          var values = [];
+          if (type === 'string' || type === 'array' || type === 'map') {
+            values = items.map(function (item) {
+              var value = item[1];
+              if (_this10.transactions.beforewrite[type]) {
+                value = _this10.transactions.transact(type, 'beforewrite', item[0], value);
+              }
+              if (type === 'string') return value;
+              return value ? JSON.stringify(value) : value;
+            });
+            (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.setMultiMMKV, items.map(function (item) {
+              return item[0];
+            }), values, `${type}Index`, this.instanceID);
+          } else {
+            if (type === 'boolean') {
+              for (var i = 0; i < items.length; i++) {
+                var item = items[i];
+                var value = item[1];
+                if (this.transactions.beforewrite[type]) {
+                  value = this.transactions.transact(type, 'beforewrite', item[0], value);
+                }
+                values[i] = value;
+                this.setBool(item[0], value);
+              }
+            } else if (type === 'number') {
+              for (var _i5 = 0; _i5 < items.length; _i5++) {
+                var _item5 = items[_i5];
+                var _value = _item5[1];
+                if (this.transactions.beforewrite[type]) {
+                  _value = this.transactions.transact(type, 'beforewrite', _item5[0], _value);
+                }
+                values[_i5] = _value;
+                this.setInt(_item5[0], _value);
+              }
+            }
+          }
+          queueMicrotask(function () {
+            items === null || items === void 0 ? void 0 : items.forEach(function (item, index) {
+              if (_this10.isRegisterd(item[0])) {
+                _this10.ev.publish(`${item[0]}:onwrite`, {
+                  key: item[0],
+                  value: values[index]
+                });
+              }
+              if (_this10.transactions.onwrite[type]) {
+                _this10.transactions.transact(type, 'onwrite', item[0], values[index]);
+              }
+            });
+          });
+          return true;
+        });
+      }
+      /**
+       * Retrieve multiple items for the given array of keys
+       */
+    }, {
+      key: "getMultipleItemsAsync",
+      value: function getMultipleItemsAsync(keys, type) {
+        return __awaiter(this, void 0, void 0, function* () {
+          var _this11 = this;
+          var items = [];
+          if (type === 'map') type = 'object';
+          if (type === 'array' || type === 'string' || type === 'object') {
+            var result = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.getMultiMMKV, keys, this.instanceID);
+            if (type === 'string') return keys.map(function (key, index) {
+              return [key, result[index]];
+            });
+            return keys.map(function (key, index) {
+              var value = result[index] ? JSON.parse(result[index]) : result[index];
+              if (_this11.transactions.onread[type]) {
+                value = _this11.transactions.transact(type, 'onread', key, value);
+              }
+              return [key, value];
+            });
+          }
+          if (type === 'boolean') {
+            for (var i = 0; i < keys.length; i++) {
+              var value = this.getBool(keys[i]);
+              if (this.transactions.onread[type]) {
+                value = this.transactions.transact(type, 'onread', keys[i], value);
+              }
+              var item = [keys[i], value];
+              items.push(item);
+            }
+            return items;
+          } else if (type === 'number') {
+            for (var _i6 = 0; _i6 < keys.length; _i6++) {
+              var _value2 = this.getInt(keys[_i6]);
+              if (this.transactions.onread[type]) {
+                _value2 = this.transactions.transact(type, 'onread', keys[_i6], _value2);
+              }
+              var _item6 = [keys[_i6], _value2];
+              items.push(_item6);
+            }
+            return items;
+          }
+        });
+      }
+      /**
+       * Set an array to storage for the given key.
+       */
+    }, {
+      key: "setArrayAsync",
+      value: function setArrayAsync(key, value) {
+        return __awaiter(this, void 0, void 0, function* () {
+          var _this12 = this;
+          return new Promise(function (resolve) {
+            resolve(_this12.setArray(key, value));
+          });
+        });
+      }
+      /**
+       * Get the array from the storage for the given key.
+       */
+    }, {
+      key: "getArrayAsync",
+      value: function getArrayAsync(key) {
+        return __awaiter(this, void 0, void 0, function* () {
+          var _this13 = this;
+          return new Promise(function (resolve) {
+            resolve(_this13.getArray(key));
+          });
+        });
+      }
+      /**
+       *
+       * Get all Storage Instance IDs that are currently loaded.
+       *
+       */
+    }, {
+      key: "getCurrentMMKVInstanceIDs",
+      value: function getCurrentMMKVInstanceIDs() {
+        return (0, _$$_REQUIRE(_dependencyMap[10], "./initializer").getCurrentMMKVInstanceIDs)();
+      }
+      /**
+       *
+       * Get all Storage Instance IDs.
+       *
+       */
+    }, {
+      key: "getAllMMKVInstanceIDs",
+      value: function getAllMMKVInstanceIDs() {
+        return IDStore_1.default.getAllMMKVInstanceIDs();
+      }
+      /**
+       * Remove an item from storage for a given key.
+       *
+       * If you are removing large number of keys, use `removeItems` instead.
+       */
+    }, {
+      key: "removeItem",
+      value: function removeItem(key) {
+        var result = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.removeValueMMKV, key, this.instanceID);
+        if (result) {
+          if (this.isRegisterd(key)) {
+            this.ev.publish(`${key}:onwrite`, {
+              key: key,
+              value: null
+            });
+          }
+        }
+        if (this.transactions.ondelete) {
+          this.transactions.transact('string', 'ondelete', key);
+        }
+        return result;
+      }
+      /**
+       * Remove multiple items from storage for given keys
+       *
+       */
+    }, {
+      key: "removeItems",
+      value: function removeItems(keys) {
+        var _this14 = this;
+        var result = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.removeValuesMMKV, keys.filter(function (key) {
+          return key !== _this14.instanceID;
+        }), this.instanceID);
+        for (var key of keys) {
+          if (result) {
+            if (this.isRegisterd(key)) {
+              this.ev.publish(`${key}:onwrite`, {
+                key: key,
+                value: null
+              });
+            }
+          }
+          if (this.transactions.ondelete) {
+            this.transactions.transact('string', 'ondelete', key);
+          }
+        }
+        return result;
+      }
+      /**
+       * Remove all keys and values from storage.
+       */
+    }, {
+      key: "clearStore",
+      value: function clearStore() {
+        var _this15 = this;
+        var keys = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.getAllKeysMMKV, this.instanceID);
+        var cleared = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.clearMMKV, this.instanceID);
+        module_1.default.setBoolMMKV(this.instanceID, true, this.instanceID);
+        queueMicrotask(function () {
+          keys === null || keys === void 0 ? void 0 : keys.forEach(function (key) {
+            if (_this15.isRegisterd(key)) {
+              _this15.ev.publish(`${key}:onwrite`, {
+                key: key
+              });
+            }
+            if (_this15.transactions.ondelete) {
+              _this15.transactions.transact('string', 'ondelete', key);
+            }
+          });
+        });
+        return cleared;
+      }
+      /**
+       * Get the key and alias for the encrypted storage
+       */
+    }, {
+      key: "getKey",
+      value: function getKey() {
+        var _utils_1$options$this = _$$_REQUIRE(_dependencyMap[9], "./utils").options[this.instanceID],
+          alias = _utils_1$options$this.alias,
+          key = _utils_1$options$this.key;
+        return {
+          alias: alias,
+          key: key
+        };
+      }
+      /**
+       * Clear memory cache of the current MMKV instance
+       */
+    }, {
+      key: "clearMemoryCache",
+      value: function clearMemoryCache() {
+        var cleared = (0, _$$_REQUIRE(_dependencyMap[8], "./handlers").handleAction)(module_1.default.clearMemoryCache, this.instanceID);
+        return cleared;
+      }
+    }]);
+  }();
+  exports.default = MMKVInstance;
+},643,[12,13,644,652,653,646,647,659,651,649,650],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/mmkvinstance.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
+  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
+  var __importDefault = this && this.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  var keygen_1 = __importDefault(_$$_REQUIRE(_dependencyMap[2], "./keygen"));
+  var IDStore_1 = __importDefault(_$$_REQUIRE(_dependencyMap[3], "./mmkv/IDStore"));
+  var module_1 = __importDefault(_$$_REQUIRE(_dependencyMap[4], "./module"));
+  function encryptStorage(id, key) {
+    var secureKeyStorage = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
+    var alias = arguments.length > 3 ? arguments[3] : undefined;
+    var accessibleMode = arguments.length > 4 ? arguments[4] : undefined;
+    if (secureKeyStorage) {
+      module_1.default.setSecureKey(alias, key, accessibleMode);
+      module_1.default.encryptMMKV(key, id);
+      module_1.default.setBoolMMKV(id, true, id);
+      IDStore_1.default.add(id, true, alias);
+    } else {
+      module_1.default.encryptMMKV(key, id);
+      module_1.default.setBoolMMKV(id, true, id);
+      IDStore_1.default.add(id, true, null);
+    }
+    return true;
+  }
+  var encryption = /*#__PURE__*/function () {
+    function encryption(id) {
+      _classCallCheck(this, encryption);
+      var opts = _$$_REQUIRE(_dependencyMap[5], "./utils").options[id];
+      this.instanceID = opts.instanceID;
+      this.alias = opts.alias;
+      this.aliasPrefix = opts.aliasPrefix;
+      this.key = opts.key;
+      this.accessibleMode = opts.accessibleMode;
+      this.initialized = opts.initialized;
+    }
+    /**
+     * You can encrypt an MMKV instance anytime, even after it is created.
+     *
+     * Calling this without a key will generate a key itself & store it in secure storage.
+     * If no parameters are provided, a key is generated and securely stored in the storage with the default alias for later use.
+     *
+     * Note that you don't need to use this method if you use `withEncryption()` at initialization.
+     * This is only used for encrypting an unencrypted instance at runtime.
+     *
+     * @param key; Provide a custom key to encrypt the storage.
+     * @param secureKeyStorage Store the key in secure storage.
+     * @param alias Provide a custom alias to store the key with in secure storage
+     * @param accessibleMode Set accessible mode for secure storage on ios devices
+     * @returns An object with alias and key
+     */
+    return _createClass(encryption, [{
+      key: "encrypt",
+      value: function encrypt(key) {
+        var secureKeyStorage = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
+        var alias = arguments.length > 2 ? arguments[2] : undefined;
+        var accessibleMode = arguments.length > 3 ? arguments[3] : undefined;
+        if (accessibleMode) {
+          this.accessibleMode = accessibleMode;
+        }
+        this.alias = (0, _$$_REQUIRE(_dependencyMap[5], "./utils").stringToHex)(this.aliasPrefix + this.instanceID);
+        this.key = key || (0, keygen_1.default)();
+        _$$_REQUIRE(_dependencyMap[5], "./utils").options[this.instanceID].key = this.key;
+        if (secureKeyStorage) {
+          this.alias = (0, _$$_REQUIRE(_dependencyMap[5], "./utils").stringToHex)(alias ? this.aliasPrefix + alias : this.aliasPrefix + this.instanceID);
+        }
+        _$$_REQUIRE(_dependencyMap[5], "./utils").options[this.instanceID].alias = this.alias;
+        if (!_$$_REQUIRE(_dependencyMap[6], "./initializer").currentInstancesStatus[this.instanceID]) {
+          (0, _$$_REQUIRE(_dependencyMap[6], "./initializer").initialize)(this.instanceID);
+          _$$_REQUIRE(_dependencyMap[6], "./initializer").currentInstancesStatus[this.instanceID] = true;
+        }
+        return encryptStorage(this.instanceID, this.key, secureKeyStorage, this.alias, this.accessibleMode);
+      }
+      /**
+       * You can decrypt an encrypted MMKV instance anytime, even after it is created.
+       * Decrypting the storage will delete the key you encrypted it with
+       *
+       */
+    }, {
+      key: "decrypt",
+      value: function decrypt() {
+        (0, _$$_REQUIRE(_dependencyMap[7], "./handlers").handleAction)(module_1.default.decryptMMKV, this.instanceID);
+        module_1.default.setBoolMMKV(this.instanceID, true, this.instanceID);
+        IDStore_1.default.add(this.instanceID, false, null);
+        return true;
+      }
+      /**
+       * Change the encryption key incase the old one has been compromised.
+       * @param  key; Provide a custom key to encrypt the storage.
+       * @param secureKeyStorage Store the key in secure storage.
+       * @param alias Provide a custom alias to store the key with in secure storage
+       * @param accessibleMode Set accessible mode for secure storage on ios devices
+       */
+    }, {
+      key: "changeEncryptionKey",
+      value: function changeEncryptionKey(key) {
+        var secureKeyStorage = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
+        var alias = arguments.length > 2 ? arguments[2] : undefined;
+        var accessibleMode = arguments.length > 3 ? arguments[3] : undefined;
+        return this.encrypt(key, secureKeyStorage, alias, accessibleMode);
+      }
+    }]);
+  }();
+  exports.default = encryption;
+},644,[12,13,645,646,647,649,650,651],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/encryption.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  var lowercase = 'abcdefghijklmnopqrstuvwxyz';
+  var uppercase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  var numbers = '0123456789';
+  var all = lowercase + uppercase + numbers;
+  /**
+   * A utility function that generates a strong password
+   * @returns
+   */
+  function generatePassword() {
+    var password = '';
+    password += pick(password, lowercase, 1, 5);
+    password += pick(password, uppercase, 1, 5);
+    password += pick(password, all, 10);
+    return shuffle(password);
+  }
+  exports.default = generatePassword;
+  function pick(exclusions, string, min, max) {
+    var n,
+      chars = '';
+    if (max === undefined) {
+      n = min;
+    } else {
+      n = min + Math.floor(Math.random() * (max - min + 1));
+    }
+    var i = 0;
+    while (i < n) {
+      var character = string.charAt(Math.floor(Math.random() * string.length));
+      if (exclusions.indexOf(character) < 0 && chars.indexOf(character) < 0) {
+        chars += character;
+        i++;
+      }
+    }
+    return chars;
+  }
+  function shuffle(string) {
+    var array = string.split('');
+    var tmp,
+      current,
+      top = array.length;
+    if (top) while (--top) {
+      current = Math.floor(Math.random() * (top + 1));
+      tmp = array[current];
+      array[current] = array[top];
+      array[top] = tmp;
+    }
+    return array.join('');
+  }
+},645,[],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/keygen.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var __importDefault = this && this.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  var react_native_1 = _$$_REQUIRE(_dependencyMap[0], "react-native");
+  var module_1 = __importDefault(_$$_REQUIRE(_dependencyMap[1], "../module"));
+  var STORE_ID = react_native_1.Platform.OS === 'ios' ? 'mmkvIdStore' : 'mmkvIDStore';
+  /**
+   *	Store instance properties that we will use later to
+   *  load the storage again.
+   */
+  function add(id, encrypted, alias) {
+    var storeUnit = {
+      id: id,
+      encrypted: encrypted,
+      alias: alias
+    };
+    module_1.default.setStringMMKV(id, JSON.stringify(storeUnit), STORE_ID);
+  }
+  /**
+   * Check if the storage instance with the given ID is encrypted or not.
+   */
+  function encrypted(id) {
+    var json = module_1.default.getStringMMKV(id, STORE_ID);
+    if (!json) {
+      return false;
+    }
+    var storeUnit = JSON.parse(json);
+    return storeUnit.encrypted;
+  }
+  /**
+   * Get the alias for the storage which we used
+   * to store the crypt key in secure storage.
+   * @param {string} id instance id
+   */
+  function getAlias(id) {
+    var json = module_1.default.getStringMMKV(id, STORE_ID);
+    if (!json) {
+      return null;
+    }
+    var storeUnit = JSON.parse(json);
+    return storeUnit.alias;
+  }
+  /**
+   * Check if an instance is already present in the store.
+   * @param {string} id instance id
+   */
+  function exists(id) {
+    var json = module_1.default.getStringMMKV(id, STORE_ID);
+    if (!json) {
+      return false;
+    }
+    return true;
+  }
+  var blacklist = ['stringIndex'];
+  /**
+   * Get all the available instances that
+   * were loaded since the app was installed.
+   */
+  function getAll() {
+    var keys = module_1.default.getAllKeysMMKV(STORE_ID);
+    if (!keys) return [];
+    var storeUnits = {};
+    keys.forEach(function (key) {
+      if (!blacklist.includes(key)) {
+        var json = module_1.default.getStringMMKV(key, STORE_ID);
+        if (json) {
+          var storeUnit = JSON.parse(json);
+          storeUnits[key] = storeUnit;
+        }
+      }
+    });
+    return storeUnits;
+  }
+  /**
+   * Get all the instance ids for instances
+   * that were loaded since the app was installed
+   */
+  function getAllMMKVInstanceIDs() {
+    return Object.keys(getAll());
+  }
+  exports.default = {
+    getAll: getAll,
+    getAlias: getAlias,
+    getAllMMKVInstanceIDs: getAllMMKVInstanceIDs,
+    add: add,
+    exists: exists,
+    encrypted: encrypted,
+    STORE_ID: STORE_ID
+  };
+},646,[2,647],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/mmkv/IDStore.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var rn = _$$_REQUIRE(_dependencyMap[0], "react-native");
+  var TurboModuleRegistry = rn.TurboModuleRegistry;
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.mmkvBridgeModule = void 0;
+  //@ts-ignore
+  var isDebugMode = global.location && global.location.pathname && global.location.pathname.includes('/debugger-ui');
+  exports.mmkvBridgeModule = !isDebugMode ? _$$_REQUIRE(_dependencyMap[0], "react-native").NativeModules.MMKVNative : {
+    install: function install() {
+      console.warn(`Remote debugging is not supported by JSI modules. MMKV is running with a memory adapter currently and is fully functional for testing only. Hence any values will not persist on App refresh/reload. `);
+      _$$_REQUIRE(_dependencyMap[1], "../../../jest/dist/jest/memoryStore.js").mock();
+      return true;
+    }
+  };
+  /**
+   * All jsi functions bound to global object.
+   *
+   * The last param `id` is the instance id of the storage instance we want to get/set the value.
+   *
+   * `undefined`: It means that instance is not loaded
+   *
+   * `null`: Value does not exist or some error occured while getting the value
+   *
+   */
+  //@ts-ignore
+  var mmkvModule = TurboModuleRegistry.get('MMKVNative');
+  mmkvModule.install();
+  var mmkvJsiModule = global;
+  exports.default = mmkvJsiModule;
+},647,[2,648],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/module/index.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.unmock = exports.mock = void 0;
+  //@ts-ignore
+  var mmkvJsiModule = global;
+  var SECURE_KEYSTORE = {};
+  var MEMORY_STORE = {};
+  var unmock = exports.unmock = function unmock() {
+    //@ts-ignore
+    mmkvJsiModule.getStringMMKV = undefined;
+    SECURE_KEYSTORE = {};
+    MEMORY_STORE = {};
+    return true;
+  };
+  var mock = exports.mock = function mock() {
+    SECURE_KEYSTORE = {};
+    MEMORY_STORE = {};
+    mmkvJsiModule.setupMMKVInstance = function (id) {
+      MEMORY_STORE[id] = {
+        indexes: {
+          stringIndex: [],
+          boolIndex: [],
+          numberIndex: [],
+          mapIndex: [],
+          arrayIndex: []
+        },
+        storage: {}
+      };
+      return true;
+    };
+    //@ts-ignore
+    mmkvJsiModule.setMMKVServiceName = function (alias, serviceName) {
+      return serviceName;
+    };
+    mmkvJsiModule.getSecureKey = function (alias) {
+      return SECURE_KEYSTORE[alias];
+    };
+    mmkvJsiModule.setSecureKey = function (alias, key) {
+      SECURE_KEYSTORE[alias] = key;
+      return true;
+    };
+    mmkvJsiModule.secureKeyExists = function (alias) {
+      return Object.keys(SECURE_KEYSTORE).includes(alias);
+    };
+    mmkvJsiModule.removeSecureKey = function (alias) {
+      delete SECURE_KEYSTORE[alias];
+      return true;
+    };
+    mmkvJsiModule.clearMMKV = function (id) {
+      mmkvJsiModule.setupMMKVInstance(id);
+      return true;
+    };
+    mmkvJsiModule.clearMemoryCache = function () {
+      return true;
+    };
+    mmkvJsiModule.decryptMMKV = function () {
+      return true;
+    };
+    mmkvJsiModule.encryptMMKV = function () {
+      return true;
+    };
+    mmkvJsiModule.containsKeyMMKV = function (key, id) {
+      if (!MEMORY_STORE[id]) return undefined;
+      return Object.keys(MEMORY_STORE[id].storage).includes(key);
+    };
+    mmkvJsiModule.getIndexMMKV = function (type, id) {
+      if (!MEMORY_STORE[id]) return [];
+      return MEMORY_STORE[id].indexes[type];
+    };
+    mmkvJsiModule.removeValueMMKV = function (key, id) {
+      if (!MEMORY_STORE[id]) return undefined;
+      delete MEMORY_STORE[id].storage[key];
+      Object.keys(MEMORY_STORE[id].indexes).forEach(function (indexKey) {
+        //@ts-ignore
+        var index = MEMORY_STORE[id].indexes[indexKey];
+        if (index.includes(key)) {
+          index.splice(index.indexOf(key), 1);
+        }
+      });
+      return true;
+    };
+    var updateIndex = function updateIndex(key, indexType, id) {
+      var index = MEMORY_STORE[id].indexes[indexType];
+      if (!index.includes(key)) {
+        index.push(key);
+      }
+    };
+    mmkvJsiModule.setStringMMKV = function (key, value, id) {
+      if (!MEMORY_STORE[id]) return undefined;
+      MEMORY_STORE[id].storage[key] = value;
+      updateIndex(key, 'stringIndex', id);
+      return true;
+    };
+    mmkvJsiModule.getStringMMKV = function (key, id) {
+      if (!MEMORY_STORE[id]) return undefined;
+      var value = MEMORY_STORE[id].storage[key];
+      if (!value) return null;
+      return value;
+    };
+    mmkvJsiModule.setNumberMMKV = function (key, value, id) {
+      if (!MEMORY_STORE[id]) return undefined;
+      MEMORY_STORE[id].storage[key] = value;
+      updateIndex(key, 'numberIndex', id);
+      return true;
+    };
+    mmkvJsiModule.getNumberMMKV = function (key, id) {
+      if (!MEMORY_STORE[id]) return undefined;
+      var value = MEMORY_STORE[id].storage[key];
+      if (!value) return null;
+      return value;
+    };
+    mmkvJsiModule.setBoolMMKV = function (key, value, id) {
+      if (!MEMORY_STORE[id]) return undefined;
+      MEMORY_STORE[id].storage[key] = value;
+      updateIndex(key, 'boolIndex', id);
+      return true;
+    };
+    mmkvJsiModule.getBoolMMKV = function (key, id) {
+      if (!MEMORY_STORE[id]) return undefined;
+      var value = MEMORY_STORE[id].storage[key];
+      if (!value) return null;
+      return value;
+    };
+    mmkvJsiModule.setMapMMKV = function (key, value, id) {
+      if (!MEMORY_STORE[id]) return undefined;
+      MEMORY_STORE[id].storage[key] = value;
+      updateIndex(key, 'mapIndex', id);
+      return true;
+    };
+    mmkvJsiModule.getMapMMKV = function (key, id) {
+      if (!MEMORY_STORE[id]) return undefined;
+      var value = MEMORY_STORE[id].storage[key];
+      if (!value) return null;
+      return value;
+    };
+    mmkvJsiModule.setArrayMMKV = function (key, value, id) {
+      if (!MEMORY_STORE[id]) return undefined;
+      MEMORY_STORE[id].storage[key] = value;
+      updateIndex(key, 'arrayIndex', id);
+      return true;
+    };
+    mmkvJsiModule.getArrayMMKV = function (key, id) {
+      if (!MEMORY_STORE[id]) return undefined;
+      var value = MEMORY_STORE[id].storage[key];
+      if (!value) return null;
+      return value;
+    };
+    mmkvJsiModule.getAllKeysMMKV = function (id) {
+      if (!MEMORY_STORE[id]) return undefined;
+      return Object.keys(MEMORY_STORE[id].storage);
+    };
+    mmkvJsiModule.setupMMKVInstance('mmkvIdStore');
+    return true;
+  };
+},648,[],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/jest/dist/jest/memoryStore.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.stringToHex = exports.options = exports.DATA_TYPES = exports.ProcessingModes = exports.IOSAccessibleStates = exports.promisify = void 0;
+  function promisify(fn) {
+    return function () {
+      for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
+        args[_key] = arguments[_key];
+      }
+      return new Promise(function (resolve) {
+        resolve(fn.apply(void 0, args));
+      });
+    };
+  }
+  exports.promisify = promisify;
+  /**
+   * Accessible modes for iOS Keychain
+   */
+  exports.IOSAccessibleStates = {
+    WHEN_UNLOCKED: 'AccessibleWhenUnlocked',
+    AFTER_FIRST_UNLOCK: 'AccessibleAfterFirstUnlock',
+    /** @deprected in iOS 16+ */
+    ALWAYS: 'AccessibleAlways',
+    WHEN_PASSCODE_SET_THIS_DEVICE_ONLY: 'AccessibleWhenPasscodeSetThisDeviceOnly',
+    WHEN_UNLOCKED_THIS_DEVICE_ONLY: 'AccessibleWhenUnlockedThisDeviceOnly',
+    AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY: 'AccessibleAfterFirstUnlockThisDeviceOnly',
+    /** @deprected in iOS 16+ */
+    ALWAYS_THIS_DEVICE_ONLY: 'AccessibleAlwaysThisDeviceOnly'
+  };
+  /**
+   * Processing modes for storage.
+   */
+  exports.ProcessingModes = {
+    SINGLE_PROCESS: 1,
+    MULTI_PROCESS: 2
+  };
+  exports.DATA_TYPES = Object.freeze({
+    STRING: 1,
+    NUMBER: 2,
+    BOOL: 3,
+    MAP: 4,
+    ARRAY: 5
+  });
+  /**
+   * Information about all storage instances
+   */
+  exports.options = {};
+  var stringToHex = function stringToHex(input) {
+    var str = '';
+    //@ts-ignore
+    for (var char of input) {
+      str += char.charCodeAt(0).toString(16);
+    }
+    return str;
+  };
+  exports.stringToHex = stringToHex;
+},649,[],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/utils.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var __importDefault = this && this.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.initialize = exports.getCurrentMMKVInstanceIDs = exports.currentInstancesStatus = void 0;
+  var IDStore_1 = __importDefault(_$$_REQUIRE(_dependencyMap[0], "./mmkv/IDStore"));
+  var module_1 = __importDefault(_$$_REQUIRE(_dependencyMap[1], "./module"));
+  exports.currentInstancesStatus = {};
+  /**
+   * Get current instance ID status for instances
+   * loaded since application started
+   */
+  function getCurrentMMKVInstanceIDs() {
+    return Object.assign({}, exports.currentInstancesStatus);
+  }
+  exports.getCurrentMMKVInstanceIDs = getCurrentMMKVInstanceIDs;
+  /**
+   *
+   * Initialize function is used to create
+   * the storage or load the storage if
+   * it already exists with the given options.
+   *
+   */
+  function initialize(id) {
+    var opts = _$$_REQUIRE(_dependencyMap[2], "./utils").options[id];
+    if (!module_1.default.setupMMKVInstance) return false;
+    if (opts.serviceName && opts.alias && module_1.default.setMMKVServiceName) {
+      module_1.default.setMMKVServiceName(opts.alias, opts.serviceName);
+    }
+    if (IDStore_1.default.exists(id)) {
+      if (!IDStore_1.default.encrypted(id)) {
+        return initWithoutEncryption(opts);
+      }
+      opts.alias = IDStore_1.default.getAlias(id);
+      return initWithEncryptionUsingOldKey(opts);
+    }
+    if (!opts.initWithEncryption) {
+      return initWithoutEncryption(opts);
+    }
+    if (!opts.secureKeyStorage) {
+      return initWithEncryptionWithoutSecureStorage(opts);
+    }
+    if (opts.alias && !module_1.default.secureKeyExists(opts.alias)) {
+      return initWithEncryptionUsingNewKey(opts);
+    }
+    return initWithEncryptionUsingOldKey(opts);
+  }
+  exports.initialize = initialize;
+  /**
+   * Usually after first creation of the
+   * storage, your database will be
+   * initialized with its old key stored
+   * in the secure storage.
+   *
+   */
+  function initWithEncryptionUsingOldKey(options) {
+    if (!options.alias) return false;
+    var key = !options.secureKeyStorage ? options.key : module_1.default.getSecureKey(options.alias);
+    if (key) {
+      return setupWithEncryption(options.instanceID, options.processingMode, key, options.alias);
+    }
+    return false;
+  }
+  /**
+   * For first creation of storage
+   * this function is called when
+   * you are encrypting it on initialzation
+   *
+   */
+  function initWithEncryptionUsingNewKey(options) {
+    if (!options.key || options.key.length < 3) throw new Error('Key is null or too short');
+    if (!options.alias) return false;
+    module_1.default.setSecureKey(options.alias, options.key, options.accessibleMode);
+    return setupWithEncryption(options.instanceID, options.processingMode, options.key, options.alias);
+  }
+  /**
+   * It is possible that the user does not
+   * want to store the key in secure storage.
+   * In such a case, this function will
+   * be called to encrypt the storage.
+   *
+   */
+  function initWithEncryptionWithoutSecureStorage(options) {
+    if (!options.key || options.key.length < 3) throw new Error('Key is null or too short');
+    if (!options.alias) return false;
+    return setupWithEncryption(options.instanceID, options.processingMode, options.key, options.alias);
+  }
+  /**
+   *
+   * When you want to initialize the storage
+   * without encryption this function is called.
+   *
+   */
+  function initWithoutEncryption(options) {
+    return setup(options.instanceID, options.processingMode);
+  }
+  function setup(id, mode) {
+    module_1.default.setupMMKVInstance(id, mode, '', '', _$$_REQUIRE(_dependencyMap[2], "./utils").options[id].enableIndexing);
+    if (!IDStore_1.default.exists(id)) {
+      module_1.default.setBoolMMKV(id, true, id);
+      IDStore_1.default.add(id, false, null);
+      return true;
+    } else {
+      if (module_1.default.containsKeyMMKV(id, id)) {
+        return true;
+      } else {
+        return encryptionHandler(id, mode);
+      }
+    }
+  }
+  function setupWithEncryption(id, mode, key, alias) {
+    module_1.default.setupMMKVInstance(id, mode, key, '', _$$_REQUIRE(_dependencyMap[2], "./utils").options[id].enableIndexing);
+    if (!IDStore_1.default.exists(id)) {
+      module_1.default.setBoolMMKV(id, true, id);
+      IDStore_1.default.add(id, true, alias);
+      return true;
+    } else {
+      if (module_1.default.containsKeyMMKV(id, id)) {
+        _$$_REQUIRE(_dependencyMap[2], "./utils").options[id].key = key;
+        return true;
+      } else {
+        return encryptionHandler(id, mode);
+      }
+    }
+  }
+  /**
+   * When a storage instance is encrypted at runtime, this functions
+   * helps in detecting and loading the instance properly.
+   */
+  function encryptionHandler(id, mode) {
+    var alias = IDStore_1.default.getAlias(id);
+    if (!alias) return module_1.default.setupMMKVInstance(id, mode, '', '', _$$_REQUIRE(_dependencyMap[2], "./utils").options[id].enableIndexing);
+    var exists = module_1.default.secureKeyExists(alias);
+    var key = exists && module_1.default.getSecureKey(alias);
+    if (IDStore_1.default.encrypted(id) && key) {
+      _$$_REQUIRE(_dependencyMap[2], "./utils").options[id].key = key;
+      return module_1.default.setupMMKVInstance(id, mode, key, '', _$$_REQUIRE(_dependencyMap[2], "./utils").options[id].enableIndexing);
+    } else {
+      return module_1.default.setupMMKVInstance(id, mode, '', '', _$$_REQUIRE(_dependencyMap[2], "./utils").options[id].enableIndexing);
+    }
+  }
+},650,[646,647,649],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/initializer.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.handlePromise = exports.handleActionAsync = exports.handleAction = void 0;
+  /**
+   *
+   * A handler function used to handle all the
+   * calls made to native code. The purpose is
+   * to make sure that the storage is initialized
+   * before any read/write requests are sent to the
+   * MMKV instance.
+   *
+   *
+   * @param action The native function that will be called
+   * @param args Arguments for the native function
+   */
+  function handleAction(action) {
+    for (var _len = arguments.length, args = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
+      args[_key - 1] = arguments[_key];
+    }
+    // The last argument is always the instance id.
+    var id = args[args.length - 1];
+    if (!_$$_REQUIRE(_dependencyMap[0], "./initializer").currentInstancesStatus[id]) {
+      _$$_REQUIRE(_dependencyMap[0], "./initializer").currentInstancesStatus[id] = (0, _$$_REQUIRE(_dependencyMap[0], "./initializer").initialize)(id);
+    }
+    if (!action) return undefined;
+    var result = action.apply(void 0, args);
+    if (result === undefined) _$$_REQUIRE(_dependencyMap[0], "./initializer").currentInstancesStatus[id] = (0, _$$_REQUIRE(_dependencyMap[0], "./initializer").initialize)(id);
+    result = action.apply(void 0, args);
+    return result;
+  }
+  exports.handleAction = handleAction;
+  /**
+   *
+   * A handler function used to handle all the
+   * calls made to native code. The purpose is
+   * to make sure that the storage is initialized
+   * before any read/write requests are sent to the
+   * MMKV instance.
+   *
+   *
+   * @param action The native function that will be called
+   * @param args Arguments for the native function
+   */
+  function handleActionAsync(action) {
+    for (var _len2 = arguments.length, args = new Array(_len2 > 1 ? _len2 - 1 : 0), _key2 = 1; _key2 < _len2; _key2++) {
+      args[_key2 - 1] = arguments[_key2];
+    }
+    return __awaiter(this, void 0, void 0, function* () {
+      var id = args[args.length - 1];
+      return new Promise(function (resolve) {
+        if (!_$$_REQUIRE(_dependencyMap[0], "./initializer").currentInstancesStatus[id]) {
+          _$$_REQUIRE(_dependencyMap[0], "./initializer").currentInstancesStatus[id] = (0, _$$_REQUIRE(_dependencyMap[0], "./initializer").initialize)(id);
+        }
+        if (!action) return resolve(undefined);
+        var result = action.apply(void 0, args);
+        if (result === undefined) _$$_REQUIRE(_dependencyMap[0], "./initializer").currentInstancesStatus[id] = (0, _$$_REQUIRE(_dependencyMap[0], "./initializer").initialize)(id);
+        result = action.apply(void 0, args);
+        resolve(result);
+      });
+    });
+  }
+  exports.handleActionAsync = handleActionAsync;
+  function handlePromise(action) {
+    for (var _len3 = arguments.length, args = new Array(_len3 > 1 ? _len3 - 1 : 0), _key3 = 1; _key3 < _len3; _key3++) {
+      args[_key3 - 1] = arguments[_key3];
+    }
+    return __awaiter(this, void 0, void 0, function* () {
+      // The last argument is always the instance id.
+      var id = args[args.length - 1];
+      if (!_$$_REQUIRE(_dependencyMap[0], "./initializer").currentInstancesStatus[id]) {
+        _$$_REQUIRE(_dependencyMap[0], "./initializer").currentInstancesStatus[id] = (0, _$$_REQUIRE(_dependencyMap[0], "./initializer").initialize)(id);
+      }
+      if (!action) return undefined;
+      var result = yield action.apply(void 0, args);
+      if (result === undefined) _$$_REQUIRE(_dependencyMap[0], "./initializer").currentInstancesStatus[id] = (0, _$$_REQUIRE(_dependencyMap[0], "./initializer").initialize)(id);
+      result = yield action.apply(void 0, args);
+      return result;
+    });
+  }
+  exports.handlePromise = handlePromise;
+},651,[650],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/handlers.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
+  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
+  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  var EventManager = /*#__PURE__*/function () {
+    function EventManager() {
+      _classCallCheck(this, EventManager);
+      this._registry = {};
+    }
+    return _createClass(EventManager, [{
+      key: "unsubscribeAll",
+      value: function unsubscribeAll() {
+        this._registry = {};
+      }
+    }, {
+      key: "subscribeMulti",
+      value: function subscribeMulti(names, handler) {
+        var _this = this;
+        names.forEach(function (name) {
+          _this.subscribe(name, handler);
+        });
+      }
+    }, {
+      key: "subscribe",
+      value: function subscribe(name, handler) {
+        if (!name || !handler) throw new Error('name and handler are required.');
+        if (!this._registry[name]) this._registry[name] = [];
+        this._registry[name].push(handler);
+      }
+    }, {
+      key: "unsubscribe",
+      value: function unsubscribe(name, handler) {
+        if (!this._registry[name]) return;
+        var index = this._registry[name].indexOf(handler);
+        if (index <= -1) return;
+        this._registry[name].splice(index, 1);
+      }
+    }, {
+      key: "publish",
+      value: function publish(name) {
+        for (var _len = arguments.length, args = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
+          args[_key - 1] = arguments[_key];
+        }
+        if (!this._registry[name]) return;
+        var handlers = this._registry[name];
+        handlers.forEach(function (handler) {
+          handler.apply(void 0, args);
+        });
+      }
+    }, {
+      key: "publishWithResult",
+      value: function publishWithResult(name) {
+        for (var _len2 = arguments.length, args = new Array(_len2 > 1 ? _len2 - 1 : 0), _key2 = 1; _key2 < _len2; _key2++) {
+          args[_key2 - 1] = arguments[_key2];
+        }
+        return __awaiter(this, void 0, void 0, function* () {
+          if (!this._registry[name]) return true;
+          var handlers = this._registry[name];
+          if (handlers.length <= 0) return true;
+          return yield Promise.all(handlers.map(function (handler) {
+            return handler.apply(void 0, args);
+          }));
+        });
+      }
+    }]);
+  }();
+  exports.default = EventManager;
+},652,[12,13],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/eventmanager.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
+  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
+  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  var __importDefault = this && this.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  var strings_1 = __importDefault(_$$_REQUIRE(_dependencyMap[2], "./strings"));
+  var numbers_1 = __importDefault(_$$_REQUIRE(_dependencyMap[3], "./numbers"));
+  var booleans_1 = __importDefault(_$$_REQUIRE(_dependencyMap[4], "./booleans"));
+  var maps_1 = __importDefault(_$$_REQUIRE(_dependencyMap[5], "./maps"));
+  var arrays_1 = __importDefault(_$$_REQUIRE(_dependencyMap[6], "./arrays"));
+  var module_1 = __importDefault(_$$_REQUIRE(_dependencyMap[7], "../module"));
+  var indexer = /*#__PURE__*/function () {
+    function indexer(id) {
+      _classCallCheck(this, indexer);
+      this.instanceID = id;
+      this.strings = new strings_1.default(id);
+      this.numbers = new numbers_1.default(id);
+      this.booleans = new booleans_1.default(id);
+      this.maps = new maps_1.default(id);
+      this.arrays = new arrays_1.default(id);
+    }
+    /**
+     * Get all keys from storage.
+     *
+     */
+    return _createClass(indexer, [{
+      key: "getKeys",
+      value: function getKeys() {
+        return __awaiter(this, void 0, void 0, function* () {
+          return yield (0, _$$_REQUIRE(_dependencyMap[8], "../handlers").handleActionAsync)(module_1.default.getAllKeysMMKV, this.instanceID);
+        });
+      }
+      /**
+       * Check if a key exists in storage.
+       */
+    }, {
+      key: "hasKey",
+      value: function hasKey(key) {
+        return (0, _$$_REQUIRE(_dependencyMap[8], "../handlers").handleAction)(module_1.default.containsKeyMMKV, key, this.instanceID);
+      }
+    }]);
+  }();
+  exports.default = indexer;
+},653,[12,13,654,655,656,657,658,647,651],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/indexer/indexer.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
+  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
+  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  var __importDefault = this && this.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  var module_1 = __importDefault(_$$_REQUIRE(_dependencyMap[2], "../module"));
+  var INDEX_TYPE = 'stringIndex';
+  /**
+   * Index of all string values in storage
+   */
+  var stringsIndex = /*#__PURE__*/function () {
+    function stringsIndex(id) {
+      _classCallCheck(this, stringsIndex);
+      this.instanceID = id;
+    }
+    /**
+     * Get all keys
+     */
+    return _createClass(stringsIndex, [{
+      key: "getKeys",
+      value: function getKeys() {
+        return __awaiter(this, void 0, void 0, function* () {
+          return yield (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleActionAsync)(module_1.default.getIndexMMKV, INDEX_TYPE, this.instanceID);
+        });
+      }
+      /**
+       * Checck if a key exists
+       */
+    }, {
+      key: "hasKey",
+      value: function hasKey(key) {
+        var keys = (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleAction)(module_1.default.getIndexMMKV, INDEX_TYPE, this.instanceID);
+        return keys && keys.indexOf(key) > -1;
+      }
+      /**
+       * Get all string values from storage
+       */
+    }, {
+      key: "getAll",
+      value: function getAll() {
+        return __awaiter(this, void 0, void 0, function* () {
+          var _this = this;
+          return new Promise(function (resolve) {
+            var keys = (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleAction)(module_1.default.getIndexMMKV, INDEX_TYPE, _this.instanceID);
+            if (!keys) keys = [];
+            var items = [];
+            for (var i = 0; i < keys.length; i++) {
+              var item = [];
+              item[0] = keys[i];
+              item[1] = module_1.default.getStringMMKV(keys[i], _this.instanceID);
+              items.push(item);
+            }
+            resolve(items);
+          });
+        });
+      }
+    }]);
+  }();
+  exports.default = stringsIndex;
+},654,[12,13,647,651],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/indexer/strings.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
+  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
+  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  var __importDefault = this && this.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  var module_1 = __importDefault(_$$_REQUIRE(_dependencyMap[2], "../module"));
+  var INDEX_TYPE = 'numberIndex';
+  /**
+   * Index of all numbers stored in storage.
+   */
+  var numbersIndex = /*#__PURE__*/function () {
+    function numbersIndex(id) {
+      _classCallCheck(this, numbersIndex);
+      this.instanceID = id;
+    }
+    /**
+     *
+     * Get all keys
+     */
+    return _createClass(numbersIndex, [{
+      key: "getKeys",
+      value: function getKeys() {
+        return __awaiter(this, void 0, void 0, function* () {
+          return yield (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleActionAsync)(module_1.default.getIndexMMKV, INDEX_TYPE, this.instanceID);
+        });
+      }
+      /**
+       * Check if a key exists
+       */
+    }, {
+      key: "hasKey",
+      value: function hasKey(key) {
+        var keys = (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleAction)(module_1.default.getIndexMMKV, INDEX_TYPE, this.instanceID);
+        return keys && keys.indexOf(key) > -1;
+      }
+      /**
+       * Get all numbers from storage
+       */
+    }, {
+      key: "getAll",
+      value: function getAll() {
+        return __awaiter(this, void 0, void 0, function* () {
+          var _this = this;
+          return new Promise(function (resolve) {
+            var keys = (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleAction)(module_1.default.getIndexMMKV, INDEX_TYPE, _this.instanceID);
+            if (!keys) keys = [];
+            var items = [];
+            for (var i = 0; i < keys.length; i++) {
+              var item = [];
+              item[0] = keys[i];
+              item[1] = module_1.default.getNumberMMKV(keys[i], _this.instanceID);
+              items.push(item);
+            }
+            resolve(items);
+          });
+        });
+      }
+    }]);
+  }();
+  exports.default = numbersIndex;
+},655,[12,13,647,651],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/indexer/numbers.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
+  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
+  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  var __importDefault = this && this.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  var module_1 = __importDefault(_$$_REQUIRE(_dependencyMap[2], "../module"));
+  var INDEX_TYPE = 'boolIndex';
+  /**
+   * Index of all boolean values stored in storage.
+   */
+  var boolIndex = /*#__PURE__*/function () {
+    function boolIndex(id) {
+      _classCallCheck(this, boolIndex);
+      this.instanceID = id;
+    }
+    /**
+     * Get all keys
+     */
+    return _createClass(boolIndex, [{
+      key: "getKeys",
+      value: function getKeys() {
+        return __awaiter(this, void 0, void 0, function* () {
+          return yield (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleActionAsync)(module_1.default.getIndexMMKV, INDEX_TYPE, this.instanceID);
+        });
+      }
+      /**
+       * Check if a key exists.
+       */
+    }, {
+      key: "hasKey",
+      value: function hasKey(key) {
+        var keys = (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleAction)(module_1.default.getIndexMMKV, INDEX_TYPE, this.instanceID);
+        return keys && keys.indexOf(key) > -1;
+      }
+      /**
+       * Get all boolean values from storage
+       */
+    }, {
+      key: "getAll",
+      value: function getAll() {
+        return __awaiter(this, void 0, void 0, function* () {
+          var _this = this;
+          return new Promise(function (resolve) {
+            var keys = (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleAction)(module_1.default.getIndexMMKV, INDEX_TYPE, _this.instanceID);
+            if (!keys) keys = [];
+            var items = [];
+            for (var i = 0; i < keys.length; i++) {
+              var item = [];
+              item[0] = keys[i];
+              item[1] = module_1.default.getBoolMMKV(keys[i], _this.instanceID);
+              items.push(item);
+            }
+            resolve(items);
+          });
+        });
+      }
+    }]);
+  }();
+  exports.default = boolIndex;
+},656,[12,13,647,651],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/indexer/booleans.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
+  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
+  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  var __importDefault = this && this.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  var module_1 = __importDefault(_$$_REQUIRE(_dependencyMap[2], "../module"));
+  var INDEX_TYPE = 'mapIndex';
+  /**
+   * Index of all objects stored in storage.
+   */
+  var mapsIndex = /*#__PURE__*/function () {
+    function mapsIndex(id) {
+      _classCallCheck(this, mapsIndex);
+      this.instanceID = id;
+    }
+    /**
+     *
+     * Get all keys
+     */
+    return _createClass(mapsIndex, [{
+      key: "getKeys",
+      value: function getKeys() {
+        return __awaiter(this, void 0, void 0, function* () {
+          return yield (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleActionAsync)(module_1.default.getIndexMMKV, INDEX_TYPE, this.instanceID);
+        });
+      }
+      /**
+       * Check if a key exists.
+       */
+    }, {
+      key: "hasKey",
+      value: function hasKey(key) {
+        var keys = (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleAction)(module_1.default.getIndexMMKV, INDEX_TYPE, this.instanceID);
+        return keys && keys.indexOf(key) > -1;
+      }
+      /**
+       * Get all objects stored in storage.
+       */
+    }, {
+      key: "getAll",
+      value: function getAll() {
+        return __awaiter(this, void 0, void 0, function* () {
+          var _this = this;
+          return new Promise(function (resolve) {
+            var keys = (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleAction)(module_1.default.getIndexMMKV, INDEX_TYPE, _this.instanceID);
+            if (!keys) keys = [];
+            var items = [];
+            for (var i = 0; i < keys.length; i++) {
+              //@ts-ignore
+              var item = [];
+              item[0] = keys[i];
+              var map = module_1.default.getMapMMKV(keys[i], _this.instanceID);
+              item[1] = map ? JSON.parse(map) : null;
+              items.push(item);
+            }
+            resolve(items);
+          });
+        });
+      }
+    }]);
+  }();
+  exports.default = mapsIndex;
+},657,[12,13,647,651],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/indexer/maps.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
+  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
+  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  var __importDefault = this && this.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  var module_1 = __importDefault(_$$_REQUIRE(_dependencyMap[2], "../module"));
+  var INDEX_TYPE = 'arrayIndex';
+  /**
+   * Index of all array values stored in storage
+   */
+  var arrayIndex = /*#__PURE__*/function () {
+    function arrayIndex(id) {
+      _classCallCheck(this, arrayIndex);
+      this.instanceID = id;
+    }
+    /**
+     *
+     * Get all keys
+     */
+    return _createClass(arrayIndex, [{
+      key: "getKeys",
+      value: function getKeys() {
+        return __awaiter(this, void 0, void 0, function* () {
+          return yield (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleActionAsync)(module_1.default.getIndexMMKV, INDEX_TYPE, this.instanceID);
+        });
+      }
+      /**
+       * Check if a key exists.
+       */
+    }, {
+      key: "hasKey",
+      value: function hasKey(key) {
+        var keys = (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleAction)(module_1.default.getIndexMMKV, INDEX_TYPE, this.instanceID);
+        return keys && keys.indexOf(key) > -1;
+      }
+      /**
+       * Get all arrays from storage.
+       */
+    }, {
+      key: "getAll",
+      value: function getAll() {
+        return __awaiter(this, void 0, void 0, function* () {
+          var _this = this;
+          return new Promise(function (resolve) {
+            var keys = (0, _$$_REQUIRE(_dependencyMap[3], "../handlers").handleAction)(module_1.default.getIndexMMKV, INDEX_TYPE, _this.instanceID);
+            if (!keys) keys = [];
+            var items = [];
+            for (var i = 0; i < keys.length; i++) {
+              //@ts-ignore
+              var item = [];
+              item[0] = keys[i];
+              var array = module_1.default.getArrayMMKV(keys[i], _this.instanceID);
+              item[1] = array ? JSON.parse(array) : null;
+              items.push(item);
+            }
+            resolve(items);
+          });
+        });
+      }
+    }]);
+  }();
+  exports.default = arrayIndex;
+},658,[12,13,647,651],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/indexer/arrays.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
+  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  /**
+   * Listen to a value’s lifecycle and mutate it on the go.
+   * Transactions lets you register lifecycle functions
+   * with your storage instance such as `onwrite`,
+   * `beforewrite`, `onread`, `ondelete`. This allows for a
+   * better and more managed control over the storage and
+   * also let’s you build custom indexes with a few lines of code.
+   *
+   * Example:
+   * ```tsx
+   * import MMKVStorage from "react-native-mmkv-storage";
+   *
+   * const MMKV = new MMKVStorage.Loader().initialize();
+   *
+   * MMKV.transactions.register("object", "onwrite", ({ key, value }) => {
+   *    console.log(MMKV.instanceID, "object:onwrite: ", key, value)
+   * });
+   * ```
+   *
+   * Documentation: https://rnmmkv.vercel.app/#/transactionmanager
+   */
+  var transactions = /*#__PURE__*/function () {
+    function transactions() {
+      _classCallCheck(this, transactions);
+      this.beforewrite = {};
+      this.onwrite = {};
+      this.onread = {};
+      this.ondelete = null;
+    }
+    /**
+     * Register a lifecycle function for a given data type.
+     *
+     * @param type Type of data to register a mutator function for
+     * @param transaction Type of transaction to listen to
+     * @param mutator The mutator function
+     */
+    return _createClass(transactions, [{
+      key: "register",
+      value: function register(type, transaction, mutator) {
+        var _this = this;
+        if (!transaction || !type || !mutator) throw new Error('All parameters are required');
+        if (transaction === 'ondelete') {
+          this.ondelete = mutator;
+        } else {
+          this[transaction][type] = mutator;
+        }
+        return function () {
+          return _this.unregister(type, transaction);
+        };
+      }
+      /**
+       * Register a lifecycle function for a given data type.
+       * @param type Type of data to register a mutator function for
+       * @param transaction Type of transaction to listen to
+       */
+    }, {
+      key: "unregister",
+      value: function unregister(type, transaction) {
+        if (!type || !transaction) throw new Error('All parameters are required');
+        if (transaction === 'ondelete') {
+          this.ondelete = null;
+          return;
+        }
+        this[transaction][type] = null;
+      }
+      /**
+       * Clear all registered functions.
+       */
+    }, {
+      key: "clear",
+      value: function clear() {
+        this.beforewrite = {};
+        this.onread = {};
+        this.onwrite = {};
+        this.ondelete = null;
+      }
+    }, {
+      key: "transact",
+      value: function transact(type, transaction, key, value) {
+        var mutator = transaction === 'ondelete' ? this.ondelete : this[transaction][type];
+        if (!mutator) return value;
+        var _value = mutator(key, value);
+        // In case a mutator function does not return a value or returns undefined, we will return the original value.
+        return _value === undefined || _value === null ? value : _value;
+      }
+    }]);
+  }();
+  exports.default = transactions;
+},659,[12,13],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/transactions.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var _toConsumableArray = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/toConsumableArray");
+  var _slicedToArray = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/slicedToArray");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.useIndex = void 0;
+  var react_1 = _$$_REQUIRE(_dependencyMap[2], "react");
+  /**
+   * A hook that will take an array of keys and returns an array of values for those keys.
+   * This is supposed to work in combination with `Transactions`s. When you have build your custom index,
+   * you will need an easy and quick way to load values for your index. useIndex hook actively listens
+   * to all read/write changes and updates the values accordingly.
+   *
+   * ```tsx
+   * import MMKVStorage from "react-native-mmkv-storage"
+   *
+   * const storage = new MMKVStorage.Loader().initialize();
+   *
+   * const App = () => {
+      const postsIndex = useMMKVStorage("postsIndex",MMKV,[]);
+      const [posts] = useIndex(postsIndex,"object" MMKV);
+  
+      return <View>
+      <FlatList
+      data={posts}
+      renderItem={...}
+      >
+  </View>
+  
+  }
+   * ```
+   *
+   * Documentation: https://rnmmkv.vercel.app/#/useindex
+   *
+   * @param keys Array of keys against which the hook should load values
+   * @param type Type of values
+   * @param storage The storage instance
+   *
+   * @returns `[values, update, remove]`
+   */
+  var useIndex = function useIndex(keys, type, storage) {
+    var _ref = (0, react_1.useState)(storage.getMultipleItems(keys || [], type)),
+      _ref2 = _slicedToArray(_ref, 2),
+      values = _ref2[0],
+      setValues = _ref2[1];
+    var onChange = (0, react_1.useCallback)(function (_ref3) {
+      var key = _ref3.key;
+      setValues(function (values) {
+        var index = values.findIndex(function (v) {
+          return v[0] === key;
+        });
+        //@ts-ignore
+        var value = storage[_$$_REQUIRE(_dependencyMap[3], "./constants").methods[type]['get']](key);
+        if (value) {
+          if (index !== -1) {
+            values[index][1] = value;
+          } else {
+            storage.getMultipleItemsAsync(keys || [], type).then(function (data) {
+              setValues(data);
+            });
+          }
+        } else {
+          values.splice(index);
+        }
+        return _toConsumableArray(values);
+      });
+    }, []);
+    (0, react_1.useEffect)(function () {
+      var names = keys.map(function (v) {
+        return `${v}:onwrite`;
+      });
+      storage.ev.subscribeMulti(names, onChange);
+      return function () {
+        names.forEach(function (name) {
+          storage.ev.unsubscribe(name, onChange);
+        });
+      };
+    }, [keys, type]);
+    var update = (0, react_1.useCallback)(function (key, value) {
+      if (!value) return remove(key);
+      //@ts-ignore
+      storage[_$$_REQUIRE(_dependencyMap[3], "./constants").methods[type]['set']](key, value);
+    }, []);
+    var remove = (0, react_1.useCallback)(function (key) {
+      storage.removeItem(key);
+    }, []);
+    return [values.map(function (v) {
+      return v[1];
+    }).filter(function (v) {
+      return v !== null;
+    }), update, remove];
+  };
+  exports.useIndex = useIndex;
+},660,[6,24,41,661],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/hooks/useIndex.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var _toConsumableArray = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/toConsumableArray");
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.methods = exports.types = void 0;
+  exports.types = ['string', 'number', 'boolean', 'object', 'array'];
+  exports.methods = {
+    string: {
+      indexer: 'strings',
+      get: 'getString',
+      set: 'setString',
+      copy: function copy(value) {
+        return value;
+      }
+    },
+    number: {
+      indexer: 'numbers',
+      get: 'getInt',
+      set: 'setInt',
+      copy: function copy(value) {
+        return value;
+      }
+    },
+    boolean: {
+      indexer: 'booleans',
+      get: 'getBool',
+      set: 'setBool',
+      copy: function copy(value) {
+        return value;
+      }
+    },
+    object: {
+      indexer: 'maps',
+      get: 'getMap',
+      set: 'setMap',
+      copy: function copy(value) {
+        return Object.assign({}, value);
+      }
+    },
+    array: {
+      indexer: 'arrays',
+      get: 'getArray',
+      set: 'setArray',
+      copy: function copy(value) {
+        return _toConsumableArray(value);
+      }
+    }
+  };
+},661,[6],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/hooks/constants.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var _slicedToArray = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/slicedToArray");
+  var __awaiter = this && this.__awaiter || function (thisArg, _arguments, P, generator) {
+    function adopt(value) {
+      return value instanceof P ? value : new P(function (resolve) {
+        resolve(value);
+      });
+    }
+    return new (P || (P = Promise))(function (resolve, reject) {
+      function fulfilled(value) {
+        try {
+          step(generator.next(value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function rejected(value) {
+        try {
+          step(generator["throw"](value));
+        } catch (e) {
+          reject(e);
+        }
+      }
+      function step(result) {
+        result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected);
+      }
+      step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.useMMKVStorage = exports.create = void 0;
+  var react_1 = _$$_REQUIRE(_dependencyMap[1], "react");
+  /**
+   * A helper function which returns `useMMKVStorage` hook with a storage instance set.
+   *
+   * ```tsx
+   * import MMKVStorage, {create} from "react-native-mmkv-storage"
+   *
+   * const storage = new MMKVStorage.Loader().initialize();
+   * const useStorage = create(storage);
+   *
+   * // Then later in your component
+   * const App = () => {
+   *  const [value, setValue] = useStorage("key");
+   *
+   * ...
+   * }
+   * ```
+   * Documentation: https://rnmmkv.vercel.app/#/usemmkvstorage
+   *
+   * @param storage The storage instance
+   * @returns `useMMKVStorage` hook
+   */
+  var create = function create(storage) {
+    return function (key, defaultValue, equalityFn) {
+      if (!key || typeof key !== 'string' || !storage) throw new Error('Key and Storage are required parameters.');
+      return (0, exports.useMMKVStorage)(key, storage, defaultValue, equalityFn);
+    };
+  };
+  exports.create = create;
+  /**
+   *
+   * useMMKVStorage Hook is like a persisted state that will always write every change in storage and update your app UI instantly.
+   * It doesn’t matter if you reload the app or restart it. Everything will be in place on app load.
+   *
+   * ```tsx
+   * import MMKVStorage from "react-native-mmkv-storage"
+   *
+   * const MMKV = new MMKVStorage.Loader().initialize();
+   *
+   * // Then later in your component
+   * const App = () => {
+   * const [user, setUser] = useMMKVStorage("user", MMKV, "robert");
+   *
+   * ...
+   * };
+   * ```
+   * Documentation: https://rnmmkv.vercel.app/#/usemmkvstorage
+   *
+   * @param key The key against which the hook should update
+   * @param storage The storage instance
+   * @param defaultValue Default value if any
+   * @param equalityFn Provide a custom function to handle state update if value has changed.
+   *
+   * @returns `[value,setValue]`
+   */
+  var useMMKVStorage = function useMMKVStorage(key, storage, defaultValue, equalityFn) {
+    var getValue = (0, react_1.useCallback)((0, _$$_REQUIRE(_dependencyMap[2], "./functions").getInitialValue)(key, storage, 'value'), [key, storage]);
+    var getValueType = (0, react_1.useCallback)((0, _$$_REQUIRE(_dependencyMap[2], "./functions").getInitialValue)(key, storage, 'type'), [key, storage]);
+    var _ref = (0, react_1.useState)(getValue),
+      _ref2 = _slicedToArray(_ref, 2),
+      value = _ref2[0],
+      setValue = _ref2[1];
+    var _ref3 = (0, react_1.useState)(getValueType),
+      _ref4 = _slicedToArray(_ref3, 2),
+      valueType = _ref4[0],
+      setValueType = _ref4[1];
+    var prevKey = usePrevious(key);
+    var prevStorage = usePrevious(storage);
+    var prevValue = (0, react_1.useRef)(value);
+    (0, react_1.useEffect)(function () {
+      prevValue.current = value;
+      if (storage.options.persistDefaults && defaultValue !== undefined && defaultValue !== null && (value === null || value === undefined)) {
+        setNewValue(defaultValue);
+      }
+    }, [value]);
+    (0, react_1.useEffect)(function () {
+      if (storage !== null) {
+        // This check prevents getInitialValue from being called twice when this hook intially loads
+        if (prevKey !== key || prevStorage !== storage) {
+          setValue(getValue);
+          setValueType(getValueType);
+        }
+        storage.ev.subscribe(`${key}:onwrite`, updateValue);
+      }
+      return function () {
+        if (storage != null) {
+          storage.ev.unsubscribe(`${key}:onwrite`, updateValue);
+        }
+      };
+    }, [prevKey, key, prevStorage, storage, getValue, getValueType]);
+    var updateValue = (0, react_1.useCallback)(function (event) {
+      var type = (0, _$$_REQUIRE(_dependencyMap[2], "./functions").getDataType)(event.value);
+      //@ts-ignore
+      var _value = event.value ? _$$_REQUIRE(_dependencyMap[3], "./constants").methods[type]['copy'](event.value) : event.value;
+      if (prevValue.current === _value || (equalityFn === null || equalityFn === void 0 ? void 0 : equalityFn(prevValue.current, _value))) return;
+      setValue(_value);
+      setValueType(type);
+    }, []);
+    var setNewValue = (0, react_1.useCallback)(function (nextValue) {
+      return __awaiter(void 0, void 0, void 0, function* () {
+        var updatedValue = nextValue;
+        if (typeof nextValue === 'function') {
+          if (nextValue.constructor.name === 'AsyncFunction') {
+            __DEV__ && console.warn(`Attempting to use an async function as state setter is not allowed.`);
+            return;
+          }
+          updatedValue = nextValue(prevValue.current || defaultValue);
+        }
+        var _value;
+        var _valueType = valueType;
+        if (updatedValue === null || updatedValue === undefined) {
+          storage.removeItem(key);
+          _valueType = null;
+        } else {
+          var _dataType = (0, _$$_REQUIRE(_dependencyMap[2], "./functions").getDataType)(updatedValue);
+          if (_valueType && _dataType !== valueType) {
+            __DEV__ && console.warn(`Trying to set a ${_dataType} value to hook for type ${_valueType} is not allowed.`);
+            return;
+          }
+          if (!valueType) {
+            _valueType = _dataType;
+          }
+          _value = updatedValue;
+          //@ts-ignore
+          storage[_$$_REQUIRE(_dependencyMap[3], "./constants").methods[_valueType]['set']](key, _value);
+        }
+      });
+    }, [key, storage, valueType]);
+    return [valueType === 'boolean' || valueType === 'number' ? value : value || defaultValue, setNewValue];
+  };
+  exports.useMMKVStorage = useMMKVStorage;
+  function usePrevious(value) {
+    var ref = (0, react_1.useRef)(value);
+    (0, react_1.useEffect)(function () {
+      ref.current = value;
+    }, [value]);
+    return ref.current;
+  }
+},662,[24,41,663,661],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/hooks/useMMKV.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.getInitialValue = exports.getDataType = void 0;
+  var getDataType = function getDataType(value) {
+    if (value === null || value === undefined) return null;
+    var type = Array.isArray(value) ? 'array' : typeof value;
+    return type;
+  };
+  exports.getDataType = getDataType;
+  var getInitialValue = function getInitialValue(key, storage, initialValueType) {
+    return function () {
+      if (!(storage === null || storage === void 0 ? void 0 : storage.indexer)) {
+        return null;
+      }
+      var indexer = storage.indexer;
+      if (indexer.hasKey(key)) {
+        for (var i = 0; i < _$$_REQUIRE(_dependencyMap[0], "./constants").types.length; i++) {
+          var type = _$$_REQUIRE(_dependencyMap[0], "./constants").types[i];
+          //@ts-ignore
+          if (indexer[_$$_REQUIRE(_dependencyMap[0], "./constants").methods[type].indexer].hasKey(key)) {
+            if (initialValueType === 'value') {
+              //@ts-ignore
+              return storage[_$$_REQUIRE(_dependencyMap[0], "./constants").methods[type]['get']](key);
+            }
+            if (initialValueType === 'type') {
+              return type;
+            }
+          }
+        }
+      }
+      return null;
+    };
+  };
+  exports.getInitialValue = getInitialValue;
+},663,[661],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/hooks/functions.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.createMMKVRefHookForStorage = exports.useMMKVRef = void 0;
+  /*
+  This file is part of the Notesnook project (https://notesnook.com/)
+  
+  Copyright (C) 2023 Streetwriters (Private) Limited
+  
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
+  
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+  
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+  */
+  var react_1 = _$$_REQUIRE(_dependencyMap[0], "react");
+  function useMMKVRef(key, storage, defaultValue) {
+    var _a;
+    var refKey = `__mmkvref:${key}`;
+    var value = (0, react_1.useRef)(((_a = storage.getMap(refKey)) === null || _a === void 0 ? void 0 : _a.current) || defaultValue);
+    var frameRef = (0, react_1.useRef)(0);
+    (0, react_1.useEffect)(function () {
+      var onWrite = function onWrite(event) {
+        value.current = event.value;
+      };
+      if (storage !== null) {
+        storage.ev.subscribe(`${key}:onwrite`, onWrite);
+      }
+      return function () {
+        if (storage != null) {
+          storage.ev.unsubscribe(`${key}:onwrite`, onWrite);
+        }
+      };
+    }, [key, storage]);
+    return {
+      get current() {
+        return value.current;
+      },
+      set current(next) {
+        value.current = next;
+        cancelAnimationFrame(frameRef.current);
+        frameRef.current = requestAnimationFrame(function () {
+          storage.setMap(refKey, {
+            current: value.current
+          });
+        });
+      },
+      reset: function reset() {
+        storage.removeItem(refKey);
+      }
+    };
+  }
+  exports.useMMKVRef = useMMKVRef;
+  var createMMKVRefHookForStorage = function createMMKVRefHookForStorage(storage) {
+    return function (key, defaultValue) {
+      if (!key || typeof key !== 'string' || !storage) throw new Error('Key and Storage are required parameters.');
+      return useMMKVRef(key, storage, defaultValue);
+    };
+  };
+  exports.createMMKVRefHookForStorage = createMMKVRefHookForStorage;
+},664,[41],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/hooks/useMMKVRef.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var _classCallCheck = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/classCallCheck");
+  var _createClass = _$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/createClass");
+  var __importDefault = this && this.__importDefault || function (mod) {
+    return mod && mod.__esModule ? mod : {
+      "default": mod
+    };
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  var mmkvinstance_1 = __importDefault(_$$_REQUIRE(_dependencyMap[2], "./mmkvinstance"));
+  var keygen_1 = __importDefault(_$$_REQUIRE(_dependencyMap[3], "./keygen"));
+  var MMKVLoader = /*#__PURE__*/function () {
+    function MMKVLoader() {
+      _classCallCheck(this, MMKVLoader);
+      this.options = {
+        instanceID: 'default',
+        initWithEncryption: false,
+        secureKeyStorage: false,
+        accessibleMode: _$$_REQUIRE(_dependencyMap[4], "./utils").IOSAccessibleStates.AFTER_FIRST_UNLOCK,
+        processingMode: _$$_REQUIRE(_dependencyMap[4], "./utils").ProcessingModes.SINGLE_PROCESS,
+        aliasPrefix: 'com.MMKV.',
+        alias: null,
+        key: null,
+        serviceName: null,
+        initialized: false,
+        persistDefaults: false,
+        enableIndexing: true
+      };
+    }
+    /**
+     * Load MMKV with the specified ID. If instance does not exist, a new instance will be created.
+     */
+    return _createClass(MMKVLoader, [{
+      key: "withInstanceID",
+      value: function withInstanceID(id) {
+        this.options.instanceID = id;
+        return this;
+      }
+      /**
+       * Persist default values in hooks.
+       * Normally hooks do not persist default values in storage,
+       * so for example calling `getItem` will return `null`.
+       * Setting this to true, the defaultValue will be returned instead.
+       *
+       */
+    }, {
+      key: "withPersistedDefaultValues",
+      value: function withPersistedDefaultValues() {
+        this.options.persistDefaults = true;
+        return this;
+      }
+      /**
+       * Encrypt MMKV Instance and store the creditials in secured storage for later use.
+       * The key for encryption is automatically generated and the default alias for key storage is 'com.MMKV.ammarahmed' which is converted to HEX for usage.
+       *
+       * Requires an ID to be specified.
+       *
+       */
+    }, {
+      key: "withEncryption",
+      value: function withEncryption() {
+        this.options.initWithEncryption = true;
+        this.options.key = (0, keygen_1.default)();
+        this.options.alias = (0, _$$_REQUIRE(_dependencyMap[4], "./utils").stringToHex)(this.options.aliasPrefix + this.options.instanceID);
+        this.options.secureKeyStorage = true;
+        return this;
+      }
+      /**
+       * (iOS only) Sets the kSecAttrService attribute in the key chain (https://developer.apple.com/documentation/security/ksecattrservice).
+       * Addresses https://github.com/ammarahm-ed/react-native-mmkv-storage/issues/156#issuecomment-934046177 issue.
+       */
+    }, {
+      key: "withServiceName",
+      value: function withServiceName(serviceName) {
+        this.options.serviceName = serviceName;
+        return this;
+      }
+      /**
+       * Set accessible mode for secure storage on ios devices
+       *
+       * @param accessible `MMKVStorage.ACCESSIBLE`
+       */
+    }, {
+      key: "setAccessibleIOS",
+      value: function setAccessibleIOS(accessible) {
+        this.options.accessibleMode = accessible;
+        return this;
+      }
+      /**
+       * Provide a custom key to encrypt the storage. Use this if you dont want to generate the key automatically.
+       * You must call withEncryption() to use this.
+       *
+       * @param key the key to encrypt the storage with
+       * @param secureKeyStorage Should the key be stored securely.
+       * @param alias Provide an alias for key storage. Default alias is aliasPrefix + instanceID
+       */
+    }, {
+      key: "encryptWithCustomKey",
+      value: function encryptWithCustomKey(key, secureKeyStorage, alias) {
+        this.options.key = key;
+        this.options.secureKeyStorage = false;
+        if (secureKeyStorage) {
+          this.options.secureKeyStorage = true;
+          if (alias) {
+            this.options.alias = (0, _$$_REQUIRE(_dependencyMap[4], "./utils").stringToHex)(this.options.aliasPrefix + alias);
+          } else {
+            this.options.alias = (0, _$$_REQUIRE(_dependencyMap[4], "./utils").stringToHex)(this.options.aliasPrefix + this.options.instanceID);
+          }
+        }
+        return this;
+      }
+      /**
+       * Set the processing mode for storage.
+       *
+       * Will recieve the following values.
+       * MMKV.MULTI_PROCESS
+       * MMKV.SINGLE_PROCESS
+       *
+       * @param {number} mode Set processing mode for storage
+       */
+    }, {
+      key: "setProcessingMode",
+      value: function setProcessingMode(mode) {
+        this.options.processingMode = mode;
+        return this;
+      }
+      /**
+       * Create the instance with the given options.
+       */
+    }, {
+      key: "initialize",
+      value: function initialize() {
+        if (!(0, _$$_REQUIRE(_dependencyMap[5], "./mmkv/init").init)()) throw new Error('MMKVNative bindings not installed');
+        _$$_REQUIRE(_dependencyMap[6], "./initializer").currentInstancesStatus[this.options.instanceID] = false;
+        _$$_REQUIRE(_dependencyMap[4], "./utils").options[this.options.instanceID] = this.options;
+        var instance = new mmkvinstance_1.default(this.options.instanceID);
+        //@ts-ignore
+        (0, _$$_REQUIRE(_dependencyMap[7], "./handlers").handleAction)(null, this.options.instanceID);
+        return instance;
+      }
+      /**
+       * Disable indexing values by data type.
+       */
+    }, {
+      key: "disableIndexing",
+      value: function disableIndexing() {
+        this.options.enableIndexing = false;
+        return this;
+      }
+    }, {
+      key: "generateKey",
+      value: function generateKey() {
+        this.options.key = (0, keygen_1.default)();
+        return this;
+      }
+    }]);
+  }();
+  exports.default = MMKVLoader;
+},665,[12,13,643,645,649,666,650,651],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/mmkvloader.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  "use strict";
+
+  var __createBinding = this && this.__createBinding || (Object.create ? function (o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    var desc = Object.getOwnPropertyDescriptor(m, k);
+    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+      desc = {
+        enumerable: true,
+        get: function get() {
+          return m[k];
+        }
+      };
+    }
+    Object.defineProperty(o, k2, desc);
+  } : function (o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+  });
+  var __setModuleDefault = this && this.__setModuleDefault || (Object.create ? function (o, v) {
+    Object.defineProperty(o, "default", {
+      enumerable: true,
+      value: v
+    });
+  } : function (o, v) {
+    o["default"] = v;
+  });
+  var __importStar = this && this.__importStar || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+  };
+  Object.defineProperty(exports, "__esModule", {
+    value: true
+  });
+  exports.init = exports.isLoaded = void 0;
+  var index_1 = __importStar(_$$_REQUIRE(_dependencyMap[0], "../module/index"));
+  // Installing JSI Bindings as done by
+  // https://github.com/mrousavy/react-native-mmkv
+  /**
+   * Check if functions installed from JSI are present in global object.
+   */
+  function isLoaded() {
+    return typeof (index_1.default === null || index_1.default === void 0 ? void 0 : index_1.default.getStringMMKV) === 'function';
+  }
+  exports.isLoaded = isLoaded;
+  /**
+   * Install bindings lazily.
+   *
+   * Note: You don't need to call this normally.
+   */
+  function init() {
+    try {
+      if (!isLoaded()) {
+        var installed = index_1.mmkvBridgeModule.install();
+        if (!installed) throw new Error('JSI bindings were not installed for: MMKVNative');
+        if (!isLoaded()) {
+          throw new Error('JSI bindings installation failed for: MMKVNative');
+        }
+        return installed;
+      }
+      return true;
+    } catch (e) {
+      console.log('JSI bindings were not installed for: MMKVNative');
+      return false;
+    }
+  }
+  exports.init = init;
+},666,[647],"node_modules/@react-native-oh-tpl/react-native-mmkv-storage/dist/src/mmkv/init.js");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
+    "__packager_asset": true,
+    "httpServerLocation": "/assets/src/assets/console",
+    "width": 540,
+    "height": 540,
+    "scales": [1],
+    "hash": "6ab38b13cb685d00196bc6f629b00bb5",
+    "name": "series-x",
+    "type": "png"
+  });
+},667,[442],"src/assets/console/series-x.png");
+__d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
+  module.exports = _$$_REQUIRE(_dependencyMap[0], "react-native/Libraries/Image/AssetRegistry").registerAsset({
+    "__packager_asset": true,
+    "httpServerLocation": "/assets/src/assets/console",
+    "width": 1300,
+    "height": 1381,
+    "scales": [1],
+    "hash": "b19dc709e92a6f3a2726ca0fcf335edd",
+    "name": "series-s",
+    "type": "png"
+  });
+},668,[442],"src/assets/console/series-s.png");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -169947,6 +169988,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   var HomeItem = function HomeItem(_ref) {
     var title = _ref.title,
       icon = _ref.icon,
+      iconNode = _ref.iconNode,
       color = _ref.color,
       onPress = _ref.onPress;
     var handlePress = function handlePress() {
@@ -169964,11 +170006,11 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
         children: /*#__PURE__*/(0, _jsxRuntime.jsxs)(_$$_REQUIRE(_dependencyMap[4], "react-native-paper").Card.Content, {
           children: [/*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
             style: styles.cardTop,
-            children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[4], "react-native-paper").Icon, {
+            children: iconNode || (icon ? /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[4], "react-native-paper").Icon, {
               source: icon,
               color: color,
               size: 40
-            })
+            }) : null)
           }), /*#__PURE__*/(0, _jsxRuntime.jsx)(_reactNative.View, {
             children: /*#__PURE__*/(0, _jsxRuntime.jsx)(_$$_REQUIRE(_dependencyMap[4], "react-native-paper").Text, {
               variant: "labelLarge",
@@ -170768,7 +170810,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }()
     }]);
   }();
-},865,[1,83,12,13,866,920,922,923,924,925,926,927,943,563,963,562],"src/xal/index.js");
+},865,[1,83,12,13,866,920,922,923,924,925,926,927,943,635,963,634],"src/xal/index.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -175370,7 +175412,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     }]);
   }(_base.default);
-},926,[1,12,13,49,51,52,921,562],"src/tokens/streamingtoken.js");
+},926,[1,12,13,49,51,52,921,634],"src/tokens/streamingtoken.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   "use strict";
 
@@ -181686,7 +181728,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     }]);
   }();
-},965,[1,12,13,922,920,569],"src/xal/tokenstore.js");
+},965,[1,12,13,922,920,641],"src/xal/tokenstore.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -181729,7 +181771,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
     return _objectCreateTime + data.durationInSeconds * 1000 - new Date().getTime() > 60 * 1000;
   };
-},966,[563,569],"src/store/streamTokenStore.ts");
+},966,[635,641],"src/store/streamTokenStore.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   Object.defineProperty(exports, "__esModule", {
     value: true
@@ -181770,7 +181812,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
     return true;
   };
-},967,[563,569],"src/store/webTokenStore.ts");
+},967,[635,641],"src/store/webTokenStore.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -181874,7 +181916,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     }]);
   }();
-},968,[1,83,12,13,969,965,563,966,967],"src/MsalAuthentication.ts");
+},968,[1,83,12,13,969,965,635,966,967],"src/MsalAuthentication.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -182242,7 +182284,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }()
     }]);
   }();
-},969,[1,83,13,12,49,51,52,69,866,920,925,924,926,562],"src/xal/msal.js");
+},969,[1,83,13,12,49,51,52,69,866,920,925,924,926,634],"src/xal/msal.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -182515,7 +182557,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     }]);
   }();
-},970,[1,12,13,927,971,563,562],"src/web/index.ts");
+},970,[1,12,13,927,971,635,634],"src/web/index.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -182588,10 +182630,11 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
   });
   exports.default = void 0;
   var _toConsumableArray2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[1], "@babel/runtime/helpers/toConsumableArray"));
-  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/classCallCheck"));
-  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/createClass"));
-  var _axios = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "axios"));
-  var log = (0, _$$_REQUIRE(_dependencyMap[5], "../utils/debug").debugFactory)('xCloud/index.js');
+  var _asyncToGenerator2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[2], "@babel/runtime/helpers/asyncToGenerator"));
+  var _classCallCheck2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[3], "@babel/runtime/helpers/classCallCheck"));
+  var _createClass2 = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[4], "@babel/runtime/helpers/createClass"));
+  var _axios = _interopRequireDefault(_$$_REQUIRE(_dependencyMap[5], "axios"));
+  var log = (0, _$$_REQUIRE(_dependencyMap[6], "../utils/debug").debugFactory)('xCloud/index.js');
   var XcloudApi = exports.default = /*#__PURE__*/function () {
     function XcloudApi(host, gsToken, type, authentication) {
       (0, _classCallCheck2.default)(this, XcloudApi);
@@ -182599,13 +182642,139 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       this.host = host;
       this.gsToken = gsToken;
       this.type = type; // home | cloud
-      this.authentication = authentication;
+      this.authContext = typeof authentication === 'function' ? null : authentication != null ? authentication : null;
+      this.authentication = this.authContext;
       this.isStoped = false;
+      this.keepAlivePulseInSeconds = 20;
+      this.refreshGsTokenPromise = null;
     }
     return (0, _createClass2.default)(XcloudApi, [{
+      key: "requireAuthContext",
+      value: function requireAuthContext() {
+        if (!this.authContext) {
+          throw new Error('Authentication context is required for this operation');
+        }
+        return this.authContext;
+      }
+    }, {
+      key: "getAuthHeaders",
+      value: function getAuthHeaders() {
+        var config = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+        return Object.assign({}, config, {
+          headers: Object.assign({}, config.headers || {}, {
+            Authorization: 'Bearer ' + this.gsToken
+          })
+        });
+      }
+    }, {
+      key: "isAuthError",
+      value: function isAuthError(error) {
+        var _error$response;
+        if (!_axios.default.isAxiosError(error)) {
+          return false;
+        }
+        var status = (_error$response = error.response) == null ? void 0 : _error$response.status;
+        return status === 401 || status === 403;
+      }
+    }, {
+      key: "refreshStreamingToken",
+      value: function () {
+        var _refreshStreamingToken = (0, _asyncToGenerator2.default)(function* () {
+          var _this = this;
+          if (this.refreshGsTokenPromise) {
+            return this.refreshGsTokenPromise;
+          }
+          this.refreshGsTokenPromise = (0, _asyncToGenerator2.default)(function* () {
+            var _streamingTokens, _streamingTokens$xClo, _streamingTokens$xClo2, _streamingTokens2, _streamingTokens2$xHo, _streamingTokens2$xHo2;
+            var auth = _this.requireAuthContext();
+            auth._tokenStore.load();
+            var streamingTokens;
+            var authMethod = auth._tokenStore.getAuthenticationMethod();
+            if (authMethod === 'msal' && auth._msal) {
+              streamingTokens = yield auth._msal.getStreamingTokens();
+            } else if (auth._xal) {
+              streamingTokens = yield auth._xal.getStreamingToken(auth._tokenStore);
+            } else if (auth._msal) {
+              streamingTokens = yield auth._msal.getStreamingTokens();
+            } else {
+              throw new Error('Authentication provider is missing');
+            }
+            var nextGsToken = _this.type === 'cloud' ? (_streamingTokens = streamingTokens) == null ? void 0 : (_streamingTokens$xClo = _streamingTokens.xCloudToken) == null ? void 0 : (_streamingTokens$xClo2 = _streamingTokens$xClo.data) == null ? void 0 : _streamingTokens$xClo2.gsToken : (_streamingTokens2 = streamingTokens) == null ? void 0 : (_streamingTokens2$xHo = _streamingTokens2.xHomeToken) == null ? void 0 : (_streamingTokens2$xHo2 = _streamingTokens2$xHo.data) == null ? void 0 : _streamingTokens2$xHo2.gsToken;
+            if (!nextGsToken) {
+              throw new Error(`[refreshStreamingToken] ${_this.type} gsToken missing`);
+            }
+            _this.gsToken = nextGsToken;
+            log.info('[refreshStreamingToken] streaming token refreshed');
+          })().finally(function () {
+            _this.refreshGsTokenPromise = null;
+          });
+          return this.refreshGsTokenPromise;
+        });
+        function refreshStreamingToken() {
+          return _refreshStreamingToken.apply(this, arguments);
+        }
+        return refreshStreamingToken;
+      }()
+    }, {
+      key: "requestWithAuthRetry",
+      value: function () {
+        var _requestWithAuthRetry = (0, _asyncToGenerator2.default)(function* (requestFn) {
+          try {
+            return yield requestFn();
+          } catch (error) {
+            if (!this.authContext || !this.isAuthError(error)) {
+              throw error;
+            }
+            log.info('[requestWithAuthRetry] auth failed, refreshing gsToken');
+            yield this.refreshStreamingToken();
+            return yield requestFn();
+          }
+        });
+        function requestWithAuthRetry(_x) {
+          return _requestWithAuthRetry.apply(this, arguments);
+        }
+        return requestWithAuthRetry;
+      }()
+    }, {
+      key: "authedGet",
+      value: function authedGet(url) {
+        var _this2 = this;
+        var config = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+        return this.requestWithAuthRetry(function () {
+          return _axios.default.get(url, _this2.getAuthHeaders(config));
+        });
+      }
+    }, {
+      key: "authedPost",
+      value: function authedPost(url, data) {
+        var _this3 = this;
+        var config = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+        return this.requestWithAuthRetry(function () {
+          return _axios.default.post(url, data, _this3.getAuthHeaders(config));
+        });
+      }
+    }, {
+      key: "authedDelete",
+      value: function authedDelete(url) {
+        var _this4 = this;
+        var config = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+        return this.requestWithAuthRetry(function () {
+          return _axios.default.delete(url, _this4.getAuthHeaders(config));
+        });
+      }
+    }, {
+      key: "getKeepaliveIntervalMs",
+      value: function getKeepaliveIntervalMs() {
+        var pulse = Number(this.keepAlivePulseInSeconds);
+        if (!Number.isFinite(pulse) || pulse <= 0) {
+          return 20 * 1000;
+        }
+        return Math.max(pulse, 5) * 1000;
+      }
+    }, {
       key: "startSession",
       value: function startSession(consoleId, resolution) {
-        var _this = this;
+        var _this5 = this;
         console.log('xstreamingLog [startSession] consoleId:', consoleId);
         this.isStoped = false;
         var osName = 'android';
@@ -182618,7 +182787,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
           osName = 'android';
         }
         return new Promise(function (resolve, reject) {
-          var _settings = (0, _$$_REQUIRE(_dependencyMap[6], "../store/settingStore").getSettings)();
+          var _settings = (0, _$$_REQUIRE(_dependencyMap[7], "../store/settingStore").getSettings)();
           var deviceInfo = JSON.stringify({
             appInfo: {
               env: {
@@ -182670,7 +182839,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
           });
           var body = JSON.stringify({
             clientSessionId: '',
-            titleId: _this.type === 'cloud' ? consoleId : '',
+            titleId: _this5.type === 'cloud' ? consoleId : '',
             systemUpdateGroup: '',
             settings: {
               nanoVersion: 'V3;WebrtcTransport.dll',
@@ -182684,28 +182853,31 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
               // osName: resolution === 720 ? 'android' : 'windows',
               osName: osName
             },
-            serverId: _this.type === 'home' ? consoleId : '',
+            serverId: _this5.type === 'home' ? consoleId : '',
             fallbackRegionNames: []
           });
-          _axios.default.post(`${_this.host}/v5/sessions/${_this.type}/play`, body, {
+          _this5.authedPost(`${_this5.host}/v5/sessions/${_this5.type}/play`, body, {
             headers: {
               'Content-Type': 'application/json',
-              'X-MS-Device-Info': deviceInfo,
-              Authorization: 'Bearer ' + _this.gsToken
+              'X-MS-Device-Info': deviceInfo
             }
           }).then(function (res) {
             if (res.status === 200 || res.status === 202) {
-              console.log(`xstreamingLog [startSession] ${_this.host}/v5/sessions/${_this.type}/play res:`, res.data);
+              console.log(`xstreamingLog [startSession] ${_this5.host}/v5/sessions/${_this5.type}/play res:`, res.data);
               var sessionId = res.data.sessionPath.split('/')[3];
-              _this.sessionId = sessionId;
-              _this.waitState().then(function () {
-                _axios.default.get(`${_this.host}/v5/sessions/${_this.type}/${_this.sessionId}/configuration`, {
+              _this5.sessionId = sessionId;
+              _this5.waitState().then(function () {
+                _this5.authedGet(`${_this5.host}/v5/sessions/${_this5.type}/${_this5.sessionId}/configuration`, {
                   headers: {
-                    'Content-Type': 'application/json',
-                    Authorization: 'Bearer ' + _this.gsToken
+                    'Content-Type': 'application/json'
                   }
                 }).then(function (result) {
+                  var _result$data;
                   console.log('xstreamingLog [startSession] /configuration res:', JSON.stringify(result.data));
+                  var keepAlivePulseInSeconds = Number((_result$data = result.data) == null ? void 0 : _result$data.keepAlivePulseInSeconds);
+                  if (Number.isFinite(keepAlivePulseInSeconds) && keepAlivePulseInSeconds > 0) {
+                    _this5.keepAlivePulseInSeconds = keepAlivePulseInSeconds;
+                  }
                   resolve(result.data);
                 });
               }).catch(function (error) {
@@ -182723,12 +182895,11 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }, {
       key: "waitState",
       value: function waitState() {
-        var _this2 = this;
+        var _this6 = this;
         return new Promise(function (resolve, reject) {
-          _axios.default.get(`${_this2.host}/v5/sessions/${_this2.type}/${_this2.sessionId}/state`, {
+          _this6.authedGet(`${_this6.host}/v5/sessions/${_this6.type}/${_this6.sessionId}/state`, {
             headers: {
-              'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + _this2.gsToken
+              'Content-Type': 'application/json'
             }
           }).then(function (res) {
             console.log('xstreamingLog [waitState] res:', res.data);
@@ -182741,14 +182912,14 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
               // Connecting
               case 'WaitingForResources':
               case 'Provisioning':
-                if (_this2.isStoped) {
+                if (_this6.isStoped) {
                   // Canceled
                   // reject('Streaming canceled');
                   reject('');
                 } else {
                   setTimeout(function () {
                     // Continue
-                    _this2.waitState().then(function (state) {
+                    _this6.waitState().then(function (state) {
                       resolve(state);
                     }).catch(function (error) {
                       reject(error);
@@ -182758,24 +182929,21 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
                 break;
               case 'ReadyToConnect':
                 // Do MSAL Auth
-                if (!_this2.authentication) {
-                  reject(new Error('Authentication provider is missing'));
-                  return;
-                }
-                _this2.authentication._tokenStore.load();
-                var authMethod = _this2.authentication._tokenStore.getAuthenticationMethod();
+                var auth = _this6.requireAuthContext();
+                auth._tokenStore.load();
+                var authMethod = auth._tokenStore.getAuthenticationMethod();
                 var tokenPromise;
-                if (authMethod === 'msal' && _this2.authentication._msal) {
-                  tokenPromise = _this2.authentication._msal.getMsalToken();
-                } else if (_this2.authentication._xal) {
-                  tokenPromise = _this2.authentication._xal.getMsalToken(_this2.authentication._tokenStore);
+                if (authMethod === 'msal' && auth._msal) {
+                  tokenPromise = auth._msal.getMsalToken();
+                } else if (auth._xal) {
+                  tokenPromise = auth._xal.getMsalToken(auth._tokenStore);
                 } else {
                   reject(new Error('Authentication provider is missing'));
                   return;
                 }
                 tokenPromise.then(function (msalToken) {
-                  _this2.sendMSALAuth(msalToken.data.lpt).then(function () {
-                    _this2.waitState().then(function (state) {
+                  _this6.sendMSALAuth(msalToken.data.lpt).then(function () {
+                    _this6.waitState().then(function (state) {
                       resolve(state);
                     }).catch(function (error) {
                       reject(error);
@@ -182802,7 +182970,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }, {
       key: "sendSDPOffer",
       value: function sendSDPOffer(sdpOffer) {
-        var _this3 = this;
+        var _this7 = this;
         console.log('xstreamingLog [sendSDPOffer] sdpOffer:', sdpOffer);
         return new Promise(function (resolve, reject) {
           var body = JSON.stringify({
@@ -182837,18 +183005,16 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
               }
             }
           });
-          _axios.default.post(`${_this3.host}/v5/sessions/${_this3.type}/${_this3.sessionId}/sdp`, body, {
+          _this7.authedPost(`${_this7.host}/v5/sessions/${_this7.type}/${_this7.sessionId}/sdp`, body, {
             headers: {
               Accept: 'application/json',
-              'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + _this3.gsToken
+              'Content-Type': 'application/json'
             }
           }).then(function () {
             // The first post for SDP did not return, so a GET request for SDP response needs to be initiated.
-            _axios.default.get(`${_this3.host}/v5/sessions/${_this3.type}/${_this3.sessionId}/sdp`, {
+            _this7.authedGet(`${_this7.host}/v5/sessions/${_this7.type}/${_this7.sessionId}/sdp`, {
               headers: {
-                'Content-Type': 'application/json',
-                Authorization: 'Bearer ' + _this3.gsToken
+                'Content-Type': 'application/json'
               }
             }).then(function (res) {
               console.log('xstreamingLog [sendSDPOffer] res.data:', res.data);
@@ -182857,15 +183023,14 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
                 resolve(res.data);
               } else {
                 var checkInterval = setInterval(function () {
-                  if (_this3.isStoped) {
+                  if (_this7.isStoped) {
                     clearInterval(checkInterval);
                     return;
                   }
                   console.log('xstreamingLog [sendSDPOffer] retry get sdp');
-                  _axios.default.get(`${_this3.host}/v5/sessions/${_this3.type}/${_this3.sessionId}/sdp`, {
+                  _this7.authedGet(`${_this7.host}/v5/sessions/${_this7.type}/${_this7.sessionId}/sdp`, {
                     headers: {
-                      'Content-Type': 'application/json',
-                      Authorization: 'Bearer ' + _this3.gsToken
+                      'Content-Type': 'application/json'
                     }
                   }).then(function (res2) {
                     console.log('xstreamingLog [sendSDPOffer] 重试sdp result:', res2.data);
@@ -182890,7 +183055,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }, {
       key: "sendChatSdp",
       value: function sendChatSdp(sdpOffer) {
-        var _this4 = this;
+        var _this8 = this;
         return new Promise(function (resolve, reject) {
           var body = JSON.stringify({
             messageType: 'offer',
@@ -182899,18 +183064,16 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
               isMediaStreamsChatRenegotiation: true
             }
           });
-          _axios.default.post(`${_this4.host}/v5/sessions/${_this4.type}/${_this4.sessionId}/sdp`, body, {
+          _this8.authedPost(`${_this8.host}/v5/sessions/${_this8.type}/${_this8.sessionId}/sdp`, body, {
             headers: {
               Accept: 'application/json',
-              'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + _this4.gsToken
+              'Content-Type': 'application/json'
             }
           }).then(function () {
             // The first post for SDP did not return, so a GET request for SDP response needs to be initiated.
-            _axios.default.get(`${_this4.host}/v5/sessions/${_this4.type}/${_this4.sessionId}/sdp`, {
+            _this8.authedGet(`${_this8.host}/v5/sessions/${_this8.type}/${_this8.sessionId}/sdp`, {
               headers: {
-                'Content-Type': 'application/json',
-                Authorization: 'Bearer ' + _this4.gsToken
+                'Content-Type': 'application/json'
               }
             }).then(function (res) {
               console.log('xstreamingLog [sendSChatSdp] res.data:', res.data);
@@ -182918,14 +183081,13 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
                 resolve(res.data);
               } else {
                 var checkInterval = setInterval(function () {
-                  if (_this4.isStoped) {
+                  if (_this8.isStoped) {
                     clearInterval(checkInterval);
                     return;
                   }
-                  _axios.default.get(`${_this4.host}/v5/sessions/${_this4.type}/${_this4.sessionId}/sdp`, {
+                  _this8.authedGet(`${_this8.host}/v5/sessions/${_this8.type}/${_this8.sessionId}/sdp`, {
                     headers: {
-                      'Content-Type': 'application/json',
-                      Authorization: 'Bearer ' + _this4.gsToken
+                      'Content-Type': 'application/json'
                     }
                   }).then(function (res2) {
                     if (res2.data && res2.data.exchangeResponse) {
@@ -182947,12 +183109,11 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }, {
       key: "checkIceResponse",
       value: function checkIceResponse() {
-        var _this5 = this;
+        var _this9 = this;
         return new Promise(function (resolve, reject) {
-          _axios.default.get(`${_this5.host}/v5/sessions/${_this5.type}/${_this5.sessionId}/ice`, {
+          _this9.authedGet(`${_this9.host}/v5/sessions/${_this9.type}/${_this9.sessionId}/ice`, {
             headers: {
-              'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + _this5.gsToken
+              'Content-Type': 'application/json'
             }
           }).then(function (iceResponse) {
             var iceResult = iceResponse.data;
@@ -182961,7 +183122,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
               // 没有查到，继续查
               setTimeout(function () {
                 // Continue check
-                _this5.checkIceResponse().then(function (state) {
+                _this9.checkIceResponse().then(function (state) {
                   resolve(state);
                 }).catch(function (error) {
                   reject(error);
@@ -182975,7 +183136,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
               for (var candidate in exchangeIce) {
                 var candidateAddress = exchangeIce[candidate].candidate.split(' ');
                 if (candidateAddress.length > 4 && candidateAddress[4].substr(0, 4) === '2001') {
-                  var address = new (_$$_REQUIRE(_dependencyMap[7], "ip-address").Address6)(candidateAddress[4]);
+                  var address = new (_$$_REQUIRE(_dependencyMap[8], "ip-address").Address6)(candidateAddress[4]);
                   var teredo = address.inspectTeredo();
                   computedCandidates.push({
                     candidate: 'a=candidate:10 1 UDP 1 ' + teredo.client4 + ' 9002 typ host ',
@@ -183008,7 +183169,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
               }
 
               // PerferIPV6
-              var _settings = (0, _$$_REQUIRE(_dependencyMap[6], "../store/settingStore").getSettings)();
+              var _settings = (0, _$$_REQUIRE(_dependencyMap[7], "../store/settingStore").getSettings)();
               if (_settings.ipv6) {
                 lst.sort(function (a, b) {
                   var firstIp = a.ip;
@@ -183044,21 +183205,20 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }, {
       key: "sendICECandidates",
       value: function sendICECandidates(iceCandidates) {
-        var _this6 = this;
+        var _this0 = this;
         console.log('xstreamingLog [sendICECandidates] iceCandidates:', JSON.stringify(iceCandidates));
         return new Promise(function (resolve, reject) {
           var postData = {
             messageType: 'iceCandidate',
             candidate: iceCandidates
           };
-          _axios.default.post(`${_this6.host}/v5/sessions/${_this6.type}/${_this6.sessionId}/ice`, JSON.stringify(postData), {
+          _this0.authedPost(`${_this0.host}/v5/sessions/${_this0.type}/${_this0.sessionId}/ice`, JSON.stringify(postData), {
             headers: {
-              'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + _this6.gsToken
+              'Content-Type': 'application/json'
             }
           }).then(function () {
             // Check ICE result
-            _this6.checkIceResponse().then(function (candidates) {
+            _this0.checkIceResponse().then(function (candidates) {
               resolve(candidates);
             }).catch(function (error) {
               reject(error);
@@ -183072,29 +183232,29 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }, {
       key: "sendMSALAuth",
       value: function sendMSALAuth(userToken) {
-        var _this7 = this;
+        var _this1 = this;
         return new Promise(function (resolve, reject) {
-          _axios.default.post(`${_this7.host}/v5/sessions/${_this7.type}/${_this7.sessionId}/connect`, {
+          _this1.authedPost(`${_this1.host}/v5/sessions/${_this1.type}/${_this1.sessionId}/connect`, {
             userToken: userToken
           }, {
             headers: {
-              'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + _this7.gsToken
+              'Content-Type': 'application/json'
             }
           }).then(function (res) {
             resolve();
+          }).catch(function (error) {
+            reject(error);
           });
         });
       }
     }, {
       key: "sendKeepalive",
       value: function sendKeepalive() {
-        var _this8 = this;
+        var _this10 = this;
         return new Promise(function (resolve, reject) {
-          _axios.default.post(`${_this8.host}/v5/sessions/${_this8.type}/${_this8.sessionId}/keepalive`, {}, {
+          _this10.authedPost(`${_this10.host}/v5/sessions/${_this10.type}/${_this10.sessionId}/keepalive`, {}, {
             headers: {
-              'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + _this8.gsToken
+              'Content-Type': 'application/json'
             }
           }).then(function (res) {
             resolve(res.data);
@@ -183106,17 +183266,16 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }, {
       key: "stopStream",
       value: function stopStream() {
-        var _this9 = this;
+        var _this11 = this;
         return new Promise(function (resolve, reject) {
-          _this9.isStoped = true;
-          if (!_this9.sessionId) {
+          _this11.isStoped = true;
+          if (!_this11.sessionId) {
             resolve();
             return;
           }
-          _axios.default.delete(`${_this9.host}/v5/sessions/${_this9.type}/${_this9.sessionId}`, {
+          _this11.authedDelete(`${_this11.host}/v5/sessions/${_this11.type}/${_this11.sessionId}`, {
             headers: {
-              'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + _this9.gsToken
+              'Content-Type': 'application/json'
             }
           }).then(function (res) {
             console.log('xstreamingLog Stream stop:', res);
@@ -183129,12 +183288,11 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }, {
       key: "getActiveSessions",
       value: function getActiveSessions() {
-        var _this0 = this;
+        var _this12 = this;
         return new Promise(function (resolve, reject) {
-          _axios.default.get(`${_this0.host}/v5/sessions/${_this0.type}/active`, {
+          _this12.authedGet(`${_this12.host}/v5/sessions/${_this12.type}/active`, {
             headers: {
-              'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + _this0.gsToken
+              'Content-Type': 'application/json'
             }
           }).then(function (res) {
             resolve(res.data);
@@ -183165,7 +183323,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }, {
       key: "getGamePassProducts",
       value: function getGamePassProducts(titles) {
-        var _this1 = this;
+        var _this13 = this;
         return new Promise(function (resolve, reject) {
           var productIdQueue = [];
           var v2TitleMap = {};
@@ -183181,10 +183339,10 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
           });
 
           // Get officialTitles
-          _this1.getOfficialTitles().then(function (officialTitles) {
+          _this13.getOfficialTitles().then(function (officialTitles) {
             // Fix: v2/titles API can not get full games
-            _this1.getCatalogGames(productIdQueue, v2TitleMap).then(function (titles1) {
-              _this1.getCatalogGames(officialTitles, v2TitleMap).then(function (titles2) {
+            _this13.getCatalogGames(productIdQueue, v2TitleMap).then(function (titles1) {
+              _this13.getCatalogGames(officialTitles, v2TitleMap).then(function (titles2) {
                 var mergedTitles = [].concat((0, _toConsumableArray2.default)(titles1), (0, _toConsumableArray2.default)(titles2));
                 mergedTitles.sort(function (a, b) {
                   return a.ProductTitle.localeCompare(b.ProductTitle);
@@ -183209,7 +183367,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       value: function getCatalogGames() {
         var prods = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : [];
         var v2TitleMap = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-        var _settings = (0, _$$_REQUIRE(_dependencyMap[6], "../store/settingStore").getSettings)();
+        var _settings = (0, _$$_REQUIRE(_dependencyMap[7], "../store/settingStore").getSettings)();
         var lang = _settings.preferred_game_language.indexOf('zh') > -1 ? 'zh-TW' : 'en-US';
         return new Promise(function (resolve) {
           _axios.default.post(`https://catalog.gamepass.com/v3/products?market=US&language=${lang}&hydration=RemoteLowJade0`, {
@@ -183260,12 +183418,12 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }, {
       key: "getTitles",
       value: function getTitles() {
-        var _this10 = this;
+        var _this14 = this;
         return new Promise(function (resolve, reject) {
-          _axios.default.get(`${_this10.host}/v2/titles`, {
+          _axios.default.get(`${_this14.host}/v2/titles`, {
             headers: {
               'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + _this10.gsToken
+              Authorization: 'Bearer ' + _this14.gsToken
             }
           }).then(function (res) {
             resolve(res.data);
@@ -183293,12 +183451,12 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }, {
       key: "getRecentTitles",
       value: function getRecentTitles() {
-        var _this11 = this;
+        var _this15 = this;
         return new Promise(function (resolve, reject) {
-          _axios.default.get(`${_this11.host}/v2/titles/mru?mr=25`, {
+          _axios.default.get(`${_this15.host}/v2/titles/mru?mr=25`, {
             headers: {
               'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + _this11.gsToken
+              Authorization: 'Bearer ' + _this15.gsToken
             }
           }).then(function (res) {
             // console.log('getRecentTitles res:', res.data);
@@ -183313,15 +183471,15 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }, {
       key: "getAlternateIds",
       value: function getAlternateIds(id) {
-        var _this12 = this;
+        var _this16 = this;
         return new Promise(function (resolve) {
-          _axios.default.post(`${_this12.host}/v2/titles`, {
+          _axios.default.post(`${_this16.host}/v2/titles`, {
             alternateIdType: 'productId',
             alternateIds: [id]
           }, {
             headers: {
               'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + _this12.gsToken
+              Authorization: 'Bearer ' + _this16.gsToken
             }
           }).then(function (res) {
             console.log('res.data:', res.data);
@@ -183334,7 +183492,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }, {
       key: "getConsoles",
       value: function getConsoles() {
-        var _this13 = this;
+        var _this17 = this;
         return new Promise(function (resolve, reject) {
           var deviceInfo = JSON.stringify({
             appInfo: {
@@ -183382,11 +183540,11 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
               }
             }
           });
-          _axios.default.get(`${_this13.host}/v6/servers/home?mr=50`, {
+          _axios.default.get(`${_this17.host}/v6/servers/home?mr=50`, {
             headers: {
               'Content-Type': 'application/json',
               'X-MS-Device-Info': deviceInfo,
-              Authorization: 'Bearer ' + _this13.gsToken
+              Authorization: 'Bearer ' + _this17.gsToken
             }
           }).then(function (res) {
             console.log('getConsoles res:', res.data);
@@ -183403,7 +183561,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       }
     }]);
   }();
-},972,[1,6,12,13,866,563,562,973],"src/xCloud/index.js");
+},972,[1,6,83,12,13,866,635,634,973],"src/xCloud/index.js");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   "use strict";
 
@@ -195001,7 +195159,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     // Cache 30 days
     return new Date().getTime() - cacheTime < 30 * 24 * 60 * 1000;
   };
-},1084,[563,569],"src/store/consolesStore.ts");
+},1084,[635,641],"src/store/consolesStore.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -195072,7 +195230,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   }
   var _default = exports.default = LoginScreen;
-},1085,[1,24,41,524,88,1086],"src/pages/Login.jsx");
+},1085,[1,24,41,596,88,1086],"src/pages/Login.jsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -195735,7 +195893,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = MsalLoginScreen;
-},1093,[1,24,41,2,524,1094,969,965,88,545],"src/pages/MsalLogin.jsx");
+},1093,[1,24,41,2,596,1094,969,965,88,617],"src/pages/MsalLogin.jsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -195855,7 +196013,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = MsalAuth;
-},1094,[1,24,41,2,1095,1097,88,545,669],"src/components/MsalAuth.tsx");
+},1094,[1,24,41,2,1095,1097,88,617,669],"src/components/MsalAuth.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -196936,7 +197094,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = StreamScreen;
-},1098,[1,83,24,41,2,1099,972,970,524,88,563,1108,545,984,562,963,1109,669,1086],"src/pages/Stream.jsx");
+},1098,[1,83,24,41,2,1099,972,970,596,88,635,1108,617,984,634,963,1109,669,1086],"src/pages/Stream.jsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   //
   //  react-native-orientation-locker
@@ -197726,7 +197884,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
       return defaultSettings;
     }
   };
-},1109,[563,569],"src/store/canvasGamepadStore.ts");
+},1109,[635,641],"src/store/canvasGamepadStore.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -198108,7 +198266,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = SettingsScreen;
-},1110,[1,83,24,41,2,866,1111,524,1156,1095,1159,1097,1161,1168,1169,1170,1171,1172,1173,1174,1175,88,563,545,984,966,967,1176,1084,562,669],"src/pages/Settings.jsx");
+},1110,[1,83,24,41,2,866,1111,596,1156,1095,1159,1097,1161,1168,1169,1170,1171,1172,1173,1174,1175,88,635,617,984,966,967,1176,1084,634,669],"src/pages/Settings.jsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -200299,7 +200457,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   };
   var _default = exports.default = SettingItem;
-},1156,[1,41,2,1157,88,562,669],"src/components/SettingItem.tsx");
+},1156,[1,41,2,1157,88,634,669],"src/components/SettingItem.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -201914,7 +202072,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = _i18next.default;
-},1162,[1,1163,1165,1166,1167,562,545],"src/i18n.ts");
+},1162,[1,1163,1165,1166,1167,634,617],"src/i18n.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   'use strict';
 
@@ -206059,7 +206217,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     // Cache 30 days
     return new Date().getTime() - cacheTime < 30 * 24 * 60 * 1000;
   };
-},1176,[563,569],"src/store/xcloudStore.ts");
+},1176,[635,641],"src/store/xcloudStore.ts");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -206384,7 +206542,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = SettingDetailScreen;
-},1177,[1,6,24,41,2,1095,1178,1159,1161,1168,1169,1171,1170,1172,1173,1182,1174,88,545,984,562,966,967,1176,1084,669],"src/pages/SettingDetail.jsx");
+},1177,[1,6,24,41,2,1095,1178,1159,1161,1168,1169,1171,1170,1172,1173,1182,1174,88,617,984,634,966,967,1176,1084,669],"src/pages/SettingDetail.jsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -206779,7 +206937,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = VirtualGamepadSettingsScreen;
-},1183,[1,24,41,2,88,545,669,562,1109],"src/pages/VirtualGamepadSettings.jsx");
+},1183,[1,24,41,2,88,617,669,634,1109],"src/pages/VirtualGamepadSettings.jsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -206909,7 +207067,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   }
   var _default = exports.default = CustomGamepad;
-},1184,[1,24,41,2,1099,524,88,1109,562,1086],"src/pages/CustomGamepad.jsx");
+},1184,[1,24,41,2,1099,596,88,1109,634,1086],"src/pages/CustomGamepad.jsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -207321,7 +207479,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = CloudScreen;
-},1185,[1,24,41,2,524,1186,972,1187,88,545,984,1176,669],"src/pages/Cloud.jsx");
+},1185,[1,24,41,2,596,1186,972,1187,88,617,984,1176,669],"src/pages/Cloud.jsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -207443,7 +207601,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = TitleItem;
-},1186,[1,24,41,2,88,545,669],"src/components/TitleItem.tsx");
+},1186,[1,24,41,2,88,617,669],"src/components/TitleItem.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -207475,7 +207633,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = Empty;
-},1187,[1,41,2,88,545,669],"src/components/Empty.tsx");
+},1187,[1,41,2,88,617,669],"src/components/Empty.tsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -207714,7 +207872,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = TitleDetail;
-},1188,[1,6,83,24,41,2,524,1189,88,563,545,984,562,1176,669],"src/pages/TitleDetail.jsx");
+},1188,[1,6,83,24,41,2,596,1189,88,635,617,984,634,1176,669],"src/pages/TitleDetail.jsx");
 __d(function(global, require, _importDefaultUnused, _importAllUnused, module, exports, _dependencyMapUnused) {
   module.exports = {
   "566278": {
@@ -266215,7 +266373,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     }
   });
   var _default = exports.default = SearchScreen;
-},1190,[1,24,41,2,88,545,669],"src/pages/Search.jsx");
+},1190,[1,24,41,2,88,617,669],"src/pages/Search.jsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {
@@ -266373,7 +266531,7 @@ __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, e
     });
   }
   var _default = exports.default = DebugScreen;
-},1192,[1,83,41,2,1156,88,963,562],"src/pages/Debug.jsx");
+},1192,[1,83,41,2,1156,88,963,634],"src/pages/Debug.jsx");
 __d(function (global, _$$_REQUIRE, _$$_IMPORT_DEFAULT, _$$_IMPORT_ALL, module, exports, _dependencyMap) {
   var _interopRequireDefault = _$$_REQUIRE(_dependencyMap[0], "@babel/runtime/helpers/interopRequireDefault");
   Object.defineProperty(exports, "__esModule", {

@@ -4,12 +4,13 @@ import {Text, Icon, Card} from 'react-native-paper';
 
 type Props = {
   title: string;
-  icon: string;
+  icon?: string;
+  iconNode?: React.ReactNode;
   color: string;
   onPress: () => {};
 };
 
-const HomeItem: React.FC<Props> = ({title, icon, color, onPress}) => {
+const HomeItem: React.FC<Props> = ({title, icon, iconNode, color, onPress}) => {
   const handlePress = () => {
     onPress && onPress();
   };
@@ -25,7 +26,8 @@ const HomeItem: React.FC<Props> = ({title, icon, color, onPress}) => {
       <Card style={styles.card}>
         <Card.Content>
           <View style={styles.cardTop}>
-            <Icon source={icon} color={color} size={40} />
+            {iconNode ||
+              (icon ? <Icon source={icon} color={color} size={40} /> : null)}
           </View>
           <View>
             <Text variant="labelLarge" style={{color, textAlign: 'center'}}>

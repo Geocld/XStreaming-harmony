@@ -11,8 +11,116 @@ export default class XcloudApi {
     this.host = host;
     this.gsToken = gsToken;
     this.type = type; // home | cloud
-    this.authentication = authentication;
+    this.authContext =
+      typeof authentication === 'function' ? null : authentication ?? null;
+    this.authentication = this.authContext;
     this.isStoped = false;
+    this.keepAlivePulseInSeconds = 20;
+    this.refreshGsTokenPromise = null;
+  }
+
+  requireAuthContext() {
+    if (!this.authContext) {
+      throw new Error('Authentication context is required for this operation');
+    }
+    return this.authContext;
+  }
+
+  getAuthHeaders(config = {}) {
+    return {
+      ...config,
+      headers: {
+        ...(config.headers || {}),
+        Authorization: 'Bearer ' + this.gsToken,
+      },
+    };
+  }
+
+  isAuthError(error) {
+    if (!axios.isAxiosError(error)) {
+      return false;
+    }
+    const status = error.response?.status;
+    return status === 401 || status === 403;
+  }
+
+  async refreshStreamingToken() {
+    if (this.refreshGsTokenPromise) {
+      return this.refreshGsTokenPromise;
+    }
+
+    this.refreshGsTokenPromise = (async () => {
+      const auth = this.requireAuthContext();
+      auth._tokenStore.load();
+
+      let streamingTokens;
+      const authMethod = auth._tokenStore.getAuthenticationMethod();
+      if (authMethod === 'msal' && auth._msal) {
+        streamingTokens = await auth._msal.getStreamingTokens();
+      } else if (auth._xal) {
+        streamingTokens = await auth._xal.getStreamingToken(auth._tokenStore);
+      } else if (auth._msal) {
+        streamingTokens = await auth._msal.getStreamingTokens();
+      } else {
+        throw new Error('Authentication provider is missing');
+      }
+
+      const nextGsToken =
+        this.type === 'cloud'
+          ? streamingTokens?.xCloudToken?.data?.gsToken
+          : streamingTokens?.xHomeToken?.data?.gsToken;
+
+      if (!nextGsToken) {
+        throw new Error(`[refreshStreamingToken] ${this.type} gsToken missing`);
+      }
+
+      this.gsToken = nextGsToken;
+      log.info('[refreshStreamingToken] streaming token refreshed');
+    })().finally(() => {
+      this.refreshGsTokenPromise = null;
+    });
+
+    return this.refreshGsTokenPromise;
+  }
+
+  async requestWithAuthRetry(requestFn) {
+    try {
+      return await requestFn();
+    } catch (error) {
+      if (!this.authContext || !this.isAuthError(error)) {
+        throw error;
+      }
+
+      log.info('[requestWithAuthRetry] auth failed, refreshing gsToken');
+      await this.refreshStreamingToken();
+      return await requestFn();
+    }
+  }
+
+  authedGet(url, config = {}) {
+    return this.requestWithAuthRetry(() =>
+      axios.get(url, this.getAuthHeaders(config)),
+    );
+  }
+
+  authedPost(url, data, config = {}) {
+    return this.requestWithAuthRetry(() =>
+      axios.post(url, data, this.getAuthHeaders(config)),
+    );
+  }
+
+  authedDelete(url, config = {}) {
+    return this.requestWithAuthRetry(() =>
+      axios.delete(url, this.getAuthHeaders(config)),
+    );
+  }
+
+  getKeepaliveIntervalMs() {
+    const pulse = Number(this.keepAlivePulseInSeconds);
+    if (!Number.isFinite(pulse) || pulse <= 0) {
+      return 20 * 1000;
+    }
+    return Math.max(pulse, 5) * 1000;
   }
 
   startSession(consoleId, resolution) {
@@ -102,14 +210,12 @@ export default class XcloudApi {
         fallbackRegionNames: [],
       });
 
-      axios
-        .post(`${this.host}/v5/sessions/${this.type}/play`, body, {
-          headers: {
-            'Content-Type': 'application/json',
-            'X-MS-Device-Info': deviceInfo,
-            Authorization: 'Bearer ' + this.gsToken,
-          },
-        })
+      this.authedPost(`${this.host}/v5/sessions/${this.type}/play`, body, {
+        headers: {
+          'Content-Type': 'application/json',
+          'X-MS-Device-Info': deviceInfo,
+        },
+      })
         .then(res => {
           if (res.status === 200 || res.status === 202) {
             console.log(
@@ -121,23 +227,29 @@ export default class XcloudApi {
 
             this.waitState()
               .then(() => {
-                axios
-                  .get(
-                    `${this.host}/v5/sessions/${this.type}/${this.sessionId}/configuration`,
-                    {
-                      headers: {
-                        'Content-Type': 'application/json',
-                        Authorization: 'Bearer ' + this.gsToken,
-                      },
+                this.authedGet(
+                  `${this.host}/v5/sessions/${this.type}/${this.sessionId}/configuration`,
+                  {
+                    headers: {
+                      'Content-Type': 'application/json',
                     },
-                  )
-                  .then(result => {
-                    console.log(
-                      'xstreamingLog [startSession] /configuration res:',
-                      JSON.stringify(result.data),
-                    );
-                    resolve(result.data);
-                  });
+                  },
+                ).then(result => {
+                  console.log(
+                    'xstreamingLog [startSession] /configuration res:',
+                    JSON.stringify(result.data),
+                  );
+                  const keepAlivePulseInSeconds = Number(
+                    result.data?.keepAlivePulseInSeconds,
+                  );
+                  if (
+                    Number.isFinite(keepAlivePulseInSeconds) &&
+                    keepAlivePulseInSeconds > 0
+                  ) {
+                    this.keepAlivePulseInSeconds = keepAlivePulseInSeconds;
+                  }
+                  resolve(result.data);
+                });
               })
               .catch(error => {
                 reject(error);
@@ -154,13 +266,14 @@ export default class XcloudApi {
   // Check host streaming status is ready or not
   waitState() {
     return new Promise((resolve, reject) => {
-      axios
-        .get(`${this.host}/v5/sessions/${this.type}/${this.sessionId}/state`, {
+      this.authedGet(
+        `${this.host}/v5/sessions/${this.type}/${this.sessionId}/state`,
+        {
           headers: {
             'Content-Type': 'application/json',
-            Authorization: 'Bearer ' + this.gsToken,
           },
-        })
+        },
+      )
         .then(res => {
           console.log('xstreamingLog [waitState] res:', res.data);
           const _state = res.data;
@@ -191,20 +304,14 @@ export default class XcloudApi {
               break;
             case 'ReadyToConnect':
               // Do MSAL Auth
-              if (!this.authentication) {
-                reject(new Error('Authentication provider is missing'));
-                return;
-              }
-              this.authentication._tokenStore.load();
-              const authMethod =
-                this.authentication._tokenStore.getAuthenticationMethod();
+              const auth = this.requireAuthContext();
+              auth._tokenStore.load();
+              const authMethod = auth._tokenStore.getAuthenticationMethod();
               let tokenPromise;
-              if (authMethod === 'msal' && this.authentication._msal) {
-                tokenPromise = this.authentication._msal.getMsalToken();
-              } else if (this.authentication._xal) {
-                tokenPromise = this.authentication._xal.getMsalToken(
-                  this.authentication._tokenStore,
-                );
+              if (authMethod === 'msal' && auth._msal) {
+                tokenPromise = auth._msal.getMsalToken();
+              } else if (auth._xal) {
+                tokenPromise = auth._xal.getMsalToken(auth._tokenStore);
               } else {
                 reject(new Error('Authentication provider is missing'));
                 return;
@@ -274,75 +381,67 @@ export default class XcloudApi {
           },
         },
       });
-      axios
-        .post(
+      this.authedPost(
+        `${this.host}/v5/sessions/${this.type}/${this.sessionId}/sdp`,
+        body,
+        {
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+          },
+        },
+      ).then(() => {
+        // The first post for SDP did not return, so a GET request for SDP response needs to be initiated.
+        this.authedGet(
           `${this.host}/v5/sessions/${this.type}/${this.sessionId}/sdp`,
-          body,
           {
             headers: {
-              Accept: 'application/json',
               'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + this.gsToken,
             },
           },
-        )
-        .then(() => {
-          // The first post for SDP did not return, so a GET request for SDP response needs to be initiated.
-          axios
-            .get(
-              `${this.host}/v5/sessions/${this.type}/${this.sessionId}/sdp`,
-              {
-                headers: {
-                  'Content-Type': 'application/json',
-                  Authorization: 'Bearer ' + this.gsToken,
-                },
-              },
-            )
-            .then(res => {
-              console.log('xstreamingLog [sendSDPOffer] res.data:', res.data);
-              if (res.data && res.data.exchangeResponse) {
-                console.log(
-                  'xstreamingLog [sendSDPOffer] sdp:',
-                  res.data.exchangeResponse,
-                );
-                resolve(res.data);
-              } else {
-                const checkInterval = setInterval(() => {
-                  if (this.isStoped) {
-                    clearInterval(checkInterval);
-                    return;
-                  }
-                  console.log('xstreamingLog [sendSDPOffer] retry get sdp');
-                  axios
-                    .get(
-                      `${this.host}/v5/sessions/${this.type}/${this.sessionId}/sdp`,
-                      {
-                        headers: {
-                          'Content-Type': 'application/json',
-                          Authorization: 'Bearer ' + this.gsToken,
-                        },
-                      },
-                    )
-                    .then(res2 => {
-                      console.log(
-                        'xstreamingLog [sendSDPOffer] 重试sdp result:',
-                        res2.data,
-                      );
-                      if (res2.data && res2.data.exchangeResponse) {
-                        resolve(res2.data);
-                        clearInterval(checkInterval);
-                      }
-                    })
-                    .catch(e => {
-                      console.log('xstreamingLog [sendSDPOffer] error:', e);
-                      reject(e);
-                      clearInterval(checkInterval);
-                    });
-                }, 1000);
+        ).then(res => {
+          console.log('xstreamingLog [sendSDPOffer] res.data:', res.data);
+          if (res.data && res.data.exchangeResponse) {
+            console.log(
+              'xstreamingLog [sendSDPOffer] sdp:',
+              res.data.exchangeResponse,
+            );
+            resolve(res.data);
+          } else {
+            const checkInterval = setInterval(() => {
+              if (this.isStoped) {
+                clearInterval(checkInterval);
+                return;
               }
-              // resolve(sdpResponse.exchangeResponse);
-            });
+              console.log('xstreamingLog [sendSDPOffer] retry get sdp');
+              this.authedGet(
+                `${this.host}/v5/sessions/${this.type}/${this.sessionId}/sdp`,
+                {
+                  headers: {
+                    'Content-Type': 'application/json',
+                  },
+                },
+              )
+                .then(res2 => {
+                  console.log(
+                    'xstreamingLog [sendSDPOffer] 重试sdp result:',
+                    res2.data,
+                  );
+                  if (res2.data && res2.data.exchangeResponse) {
+                    resolve(res2.data);
+                    clearInterval(checkInterval);
+                  }
+                })
+                .catch(e => {
+                  console.log('xstreamingLog [sendSDPOffer] error:', e);
+                  reject(e);
+                  clearInterval(checkInterval);
+                });
+            }, 1000);
+          }
+          // resolve(sdpResponse.exchangeResponse);
         });
+      });
     });
   }
 
@@ -356,78 +455,71 @@ export default class XcloudApi {
           isMediaStreamsChatRenegotiation: true,
         },
       });
-      axios
-        .post(
+      this.authedPost(
+        `${this.host}/v5/sessions/${this.type}/${this.sessionId}/sdp`,
+        body,
+        {
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+          },
+        },
+      ).then(() => {
+        // The first post for SDP did not return, so a GET request for SDP response needs to be initiated.
+        this.authedGet(
           `${this.host}/v5/sessions/${this.type}/${this.sessionId}/sdp`,
-          body,
           {
             headers: {
-              Accept: 'application/json',
               'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + this.gsToken,
             },
           },
-        )
-        .then(() => {
-          // The first post for SDP did not return, so a GET request for SDP response needs to be initiated.
-          axios
-            .get(
-              `${this.host}/v5/sessions/${this.type}/${this.sessionId}/sdp`,
-              {
-                headers: {
-                  'Content-Type': 'application/json',
-                  Authorization: 'Bearer ' + this.gsToken,
-                },
-              },
-            )
-            .then(res => {
-              console.log('xstreamingLog [sendSChatSdp] res.data:', res.data);
-              if (res.data && res.data.exchangeResponse) {
-                resolve(res.data);
-              } else {
-                const checkInterval = setInterval(() => {
-                  if (this.isStoped) {
-                    clearInterval(checkInterval);
-                    return;
-                  }
-                  axios
-                    .get(
-                      `${this.host}/v5/sessions/${this.type}/${this.sessionId}/sdp`,
-                      {
-                        headers: {
-                          'Content-Type': 'application/json',
-                          Authorization: 'Bearer ' + this.gsToken,
-                        },
-                      },
-                    )
-                    .then(res2 => {
-                      if (res2.data && res2.data.exchangeResponse) {
-                        resolve(res2.data);
-                        clearInterval(checkInterval);
-                      }
-                    })
-                    .catch(e => {
-                      console.log('xstreamingLog [sendChatSdp] error:', e);
-                      reject(e);
-                      clearInterval(checkInterval);
-                    });
-                }, 1000);
+        ).then(res => {
+          console.log('xstreamingLog [sendSChatSdp] res.data:', res.data);
+          if (res.data && res.data.exchangeResponse) {
+            resolve(res.data);
+          } else {
+            const checkInterval = setInterval(() => {
+              if (this.isStoped) {
+                clearInterval(checkInterval);
+                return;
               }
-              // resolve(sdpResponse.exchangeResponse);
-            });
+              this.authedGet(
+                `${this.host}/v5/sessions/${this.type}/${this.sessionId}/sdp`,
+                {
+                  headers: {
+                    'Content-Type': 'application/json',
+                  },
+                },
+              )
+                .then(res2 => {
+                  if (res2.data && res2.data.exchangeResponse) {
+                    resolve(res2.data);
+                    clearInterval(checkInterval);
+                  }
+                })
+                .catch(e => {
+                  console.log('xstreamingLog [sendChatSdp] error:', e);
+                  reject(e);
+                  clearInterval(checkInterval);
+                });
+            }, 1000);
+          }
+          // resolve(sdpResponse.exchangeResponse);
         });
+      });
     });
   }
 
   checkIceResponse() {
     return new Promise((resolve, reject) => {
-      axios
-        .get(`${this.host}/v5/sessions/${this.type}/${this.sessionId}/ice`, {
+      this.authedGet(
+        `${this.host}/v5/sessions/${this.type}/${this.sessionId}/ice`,
+        {
           headers: {
             'Content-Type': 'application/json',
-            Authorization: 'Bearer ' + this.gsToken,
           },
-        })
+        },
+      )
         .then(iceResponse => {
           const iceResult = iceResponse.data;
           console.log('xstreamingLog [checkIceResponse] res:', iceResult);
@@ -486,7 +578,7 @@ export default class XcloudApi {
 
             const pattern = new RegExp(
               // eslint-disable-next-line prettier/prettier
-              /^(?:a=)?candidate:(?<foundation>\d+) (?<component>\d+) (?<protocol>\w+) (?<priority>\d+) (?<ip>[^\s]+) (?<port>\d+) (?<the_rest>.*)/
+              /^(?:a=)?candidate:(?<foundation>\d+) (?<component>\d+) (?<protocol>\w+) (?<priority>\d+) (?<ip>[^\s]+) (?<port>\d+) (?<the_rest>.*)/,
             );
 
             const lst = [];
@@ -561,17 +653,15 @@ export default class XcloudApi {
         messageType: 'iceCandidate',
         candidate: iceCandidates,
       };
-      axios
-        .post(
-          `${this.host}/v5/sessions/${this.type}/${this.sessionId}/ice`,
-          JSON.stringify(postData),
-          {
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + this.gsToken,
-            },
+      this.authedPost(
+        `${this.host}/v5/sessions/${this.type}/${this.sessionId}/ice`,
+        JSON.stringify(postData),
+        {
+          headers: {
+            'Content-Type': 'application/json',
           },
-        )
+        },
+      )
         .then(() => {
           // Check ICE result
           this.checkIceResponse()
@@ -591,38 +681,37 @@ export default class XcloudApi {
 
   sendMSALAuth(userToken) {
     return new Promise((resolve, reject) => {
-      axios
-        .post(
-          `${this.host}/v5/sessions/${this.type}/${this.sessionId}/connect`,
-          {
-            userToken,
+      this.authedPost(
+        `${this.host}/v5/sessions/${this.type}/${this.sessionId}/connect`,
+        {
+          userToken,
+        },
+        {
+          headers: {
+            'Content-Type': 'application/json',
           },
-          {
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + this.gsToken,
-            },
-          },
-        )
+        },
+      )
         .then(res => {
           resolve();
+        })
+        .catch(error => {
+          reject(error);
         });
     });
   }
 
   sendKeepalive() {
     return new Promise((resolve, reject) => {
-      axios
-        .post(
-          `${this.host}/v5/sessions/${this.type}/${this.sessionId}/keepalive`,
-          {},
-          {
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: 'Bearer ' + this.gsToken,
-            },
+      this.authedPost(
+        `${this.host}/v5/sessions/${this.type}/${this.sessionId}/keepalive`,
+        {},
+        {
+          headers: {
+            'Content-Type': 'application/json',
           },
-        )
+        },
+      )
         .then(res => {
           resolve(res.data);
         })
@@ -639,13 +728,14 @@ export default class XcloudApi {
         resolve();
         return;
       }
-      axios
-        .delete(`${this.host}/v5/sessions/${this.type}/${this.sessionId}`, {
+      this.authedDelete(
+        `${this.host}/v5/sessions/${this.type}/${this.sessionId}`,
+        {
           headers: {
             'Content-Type': 'application/json',
-            Authorization: 'Bearer ' + this.gsToken,
           },
-        })
+        },
+      )
         .then(res => {
           console.log('xstreamingLog Stream stop:', res);
           resolve(res.data);
@@ -658,13 +748,11 @@ export default class XcloudApi {
 
   getActiveSessions() {
     return new Promise((resolve, reject) => {
-      axios
-        .get(`${this.host}/v5/sessions/${this.type}/active`, {
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: 'Bearer ' + this.gsToken,
-          },
-        })
+      this.authedGet(`${this.host}/v5/sessions/${this.type}/active`, {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      })
         .then(res => {
           resolve(res.data);
         })
