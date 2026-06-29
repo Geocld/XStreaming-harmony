@@ -11,10 +11,9 @@ const LEFT_VISUAL_HANDLE_RADIUS: number = 28;
 const RIGHT_VISUAL_HANDLE_RADIUS: number = 34;
 const FACE_BUTTON_SIZE: number = 48;
 const DPAD_BUTTON_SIZE: number = 48;
-const CONTROL_PRIMARY: string = '#22FFFFFF';
-const CONTROL_PRESSED: string = '#88FFFFFF';
-const CONTROL_BORDER: string = '#66FFFFFF';
-const CONTROL_TEXT: string = '#F7FAFF';
+const CONTROL_PRESSED: string = '#805090FF';
+const CONTROL_BORDER: string = '#2EFFFFFF';
+const CONTROL_ACCENT: string = '#5090FF';
 
 interface NativeVirtualGamepadViewProps extends ViewBaseProps {
   opacityValue: number;
@@ -101,6 +100,212 @@ class ButtonZone {
 
   contains(x: number, y: number): boolean {
     return x >= this.x && x <= this.x + this.width && y >= this.y && y <= this.y + this.height;
+  }
+}
+
+type StickMovementCallback = (isRightStick: boolean, x: number, y: number) => void;
+type StickReleaseCallback = (isRightStick: boolean) => void;
+
+@Component
+struct NativeMoonlightJoystick {
+  @Prop areaWidth: number = 200;
+  @Prop areaHeight: number = 200;
+  @Prop stickRadius: number = 58;
+  @Prop innerRadius: number = 28;
+  @Prop opacityValue: number = 0.7;
+  @Prop isRightStick: boolean = false;
+  @Prop freeMode: boolean = true;
+
+  onMovement: StickMovementCallback = (_isRightStick: boolean, _x: number, _y: number): void => {};
+  onRelease: StickReleaseCallback = (_isRightStick: boolean): void => {};
+
+  @State private isPressed: boolean = false;
+  @State private centerX: number = 0;
+  @State private centerY: number = 0;
+  @State private stickOffsetX: number = 0;
+  @State private stickOffsetY: number = 0;
+
+  private trackingTouchId: number = -1;
+  private deadzone: number = 0.15;
+  private touchDownTime: number = 0;
+  private deadzoneActive: boolean = true;
+  private static readonly DEADZONE_TIMEOUT_MS: number = 150;
+
+  private getMaxTravel(): number {
+    return Math.max(1, this.stickRadius - this.innerRadius);
+  }
+
+  private findTrackedTouch(touches: TouchObject[]): TouchObject | null {
+    for (let i = 0; i < touches.length; i++) {
+      if (touches[i].id === this.trackingTouchId) {
+        return touches[i];
+      }
+    }
+    return null;
+  }
+
+  private updateStickPosition(dx: number, dy: number): void {
+    const maxTravel = this.getMaxTravel();
+    let distance = Math.sqrt(dx * dx + dy * dy);
+    const angle = Math.atan2(dy, dx);
+
+    if (distance > maxTravel) {
+      distance = maxTravel;
+    }
+
+    this.stickOffsetX = distance * Math.cos(angle);
+    this.stickOffsetY = distance * Math.sin(angle);
+
+    const normalizedX = this.stickOffsetX / maxTravel;
+    const normalizedY = this.stickOffsetY / maxTravel;
+    const magnitude = Math.sqrt(normalizedX * normalizedX + normalizedY * normalizedY);
+
+    if (this.deadzoneActive && Date.now() - this.touchDownTime > NativeMoonlightJoystick.DEADZONE_TIMEOUT_MS) {
+      this.deadzoneActive = false;
+    }
+    if (magnitude > this.deadzone) {
+      this.deadzoneActive = false;
+    }
+
+    let outX = 0;
+    let outY = 0;
+    if (!(this.deadzoneActive && magnitude < this.deadzone) && magnitude > 0) {
+      const effectiveDeadzone = this.deadzoneActive ? this.deadzone : 0;
+      if (magnitude > effectiveDeadzone) {
+        const remapScale = effectiveDeadzone > 0
+          ? (magnitude - effectiveDeadzone) / (1 - effectiveDeadzone)
+          : magnitude;
+        const factor = remapScale / magnitude;
+        outX = normalizedX * factor;
+        outY = normalizedY * factor;
+      }
+    }
+
+    this.onMovement(this.isRightStick, outX, outY);
+  }
+
+  private resetStick(): void {
+    this.trackingTouchId = -1;
+    this.isPressed = false;
+    this.stickOffsetX = 0;
+    this.stickOffsetY = 0;
+    this.onMovement(this.isRightStick, 0, 0);
+    this.onRelease(this.isRightStick);
+  }
+
+  private handleTouch(event: TouchEvent): void {
+    event.stopPropagation();
+
+    if (event.type === TouchType.Down) {
+      const changed = event.changedTouches;
+      if (changed.length === 0 || this.trackingTouchId >= 0) {
+        return;
+      }
+      const touch = changed[0];
+      this.trackingTouchId = touch.id;
+      this.isPressed = true;
+      this.centerX = this.freeMode ? touch.x : this.areaWidth / 2;
+      this.centerY = this.freeMode ? touch.y : this.areaHeight / 2;
+      this.touchDownTime = Date.now();
+      this.deadzoneActive = true;
+      this.updateStickPosition(touch.x - this.centerX, touch.y - this.centerY);
+      return;
+    }
+
+    if (event.type === TouchType.Move) {
+      if (this.trackingTouchId < 0) {
+        return;
+      }
+      const touch = this.findTrackedTouch(event.touches);
+      if (touch !== null) {
+        this.updateStickPosition(touch.x - this.centerX, touch.y - this.centerY);
+      }
+      return;
+    }
+
+    if (event.type === TouchType.Up || event.type === TouchType.Cancel) {
+      const changed = event.changedTouches;
+      for (let i = 0; i < changed.length; i++) {
+        if (changed[i].id === this.trackingTouchId) {
+          this.resetStick();
+          return;
+        }
+      }
+    }
+  }
+
+  @Builder
+  private joystickVisual(centerX: number, centerY: number) {
+    Stack() {
+      Ellipse()
+        .width(this.stickRadius * 2)
+        .height(this.stickRadius * 2)
+        .fill('transparent')
+        .stroke('rgba(255, 255, 255, 0.18)')
+        .strokeWidth(1.5)
+        .position({ x: 0, y: 0 })
+      Ellipse()
+        .width(this.stickRadius * 2 * this.deadzone)
+        .height(this.stickRadius * 2 * this.deadzone)
+        .fill('transparent')
+        .stroke('rgba(255, 255, 255, 0.12)')
+        .strokeWidth(0.5)
+        .position({
+          x: this.stickRadius - this.stickRadius * this.deadzone,
+          y: this.stickRadius - this.stickRadius * this.deadzone,
+        })
+      Ellipse()
+        .width(this.innerRadius * 2)
+        .height(this.innerRadius * 2)
+        .fill(this.isPressed ? CONTROL_PRESSED : 'transparent')
+        .stroke(this.isPressed ? CONTROL_ACCENT : 'rgba(255, 255, 255, 0.35)')
+        .strokeWidth(1.5)
+        .strokeOpacity(this.isPressed ? 0.72 : 0.35)
+        .position({
+          x: this.stickRadius - this.innerRadius + this.stickOffsetX,
+          y: this.stickRadius - this.innerRadius + this.stickOffsetY,
+        })
+      Text(this.isRightStick ? 'R' : 'L')
+        .fontSize(11)
+        .fontColor('rgba(255, 255, 255, 0.35)')
+        .fontWeight(FontWeight.Medium)
+        .textAlign(TextAlign.Center)
+        .width(this.innerRadius * 2)
+        .height(this.innerRadius * 2)
+        .position({
+          x: this.stickRadius - this.innerRadius + this.stickOffsetX,
+          y: this.stickRadius - this.innerRadius + this.stickOffsetY,
+        })
+    }
+    .width(this.stickRadius * 2)
+    .height(this.stickRadius * 2)
+    .clip(false)
+    .position({ x: centerX - this.stickRadius, y: centerY - this.stickRadius })
+  }
+
+  build() {
+    Stack() {
+      Rect()
+        .width('100%')
+        .height('100%')
+        .fill('#01000000')
+
+      if (this.freeMode) {
+        if (this.isPressed) {
+          this.joystickVisual(this.centerX, this.centerY)
+        }
+      } else {
+        this.joystickVisual(this.areaWidth / 2, this.areaHeight / 2)
+      }
+    }
+    .width(this.areaWidth)
+    .height(this.areaHeight)
+    .clip(false)
+    .opacity(Math.max(0.5, this.opacityValue))
+    .hitTestBehavior(HitTestMode.Block)
+    .onTouch((event: TouchEvent) => {
+      this.handleTouch(event);
+    })
   }
 }
 
@@ -444,13 +649,32 @@ export struct NativeVirtualGamepadView {
 
   private neutralFill(name: string): string {
     if (this.isPressed(name)) {
-      return `rgba(255, 255, 255, ${Math.max(0.42, this.opacityValue * 0.86)})`;
+      return `rgba(80, 144, 255, ${Math.max(0.18, this.opacityValue * 0.45)})`;
     }
-    return `rgba(255, 255, 255, ${Math.max(0.13, this.opacityValue * 0.28)})`;
+    return 'transparent';
   }
 
   private neutralTextColor(name: string): string {
-    return this.isPressed(name) ? '#1B2430' : CONTROL_TEXT;
+    return this.isPressed(name) ? CONTROL_ACCENT : 'rgba(255, 255, 255, 0.55)';
+  }
+
+  private withAlpha(color: string, alpha: number): string {
+    const hex = Math.round(alpha * 255).toString(16).padStart(2, '0');
+    return `#${hex}${color.substring(1)}`;
+  }
+
+  private buttonBorderColor(name: string, accentColor: string): string {
+    if (accentColor !== '') {
+      return this.isPressed(name) ? accentColor : this.withAlpha(accentColor, 0.4);
+    }
+    return this.isPressed(name) ? 'rgba(80, 144, 255, 0.72)' : CONTROL_BORDER;
+  }
+
+  private buttonTextColor(name: string, accentColor: string): string {
+    if (accentColor !== '') {
+      return this.isPressed(name) ? accentColor : this.withAlpha(accentColor, 0.8);
+    }
+    return this.neutralTextColor(name);
   }
 
   @Builder
@@ -458,14 +682,14 @@ export struct NativeVirtualGamepadView {
     Text(label)
       .fontSize(label.length > 4 ? 10 : (label.length > 2 ? 11 : 18))
       .fontWeight(FontWeight.Bold)
-      .fontColor(accentColor === '' ? this.neutralTextColor(name) : CONTROL_TEXT)
+      .fontColor(this.buttonTextColor(name, accentColor))
       .textAlign(TextAlign.Center)
       .width(width)
       .height(height)
       .borderRadius(Math.min(width, height) / 2)
-      .backgroundColor(accentColor === '' ? this.neutralFill(name) : accentColor)
-      .opacity(accentColor === '' ? 1 : Math.max(0.45, this.isPressed(name) ? this.opacityValue : this.opacityValue * 0.82))
-      .border({ width: this.isPressed(name) ? 2 : 1, color: this.isPressed(name) ? CONTROL_TEXT : CONTROL_BORDER })
+      .backgroundColor(this.neutralFill(name))
+      .opacity(Math.max(0.48, this.opacityValue))
+      .border({ width: this.isPressed(name) ? 1.5 : 1, color: this.buttonBorderColor(name, accentColor) })
       .position({ x, y })
   }
 
@@ -478,37 +702,75 @@ export struct NativeVirtualGamepadView {
     visualRadius: number,
     handleRadius: number,
   ) {
-    Circle()
-      .width(visualRadius * 2)
-      .height(visualRadius * 2)
-      .fill(CONTROL_PRIMARY)
-      .opacity(Math.max(0.7, this.opacityValue))
-      .stroke(`rgba(255, 255, 255, ${Math.max(0.12, this.opacityValue * 0.28)})`)
-      .position({ x: originX - visualRadius, y: originY - visualRadius })
-    Circle()
-      .width(handleRadius * 2)
-      .height(handleRadius * 2)
-      .fill(CONTROL_PRESSED)
-      .opacity(Math.max(0.7, this.opacityValue))
-      .stroke(`rgba(255, 255, 255, ${Math.max(0.36, this.opacityValue)})`)
-      .position({ x: originX + handleX - handleRadius, y: originY + handleY - handleRadius })
+    Stack() {
+      Ellipse()
+        .width(visualRadius * 2)
+        .height(visualRadius * 2)
+        .fill('transparent')
+        .stroke('rgba(255, 255, 255, 0.18)')
+        .strokeWidth(1.5)
+        .position({ x: 0, y: 0 })
+      Ellipse()
+        .width(visualRadius * 2 * 0.15)
+        .height(visualRadius * 2 * 0.15)
+        .fill('transparent')
+        .stroke('rgba(255, 255, 255, 0.12)')
+        .strokeWidth(0.5)
+        .position({
+          x: visualRadius - visualRadius * 0.15,
+          y: visualRadius - visualRadius * 0.15,
+        })
+      Ellipse()
+        .width(handleRadius * 2)
+        .height(handleRadius * 2)
+        .fill(CONTROL_PRESSED)
+        .stroke(CONTROL_ACCENT)
+        .strokeWidth(1.5)
+        .strokeOpacity(0.72)
+        .position({
+          x: visualRadius - handleRadius + handleX,
+          y: visualRadius - handleRadius + handleY,
+        })
+      Text(visualRadius === LEFT_VISUAL_STICK_RADIUS ? 'L' : 'R')
+        .fontSize(11)
+        .fontColor('rgba(255, 255, 255, 0.35)')
+        .fontWeight(FontWeight.Medium)
+        .textAlign(TextAlign.Center)
+        .width(handleRadius * 2)
+        .height(handleRadius * 2)
+        .position({
+          x: visualRadius - handleRadius + handleX,
+          y: visualRadius - handleRadius + handleY,
+        })
+    }
+    .width(visualRadius * 2)
+    .height(visualRadius * 2)
+    .opacity(Math.max(0.5, this.opacityValue))
+    .clip(false)
+    .position({ x: originX - visualRadius, y: originY - visualRadius })
   }
 
   @Builder
   private idleStickHint(centerX: number, centerY: number, size: number) {
-    Circle()
-      .width(size)
-      .height(size)
-      .fill(CONTROL_PRIMARY)
-      .opacity(Math.max(0.7, this.opacityValue))
-      .stroke(`rgba(255, 255, 255, ${Math.max(0.12, this.opacityValue * 0.28)})`)
-      .position({ x: centerX - size / 2, y: centerY - size / 2 })
-    Circle()
-      .width(size * 0.42)
-      .height(size * 0.42)
-      .fill(CONTROL_PRESSED)
-      .opacity(Math.max(0.7, this.opacityValue))
-      .position({ x: centerX - size * 0.21, y: centerY - size * 0.21 })
+    Stack() {
+      Ellipse()
+        .width(size)
+        .height(size)
+        .fill('transparent')
+        .stroke('rgba(255, 255, 255, 0.15)')
+        .strokeWidth(1)
+      Ellipse()
+        .width(size * 0.42)
+        .height(size * 0.42)
+        .fill('transparent')
+        .stroke('rgba(255, 255, 255, 0.35)')
+        .strokeWidth(1.5)
+    }
+    .width(size)
+    .height(size)
+    .alignContent(Alignment.Center)
+    .opacity(Math.max(0.5, this.opacityValue))
+    .position({ x: centerX - size / 2, y: centerY - size / 2 })
   }
 
   build() {
