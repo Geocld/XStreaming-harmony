@@ -68,6 +68,8 @@ export default {
     'Vibration mode': 'Vibration mode',
     'By default, the WebView kernel is used for vibration. If the controller does not vibrate, try using the native vibration mode':
       'By default, the WebView kernel is used for vibration. If the controller does not vibrate, try using the native vibration mode',
+    'Native touch': 'Native touch',
+    'Enable native touch input': 'Enable native touch input',
     'Joystick dead zone': 'Joystick dead zone',
     'Config joystick dead zone': 'Config joystick dead zone',
     'Set region': 'Set region',

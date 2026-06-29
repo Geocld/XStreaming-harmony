@@ -14,6 +14,7 @@ import {useSelector} from 'react-redux';
 import {useTranslation} from 'react-i18next';
 import Spinner from '../components/Spinner';
 import NativeVirtualGamepad from '../components/NativeVirtualGamepad';
+import NativeTouchOverlay from '../components/NativeTouchOverlay';
 import PerfPanel from '../components/PerfPanel';
 import XcloudApi from '../xCloud';
 import {getSettings} from '../store/settingStore';
@@ -737,6 +738,18 @@ function NativeStreamScreen({navigation, route}) {
     handleExit();
   }, [handleExit]);
 
+  const handleNativePointerInput = React.useCallback(event => {
+    if (!settingsRef.current?.native_touch) {
+      return;
+    }
+
+    webrtcClientRef.current
+      ?.getChannelProcessor('input')
+      ?.queuePointerInput([event]);
+  }, []);
+
+  const videoFormat = settings.native_touch ? '' : settings.video_format;
+
   return (
     <View style={styles.container}>
       <Portal>
@@ -780,15 +793,23 @@ function NativeStreamScreen({navigation, route}) {
         </Modal>
       </Portal>
 
-      <RTCView
-        style={styles.video}
-        objectFit="contain"
-        streamURL={remote}
-        zOrder={0}
-        onDimensionsChange={event => {
-          logNativeStream('RTCView dimensionsChange:', event?.nativeEvent);
-        }}
-      />
+      <View style={styles.videoContainer}>
+        <RTCView
+          style={styles.video}
+          objectFit="contain"
+          streamURL={remote}
+          zOrder={0}
+          videoFormat={videoFormat}
+          onDimensionsChange={event => {
+            logNativeStream('RTCView dimensionsChange:', event?.nativeEvent);
+          }}
+        />
+        <NativeTouchOverlay
+          enabled={!!settings.native_touch && connectState === CONNECTED}
+          videoFormat={videoFormat}
+          onPointerInput={handleNativePointerInput}
+        />
+      </View>
 
       {showPerformance && !showModal ? (
         <PerfPanel performance={performance} />
@@ -819,6 +840,10 @@ const styles = StyleSheet.create({
   video: {
     width: '100%',
     height: '100%',
+    backgroundColor: '#000',
+  },
+  videoContainer: {
+    ...StyleSheet.absoluteFillObject,
     backgroundColor: '#000',
   },
   nativeGamepad: {

@@ -38,6 +38,7 @@ export type Settings = {
   edge_compensation: number;
   short_trigger: boolean;
   video_format: string;
+  native_touch: boolean;
   show_virtual_gamead: boolean;
   virtual_gamepad_opacity: number;
   virtual_gamepad_joystick: number;
@@ -101,6 +102,7 @@ const defaultSettings: Settings = {
   edge_compensation: 0,
   short_trigger: false,
   video_format: '',
+  native_touch: false,
   show_virtual_gamead: true,
   virtual_gamepad_opacity: 0.7,
   custom_virtual_gamepad: '',
@@ -147,9 +149,18 @@ const defaultSettings: Settings = {
   isDemo: false,
 };
 
+const normalizeSettings = (settings: Settings): Settings => {
+  const totalSettings = Object.assign({}, defaultSettings, settings);
+  if (totalSettings.native_touch) {
+    totalSettings.render_engine = 'native';
+    totalSettings.video_format = '';
+  }
+  return totalSettings;
+};
+
 export const saveSettings = (settings: Settings) => {
   log.info('SaveSettings:', settings);
-  const totalSettings = Object.assign({}, defaultSettings, settings);
+  const totalSettings = normalizeSettings(settings);
   // AsyncStorage.setItem(STORE_KEY, JSON.stringify(totalSettings));
   storage.setString(STORE_KEY, JSON.stringify(totalSettings));
 };
@@ -161,7 +172,7 @@ export const getSettings = (): Settings => {
   }
   try {
     const _settings = JSON.parse(settings) as Settings;
-    return Object.assign({}, defaultSettings, _settings);
+    return normalizeSettings(_settings);
   } catch {
     return defaultSettings;
   }

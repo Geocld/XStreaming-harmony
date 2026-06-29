@@ -101,6 +101,8 @@ export default {
     'Vibration mode': '振動模式',
     'By default, the WebView kernel is used for vibration. If the controller does not vibrate, try using the native vibration mode':
       '預設使用WebView內核振動，如出現手柄不振動，可以嘗試使用native振動模式',
+    'Native touch': '原生觸控',
+    'Enable native touch input': '啟用串流原生觸控輸入',
     'Vibration intensity': '振動強度',
     'Config vibration intensity of controller': '調節控制器振動強度',
     'Joystick dead zone': '搖桿死區',
