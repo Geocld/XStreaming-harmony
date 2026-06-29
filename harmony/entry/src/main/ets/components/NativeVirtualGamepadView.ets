@@ -10,7 +10,11 @@ const RIGHT_VISUAL_STICK_RADIUS: number = 66;
 const LEFT_VISUAL_HANDLE_RADIUS: number = 28;
 const RIGHT_VISUAL_HANDLE_RADIUS: number = 34;
 const FACE_BUTTON_SIZE: number = 48;
-const DPAD_BUTTON_SIZE: number = 48;
+const DPAD_SIZE: number = 108;
+const DPAD_CELL_SIZE: number = 36;
+const SYSTEM_BUTTON_HEIGHT: number = 34;
+const SYSTEM_SIDE_BUTTON_WIDTH: number = 66;
+const SYSTEM_GUIDE_BUTTON_SIZE: number = 42;
 const CONTROL_PRESSED: string = '#805090FF';
 const CONTROL_BORDER: string = '#2EFFFFFF';
 const CONTROL_ACCENT: string = '#5090FF';
@@ -385,24 +389,23 @@ export struct NativeVirtualGamepadView {
     const height = this.viewHeight;
     const center = width * 0.5;
     const freeJoystick = this.joystickMode === 1;
+    const dpadX = this.getDpadX();
+    const dpadY = this.getDpadY();
     return [
       new ButtonZone('LeftTrigger', 30, 40, 60, 60),
       new ButtonZone('RightTrigger', width - 90, 30, 60, 60),
       new ButtonZone('LeftShoulder', 30, 110, 50, 50),
       new ButtonZone('RightShoulder', width - 80, 100, 50, 50),
-      new ButtonZone('DPadUp', 86, height - 169, DPAD_BUTTON_SIZE, DPAD_BUTTON_SIZE),
-      new ButtonZone('DPadDown', 86, height - 79, DPAD_BUTTON_SIZE, DPAD_BUTTON_SIZE),
-      new ButtonZone('DPadLeft', 38, height - 124, DPAD_BUTTON_SIZE, DPAD_BUTTON_SIZE),
-      new ButtonZone('DPadRight', 134, height - 124, DPAD_BUTTON_SIZE, DPAD_BUTTON_SIZE),
+      new ButtonZone('DPad', dpadX, dpadY, DPAD_SIZE, DPAD_SIZE),
       new ButtonZone('A', width - 124, height - 79, FACE_BUTTON_SIZE, FACE_BUTTON_SIZE),
       new ButtonZone('B', width - 79, height - 124, FACE_BUTTON_SIZE, FACE_BUTTON_SIZE),
       new ButtonZone('X', width - 164, height - 124, FACE_BUTTON_SIZE, FACE_BUTTON_SIZE),
       new ButtonZone('Y', width - 124, height - 169, FACE_BUTTON_SIZE, FACE_BUTTON_SIZE),
       new ButtonZone('LeftThumb', 225, height - (freeJoystick ? 80 : 130), 50, 50),
       new ButtonZone('RightThumb', width - (freeJoystick ? 275 : 285), height - (freeJoystick ? 80 : 90), 50, 50),
-      new ButtonZone('View', center - 100, height - 55, 50, 50),
-      new ButtonZone('Nexus', center - 25, height - 55, 50, 50),
-      new ButtonZone('Menu', center + 60, height - 55, 50, 50),
+      new ButtonZone('View', center - 111, height - 50, SYSTEM_SIDE_BUTTON_WIDTH, SYSTEM_BUTTON_HEIGHT),
+      new ButtonZone('Nexus', center - 21, height - 54, SYSTEM_GUIDE_BUTTON_SIZE, SYSTEM_GUIDE_BUTTON_SIZE),
+      new ButtonZone('Menu', center + 45, height - 50, SYSTEM_SIDE_BUTTON_WIDTH, SYSTEM_BUTTON_HEIGHT),
     ];
   }
 
@@ -496,6 +499,41 @@ export struct NativeVirtualGamepadView {
       return -1;
     }
     return Math.round(value * 100) / 100;
+  }
+
+  private getDpadX(): number {
+    return 50;
+  }
+
+  private getDpadY(): number {
+    return this.viewHeight - 172;
+  }
+
+  private appendDpadState(state: NativeGamepadReport, point: TouchPoint): string {
+    const localX = point.x - this.getDpadX();
+    const localY = point.y - this.getDpadY();
+    const oneThird = DPAD_SIZE / 3;
+    const twoThirds = oneThird * 2;
+    let pressedTargets = '';
+
+    if (localX < oneThird) {
+      state.DPadLeft = 1;
+      pressedTargets += 'DPadLeft|';
+    }
+    if (localX > twoThirds) {
+      state.DPadRight = 1;
+      pressedTargets += 'DPadRight|';
+    }
+    if (localY < oneThird) {
+      state.DPadUp = 1;
+      pressedTargets += 'DPadUp|';
+    }
+    if (localY > twoThirds) {
+      state.DPadDown = 1;
+      pressedTargets += 'DPadDown|';
+    }
+
+    return pressedTargets;
   }
 
   private getStickFrame(point: TouchPoint, origin: StickOrigin): StickFrame {
@@ -595,6 +633,8 @@ export struct NativeVirtualGamepadView {
             nextLeftHandleY = frame.handleY;
           }
         }
+      } else if (target === 'DPad') {
+        nextPressedTargets += this.appendDpadState(state, point);
       } else {
         this.setButton(state, target);
         if (target !== 'None') {
@@ -691,6 +731,147 @@ export struct NativeVirtualGamepadView {
       .opacity(Math.max(0.48, this.opacityValue))
       .border({ width: this.isPressed(name) ? 1.5 : 1, color: this.buttonBorderColor(name, accentColor) })
       .position({ x, y })
+  }
+
+  @Builder
+  private dpadCell(
+    name: string,
+    label: string,
+    x: number,
+    y: number,
+    topLeft: number,
+    topRight: number,
+    bottomLeft: number,
+    bottomRight: number,
+  ) {
+    Column() {
+      Text(label)
+        .fontSize(14)
+        .fontWeight(FontWeight.Bold)
+        .fontColor(this.isPressed(name) ? CONTROL_ACCENT : 'rgba(255, 255, 255, 0.52)')
+    }
+    .width(DPAD_CELL_SIZE)
+    .height(DPAD_CELL_SIZE)
+    .justifyContent(FlexAlign.Center)
+    .backgroundColor(this.neutralFill(name))
+    .borderRadius({
+      topLeft: topLeft,
+      topRight: topRight,
+      bottomLeft: bottomLeft,
+      bottomRight: bottomRight,
+    })
+    .border({
+      width: this.isPressed(name) ? 1.5 : 1,
+      color: this.isPressed(name) ? 'rgba(80, 144, 255, 0.72)' : 'rgba(255, 255, 255, 0.18)',
+    })
+    .position({ x, y })
+  }
+
+  @Builder
+  private dpadVisual(x: number, y: number) {
+    Stack() {
+      Rect()
+        .width(DPAD_SIZE)
+        .height(DPAD_SIZE)
+        .fill('#01000000')
+        .borderRadius(14)
+      this.dpadCell(
+        'DPadUp',
+        '▴',
+        DPAD_CELL_SIZE,
+        0,
+        14,
+        14,
+        0,
+        0,
+      )
+      this.dpadCell(
+        'DPadLeft',
+        '◂',
+        0,
+        DPAD_CELL_SIZE,
+        14,
+        0,
+        14,
+        0,
+      )
+      Circle()
+        .width(8)
+        .height(8)
+        .fill('#FFFFFF')
+        .fillOpacity(0.12)
+        .position({ x: DPAD_CELL_SIZE + 14, y: DPAD_CELL_SIZE + 14 })
+      this.dpadCell(
+        'DPadRight',
+        '▸',
+        DPAD_CELL_SIZE * 2,
+        DPAD_CELL_SIZE,
+        0,
+        14,
+        0,
+        14,
+      )
+      this.dpadCell(
+        'DPadDown',
+        '▾',
+        DPAD_CELL_SIZE,
+        DPAD_CELL_SIZE * 2,
+        0,
+        0,
+        14,
+        14,
+      )
+    }
+    .width(DPAD_SIZE)
+    .height(DPAD_SIZE)
+    .opacity(Math.max(0.48, this.opacityValue))
+    .position({ x, y })
+  }
+
+  @Builder
+  private systemSideButton(name: string, icon: string, label: string, x: number, y: number) {
+    Column() {
+      Row({ space: 4 }) {
+        Text(icon)
+          .fontSize(13)
+          .fontColor(this.isPressed(name) ? CONTROL_ACCENT : 'rgba(255, 255, 255, 0.42)')
+        Text(label)
+          .fontSize(8)
+          .fontWeight(FontWeight.Medium)
+          .fontColor(this.isPressed(name) ? CONTROL_ACCENT : 'rgba(255, 255, 255, 0.42)')
+      }
+    }
+    .width(SYSTEM_SIDE_BUTTON_WIDTH)
+    .height(SYSTEM_BUTTON_HEIGHT)
+    .justifyContent(FlexAlign.Center)
+    .backgroundColor(this.neutralFill(name))
+    .borderRadius(SYSTEM_BUTTON_HEIGHT / 2)
+    .border({
+      width: this.isPressed(name) ? 1.5 : 1,
+      color: this.isPressed(name) ? 'rgba(80, 144, 255, 0.72)' : 'rgba(255, 255, 255, 0.12)',
+    })
+    .opacity(Math.max(0.48, this.opacityValue))
+    .position({ x, y })
+  }
+
+  @Builder
+  private guideButton(x: number, y: number) {
+    Column() {
+      Text('◉')
+        .fontSize(18)
+        .fontColor(this.isPressed('Nexus') ? CONTROL_ACCENT : 'rgba(126, 184, 224, 0.6)')
+    }
+    .width(SYSTEM_GUIDE_BUTTON_SIZE)
+    .height(SYSTEM_GUIDE_BUTTON_SIZE)
+    .justifyContent(FlexAlign.Center)
+    .backgroundColor(this.neutralFill('Nexus'))
+    .borderRadius(SYSTEM_GUIDE_BUTTON_SIZE / 2)
+    .border({
+      width: this.isPressed('Nexus') ? 1.5 : 1.5,
+      color: this.isPressed('Nexus') ? 'rgba(80, 144, 255, 0.72)' : 'rgba(126, 184, 224, 0.25)',
+    })
+    .opacity(Math.max(0.48, this.opacityValue))
+    .position({ x, y })
   }
 
   @Builder
@@ -807,10 +988,7 @@ export struct NativeVirtualGamepadView {
           this.gamepadButton('RightTrigger', 'RT', this.viewWidth - 90, 30, 60, 60, '')
           this.gamepadButton('LeftShoulder', 'LB', 30, 110, 50, 50, '')
           this.gamepadButton('RightShoulder', 'RB', this.viewWidth - 80, 100, 50, 50, '')
-          this.gamepadButton('DPadUp', '^', 86, this.viewHeight - 169, DPAD_BUTTON_SIZE, DPAD_BUTTON_SIZE, '')
-          this.gamepadButton('DPadDown', 'v', 86, this.viewHeight - 79, DPAD_BUTTON_SIZE, DPAD_BUTTON_SIZE, '')
-          this.gamepadButton('DPadLeft', '<', 38, this.viewHeight - 124, DPAD_BUTTON_SIZE, DPAD_BUTTON_SIZE, '')
-          this.gamepadButton('DPadRight', '>', 134, this.viewHeight - 124, DPAD_BUTTON_SIZE, DPAD_BUTTON_SIZE, '')
+          this.dpadVisual(this.getDpadX(), this.getDpadY())
           this.gamepadButton('A', 'A', this.viewWidth - 124, this.viewHeight - 79, FACE_BUTTON_SIZE, FACE_BUTTON_SIZE, '#7DB700')
           this.gamepadButton('B', 'B', this.viewWidth - 79, this.viewHeight - 124, FACE_BUTTON_SIZE, FACE_BUTTON_SIZE, '#EF4E29')
           this.gamepadButton('X', 'X', this.viewWidth - 164, this.viewHeight - 124, FACE_BUTTON_SIZE, FACE_BUTTON_SIZE, '#009FEB')
@@ -833,9 +1011,9 @@ export struct NativeVirtualGamepadView {
             50,
             '',
           )
-          this.gamepadButton('View', 'View', this.viewWidth * 0.5 - 100, this.viewHeight - 55, 50, 50, '')
-          this.gamepadButton('Nexus', 'Xbox', this.viewWidth * 0.5 - 25, this.viewHeight - 55, 50, 50, '')
-          this.gamepadButton('Menu', 'Menu', this.viewWidth * 0.5 + 60, this.viewHeight - 55, 50, 50, '')
+          this.systemSideButton('View', '◂', 'VIEW', this.viewWidth * 0.5 - 111, this.viewHeight - 50)
+          this.guideButton(this.viewWidth * 0.5 - 21, this.viewHeight - 54)
+          this.systemSideButton('Menu', '▸', 'MENU', this.viewWidth * 0.5 + 45, this.viewHeight - 50)
         }
       }
       .width('100%')

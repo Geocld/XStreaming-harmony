@@ -19,7 +19,6 @@ const bases = [
     type: 'radio',
     title: t('renderEngineTitle'),
     description: t('renderEngineDesc'),
-    tips: t('renderEngineTips'),
     data: [
       {value: 'native', text: t('Native')},
       {value: 'web', text: t('Webview')},

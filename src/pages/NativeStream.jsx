@@ -172,15 +172,36 @@ function NativeStreamScreen({navigation, route}) {
   const performanceTimerRef = React.useRef(null);
   const streamApiRef = React.useRef(null);
   const keepaliveTimerRef = React.useRef(null);
+  const nexusTimerRef = React.useRef(null);
+  const nexusPressedRef = React.useRef(false);
+  const lastGamepadStateRef = React.useRef(createGamepadState());
   const exitStartedRef = React.useRef(false);
   const startStartedRef = React.useRef(false);
   const settingsRef = React.useRef(settings);
 
+  const sendGamepadState = React.useCallback(state => {
+    const nextState = {
+      ...createGamepadState(),
+      ...(state || {}),
+      Nexus: nexusPressedRef.current ? 1 : state?.Nexus || 0,
+    };
+    lastGamepadStateRef.current = nextState;
+    webrtcClientRef.current?.setGamepadState(nextState);
+  }, []);
+
   const clearGamepadState = React.useCallback(() => {
-    webrtcClientRef.current?.setGamepadState(createGamepadState());
+    const nextState = createGamepadState();
+    lastGamepadStateRef.current = nextState;
+    webrtcClientRef.current?.setGamepadState(nextState);
   }, []);
 
   const cleanup = React.useCallback(async () => {
+    if (nexusTimerRef.current) {
+      clearTimeout(nexusTimerRef.current);
+      nexusTimerRef.current = null;
+    }
+    nexusPressedRef.current = false;
+    lastGamepadStateRef.current = createGamepadState();
     if (keepaliveTimerRef.current) {
       clearInterval(keepaliveTimerRef.current);
       keepaliveTimerRef.current = null;
@@ -572,7 +593,7 @@ function NativeStreamScreen({navigation, route}) {
       const rightThumbYAxis = state.IsUsb
         ? -state.RightThumbYAxis
         : state.RightThumbYAxis;
-      webrtcClientRef.current.setGamepadState({
+      sendGamepadState({
         ...state,
         GamepadIndex: gamepadIndex,
         LeftThumbYAxis: leftThumbYAxis,
@@ -587,7 +608,7 @@ function NativeStreamScreen({navigation, route}) {
         if (!state || !webrtcClientRef.current || !showVirtualGamepad) {
           return;
         }
-        webrtcClientRef.current.setGamepadState(state);
+        sendGamepadState(state);
       },
     );
 
@@ -595,7 +616,7 @@ function NativeStreamScreen({navigation, route}) {
       physicalGamepadSubscription.remove();
       nativeGamepadSubscription.remove();
     };
-  }, [showVirtualGamepad]);
+  }, [sendGamepadState, showVirtualGamepad]);
 
   React.useEffect(() => {
     const beforeRemoveSubscription = navigation.addListener(
@@ -682,6 +703,35 @@ function NativeStreamScreen({navigation, route}) {
     setShowModal(false);
   }, [clearGamepadState, showVirtualGamepad]);
 
+  const handleNexusPress = React.useCallback(durationMs => {
+    if (nexusTimerRef.current) {
+      clearTimeout(nexusTimerRef.current);
+      nexusTimerRef.current = null;
+    }
+
+    nexusPressedRef.current = true;
+    const pressState = {
+      ...createGamepadState(),
+      ...lastGamepadStateRef.current,
+      Nexus: 1,
+    };
+    lastGamepadStateRef.current = pressState;
+    webrtcClientRef.current?.setGamepadState(pressState);
+    setShowModal(false);
+
+    nexusTimerRef.current = setTimeout(() => {
+      nexusPressedRef.current = false;
+      const releaseState = {
+        ...createGamepadState(),
+        ...lastGamepadStateRef.current,
+        Nexus: 0,
+      };
+      lastGamepadStateRef.current = releaseState;
+      webrtcClientRef.current?.setGamepadState(releaseState);
+      nexusTimerRef.current = null;
+    }, durationMs);
+  }, []);
+
   const handleDisconnectFromMenu = React.useCallback(() => {
     setShowModal(false);
     handleExit();
@@ -706,6 +756,19 @@ function NativeStreamScreen({navigation, route}) {
                     title={t('Toggle Virtual Controller')}
                     onPress={handleToggleVirtualGamepad}
                   />
+                  {connectState === CONNECTED ? (
+                    <List.Item
+                      title={t('Press Nexus')}
+                      onPress={() => handleNexusPress(120)}
+                    />
+                  ) : null}
+                  {connectState === CONNECTED &&
+                  route.params?.streamType !== 'cloud' ? (
+                    <List.Item
+                      title={t('Long press Nexus')}
+                      onPress={() => handleNexusPress(1000)}
+                    />
+                  ) : null}
                   <List.Item
                     title={t('Disconnect')}
                     onPress={handleDisconnectFromMenu}
@@ -767,7 +830,7 @@ const styles = StyleSheet.create({
     marginRight: '28%',
   },
   modalList: {
-    maxHeight: 220,
+    maxHeight: 320,
   },
   loadingPanel: {
     ...StyleSheet.absoluteFillObject,
