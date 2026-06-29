@@ -11,7 +11,7 @@ import games from '../mock/games.json';
 
 const log = debugFactory('TitleDetailScreen');
 
-const warnTitles = ['MINECRAFTDUNGEONS', 'MICROSOFTFLIGHTSIMULATOR'];
+const warnTitles = [];
 
 function TitleDetail({navigation, route}) {
   const {t} = useTranslation();

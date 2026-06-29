@@ -1,15 +1,20 @@
 import React from 'react';
 import {requireNativeComponent} from 'react-native';
+import {getSettings} from '../store/settingStore';
 
 const NativeVirtualGamepadView = requireNativeComponent(
   'NativeVirtualGamepadView',
 );
 
-function NativeVirtualGamepad({opacity = 0.7, joystickMode = 1, style}) {
+function NativeVirtualGamepad({opacity, joystickMode = 1, style}) {
+  const settings = getSettings();
+  const opacityValue =
+    typeof opacity === 'number' ? opacity : settings.virtual_gamepad_opacity;
+
   return (
     <NativeVirtualGamepadView
       style={style}
-      opacityValue={opacity}
+      opacityValue={opacityValue}
       joystickMode={joystickMode}
     />
   );

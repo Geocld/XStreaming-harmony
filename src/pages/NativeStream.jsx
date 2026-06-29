@@ -797,7 +797,7 @@ function NativeStreamScreen({navigation, route}) {
       {showVirtualGamepad && !showModal ? (
         <NativeVirtualGamepad
           style={styles.nativeGamepad}
-          opacity={settings.virtual_gamepad_opacity}
+          opacity={settings.virtual_gamepad_opacity ?? 0.7}
           joystickMode={settings.virtual_gamepad_joystick}
         />
       ) : null}

@@ -657,7 +657,9 @@ class webRTCClient {
                       let currentDecodeTime =
                         (totalDecodeTimeDiff / framesDecodedDiff) * 1000;
 
-                      // Fix decode time is incorrect in android
+                      // Fix decode time is incorrect
+                      currentDecodeTime = currentDecodeTime / 2;
+                      
                       if (currentDecodeTime > 20) {
                         currentDecodeTime -= 20;
                       }

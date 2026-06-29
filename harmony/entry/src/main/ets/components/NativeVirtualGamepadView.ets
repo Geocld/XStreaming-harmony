@@ -16,7 +16,8 @@ const SYSTEM_BUTTON_HEIGHT: number = 34;
 const SYSTEM_SIDE_BUTTON_WIDTH: number = 66;
 const SYSTEM_GUIDE_BUTTON_SIZE: number = 42;
 const CONTROL_PRESSED: string = '#805090FF';
-const CONTROL_BORDER: string = '#2EFFFFFF';
+const CONTROL_SURFACE: string = 'rgba(0, 0, 0, 0.20)';
+const CONTROL_BORDER: string = '#7AFFFFFF';
 const CONTROL_ACCENT: string = '#5090FF';
 
 interface NativeVirtualGamepadViewProps extends ViewBaseProps {
@@ -245,14 +246,14 @@ struct NativeMoonlightJoystick {
         .width(this.stickRadius * 2)
         .height(this.stickRadius * 2)
         .fill('transparent')
-        .stroke('rgba(255, 255, 255, 0.18)')
+        .stroke('rgba(255, 255, 255, 0.42)')
         .strokeWidth(1.5)
         .position({ x: 0, y: 0 })
       Ellipse()
         .width(this.stickRadius * 2 * this.deadzone)
         .height(this.stickRadius * 2 * this.deadzone)
         .fill('transparent')
-        .stroke('rgba(255, 255, 255, 0.12)')
+        .stroke('rgba(255, 255, 255, 0.24)')
         .strokeWidth(0.5)
         .position({
           x: this.stickRadius - this.stickRadius * this.deadzone,
@@ -271,7 +272,7 @@ struct NativeMoonlightJoystick {
         })
       Text(this.isRightStick ? 'R' : 'L')
         .fontSize(11)
-        .fontColor('rgba(255, 255, 255, 0.35)')
+        .fontColor('rgba(255, 255, 255, 0.72)')
         .fontWeight(FontWeight.Medium)
         .textAlign(TextAlign.Center)
         .width(this.innerRadius * 2)
@@ -305,7 +306,7 @@ struct NativeMoonlightJoystick {
     .width(this.areaWidth)
     .height(this.areaHeight)
     .clip(false)
-    .opacity(Math.max(0.5, this.opacityValue))
+    .opacity(this.opacityValue)
     .hitTestBehavior(HitTestMode.Block)
     .onTouch((event: TouchEvent) => {
       this.handleTouch(event);
@@ -351,8 +352,9 @@ export struct NativeVirtualGamepadView {
     if (!descriptor || !descriptor.props) {
       return;
     }
-    this.opacityValue =
-      typeof descriptor.props.opacityValue === 'number' ? descriptor.props.opacityValue : 0.7;
+    this.opacityValue = this.normalizeOpacity(
+      typeof descriptor.props.opacityValue === 'number' ? descriptor.props.opacityValue : 0.7,
+    );
     this.joystickMode =
       typeof descriptor.props.joystickMode === 'number' ? descriptor.props.joystickMode : 1;
   }
@@ -687,15 +689,25 @@ export struct NativeVirtualGamepadView {
     return this.pressedTargets.indexOf(`|${name}|`) >= 0;
   }
 
+  private normalizeOpacity(value: number): number {
+    if (value > 1) {
+      return 1;
+    }
+    if (value < 0) {
+      return 0;
+    }
+    return value;
+  }
+
   private neutralFill(name: string): string {
     if (this.isPressed(name)) {
-      return `rgba(80, 144, 255, ${Math.max(0.18, this.opacityValue * 0.45)})`;
+      return 'rgba(80, 144, 255, 0.52)';
     }
-    return 'transparent';
+    return CONTROL_SURFACE;
   }
 
   private neutralTextColor(name: string): string {
-    return this.isPressed(name) ? CONTROL_ACCENT : 'rgba(255, 255, 255, 0.55)';
+    return this.isPressed(name) ? '#A8C9FF' : 'rgba(255, 255, 255, 0.82)';
   }
 
   private withAlpha(color: string, alpha: number): string {
@@ -705,9 +717,9 @@ export struct NativeVirtualGamepadView {
 
   private buttonBorderColor(name: string, accentColor: string): string {
     if (accentColor !== '') {
-      return this.isPressed(name) ? accentColor : this.withAlpha(accentColor, 0.4);
+      return this.isPressed(name) ? accentColor : this.withAlpha(accentColor, 0.72);
     }
-    return this.isPressed(name) ? 'rgba(80, 144, 255, 0.72)' : CONTROL_BORDER;
+    return this.isPressed(name) ? 'rgba(80, 144, 255, 0.92)' : CONTROL_BORDER;
   }
 
   private buttonTextColor(name: string, accentColor: string): string {
@@ -728,7 +740,7 @@ export struct NativeVirtualGamepadView {
       .height(height)
       .borderRadius(Math.min(width, height) / 2)
       .backgroundColor(this.neutralFill(name))
-      .opacity(Math.max(0.48, this.opacityValue))
+      .opacity(this.opacityValue)
       .border({ width: this.isPressed(name) ? 1.5 : 1, color: this.buttonBorderColor(name, accentColor) })
       .position({ x, y })
   }
@@ -748,7 +760,7 @@ export struct NativeVirtualGamepadView {
       Text(label)
         .fontSize(14)
         .fontWeight(FontWeight.Bold)
-        .fontColor(this.isPressed(name) ? CONTROL_ACCENT : 'rgba(255, 255, 255, 0.52)')
+        .fontColor(this.isPressed(name) ? '#A8C9FF' : 'rgba(255, 255, 255, 0.82)')
     }
     .width(DPAD_CELL_SIZE)
     .height(DPAD_CELL_SIZE)
@@ -762,7 +774,7 @@ export struct NativeVirtualGamepadView {
     })
     .border({
       width: this.isPressed(name) ? 1.5 : 1,
-      color: this.isPressed(name) ? 'rgba(80, 144, 255, 0.72)' : 'rgba(255, 255, 255, 0.18)',
+      color: this.isPressed(name) ? 'rgba(80, 144, 255, 0.92)' : 'rgba(255, 255, 255, 0.50)',
     })
     .position({ x, y })
   }
@@ -799,7 +811,7 @@ export struct NativeVirtualGamepadView {
         .width(8)
         .height(8)
         .fill('#FFFFFF')
-        .fillOpacity(0.12)
+        .fillOpacity(0.28)
         .position({ x: DPAD_CELL_SIZE + 14, y: DPAD_CELL_SIZE + 14 })
       this.dpadCell(
         'DPadRight',
@@ -824,7 +836,7 @@ export struct NativeVirtualGamepadView {
     }
     .width(DPAD_SIZE)
     .height(DPAD_SIZE)
-    .opacity(Math.max(0.48, this.opacityValue))
+    .opacity(this.opacityValue)
     .position({ x, y })
   }
 
@@ -834,11 +846,11 @@ export struct NativeVirtualGamepadView {
       Row({ space: 4 }) {
         Text(icon)
           .fontSize(13)
-          .fontColor(this.isPressed(name) ? CONTROL_ACCENT : 'rgba(255, 255, 255, 0.42)')
+          .fontColor(this.isPressed(name) ? '#A8C9FF' : 'rgba(255, 255, 255, 0.78)')
         Text(label)
           .fontSize(8)
           .fontWeight(FontWeight.Medium)
-          .fontColor(this.isPressed(name) ? CONTROL_ACCENT : 'rgba(255, 255, 255, 0.42)')
+          .fontColor(this.isPressed(name) ? '#A8C9FF' : 'rgba(255, 255, 255, 0.78)')
       }
     }
     .width(SYSTEM_SIDE_BUTTON_WIDTH)
@@ -848,9 +860,9 @@ export struct NativeVirtualGamepadView {
     .borderRadius(SYSTEM_BUTTON_HEIGHT / 2)
     .border({
       width: this.isPressed(name) ? 1.5 : 1,
-      color: this.isPressed(name) ? 'rgba(80, 144, 255, 0.72)' : 'rgba(255, 255, 255, 0.12)',
+      color: this.isPressed(name) ? 'rgba(80, 144, 255, 0.92)' : 'rgba(255, 255, 255, 0.46)',
     })
-    .opacity(Math.max(0.48, this.opacityValue))
+    .opacity(this.opacityValue)
     .position({ x, y })
   }
 
@@ -859,7 +871,7 @@ export struct NativeVirtualGamepadView {
     Column() {
       Text('◉')
         .fontSize(18)
-        .fontColor(this.isPressed('Nexus') ? CONTROL_ACCENT : 'rgba(126, 184, 224, 0.6)')
+        .fontColor(this.isPressed('Nexus') ? '#A8C9FF' : 'rgba(166, 214, 255, 0.88)')
     }
     .width(SYSTEM_GUIDE_BUTTON_SIZE)
     .height(SYSTEM_GUIDE_BUTTON_SIZE)
@@ -868,9 +880,9 @@ export struct NativeVirtualGamepadView {
     .borderRadius(SYSTEM_GUIDE_BUTTON_SIZE / 2)
     .border({
       width: this.isPressed('Nexus') ? 1.5 : 1.5,
-      color: this.isPressed('Nexus') ? 'rgba(80, 144, 255, 0.72)' : 'rgba(126, 184, 224, 0.25)',
+      color: this.isPressed('Nexus') ? 'rgba(80, 144, 255, 0.92)' : 'rgba(126, 184, 224, 0.55)',
     })
-    .opacity(Math.max(0.48, this.opacityValue))
+    .opacity(this.opacityValue)
     .position({ x, y })
   }
 
@@ -888,14 +900,14 @@ export struct NativeVirtualGamepadView {
         .width(visualRadius * 2)
         .height(visualRadius * 2)
         .fill('transparent')
-        .stroke('rgba(255, 255, 255, 0.18)')
+        .stroke('rgba(255, 255, 255, 0.42)')
         .strokeWidth(1.5)
         .position({ x: 0, y: 0 })
       Ellipse()
         .width(visualRadius * 2 * 0.15)
         .height(visualRadius * 2 * 0.15)
         .fill('transparent')
-        .stroke('rgba(255, 255, 255, 0.12)')
+        .stroke('rgba(255, 255, 255, 0.24)')
         .strokeWidth(0.5)
         .position({
           x: visualRadius - visualRadius * 0.15,
@@ -914,7 +926,7 @@ export struct NativeVirtualGamepadView {
         })
       Text(visualRadius === LEFT_VISUAL_STICK_RADIUS ? 'L' : 'R')
         .fontSize(11)
-        .fontColor('rgba(255, 255, 255, 0.35)')
+        .fontColor('rgba(255, 255, 255, 0.72)')
         .fontWeight(FontWeight.Medium)
         .textAlign(TextAlign.Center)
         .width(handleRadius * 2)
@@ -926,7 +938,7 @@ export struct NativeVirtualGamepadView {
     }
     .width(visualRadius * 2)
     .height(visualRadius * 2)
-    .opacity(Math.max(0.5, this.opacityValue))
+    .opacity(this.opacityValue)
     .clip(false)
     .position({ x: originX - visualRadius, y: originY - visualRadius })
   }
@@ -938,19 +950,19 @@ export struct NativeVirtualGamepadView {
         .width(size)
         .height(size)
         .fill('transparent')
-        .stroke('rgba(255, 255, 255, 0.15)')
+        .stroke('rgba(255, 255, 255, 0.36)')
         .strokeWidth(1)
       Ellipse()
         .width(size * 0.42)
         .height(size * 0.42)
         .fill('transparent')
-        .stroke('rgba(255, 255, 255, 0.35)')
+        .stroke('rgba(255, 255, 255, 0.70)')
         .strokeWidth(1.5)
     }
     .width(size)
     .height(size)
     .alignContent(Alignment.Center)
-    .opacity(Math.max(0.5, this.opacityValue))
+    .opacity(this.opacityValue)
     .position({ x: centerX - size / 2, y: centerY - size / 2 })
   }
 
