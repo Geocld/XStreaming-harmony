@@ -24,8 +24,18 @@
         "name": "ohos.permission.VIBRATE"
       },
       {
+        "name" : "ohos.permission.CAMERA",
+        "reason": "$string:permission_reason_camera",
+        "usedScene": {
+          "abilities": [
+            "EntryAbility"
+          ],
+          "when": "inuse"
+        }
+      },
+      {
         "name": "ohos.permission.MICROPHONE",
-        "reason": "$string:microphone",
+        "reason": "$string:permission_reason_microphone",
         "usedScene": {
           "abilities": [
             "EntryAbility"
