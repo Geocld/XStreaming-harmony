@@ -19,6 +19,11 @@ import XcloudApi from '../xCloud';
 import {getSettings} from '../store/settingStore';
 import webRTCClient from '../webrtc';
 import {debugFactory} from '../utils/debug';
+import {
+  createRumbleHandler,
+  subscribePhysicalGamepad,
+} from '../input/gamepadInput';
+import {RTNXal} from 'rtn-xal';
 
 const log = debugFactory('NativeStreamScreen');
 
@@ -169,6 +174,7 @@ function NativeStreamScreen({navigation, route}) {
   const keepaliveTimerRef = React.useRef(null);
   const exitStartedRef = React.useRef(false);
   const startStartedRef = React.useRef(false);
+  const settingsRef = React.useRef(settings);
 
   const clearGamepadState = React.useCallback(() => {
     webrtcClientRef.current?.setGamepadState(createGamepadState());
@@ -217,6 +223,11 @@ function NativeStreamScreen({navigation, route}) {
       }
     }
 
+    RTNXal?.sendCommand(0, 0, 0, 0);
+    RTNXal?.setNativeGamepadMode?.(false);
+    if (settingsRef.current?.bind_usb_device) {
+      RTNXal?.stopUsb();
+    }
     Orientation.unlockAllOrientations();
   }, []);
 
@@ -322,7 +333,7 @@ function NativeStreamScreen({navigation, route}) {
       client.setSupportedSystemUis(DEFAULT_SUPPORTED_SYSTEM_UIS);
       client.setSystemUiHandler(handleNoopStreamingMessage);
       client.setMessageHandler(handleNoopStreamingMessage);
-      client.setRumbleHandler(() => {});
+      client.setRumbleHandler(createRumbleHandler(settings, RTNXal));
 
       if (settings.coop) {
         client.setCoop();
@@ -440,13 +451,7 @@ function NativeStreamScreen({navigation, route}) {
 
       return client;
     },
-    [
-      handleExit,
-      sendFrameMetadata,
-      startKeepalive,
-      startKeyframeRequests,
-      t,
-    ],
+    [handleExit, sendFrameMetadata, startKeepalive, startKeyframeRequests, t],
   );
 
   const startNativeStream = React.useCallback(async () => {
@@ -460,6 +465,11 @@ function NativeStreamScreen({navigation, route}) {
 
       const settings = route.params?.settings || getSettings();
       setSettings(settings);
+      settingsRef.current = settings;
+      RTNXal?.setNativeGamepadMode?.(true);
+      if (settings.bind_usb_device) {
+        RTNXal?.startUsb();
+      }
       const streamApi = createStreamApi();
       streamApiRef.current = streamApi;
 
@@ -536,7 +546,7 @@ function NativeStreamScreen({navigation, route}) {
     handleExit,
     route.params?.sessionId,
     route.params?.settings,
-    startKeepalive,
+    route.params?.streamType,
     t,
   ]);
 
@@ -549,6 +559,27 @@ function NativeStreamScreen({navigation, route}) {
   }, [cleanup, startNativeStream]);
 
   React.useEffect(() => {
+    const physicalGamepadSubscription = subscribePhysicalGamepad(state => {
+      if (!state || !webrtcClientRef.current) {
+        return;
+      }
+      const gamepadIndex = settingsRef.current?.coop
+        ? Math.max(0, Math.min(1, Number(state.GamepadIndex) || 0))
+        : 0;
+      const leftThumbYAxis = state.IsUsb
+        ? -state.LeftThumbYAxis
+        : state.LeftThumbYAxis;
+      const rightThumbYAxis = state.IsUsb
+        ? -state.RightThumbYAxis
+        : state.RightThumbYAxis;
+      webrtcClientRef.current.setGamepadState({
+        ...state,
+        GamepadIndex: gamepadIndex,
+        LeftThumbYAxis: leftThumbYAxis,
+        RightThumbYAxis: rightThumbYAxis,
+      });
+    });
+
     const nativeGamepadSubscription = DeviceEventEmitter.addListener(
       'NativeVirtualGamepadReport',
       event => {
@@ -561,6 +592,7 @@ function NativeStreamScreen({navigation, route}) {
     );
 
     return () => {
+      physicalGamepadSubscription.remove();
       nativeGamepadSubscription.remove();
     };
   }, [showVirtualGamepad]);

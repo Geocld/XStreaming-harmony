@@ -17,6 +17,7 @@ RTNXal::RTNXal(const ArkTSTurboModule::Context ctx, const std::string name) : Ar
         ARK_METHOD_METADATA(initBle, 0),
         ARK_METHOD_METADATA(focus, 0),
         ARK_METHOD_METADATA(startUsb, 0),
+        ARK_METHOD_METADATA(setNativeGamepadMode, 1),
         ARK_METHOD_METADATA(stopUsb, 0),
         ARK_METHOD_METADATA(sendCommand, 4),
         ARK_METHOD_METADATA(initXal, 0),

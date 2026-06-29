@@ -1,6 +1,8 @@
 project(rnapp)
 cmake_minimum_required(VERSION 3.4.1)
 set(CMAKE_SKIP_BUILD_RPATH TRUE)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 get_filename_component(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../../node_modules" ABSOLUTE)
 #set(NODE_MODULES "${CMAKE_CURRENT_SOURCE_DIR}/../../../node_modules")
@@ -52,3 +54,17 @@ target_link_libraries(rnoh_app PUBLIC rnoh_slider)
 target_link_libraries(rnoh_app PUBLIC rnoh_cookies)
 target_link_libraries(rnoh_app PUBLIC rnoh_webrtc)
 # 手动链接第三方库 第二步 end：
+
+add_library(xstreaming_gamepad SHARED
+    "./gamepad_napi_init.cpp"
+    "./gamepad_napi.cpp"
+    "./game_controller_native.cpp"
+    "./usb_helper.cpp"
+    "./usb_ddk_poller.cpp"
+    "./sdl_gamecontrollerdb.cpp"
+)
+
+target_link_libraries(xstreaming_gamepad PUBLIC
+    libace_napi.z.so
+    libhilog_ndk.z.so
+)

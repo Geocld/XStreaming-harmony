@@ -7,7 +7,6 @@ import {
   ScrollView,
   Dimensions,
   ToastAndroid,
-  DeviceEventEmitter,
 } from 'react-native';
 import {
   Portal,
@@ -32,7 +31,11 @@ import Spinner from '../components/Spinner';
 // import Display from '../components/Display';
 // import FSRDisplay from '../components/FSRDisplay';
 
-import {BUTTON_FLAGS} from '../common/buttonFlags';
+import {
+  applyGamepadFrame,
+  createRumbleHandler,
+  subscribePhysicalGamepad,
+} from '../input/gamepadInput';
 
 import {RTNXal} from 'rtn-xal';
 
@@ -65,17 +68,6 @@ const gpState = {
   RightThumbYAxis: 0.0,
 };
 
-const getPressedButtons = combinedValue => {
-  const pressedButtons = [];
-  for (const [button, value] of Object.entries(BUTTON_FLAGS)) {
-    // eslint-disable-next-line no-bitwise
-    if ((combinedValue & value) === value) {
-      pressedButtons.push(button);
-    }
-  }
-  return pressedButtons;
-};
-
 function StreamScreen({navigation, route}) {
   const {t} = useTranslation();
   const authentication = useSelector(state => state.authentication);
@@ -104,14 +96,16 @@ function StreamScreen({navigation, route}) {
   const [messageSending, setMessageSending] = React.useState(false);
   const [openMicro, setOpenMicro] = React.useState(false);
   const [isMock, setIsMock] = React.useState(false);
+  const rumbleHandler = React.useMemo(
+    () => createRumbleHandler(settings, RTNXal),
+    [settings],
+  );
 
   const timer = React.useRef(undefined);
   const isRightstickMoving = React.useRef(false);
   const isConnectedShow = React.useRef(false);
-  const hidGamepadEventListener = React.useRef(null);
+  const physicalGamepadEventListener = React.useRef(null);
   const bleGamepadEventListener = React.useRef(null);
-  const usbGamepadEventListener = React.useRef(null);
-  const focusTimer = React.useRef(undefined);
 
   React.useEffect(() => {
     const _settings = getSettings();
@@ -167,35 +161,7 @@ function StreamScreen({navigation, route}) {
     }
 
     const handleGamepadEvent = params => {
-      if (!params) {
-        return;
-      }
-      const {
-        buttonFlags,
-        leftTrigger,
-        rightTrigger,
-        leftStickX,
-        leftStickY,
-        rightStickX,
-        rightStickY,
-      } = params;
-      // Button
-      if (buttonFlags !== 0) {
-        const keys = getPressedButtons(buttonFlags);
-        setGpState(keys);
-      } else {
-        resetButtonState();
-      }
-
-      // Trigger
-      gpState.LeftTrigger = leftTrigger;
-      gpState.RightTrigger = rightTrigger;
-
-      // Joystick
-      gpState.LeftThumbXAxis = normaliseAxis(leftStickX);
-      gpState.LeftThumbYAxis = normaliseAxis(leftStickY);
-      gpState.RightThumbXAxis = normaliseAxis(rightStickX);
-      gpState.RightThumbYAxis = normaliseAxis(rightStickY);
+      applyGamepadFrame(gpState, params, normaliseAxis);
     };
 
     // bleGamepadEventListener.current = DeviceEventEmitter.addListener(
@@ -239,73 +205,9 @@ function StreamScreen({navigation, route}) {
     //   },
     // );
 
-    hidGamepadEventListener.current = DeviceEventEmitter.addListener(
-      'HidGamepadReport',
-      e => {
-        console.log('xstreamingLog HidGamepadReport event:', e);
-        handleGamepadEvent(e.params);
-      },
-    );
-
-    usbGamepadEventListener.current = DeviceEventEmitter.addListener(
-      'UsbGamepadReport',
-      e => {
-        if (_settings.bind_usb_device) {
-          console.log('xstreamingLog UsbGamepadReport event:', e);
-          handleGamepadEvent(e.params);
-        }
-      },
-    );
-
-    const resetButtonState = () => {
-      const keys = [
-        'A',
-        'B',
-        'X',
-        'Y',
-        'LeftShoulder',
-        'RightShoulder',
-        'View',
-        'Menu',
-        'LeftThumb',
-        'RightThumb',
-        'DPadUp',
-        'DPadDown',
-        'DPadLeft',
-        'DPadRight',
-        'Nexus',
-      ];
-      keys.forEach(k => {
-        gpState[k] = 0;
-      });
-    };
-
-    const setGpState = combinedKeys => {
-      const keys = [
-        'A',
-        'B',
-        'X',
-        'Y',
-        'LeftShoulder',
-        'RightShoulder',
-        'View',
-        'Menu',
-        'LeftThumb',
-        'RightThumb',
-        'DPadUp',
-        'DPadDown',
-        'DPadLeft',
-        'DPadRight',
-        'Nexus',
-      ];
-      keys.forEach(k => {
-        if (combinedKeys.includes(k)) {
-          gpState[k] = 1;
-        } else {
-          gpState[k] = 0;
-        }
-      });
-    };
+    physicalGamepadEventListener.current = subscribePhysicalGamepad(params => {
+      handleGamepadEvent(params);
+    });
 
     const normaliseAxis = value => {
       if (_settings.dead_zone) {
@@ -367,13 +269,6 @@ function StreamScreen({navigation, route}) {
       }, 800);
     }, 500);
 
-    // 没有使用USB驱动，需要保持焦点保证原生驱动正常工作
-    if (!_settings.bind_usb_device) {
-      focusTimer.current = setInterval(() => {
-        RTNXal?.focus();
-      }, 16);
-    }
-
     timer.current = setInterval(() => {
       postData2Webview('gamepad', gpState);
     }, 1000 / _settings.polling_rate);
@@ -381,13 +276,10 @@ function StreamScreen({navigation, route}) {
     return () => {
       Orientation.unlockAllOrientations();
       timer.current && clearInterval(timer.current);
-      focusTimer.current && clearInterval(focusTimer.current);
       // bleGamepadEventListener.current &&
       //   bleGamepadEventListener.current.remove();
-      hidGamepadEventListener.current &&
-        hidGamepadEventListener.current.remove();
-      usbGamepadEventListener.current &&
-        usbGamepadEventListener.current.remove();
+      physicalGamepadEventListener.current &&
+        physicalGamepadEventListener.current.remove();
       Vibration.cancel();
       RTNXal?.sendCommand(0, 0, 0, 0);
       _settings.bind_usb_device && RTNXal?.stopUsb();
@@ -648,80 +540,7 @@ function StreamScreen({navigation, route}) {
     }
     if (type === 'rumble') {
       const {rumbleData} = webviewMsg;
-      if (!settings.vibration) {
-        return;
-      }
-
-      if (settings.vibration_mode === 'Device') {
-        if (
-          rumbleData.strongMagnitude === 0 ||
-          rumbleData.weakMagnitude === 0
-        ) {
-          Vibration.cancel();
-        } else {
-          Vibration.vibrate(rumbleData.duration / 10);
-        }
-      } else {
-        let weakMagnitude = rumbleData.weakMagnitude * 32767;
-        let strongMagnitude = rumbleData.strongMagnitude * 32767;
-        let leftTrigger = rumbleData.leftTrigger * 32767;
-        let rightTrigger = rumbleData.rightTrigger * 32767;
-
-        weakMagnitude = weakMagnitude * 100 * settings.rumble_intensity;
-        strongMagnitude = strongMagnitude * 100 * settings.rumble_intensity;
-
-        if (weakMagnitude > 32767) {
-          weakMagnitude = 32767;
-        }
-        if (strongMagnitude > 32767) {
-          strongMagnitude = 32767;
-        }
-        if (leftTrigger > 32767) {
-          leftTrigger = 32767;
-        }
-        if (rightTrigger > 32767) {
-          rightTrigger = 32767;
-        }
-
-        if (weakMagnitude > 0 || strongMagnitude > 0) {
-          if (leftTrigger > 0 || rightTrigger > 0) {
-            leftTrigger = leftTrigger;
-            rightTrigger = rightTrigger;
-          } else {
-            leftTrigger = 0;
-            rightTrigger = 0;
-          }
-        } else {
-          leftTrigger = 0;
-          rightTrigger = 0;
-        }
-
-        console.log('xstreamingLog rumble data:', {
-          weakMagnitude,
-          strongMagnitude,
-          leftTrigger,
-          rightTrigger,
-        });
-
-        RTNXal?.sendCommand(
-          strongMagnitude,
-          weakMagnitude,
-          leftTrigger,
-          rightTrigger,
-        );
-
-        if (strongMagnitude === 0 && weakMagnitude === 0) {
-          setTimeout(() => {
-            RTNXal?.sendCommand(0, 0, 0, 0);
-          }, 32);
-        }
-
-        if (rumbleData.duration <= 20) {
-          setTimeout(() => {
-            RTNXal?.sendCommand(0, 0, 0, 0);
-          }, 300);
-        }
-      }
+      rumbleHandler(rumbleData);
     }
     if (type === 'performance') {
       const oldPerf = performance;
