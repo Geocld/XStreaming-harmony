@@ -27,7 +27,7 @@ function AboutScreen() {
         <View>
           <LinkText
             url={
-              'https://agreement-drcn.hispace.dbankcloud.cn/index.html?lang=zh&agreementId=1883427269100190016'
+              'https://agreement-drcn.hispace.dbankcloud.cn/index.html?lang=zh&agreementId=1983494508641279168'
             }
             style={{color: textColor}}>
             隐私政策
