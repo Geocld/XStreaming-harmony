@@ -76,6 +76,7 @@ export const normalizeLegacyGamepadReport = report => {
     // eslint-disable-next-line no-bitwise
     next[key] = (flags & BUTTON_FLAGS[key]) === BUTTON_FLAGS[key] ? 1 : 0;
   });
+  next.IsUsb = report.IsUsb === true || report.isUsb === true;
   next.LeftTrigger = clamp(report.leftTrigger, 0, 1);
   next.RightTrigger = clamp(report.rightTrigger, 0, 1);
   next.LeftThumbXAxis = clamp(report.leftStickX, -1, 1);

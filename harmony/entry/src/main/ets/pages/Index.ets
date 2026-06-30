@@ -81,6 +81,7 @@ interface PhysicalGamepadReportData {
 }
 
 interface LegacyGamepadReportData {
+  IsUsb: boolean;
   buttonFlags: number;
   leftTrigger: number;
   rightTrigger: number;
@@ -221,6 +222,7 @@ struct Index {
 
   private emitGamepadInput(deviceId: number, state: GamepadState): void {
     const params: PhysicalGamepadReportData = this.createPhysicalReport(deviceId, state)
+    const isUsb = gamepadManager.isUsbSlot(deviceId)
     if (
       params.A === 1 ||
       params.B === 1 ||
@@ -238,6 +240,7 @@ struct Index {
     this.rnInstance?.emitDeviceEvent("PhysicalGamepadReport", { params })
 
     const legacyParams: LegacyGamepadReportData = {
+      IsUsb: isUsb,
       buttonFlags: state.buttons,
       leftTrigger: state.leftTrigger,
       rightTrigger: state.rightTrigger,

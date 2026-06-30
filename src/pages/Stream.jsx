@@ -212,7 +212,15 @@ function StreamScreen({navigation, route}) {
     }
 
     const handleGamepadEvent = params => {
-      applyGamepadFrame(gpState, params, normaliseAxis);
+      const frame =
+        _settings.bind_usb_device && params?.IsUsb === true
+          ? {
+              ...params,
+              LeftThumbYAxis: -params.LeftThumbYAxis,
+              RightThumbYAxis: -params.RightThumbYAxis,
+            }
+          : params;
+      applyGamepadFrame(gpState, frame, normaliseAxis);
     };
 
     physicalGamepadEventListener.current = subscribePhysicalGamepad(params => {
