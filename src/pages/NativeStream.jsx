@@ -462,17 +462,23 @@ function NativeStreamScreen({navigation, route}) {
               onPress: handleExit,
             },
           ]);
-        } else if (
-          !exitStartedRef.current &&
-          state === FAILED &&
-          isConnectedRef.current
-        ) {
-          Alert.alert(t('Warning'), t('Reconnected failed'), [
-            {
-              text: t('Confirm'),
-              onPress: handleExit,
-            },
-          ]);
+        } else if (state === FAILED) {
+          if (isConnectedRef.current) {
+            Alert.alert(t('Warning'), t('Reconnected failed'), [
+              {
+                text: t('Confirm'),
+                onPress: handleExit,
+              },
+            ]);
+          } else {
+            Alert.alert(t('Warning'), t('NAT failed'), [
+              {
+                text: t('Confirm'),
+                style: 'default',
+                onPress: handleExit,
+              },
+            ]);
+          }
         }
       });
 
