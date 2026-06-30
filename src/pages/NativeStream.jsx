@@ -606,10 +606,12 @@ function NativeStreamScreen({navigation, route}) {
       const gamepadIndex = settingsRef.current?.coop
         ? Math.max(0, Math.min(1, Number(state.GamepadIndex) || 0))
         : 0;
-      const leftThumbYAxis = state.IsUsb
+      const shouldInvertUsbYAxis =
+        settingsRef.current?.bind_usb_device && state.IsUsb;
+      const leftThumbYAxis = shouldInvertUsbYAxis
         ? -state.LeftThumbYAxis
         : state.LeftThumbYAxis;
-      const rightThumbYAxis = state.IsUsb
+      const rightThumbYAxis = shouldInvertUsbYAxis
         ? -state.RightThumbYAxis
         : state.RightThumbYAxis;
       sendGamepadState({

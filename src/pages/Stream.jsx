@@ -2,6 +2,7 @@ import React from 'react';
 import {
   View,
   Alert,
+  DeviceEventEmitter,
   Vibration,
   StyleSheet,
   ScrollView,
@@ -28,16 +29,17 @@ import {debugFactory} from '../utils/debug';
 import WebApi from '../web';
 import Spinner from '../components/Spinner';
 import PerfPanel from '../components/PerfPanel';
+import NativeVirtualGamepad from '../components/NativeVirtualGamepad';
 // import Display from '../components/Display';
 // import FSRDisplay from '../components/FSRDisplay';
 
 import {
   applyGamepadFrame,
+  createEmptyGamepadState,
   createRumbleHandler,
   maybeVibrateVirtualGamepadPress,
   subscribeLegacyGamepad,
   subscribePhysicalGamepad,
-  vibrateVirtualGamepadFeedback,
 } from '../input/gamepadInput';
 
 import {RTNXal} from 'rtn-xal';
@@ -87,48 +89,6 @@ const buildStreamInjectedJavaScript = payload => `
       return Promise.resolve('complete');
     };
 
-    window.__xstreamingVirtualGamepadFeedback = function() {
-      if (!window.ReactNativeWebView || !window.ReactNativeWebView.postMessage) {
-        return;
-      }
-      window.ReactNativeWebView.postMessage(JSON.stringify({
-        type: 'virtualGamepadFeedback',
-        message: {}
-      }));
-    };
-
-    var installVirtualGamepadFeedback = function() {
-      if (window.__xstreamingVirtualGamepadFeedbackInstalled) {
-        return;
-      }
-      var canvas = document.getElementById('controller');
-      if (!canvas) {
-        return;
-      }
-      window.__xstreamingVirtualGamepadFeedbackInstalled = true;
-      var trigger = function() {
-        window.__xstreamingVirtualGamepadFeedback();
-      };
-      if (window.PointerEvent) {
-        canvas.addEventListener('pointerdown', trigger, true);
-      } else {
-        canvas.addEventListener('touchstart', trigger, true);
-        canvas.addEventListener('mousedown', trigger, true);
-      }
-    };
-
-    var feedbackInstallTimer = setInterval(function() {
-      installVirtualGamepadFeedback();
-      if (window.__xstreamingVirtualGamepadFeedbackInstalled) {
-        clearInterval(feedbackInstallTimer);
-      }
-    }, 500);
-    setTimeout(function() {
-      if (feedbackInstallTimer) {
-        clearInterval(feedbackInstallTimer);
-      }
-    }, 30000);
-
     return true;
   })();
 `;
@@ -156,6 +116,10 @@ const gpState = {
   LeftThumbYAxis: 0.0,
   RightThumbXAxis: 0.0,
   RightThumbYAxis: 0.0,
+};
+
+const clearStreamGamepadState = () => {
+  Object.assign(gpState, createEmptyGamepadState());
 };
 
 function StreamScreen({navigation, route}) {
@@ -199,7 +163,50 @@ function StreamScreen({navigation, route}) {
   const legacyGamepadEventListener = React.useRef(null);
   const bleGamepadEventListener = React.useRef(null);
   const lastGamepadPostTrace = React.useRef(0);
-  const lastWebviewVirtualGamepadState = React.useRef({...gpState});
+  const lastNativeVirtualGamepadState = React.useRef(createEmptyGamepadState());
+  const webviewRef = React.useRef(null);
+
+  const postData2Webview = React.useCallback((type, value) => {
+    if (
+      type === 'gamepad' &&
+      value &&
+      (value.A ||
+        value.B ||
+        value.X ||
+        value.Y ||
+        value.DPadUp ||
+        value.DPadDown ||
+        value.DPadLeft ||
+        value.DPadRight ||
+        value.LeftTrigger ||
+        value.RightTrigger)
+    ) {
+      const now = Date.now();
+      if (now - lastGamepadPostTrace.current > 1000) {
+        lastGamepadPostTrace.current = now;
+        console.log('xstreamingLog HID_INPUT_TRACE webview post gamepad:', {
+          A: value.A,
+          B: value.B,
+          X: value.X,
+          Y: value.Y,
+          DU: value.DPadUp,
+          DD: value.DPadDown,
+          DL: value.DPadLeft,
+          DR: value.DPadRight,
+          LT: value.LeftTrigger,
+          RT: value.RightTrigger,
+        });
+      }
+    }
+    webviewRef.current &&
+      webviewRef.current.postMessage(JSON.stringify({type, value}));
+  }, []);
+
+  const postClearedGamepadState = React.useCallback(() => {
+    clearStreamGamepadState();
+    lastNativeVirtualGamepadState.current = createEmptyGamepadState();
+    postData2Webview('gamepad', gpState);
+  }, [postData2Webview]);
 
   React.useEffect(() => {
     const _settings = {
@@ -365,11 +372,10 @@ function StreamScreen({navigation, route}) {
     streamingTokens,
     navigation,
     authentication,
+    postData2Webview,
   ]);
 
   const streamApi = route.params?.streamType === 'cloud' ? xCloudApi : xHomeApi;
-
-  const webviewRef = React.useRef(null);
 
   const handlePowerOff = async () => {
     if (!isMock) {
@@ -449,41 +455,37 @@ function StreamScreen({navigation, route}) {
     }
   };
 
-  const postData2Webview = (type, value) => {
-    if (
-      type === 'gamepad' &&
-      value &&
-      (value.A ||
-        value.B ||
-        value.X ||
-        value.Y ||
-        value.DPadUp ||
-        value.DPadDown ||
-        value.DPadLeft ||
-        value.DPadRight ||
-        value.LeftTrigger ||
-        value.RightTrigger)
-    ) {
-      const now = Date.now();
-      if (now - lastGamepadPostTrace.current > 1000) {
-        lastGamepadPostTrace.current = now;
-        console.log('xstreamingLog HID_INPUT_TRACE webview post gamepad:', {
-          A: value.A,
-          B: value.B,
-          X: value.X,
-          Y: value.Y,
-          DU: value.DPadUp,
-          DD: value.DPadDown,
-          DL: value.DPadLeft,
-          DR: value.DPadRight,
-          LT: value.LeftTrigger,
-          RT: value.RightTrigger,
-        });
-      }
+  React.useEffect(() => {
+    const nativeGamepadSubscription = DeviceEventEmitter.addListener(
+      'NativeVirtualGamepadReport',
+      event => {
+        const state = event?.params;
+        if (!state || !showVirtualGamepad) {
+          return;
+        }
+        maybeVibrateVirtualGamepadPress(
+          lastNativeVirtualGamepadState.current,
+          state,
+        );
+        applyGamepadFrame(gpState, state);
+        lastNativeVirtualGamepadState.current = {
+          ...createEmptyGamepadState(),
+          ...state,
+        };
+        postData2Webview('gamepad', gpState);
+      },
+    );
+
+    return () => {
+      nativeGamepadSubscription.remove();
+    };
+  }, [postData2Webview, showVirtualGamepad]);
+
+  React.useEffect(() => {
+    if (showModal) {
+      postClearedGamepadState();
     }
-    webviewRef.current &&
-      webviewRef.current.postMessage(JSON.stringify({type, value}));
-  };
+  }, [postClearedGamepadState, showModal]);
 
   const handleWebviewMessage = event => {
     const data = JSON.parse(event.nativeEvent.data);
@@ -645,20 +647,8 @@ function StreamScreen({navigation, route}) {
     }
     if (type === 'rumble') {
       const {rumbleData} = webviewMsg;
+      console.log('xstreamingLog rumble:', rumbleData);
       rumbleHandler(rumbleData);
-    }
-    if (type === 'virtualGamepadFeedback') {
-      vibrateVirtualGamepadFeedback();
-    }
-    if (type === 'gamepad') {
-      maybeVibrateVirtualGamepadPress(
-        lastWebviewVirtualGamepadState.current,
-        webviewMsg,
-      );
-      lastWebviewVirtualGamepadState.current = {
-        ...lastWebviewVirtualGamepadState.current,
-        ...webviewMsg,
-      };
     }
     if (type === 'performance') {
       const oldPerf = performance;
@@ -700,7 +690,6 @@ function StreamScreen({navigation, route}) {
       // Alway show virtual gamepad
       if (webviewMsg === CONNECTED && settings.show_virtual_gamead) {
         setShowVirtualGamepad(true);
-        postData2Webview('showGamepad', {});
       }
 
       // Alway show performance
@@ -739,31 +728,11 @@ function StreamScreen({navigation, route}) {
   };
 
   const requestVirtualGamepad = () => {
-    const customGamepadType = settings.virtual_gamead_type;
-    // Close
     if (showVirtualGamepad) {
       setShowVirtualGamepad(false);
-      // Legacy
-      if (customGamepadType === 0) {
-        if (settings.gamepad_kernal !== 'Native') {
-          timer.current && clearInterval(timer.current);
-        }
-      } else {
-        // Canvas
-        postData2Webview('hideGamepad', {});
-      }
+      postClearedGamepadState();
     } else {
       setShowVirtualGamepad(true);
-      if (customGamepadType === 0) {
-        if (settings.gamepad_kernal !== 'Native') {
-          timer.current = setInterval(() => {
-            postData2Webview('gamepad', gpState);
-          }, 1000 / settings.polling_rate);
-        }
-      } else {
-        // Canvas
-        postData2Webview('showGamepad', {});
-      }
     }
   };
 
@@ -771,7 +740,7 @@ function StreamScreen({navigation, route}) {
     setShowPerformance(false);
     setShowVirtualGamepad(false);
     postData2Webview('hidePerformance', {});
-    postData2Webview('hideGamepad', {});
+    postClearedGamepadState();
     postData2Webview('disconnect', {});
     setShowModal(false);
   };
@@ -789,7 +758,7 @@ function StreamScreen({navigation, route}) {
       // setSettings(settings);
       saveSettings(settings);
     },
-    [settings],
+    [postData2Webview, settings],
   );
 
   const handleFSRDisplayOptionsChange = React.useCallback(
@@ -798,7 +767,7 @@ function StreamScreen({navigation, route}) {
       settings.fsr_display_options = options;
       saveSettings(settings);
     },
-    [settings],
+    [postData2Webview, settings],
   );
 
   return (
@@ -1007,6 +976,14 @@ function StreamScreen({navigation, route}) {
       {showPerformance && !showModal ? (
         <PerfPanel performance={performance} />
       ) : null}
+
+      {showVirtualGamepad && !showModal ? (
+        <NativeVirtualGamepad
+          style={styles.nativeGamepad}
+          opacity={settings.virtual_gamepad_opacity ?? 0.7}
+          joystickMode={settings.virtual_gamepad_joystick}
+        />
+      ) : null}
     </>
   );
 }
@@ -1033,6 +1010,10 @@ const styles = StyleSheet.create({
     bottom: 5,
     zIndex: 10,
     opacity: 0.8,
+  },
+  nativeGamepad: {
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 12,
   },
 });
 
