@@ -22,6 +22,7 @@ import webRTCClient from '../webrtc';
 import {debugFactory} from '../utils/debug';
 import {
   createRumbleHandler,
+  maybeVibrateVirtualGamepadPress,
   subscribePhysicalGamepad,
 } from '../input/gamepadInput';
 import {RTNXal} from 'rtn-xal';
@@ -626,6 +627,7 @@ function NativeStreamScreen({navigation, route}) {
         if (!state || !webrtcClientRef.current || !showVirtualGamepad) {
           return;
         }
+        maybeVibrateVirtualGamepadPress(lastGamepadStateRef.current, state);
         sendGamepadState(state);
       },
     );

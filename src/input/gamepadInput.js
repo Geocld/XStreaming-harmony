@@ -19,6 +19,14 @@ const BUTTON_KEYS = [
   'Nexus',
 ];
 
+const VIRTUAL_GAMEPAD_FEEDBACK_BUTTONS = [
+  ...BUTTON_KEYS,
+  'LeftTrigger',
+  'RightTrigger',
+];
+
+const VIRTUAL_GAMEPAD_FEEDBACK_MS = 18;
+
 export const createEmptyGamepadState = (index = 0) => ({
   GamepadIndex: index,
   IsUsb: false,
@@ -142,6 +150,26 @@ export const subscribeLegacyGamepad = listener =>
     }
     listener(state);
   });
+
+export const vibrateVirtualGamepadFeedback = () => {
+  Vibration.vibrate(VIRTUAL_GAMEPAD_FEEDBACK_MS);
+};
+
+export const maybeVibrateVirtualGamepadPress = (previousState, nextState) => {
+  if (!nextState) {
+    return;
+  }
+
+  const hasNewPress = VIRTUAL_GAMEPAD_FEEDBACK_BUTTONS.some(key => {
+    const previous = Number(previousState?.[key]) || 0;
+    const next = Number(nextState?.[key]) || 0;
+    return previous <= 0 && next > 0;
+  });
+
+  if (hasNewPress) {
+    vibrateVirtualGamepadFeedback();
+  }
+};
 
 export const createRumbleHandler = (settings, RTNXal) => {
   let stopTimer = null;

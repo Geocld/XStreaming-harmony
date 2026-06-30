@@ -34,8 +34,10 @@ import PerfPanel from '../components/PerfPanel';
 import {
   applyGamepadFrame,
   createRumbleHandler,
+  maybeVibrateVirtualGamepadPress,
   subscribeLegacyGamepad,
   subscribePhysicalGamepad,
+  vibrateVirtualGamepadFeedback,
 } from '../input/gamepadInput';
 
 import {RTNXal} from 'rtn-xal';
@@ -84,6 +86,48 @@ const buildStreamInjectedJavaScript = payload => `
       postRumble(toRumbleData(params));
       return Promise.resolve('complete');
     };
+
+    window.__xstreamingVirtualGamepadFeedback = function() {
+      if (!window.ReactNativeWebView || !window.ReactNativeWebView.postMessage) {
+        return;
+      }
+      window.ReactNativeWebView.postMessage(JSON.stringify({
+        type: 'virtualGamepadFeedback',
+        message: {}
+      }));
+    };
+
+    var installVirtualGamepadFeedback = function() {
+      if (window.__xstreamingVirtualGamepadFeedbackInstalled) {
+        return;
+      }
+      var canvas = document.getElementById('controller');
+      if (!canvas) {
+        return;
+      }
+      window.__xstreamingVirtualGamepadFeedbackInstalled = true;
+      var trigger = function() {
+        window.__xstreamingVirtualGamepadFeedback();
+      };
+      if (window.PointerEvent) {
+        canvas.addEventListener('pointerdown', trigger, true);
+      } else {
+        canvas.addEventListener('touchstart', trigger, true);
+        canvas.addEventListener('mousedown', trigger, true);
+      }
+    };
+
+    var feedbackInstallTimer = setInterval(function() {
+      installVirtualGamepadFeedback();
+      if (window.__xstreamingVirtualGamepadFeedbackInstalled) {
+        clearInterval(feedbackInstallTimer);
+      }
+    }, 500);
+    setTimeout(function() {
+      if (feedbackInstallTimer) {
+        clearInterval(feedbackInstallTimer);
+      }
+    }, 30000);
 
     return true;
   })();
@@ -155,6 +199,7 @@ function StreamScreen({navigation, route}) {
   const legacyGamepadEventListener = React.useRef(null);
   const bleGamepadEventListener = React.useRef(null);
   const lastGamepadPostTrace = React.useRef(0);
+  const lastWebviewVirtualGamepadState = React.useRef({...gpState});
 
   React.useEffect(() => {
     const _settings = {
@@ -601,6 +646,19 @@ function StreamScreen({navigation, route}) {
     if (type === 'rumble') {
       const {rumbleData} = webviewMsg;
       rumbleHandler(rumbleData);
+    }
+    if (type === 'virtualGamepadFeedback') {
+      vibrateVirtualGamepadFeedback();
+    }
+    if (type === 'gamepad') {
+      maybeVibrateVirtualGamepadPress(
+        lastWebviewVirtualGamepadState.current,
+        webviewMsg,
+      );
+      lastWebviewVirtualGamepadState.current = {
+        ...lastWebviewVirtualGamepadState.current,
+        ...webviewMsg,
+      };
     }
     if (type === 'performance') {
       const oldPerf = performance;
