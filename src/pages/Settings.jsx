@@ -15,6 +15,7 @@ import {clearStreamToken} from '../store/streamTokenStore';
 import {clearWebToken} from '../store/webTokenStore';
 import {clearXcloudData} from '../store/xcloudStore';
 import {clearConsolesData} from '../store/consolesStore';
+import {clearServerData} from '../store/serverStore';
 import LinkText from '../components/LinkText';
 import {getSettings} from '../store/settingStore';
 
@@ -25,6 +26,7 @@ import audio from '../common/settings/audio';
 import vgamepad from '../common/settings/vgamepad';
 import xhome from '../common/settings/xhome';
 import xcloud from '../common/settings/xcloud';
+import server from '../common/settings/server';
 import others from '../common/settings/others';
 import pkg from '../../package.json';
 
@@ -111,6 +113,7 @@ function SettingsScreen({navigation}) {
             clearWebToken();
             clearXcloudData();
             clearConsolesData();
+            clearServerData();
             authentication._tokenStore.clear();
             CookieManager.clearAll();
             setTimeout(() => {
@@ -141,6 +144,7 @@ function SettingsScreen({navigation}) {
   const handleClearCache = () => {
     clearXcloudData();
     clearConsolesData();
+    clearServerData();
     resetSettings();
     setTimeout(() => {
       RNRestart.restart();
@@ -316,6 +320,30 @@ function SettingsScreen({navigation}) {
             })}
           </View>
         )}
+
+        <View>
+          <View style={styles.contentTitle}>
+            <Text variant="titleLarge" style={styles.titleText}>
+              {t('TurnServerSettings')}
+            </Text>
+          </View>
+
+          {server.map((meta, idx) => {
+            return (
+              <SettingItem
+                key={meta.name || idx}
+                title={meta.title}
+                description={meta.description}
+                onPress={() => handleItemPress(meta.name)}
+              />
+            );
+          })}
+          <SettingItem
+            title={t('TURN server')}
+            description={t('Custom TURN server')}
+            onPress={() => navigation.navigate('Server')}
+          />
+        </View>
 
         <View>
           <View style={styles.contentTitle}>

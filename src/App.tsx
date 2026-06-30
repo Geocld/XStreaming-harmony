@@ -18,6 +18,7 @@ import merge from 'deepmerge';
 import {Provider} from 'react-redux';
 import store from './store';
 import {getSettings} from './store/settingStore';
+import {saveServerData} from './store/serverStore';
 import customLightTheme from './theme/index';
 import customDarkTheme from './theme/index.dark';
 
@@ -35,6 +36,8 @@ import TitleDetailScreen from './pages/TitleDetail';
 import SearchScreen from './pages/Search';
 import AboutScreen from './pages/About';
 import DebugScreen from './pages/Debug';
+import ServerScreen from './pages/Server';
+import getServer from './utils/get-server';
 
 // import {useTranslation} from 'react-i18next';
 
@@ -63,6 +66,14 @@ const CombinedDarkTheme = merge(paperDarkTheme, DarkTheme);
 function App() {
   const colorScheme = useColorScheme();
   const settings = getSettings();
+
+  React.useEffect(() => {
+    getServer().then((data: any) => {
+      if (data && data.url && data.username && data.credential) {
+        saveServerData(data);
+      }
+    });
+  }, []);
 
   let paperTheme = paperDarkTheme;
   let navigationTheme = CombinedDarkTheme;
@@ -122,6 +133,11 @@ function App() {
                   name="Settings"
                   component={SettingsScreen}
                   options={{title: '设置'}}
+                />
+                <RootStack.Screen
+                  name="Server"
+                  component={ServerScreen}
+                  options={{title: '服务器'}}
                 />
                 <RootStack.Screen
                   name="SettingDetail"

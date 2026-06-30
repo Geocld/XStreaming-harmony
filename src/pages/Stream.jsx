@@ -27,6 +27,7 @@ import {useTranslation} from 'react-i18next';
 import {debugFactory} from '../utils/debug';
 import WebApi from '../web';
 import Spinner from '../components/Spinner';
+import PerfPanel from '../components/PerfPanel';
 // import Display from '../components/Display';
 // import FSRDisplay from '../components/FSRDisplay';
 
@@ -646,6 +647,7 @@ function StreamScreen({navigation, route}) {
 
       // Alway show performance
       if (webviewMsg === CONNECTED && settings.show_performance) {
+        setShowPerformance(true);
         postData2Webview('showPerformance', {});
       }
     }
@@ -943,6 +945,10 @@ function StreamScreen({navigation, route}) {
           />
         )}
       </View>
+
+      {showPerformance && !showModal ? (
+        <PerfPanel performance={performance} />
+      ) : null}
     </>
   );
 }

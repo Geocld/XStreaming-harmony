@@ -20,6 +20,7 @@ import audio from '../common/settings/audio';
 import xhome from '../common/settings/xhome';
 import xcloud from '../common/settings/xcloud';
 import sensor from '../common/settings/sensor';
+import server from '../common/settings/server';
 import others from '../common/settings/others';
 
 const {UsbRumbleManager} = NativeModules;
@@ -60,6 +61,7 @@ function SettingDetailScreen({navigation, route}) {
         ...xhome,
         ...xcloud,
         ...sensor,
+        ...server,
         ...others,
       ];
       let metas = {};

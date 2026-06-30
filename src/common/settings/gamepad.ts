@@ -70,7 +70,7 @@ const gamepad = [
     name: 'bind_usb_device',
     type: 'radio',
     title: 'USB驱动',
-    description: '对xInput协议控制器使用内置的USB驱动',
+    description: '对有线连接的控制器使用内置的USB驱动',
     data: [
       {value: false, text: t('Disable')},
       {value: true, text: t('Enable')},
