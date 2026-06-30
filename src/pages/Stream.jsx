@@ -645,9 +645,12 @@ function StreamScreen({navigation, route}) {
         },
       ]);
     }
-    if (type === 'rumble') {
+    if (
+      type === 'rumble' ||
+      type === 'nativeVibration' ||
+      type === 'deviceVibration'
+    ) {
       const {rumbleData} = webviewMsg;
-      console.log('xstreamingLog rumble:', rumbleData);
       rumbleHandler(rumbleData);
     }
     if (type === 'performance') {
