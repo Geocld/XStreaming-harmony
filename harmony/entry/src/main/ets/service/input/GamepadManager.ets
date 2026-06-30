@@ -52,6 +52,7 @@ export class GamepadManager implements UsbDriverListener {
   private dpadAxisActive: Set<number> = new Set<number>();
   private gcAxisFlushPending: Set<string> = new Set<string>();
   private gcAxisFlushTimerId: number = -1;
+  private triggerAxisSignedMode: Map<string, boolean> = new Map<string, boolean>();
 
   static getInstance(): GamepadManager {
     if (!GamepadManager.instance) {
@@ -243,6 +244,8 @@ export class GamepadManager implements UsbDriverListener {
     this.deviceStates.delete(deviceId);
     this.deviceInfoMap.delete(deviceId);
     this.dpadAxisActive.delete(deviceId);
+    this.triggerAxisSignedMode.delete(`input:${deviceId}:9`);
+    this.triggerAxisSignedMode.delete(`input:${deviceId}:10`);
     const deviceKey = this.controllerIdToDeviceKey.get(deviceId);
     if (deviceKey) {
       this.releaseSlotForDevice(deviceKey);
@@ -326,19 +329,33 @@ export class GamepadManager implements UsbDriverListener {
       return;
     }
 
-    if (this.useGameControllerKit) {
-      if (keyCode === 2311 || keyCode === 2313) {
+    if (this.useGameControllerKit && this.isKnownGCKeyDevice(deviceId)) {
+      if (keyCode >= 2300 && keyCode <= 2320) {
         const firstDeviceId = this.firstGCDeviceId();
         if (firstDeviceId.length > 0) {
           const state = this.gcDeviceStates.get(firstDeviceId);
+          if (state && this.updateTriggerButtonState(state, keyCode, isPressed)) {
+            console.info(
+              `[GamepadManager] HID_INPUT_TRACE gck key trigger key=${keyCode}, pressed=${isPressed}, deviceId=${deviceId}`
+            );
+            this.emitGCInput(firstDeviceId);
+            return;
+          }
           const button = gcButtonMap.get(keyCode);
           if (state && button !== undefined) {
+            console.info(
+              `[GamepadManager] HID_INPUT_TRACE gck key mapped key=${keyCode}, button=${button}, pressed=${isPressed}, deviceId=${deviceId}`
+            );
             this.updateButtonState(state, button, isPressed);
             this.emitGCInput(firstDeviceId);
+            return;
           }
         }
       }
-      return;
+      if ((keyCode >= 2012 && keyCode <= 2015) || (keyCode >= 2300 && keyCode <= 2320)) {
+        console.info(`[GamepadManager] HID_INPUT_TRACE gck key ignored key=${keyCode}, pressed=${isPressed}, deviceId=${deviceId}`);
+        return;
+      }
     }
 
     const resolvedDeviceId = this.resolveInputKitDeviceId(deviceId, keyCode);
@@ -347,21 +364,39 @@ export class GamepadManager implements UsbDriverListener {
     }
     const state = this.deviceStates.get(resolvedDeviceId);
     const button = buttonMap.get(keyCode);
-    if (!state || button === undefined) {
+    if (!state) {
+      return;
+    }
+    if (this.updateTriggerButtonState(state, keyCode, isPressed)) {
+      console.info(
+        `[GamepadManager] HID_INPUT_TRACE input key trigger key=${keyCode}, pressed=${isPressed}, deviceId=${deviceId}, resolved=${resolvedDeviceId}`
+      );
+      this.emitInputKitInput(resolvedDeviceId);
+      return;
+    }
+    if (button === undefined) {
+      console.info(`[GamepadManager] HID_INPUT_TRACE input key unmapped key=${keyCode}, pressed=${isPressed}, deviceId=${deviceId}`);
       return;
     }
     if ((button & MoonlightButton.DPAD_MASK) !== 0 && this.dpadAxisActive.has(resolvedDeviceId)) {
       return;
     }
+    console.info(
+      `[GamepadManager] HID_INPUT_TRACE input key mapped key=${keyCode}, button=${button}, pressed=${isPressed}, deviceId=${deviceId}, resolved=${resolvedDeviceId}`
+    );
     this.updateButtonState(state, button, isPressed);
     this.emitInputKitInput(resolvedDeviceId);
   }
 
   handleAxisEvent(deviceId: number, axisCode: number, value: number): void {
-    if (!this.initialized || this.useGameControllerKit || !this.connectedDevices.has(deviceId)) {
+    if (!this.initialized || this.isKnownGCKeyDevice(deviceId)) {
       return;
     }
-    const state = this.deviceStates.get(deviceId);
+    const resolvedDeviceId = this.resolveInputKitDeviceIdForAxis(deviceId, axisCode);
+    if (resolvedDeviceId < 0) {
+      return;
+    }
+    const state = this.deviceStates.get(resolvedDeviceId);
     if (!state) {
       return;
     }
@@ -380,23 +415,23 @@ export class GamepadManager implements UsbDriverListener {
         state.rightStickY = this.clampAxis(value);
         break;
       case 9:
-        state.rightTrigger = this.clampTrigger(value);
+        state.rightTrigger = this.normalizeTriggerAxis(value, `input:${resolvedDeviceId}:9`);
         break;
       case 10:
-        state.leftTrigger = this.clampTrigger(value);
+        state.leftTrigger = this.normalizeTriggerAxis(value, `input:${resolvedDeviceId}:10`);
         break;
       case 17:
-        this.dpadAxisActive.add(deviceId);
+        this.dpadAxisActive.add(resolvedDeviceId);
         this.updateDpadHorizontal(state, value);
         break;
       case 18:
-        this.dpadAxisActive.add(deviceId);
+        this.dpadAxisActive.add(resolvedDeviceId);
         this.updateDpadVertical(state, value);
         break;
       default:
         return;
     }
-    this.emitInputKitInput(deviceId);
+    this.emitInputKitInput(resolvedDeviceId);
   }
 
   reportControllerState(
@@ -572,6 +607,8 @@ export class GamepadManager implements UsbDriverListener {
     this.gcDeviceStates.delete(deviceId);
     this.gcDpadAxisActive.delete(deviceId);
     this.gcAxisFlushPending.delete(deviceId);
+    this.triggerAxisSignedMode.delete(`gc:${deviceId}:${AxisType.LEFT_TRIGGER}`);
+    this.triggerAxisSignedMode.delete(`gc:${deviceId}:${AxisType.RIGHT_TRIGGER}`);
     if (slot === undefined) {
       return;
     }
@@ -588,6 +625,10 @@ export class GamepadManager implements UsbDriverListener {
       return;
     }
     const button = gcButtonMap.get(buttonCode);
+    if (this.updateTriggerButtonState(state, buttonCode, isPressed)) {
+      this.emitGCInput(deviceId);
+      return;
+    }
     if (button === undefined) {
       return;
     }
@@ -616,10 +657,10 @@ export class GamepadManager implements UsbDriverListener {
         this.applyDpadAxis(deviceId, state, x, y);
         break;
       case AxisType.LEFT_TRIGGER:
-        state.leftTrigger = this.clampTrigger(x);
+        state.leftTrigger = this.normalizeTriggerAxis(x, `gc:${deviceId}:${axisType}`);
         break;
       case AxisType.RIGHT_TRIGGER:
-        state.rightTrigger = this.clampTrigger(x);
+        state.rightTrigger = this.normalizeTriggerAxis(x, `gc:${deviceId}:${axisType}`);
         break;
       default:
         return;
@@ -814,8 +855,50 @@ export class GamepadManager implements UsbDriverListener {
     return deviceId;
   }
 
+  private resolveInputKitDeviceIdForAxis(deviceId: number, axisCode: number): number {
+    if (this.connectedDevices.has(deviceId)) {
+      return deviceId;
+    }
+    if (!this.isGamepadAxisCode(axisCode) || deviceId <= 0) {
+      return -1;
+    }
+    const deviceKey = `inputkit_${deviceId}`;
+    const slot = this.allocateSlotForDevice(deviceKey);
+    if (slot < 0) {
+      return -1;
+    }
+    this.connectedDevices.set(deviceId, `Controller ${slot}`);
+    this.deviceStates.set(deviceId, this.createEmptyState());
+    this.controllerIdToDeviceKey.set(deviceId, deviceKey);
+    this.listener?.onGamepadConnected(slot, `Controller ${slot}`, MoonlightControllerType.XBOX);
+    return deviceId;
+  }
+
+  private isKnownGCKeyDevice(deviceId: number): boolean {
+    if (!this.useGameControllerKit || !this.hasActiveGcGamepad()) {
+      return false;
+    }
+    if (this.connectedDevices.has(deviceId)) {
+      return false;
+    }
+    return deviceId === 0;
+  }
+
   private isSpecialKeyCode(keyCode: number): boolean {
     return keyCode >= SPECIAL_KEYCODE_MIN && keyCode <= SPECIAL_KEYCODE_MAX;
+  }
+
+  private isGamepadAxisCode(axisCode: number): boolean {
+    return (
+      axisCode === 0 ||
+      axisCode === 1 ||
+      axisCode === 2 ||
+      axisCode === 5 ||
+      axisCode === 9 ||
+      axisCode === 10 ||
+      axisCode === 17 ||
+      axisCode === 18
+    );
   }
 
   private clearPendingUsbRemovalTimers(): void {
@@ -862,6 +945,18 @@ export class GamepadManager implements UsbDriverListener {
     } else {
       state.buttons &= ~buttonFlag;
     }
+  }
+
+  private updateTriggerButtonState(state: GamepadState, keyCode: number, isPressed: boolean): boolean {
+    if (keyCode === 104 || keyCode === 2309) {
+      state.leftTrigger = isPressed ? 1 : 0;
+      return true;
+    }
+    if (keyCode === 105 || keyCode === 2310) {
+      state.rightTrigger = isPressed ? 1 : 0;
+      return true;
+    }
+    return false;
   }
 
   private emitInputKitInput(deviceId: number): void {
@@ -948,6 +1043,16 @@ export class GamepadManager implements UsbDriverListener {
       return 0;
     }
     return Math.abs(value) < 0.0001 ? 0 : value;
+  }
+
+  private normalizeTriggerAxis(value: number, key: string): number {
+    if (value < 0) {
+      this.triggerAxisSignedMode.set(key, true);
+    }
+    if (this.triggerAxisSignedMode.get(key)) {
+      return this.clampTrigger((value + 1) / 2);
+    }
+    return this.clampTrigger(value);
   }
 }
 

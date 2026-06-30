@@ -170,6 +170,7 @@ function NativeStreamScreen({navigation, route}) {
   const remoteStreamRef = React.useRef(null);
   const frameTimerRef = React.useRef(null);
   const keyframeTimerRef = React.useRef(null);
+  const focusTimerRef = React.useRef(null);
   const performanceTimerRef = React.useRef(null);
   const streamApiRef = React.useRef(null);
   const keepaliveTimerRef = React.useRef(null);
@@ -214,6 +215,10 @@ function NativeStreamScreen({navigation, route}) {
     if (keyframeTimerRef.current) {
       clearInterval(keyframeTimerRef.current);
       keyframeTimerRef.current = null;
+    }
+    if (focusTimerRef.current) {
+      clearInterval(focusTimerRef.current);
+      focusTimerRef.current = null;
     }
     if (performanceTimerRef.current) {
       clearInterval(performanceTimerRef.current);
@@ -491,6 +496,12 @@ function NativeStreamScreen({navigation, route}) {
       RTNXal?.setNativeGamepadMode?.(true);
       if (settings.bind_usb_device) {
         RTNXal?.startUsb();
+      }
+      RTNXal?.focus?.();
+      if (!focusTimerRef.current) {
+        focusTimerRef.current = setInterval(() => {
+          RTNXal?.focus?.();
+        }, 16);
       }
       const streamApi = createStreamApi();
       streamApiRef.current = streamApi;

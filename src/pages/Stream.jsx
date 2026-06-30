@@ -14,7 +14,6 @@ import {
   Card,
   List,
   Button,
-  IconButton,
   TextInput,
   Text,
 } from 'react-native-paper';
@@ -34,6 +33,7 @@ import Spinner from '../components/Spinner';
 import {
   applyGamepadFrame,
   createRumbleHandler,
+  subscribeLegacyGamepad,
   subscribePhysicalGamepad,
 } from '../input/gamepadInput';
 
@@ -42,6 +42,51 @@ import {RTNXal} from 'rtn-xal';
 const log = debugFactory('StreamScreen');
 
 const CONNECTED = 'connected';
+
+const buildStreamInjectedJavaScript = payload => `
+  (function() {
+    window.streamSettings = {json: ${JSON.stringify(payload)}};
+
+    if (window.__xstreamingRumbleBridgeInstalled) {
+      return true;
+    }
+    window.__xstreamingRumbleBridgeInstalled = true;
+
+    var clamp = function(value, min, max) {
+      value = Number(value) || 0;
+      return Math.min(Math.max(value, min), max);
+    };
+
+    var postRumble = function(rumbleData) {
+      if (!window.ReactNativeWebView || !window.ReactNativeWebView.postMessage) {
+        return;
+      }
+      window.ReactNativeWebView.postMessage(JSON.stringify({
+        type: 'rumble',
+        message: {rumbleData: rumbleData}
+      }));
+    };
+
+    var toRumbleData = function(params) {
+      params = params || {};
+      return {
+        duration: Number(params.duration) || 0,
+        weakMagnitude: clamp(params.weakMagnitude, 0, 1),
+        strongMagnitude: clamp(params.strongMagnitude, 0, 1),
+        leftTrigger: clamp(params.leftTrigger || params.leftTriggerMagnitude, 0, 1),
+        rightTrigger: clamp(params.rightTrigger || params.rightTriggerMagnitude, 0, 1)
+      };
+    };
+
+    window.__xstreamingPostRumble = postRumble;
+    window.__xstreamingRumble = function(params) {
+      postRumble(toRumbleData(params));
+      return Promise.resolve('complete');
+    };
+
+    return true;
+  })();
+`;
 
 const gpState = {
   A: 0,
@@ -102,13 +147,19 @@ function StreamScreen({navigation, route}) {
   );
 
   const timer = React.useRef(undefined);
+  const focusTimer = React.useRef(undefined);
   const isRightstickMoving = React.useRef(false);
   const isConnectedShow = React.useRef(false);
   const physicalGamepadEventListener = React.useRef(null);
+  const legacyGamepadEventListener = React.useRef(null);
   const bleGamepadEventListener = React.useRef(null);
+  const lastGamepadPostTrace = React.useRef(0);
 
   React.useEffect(() => {
-    const _settings = getSettings();
+    const _settings = {
+      ...getSettings(),
+      gamepad_kernal: 'Native',
+    };
     setSettings(_settings);
     console.log('xstreamingLog Get localSettings:', _settings);
 
@@ -164,48 +215,10 @@ function StreamScreen({navigation, route}) {
       applyGamepadFrame(gpState, params, normaliseAxis);
     };
 
-    // bleGamepadEventListener.current = DeviceEventEmitter.addListener(
-    //   'BleGamepadReport',
-    //   e => {
-    //     console.log('xstreamingLog BleGamepadReport event:', e);
-    //     let params = e.params;
-    //     params = JSON.parse(params);
-
-    //     let _params = {};
-    //     params.forEach(param => {
-    //       _params[param[0]] = param[1];
-    //     });
-
-    //     const {
-    //       buttonFlags,
-    //       leftTrigger,
-    //       rightTrigger,
-    //       leftStickX,
-    //       leftStickY,
-    //       rightStickX,
-    //       rightStickY,
-    //     } = _params;
-    //     // Button
-    //     if (buttonFlags !== 0) {
-    //       const keys = getPressedButtons(buttonFlags);
-    //       setGpState(keys);
-    //     } else {
-    //       resetButtonState();
-    //     }
-
-    //     // Trigger
-    //     gpState.LeftTrigger = leftTrigger;
-    //     gpState.RightTrigger = rightTrigger;
-
-    //     // Joystick
-    //     gpState.LeftThumbXAxis = normaliseAxis(leftStickX);
-    //     gpState.LeftThumbYAxis = normaliseAxis(leftStickY);
-    //     gpState.RightThumbXAxis = normaliseAxis(rightStickX);
-    //     gpState.RightThumbYAxis = normaliseAxis(rightStickY);
-    //   },
-    // );
-
     physicalGamepadEventListener.current = subscribePhysicalGamepad(params => {
+      handleGamepadEvent(params);
+    });
+    legacyGamepadEventListener.current = subscribeLegacyGamepad(params => {
       handleGamepadEvent(params);
     });
 
@@ -251,23 +264,27 @@ function StreamScreen({navigation, route}) {
     setTimeout(() => {
       Orientation.lockToLandscape();
 
-      setInjectJs(`
-        window.streamSettings = {json: ${JSON.stringify({
+      setInjectJs(
+        buildStreamInjectedJavaScript({
           settings: _settings,
           canvasSettings: _canvasSettings,
           streamType: route.params?.streamType,
-        })}};
-      `);
+        }),
+      );
 
       setTimeout(() => {
         const {height: dHeight} = Dimensions.get('window');
         setModalMaxHeight(dHeight - 50);
         setShowWebview(true);
         setTimeout(() => {
-          webviewRef.current && webviewRef.current.requestFocus();
+          RTNXal?.focus?.();
         }, 100);
       }, 800);
     }, 500);
+
+    focusTimer.current = setInterval(() => {
+      RTNXal?.focus?.();
+    }, 16);
 
     timer.current = setInterval(() => {
       postData2Webview('gamepad', gpState);
@@ -276,10 +293,13 @@ function StreamScreen({navigation, route}) {
     return () => {
       Orientation.unlockAllOrientations();
       timer.current && clearInterval(timer.current);
+      focusTimer.current && clearInterval(focusTimer.current);
       // bleGamepadEventListener.current &&
       //   bleGamepadEventListener.current.remove();
       physicalGamepadEventListener.current &&
         physicalGamepadEventListener.current.remove();
+      legacyGamepadEventListener.current &&
+        legacyGamepadEventListener.current.remove();
       Vibration.cancel();
       RTNXal?.sendCommand(0, 0, 0, 0);
       _settings.bind_usb_device && RTNXal?.stopUsb();
@@ -371,11 +391,42 @@ function StreamScreen({navigation, route}) {
   const handleCloseModal = () => {
     setShowModal(false);
     if (settings.gamepad_kernal === 'Web') {
-      webviewRef.current && webviewRef.current.requestFocus();
+      RTNXal?.focus?.();
     }
   };
 
   const postData2Webview = (type, value) => {
+    if (
+      type === 'gamepad' &&
+      value &&
+      (value.A ||
+        value.B ||
+        value.X ||
+        value.Y ||
+        value.DPadUp ||
+        value.DPadDown ||
+        value.DPadLeft ||
+        value.DPadRight ||
+        value.LeftTrigger ||
+        value.RightTrigger)
+    ) {
+      const now = Date.now();
+      if (now - lastGamepadPostTrace.current > 1000) {
+        lastGamepadPostTrace.current = now;
+        console.log('xstreamingLog HID_INPUT_TRACE webview post gamepad:', {
+          A: value.A,
+          B: value.B,
+          X: value.X,
+          Y: value.Y,
+          DU: value.DPadUp,
+          DD: value.DPadDown,
+          DL: value.DPadLeft,
+          DR: value.DPadRight,
+          LT: value.LeftTrigger,
+          RT: value.RightTrigger,
+        });
+      }
+    }
     webviewRef.current &&
       webviewRef.current.postMessage(JSON.stringify({type, value}));
   };
@@ -872,6 +923,7 @@ function StreamScreen({navigation, route}) {
             mediaPlaybackRequiresUserAction={false}
             allowsFullscreenVideo={true}
             allowsInlineMediaPlayback={true}
+            injectedJavaScriptBeforeContentLoaded={injectJs}
             injectedJavaScript={injectJs}
             onMessage={event => {
               handleWebviewMessage(event);

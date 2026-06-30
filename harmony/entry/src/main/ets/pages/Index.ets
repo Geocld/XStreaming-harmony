@@ -18,6 +18,7 @@ import { NativeVirtualGamepadView } from '../components/NativeVirtualGamepadView
 import { common } from '@kit.AbilityKit';
 import { createRNPackages } from '../RNPackagesFactory';
 import { GamepadInputListener, GamepadState, MoonlightButton, gamepadManager } from '../service/input/GamepadManager';
+import { ColorMetrics, LengthMetrics } from '@kit.ArkUI';
 
 // import { RequestSignerNapi } from 'libxal_oh_rs.so'
 
@@ -166,6 +167,24 @@ struct Index {
             this.rnohCoreContext.logger),
         })
 
+        Button('controller')
+          .key('controller')
+          .id('controller')
+          .width(0)
+          .height(0)
+          .backgroundColor(Color.Transparent)
+          .focusBox({
+            margin: LengthMetrics.px(0),
+            strokeColor: ColorMetrics.rgba(0, 0, 0, 0),
+            strokeWidth: LengthMetrics.px(0)
+          })
+          .defaultFocus(true)
+          .onKeyEvent((event: KeyEvent) => {
+            return this.handleRootKeyEvent(event)
+          })
+          .onFocusAxisEvent((event: FocusAxisEvent) => {
+            this.handleRootAxisEvent(event)
+          })
       }
     }
     .height('100%')
@@ -202,6 +221,20 @@ struct Index {
 
   private emitGamepadInput(deviceId: number, state: GamepadState): void {
     const params: PhysicalGamepadReportData = this.createPhysicalReport(deviceId, state)
+    if (
+      params.A === 1 ||
+      params.B === 1 ||
+      params.X === 1 ||
+      params.Y === 1 ||
+      params.LeftTrigger > 0 ||
+      params.RightTrigger > 0
+    ) {
+      console.info(
+        TAG,
+        `HID_INPUT_TRACE emit physical slot=${deviceId}, buttons=${state.buttons}, ` +
+          `A=${params.A},B=${params.B},X=${params.X},Y=${params.Y},LT=${params.LeftTrigger},RT=${params.RightTrigger}`
+      )
+    }
     this.rnInstance?.emitDeviceEvent("PhysicalGamepadReport", { params })
 
     const legacyParams: LegacyGamepadReportData = {
@@ -266,16 +299,28 @@ struct Index {
     if (!this.isGamepadKeyCode(keyCode)) {
       return false
     }
-    if (keyCode < 2012 && event.keySource !== KeySource.JOYSTICK) {
-      return false
-    }
     const deviceId = event.deviceId ?? 0
+    if (
+      (keyCode >= 96 && keyCode <= 110) ||
+      (keyCode >= 2300 && keyCode <= 2320)
+    ) {
+      console.info(
+        TAG,
+        `HID_INPUT_TRACE root key deviceId=${deviceId}, keyCode=${keyCode}, ` +
+          `type=${event.type}, source=${event.keySource}`
+      )
+    }
     gamepadManager.handleKeyEvent(deviceId, keyCode, event.type === KeyType.Down)
     return true
   }
 
   private handleRootAxisEvent(event: FocusAxisEvent): void {
     const deviceId = event.deviceId ?? 0
+    const gas = event.axisMap.get(AxisModel.ABS_GAS)
+    const brake = event.axisMap.get(AxisModel.ABS_BRAKE)
+    if (gas !== undefined || brake !== undefined) {
+      console.info(TAG, `HID_INPUT_TRACE root axis deviceId=${deviceId}, gas=${gas}, brake=${brake}`)
+    }
     this.forwardAxisValue(deviceId, 0, event.axisMap.get(AxisModel.ABS_X))
     this.forwardAxisValue(deviceId, 1, event.axisMap.get(AxisModel.ABS_Y))
     this.forwardAxisValue(deviceId, 2, event.axisMap.get(AxisModel.ABS_Z))
@@ -298,7 +343,7 @@ struct Index {
       (keyCode >= 19 && keyCode <= 22) ||
       (keyCode >= 96 && keyCode <= 110) ||
       (keyCode >= 2012 && keyCode <= 2015) ||
-      (keyCode >= 2301 && keyCode <= 2315)
+      (keyCode >= 2300 && keyCode <= 2320)
     )
   }
 }

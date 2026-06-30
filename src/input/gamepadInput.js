@@ -104,7 +104,42 @@ export const applyGamepadFrame = (
 
 export const subscribePhysicalGamepad = listener =>
   DeviceEventEmitter.addListener('PhysicalGamepadReport', event => {
-    listener(normalizePhysicalGamepadFrame(event?.params));
+    const state = normalizePhysicalGamepadFrame(event?.params);
+    if (
+      state.A ||
+      state.B ||
+      state.X ||
+      state.Y ||
+      state.DPadUp ||
+      state.DPadDown ||
+      state.DPadLeft ||
+      state.DPadRight ||
+      state.LeftTrigger ||
+      state.RightTrigger
+    ) {
+      console.log('xstreamingLog HID_INPUT_TRACE JS physical frame:', state);
+    }
+    listener(state);
+  });
+
+export const subscribeLegacyGamepad = listener =>
+  DeviceEventEmitter.addListener('HidGamepadReport', event => {
+    const state = normalizeLegacyGamepadReport(event?.params);
+    if (
+      state.A ||
+      state.B ||
+      state.X ||
+      state.Y ||
+      state.DPadUp ||
+      state.DPadDown ||
+      state.DPadLeft ||
+      state.DPadRight ||
+      state.LeftTrigger ||
+      state.RightTrigger
+    ) {
+      console.log('xstreamingLog HID_INPUT_TRACE JS legacy frame:', state);
+    }
+    listener(state);
   });
 
 export const createRumbleHandler = (settings, RTNXal) => {
