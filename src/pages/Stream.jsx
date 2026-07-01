@@ -209,6 +209,8 @@ function StreamScreen({navigation, route}) {
   }, [postData2Webview]);
 
   React.useEffect(() => {
+    RTNXal?.setKeepScreenOn?.(true);
+
     const _settings = {
       ...getSettings(),
       gamepad_kernal: 'Native',
@@ -363,6 +365,7 @@ function StreamScreen({navigation, route}) {
         legacyGamepadEventListener.current.remove();
       Vibration.cancel();
       RTNXal?.sendCommand(0, 0, 0, 0);
+      RTNXal?.setKeepScreenOn?.(false);
       _settings.bind_usb_device && RTNXal?.stopUsb();
     };
   }, [

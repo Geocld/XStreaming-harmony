@@ -3,6 +3,7 @@ import {StyleSheet, View} from 'react-native';
 import {Text} from 'react-native-paper';
 import {useTranslation} from 'react-i18next';
 import {getSettings} from '../store/settingStore';
+import {RTNXal} from 'rtn-xal';
 
 type Props = {
   performance: any;
@@ -11,11 +12,33 @@ type Props = {
 const PerfPanel: React.FC<Props> = ({performance = {}}) => {
   const {t} = useTranslation();
   const settings = getSettings();
+  const [batteryLevel, setBatteryLevel] = React.useState<number>(-1);
 
   const isHorizon = settings.performance_style;
 
   React.useEffect(() => {
-    // do nothing
+    let mounted = true;
+
+    const refreshBatteryLevel = async () => {
+      try {
+        const level = await RTNXal?.getBatteryLevel?.();
+        if (!mounted || typeof level !== 'number' || !Number.isFinite(level)) {
+          console.log('xstreamingLog PerfPanel getBatteryLevel invalid', level);
+          return;
+        }
+        setBatteryLevel(Math.max(0, Math.min(100, Math.round(level))));
+      } catch (error) {
+        console.log('xstreamingLog PerfPanel getBatteryLevel failed', error);
+      }
+    };
+
+    refreshBatteryLevel();
+    const timer = setInterval(refreshBatteryLevel, 60 * 1000);
+
+    return () => {
+      mounted = false;
+      clearInterval(timer);
+    };
   }, []);
 
   let resolutionText = '';
@@ -66,7 +89,12 @@ const PerfPanel: React.FC<Props> = ({performance = {}}) => {
         </View>
         <View>
           <Text style={styles.text}>
-            {t('DT')}: {performance.decode || '-1'}
+            {t('DT')}: {performance.decode || '-1'} {isHorizon ? '| ' : ''}
+          </Text>
+        </View>
+        <View>
+          <Text style={styles.text}>
+            🔋：{batteryLevel}%
           </Text>
         </View>
       </View>

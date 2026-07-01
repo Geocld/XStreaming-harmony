@@ -253,6 +253,7 @@ function NativeStreamScreen({navigation, route}) {
 
     RTNXal?.sendCommand(0, 0, 0, 0);
     RTNXal?.setNativeGamepadMode?.(false);
+    RTNXal?.setKeepScreenOn?.(false);
     if (settingsRef.current?.bind_usb_device) {
       RTNXal?.stopUsb();
     }
@@ -496,6 +497,7 @@ function NativeStreamScreen({navigation, route}) {
 
     try {
       Orientation.lockToLandscape();
+      RTNXal?.setKeepScreenOn?.(true);
 
       const settings = route.params?.settings || getSettings();
       setSettings(settings);

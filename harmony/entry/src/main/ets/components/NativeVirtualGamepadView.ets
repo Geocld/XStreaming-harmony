@@ -10,8 +10,8 @@ const RIGHT_VISUAL_STICK_RADIUS: number = 66;
 const LEFT_VISUAL_HANDLE_RADIUS: number = 28;
 const RIGHT_VISUAL_HANDLE_RADIUS: number = 34;
 const FACE_BUTTON_SIZE: number = 48;
-const DPAD_SIZE: number = 108;
-const DPAD_CELL_SIZE: number = 36;
+const DPAD_SIZE: number = 132;
+const DPAD_CELL_SIZE: number = 44;
 const SYSTEM_BUTTON_HEIGHT: number = 34;
 const SYSTEM_SIDE_BUTTON_WIDTH: number = 66;
 const SYSTEM_GUIDE_BUTTON_SIZE: number = 42;
@@ -508,7 +508,7 @@ export struct NativeVirtualGamepadView {
   }
 
   private getDpadY(): number {
-    return this.viewHeight - 172;
+    return this.viewHeight - 196;
   }
 
   private appendDpadState(state: NativeGamepadReport, point: TouchPoint): string {
@@ -758,7 +758,7 @@ export struct NativeVirtualGamepadView {
   ) {
     Column() {
       Text(label)
-        .fontSize(14)
+        .fontSize(16)
         .fontWeight(FontWeight.Bold)
         .fontColor(this.isPressed(name) ? '#A8C9FF' : 'rgba(255, 255, 255, 0.82)')
     }
@@ -812,7 +812,7 @@ export struct NativeVirtualGamepadView {
         .height(8)
         .fill('#FFFFFF')
         .fillOpacity(0.28)
-        .position({ x: DPAD_CELL_SIZE + 14, y: DPAD_CELL_SIZE + 14 })
+        .position({ x: DPAD_CELL_SIZE + 18, y: DPAD_CELL_SIZE + 18 })
       this.dpadCell(
         'DPadRight',
         '▸',

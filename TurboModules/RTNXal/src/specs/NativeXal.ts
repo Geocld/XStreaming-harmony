@@ -6,6 +6,8 @@ export interface Spec extends TurboModule {
   focus(): void;
   startUsb(): void;
   setNativeGamepadMode(enabled: boolean): void;
+  setKeepScreenOn(enabled: boolean): void;
+  getBatteryLevel(): Promise<number>;
   stopUsb(): void;
   sendCommand(
     lowFreqMotor: number,

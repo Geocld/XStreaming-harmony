@@ -1,5 +1,6 @@
 import { AnyThreadTurboModule, AnyThreadTurboModuleContext } from '@rnoh/react-native-openharmony/ts';
 import { TM } from '@rnoh/react-native-openharmony/generated/ts';
+import { batteryInfo } from '@kit.BasicServicesKit';
 
 import BleControllerManager from '../core/controller/BleControllerManager';
 import { gamepadManager } from '../service/input/GamepadManager';
@@ -43,6 +44,30 @@ export class XalModule extends AnyThreadTurboModule implements TM.RTNXal.Spec {
 
   setNativeGamepadMode(enabled: boolean) {
     gamepadManager.setNativeUsbInputMode(enabled);
+  }
+
+  setKeepScreenOn(enabled: boolean) {
+    try {
+      const windowClass = this.ctx.uiAbilityContext.windowStage.getMainWindowSync();
+      windowClass.setWindowKeepScreenOn(enabled)
+        .then(() => {
+          console.log(this.TAG, `setKeepScreenOn success enabled=${enabled}`);
+        })
+        .catch((error: Error) => {
+          console.error(this.TAG, `setKeepScreenOn failed enabled=${enabled}`, error);
+        });
+    } catch (error) {
+      console.error(this.TAG, `setKeepScreenOn exception enabled=${enabled}`, error);
+    }
+  }
+
+  getBatteryLevel(): Promise<number> {
+    const batteryLevel = Number(batteryInfo.batterySOC);
+    console.log(this.TAG, `getBatteryLevel batterySOC=${batteryInfo.batterySOC}, parsed=${batteryLevel}`);
+    if (!Number.isFinite(batteryLevel)) {
+      return Promise.resolve(-1);
+    }
+    return Promise.resolve(Math.max(0, Math.min(100, Math.round(batteryLevel))));
   }
 
   stopUsb() {
