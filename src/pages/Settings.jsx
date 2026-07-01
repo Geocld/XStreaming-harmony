@@ -165,7 +165,7 @@ function SettingsScreen({navigation}) {
     } else {
       Alert.alert(
         t('Warning'),
-        'SisuToken从微软服务器获取失败，请检查网络并重启应用',
+        'SisuToken从微软服务器获取失败，请检查网络并重启应用，或切换到授权码关联。',
         [
           {
             text: '重启应用',
