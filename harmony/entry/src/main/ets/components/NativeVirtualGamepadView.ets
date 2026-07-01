@@ -729,6 +729,10 @@ export struct NativeVirtualGamepadView {
     return this.neutralTextColor(name);
   }
 
+  private systemIconColor(name: string): string {
+    return this.isPressed(name) ? '#A8C9FF' : 'rgba(255, 255, 255, 0.80)';
+  }
+
   @Builder
   private gamepadButton(name: string, label: string, x: number, y: number, width: number, height: number, accentColor: string) {
     Text(label)
@@ -841,21 +845,56 @@ export struct NativeVirtualGamepadView {
   }
 
   @Builder
-  private systemSideButton(name: string, icon: string, label: string, x: number, y: number) {
+  private systemSideButton(name: string, variant: string, x: number, y: number) {
     Column() {
-      Row({ space: 4 }) {
-        Text(icon)
-          .fontSize(13)
-          .fontColor(this.isPressed(name) ? '#A8C9FF' : 'rgba(255, 255, 255, 0.78)')
-        Text(label)
-          .fontSize(8)
-          .fontWeight(FontWeight.Medium)
-          .fontColor(this.isPressed(name) ? '#A8C9FF' : 'rgba(255, 255, 255, 0.78)')
+      if (variant === 'view') {
+        Stack() {
+          Rect()
+            .width(14)
+            .height(10)
+            .fill('transparent')
+            .stroke(this.systemIconColor(name))
+            .strokeWidth(1.5)
+            .borderRadius(2)
+            .position({ x: 2, y: 4 })
+          Rect()
+            .width(14)
+            .height(10)
+            .fill('transparent')
+            .stroke(this.systemIconColor(name))
+            .strokeWidth(1.5)
+            .borderRadius(2)
+            .position({ x: 8, y: 0 })
+        }
+        .width(24)
+        .height(16)
+      } else {
+        Column({ space: 4 }) {
+          Rect()
+            .width(20)
+            .height(2)
+            .fill(this.systemIconColor(name))
+            .borderRadius(1)
+          Rect()
+            .width(20)
+            .height(2)
+            .fill(this.systemIconColor(name))
+            .borderRadius(1)
+          Rect()
+            .width(20)
+            .height(2)
+            .fill(this.systemIconColor(name))
+            .borderRadius(1)
+        }
+        .width(24)
+        .height(16)
+        .justifyContent(FlexAlign.Center)
       }
     }
     .width(SYSTEM_SIDE_BUTTON_WIDTH)
     .height(SYSTEM_BUTTON_HEIGHT)
     .justifyContent(FlexAlign.Center)
+    .alignItems(HorizontalAlign.Center)
     .backgroundColor(this.neutralFill(name))
     .borderRadius(SYSTEM_BUTTON_HEIGHT / 2)
     .border({
@@ -1023,9 +1062,9 @@ export struct NativeVirtualGamepadView {
             50,
             '',
           )
-          this.systemSideButton('View', '◂', 'VIEW', this.viewWidth * 0.5 - 111, this.viewHeight - 50)
+          this.systemSideButton('View', 'view', this.viewWidth * 0.5 - 111, this.viewHeight - 50)
           this.guideButton(this.viewWidth * 0.5 - 21, this.viewHeight - 54)
-          this.systemSideButton('Menu', '▸', 'MENU', this.viewWidth * 0.5 + 45, this.viewHeight - 50)
+          this.systemSideButton('Menu', 'menu', this.viewWidth * 0.5 + 45, this.viewHeight - 50)
         }
       }
       .width('100%')

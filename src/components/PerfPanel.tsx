@@ -94,7 +94,7 @@ const PerfPanel: React.FC<Props> = ({performance = {}}) => {
         </View>
         <View>
           <Text style={styles.text}>
-            🔋：{batteryLevel}%
+            {batteryLevel >= 20 ? '🔋' : '🪫'}：{batteryLevel}%
           </Text>
         </View>
       </View>
