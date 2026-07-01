@@ -251,13 +251,13 @@ function SettingsScreen({navigation}) {
             );
           })}
 
-          <SettingItem
+          {/* <SettingItem
             title={t('Customize virtual buttons')}
             description={t('Customize buttons of virtual controller')}
             onPress={() => {
               navigation.navigate('VirtualGamepadSettings');
             }}
-          />
+          /> */}
         </View>
 
         <View>
