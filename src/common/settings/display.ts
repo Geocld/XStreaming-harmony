@@ -116,16 +116,16 @@ const display = [
       {value: false, text: t('Vertical')},
     ],
   },
-  // {
-  //   name: 'show_menu',
-  //   type: 'radio',
-  //   title: t('show_menu_title'),
-  //   description: t('show_menu_desc'),
-  //   data: [
-  //     {value: false, text: t('Disable')},
-  //     {value: true, text: t('Enable')},
-  //   ],
-  // },
+  {
+    name: 'show_menu',
+    type: 'radio',
+    title: t('show_menu_title'),
+    description: t('show_menu_desc'),
+    data: [
+      {value: false, text: t('Disable')},
+      {value: true, text: t('Enable')},
+    ],
+  },
 ];
 
 export default display;

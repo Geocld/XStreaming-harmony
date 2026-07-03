@@ -5,17 +5,19 @@ import {
   DeviceEventEmitter,
   ScrollView,
   StyleSheet,
+  Text,
   View,
 } from 'react-native';
 import {Card, List, Modal, Portal} from 'react-native-paper';
 import {MediaStream, RTCView, RTCRtpReceiver} from 'react-native-webrtc';
+import {Wander} from 'react-native-animated-spinkit';
 import Orientation from 'react-native-orientation-locker';
 import {useSelector} from 'react-redux';
 import {useTranslation} from 'react-i18next';
-import Spinner from '../components/Spinner';
 import NativeVirtualGamepad from '../components/NativeVirtualGamepad';
 import NativeTouchOverlay from '../components/NativeTouchOverlay';
 import PerfPanel from '../components/PerfPanel';
+import QuickMenuButton from '../components/QuickMenuButton';
 import XcloudApi from '../xCloud';
 import {getSettings} from '../store/settingStore';
 import webRTCClient from '../webrtc';
@@ -34,6 +36,7 @@ const CLOSED = 'closed';
 const FAILED = 'failed';
 const STOP_STREAM_TIMEOUT_MS = 5000;
 const DEFAULT_SUPPORTED_SYSTEM_UIS = [10, 19, 31, 27, 32, -44, 40, 41, -43];
+const LOADING_COLOR = '#107C10';
 
 const createGamepadState = () => ({
   GamepadIndex: 0,
@@ -181,6 +184,7 @@ function NativeStreamScreen({navigation, route}) {
   const exitStartedRef = React.useRef(false);
   const startStartedRef = React.useRef(false);
   const settingsRef = React.useRef(settings);
+  const restoreLoadingAfterModalRef = React.useRef(false);
 
   const sendGamepadState = React.useCallback(state => {
     const nextState = {
@@ -642,6 +646,22 @@ function NativeStreamScreen({navigation, route}) {
     };
   }, [sendGamepadState, showVirtualGamepad]);
 
+  const handleOpenModal = React.useCallback(() => {
+    restoreLoadingAfterModalRef.current = loading && connectState !== CONNECTED;
+    if (restoreLoadingAfterModalRef.current) {
+      setLoading(false);
+    }
+    setShowModal(true);
+  }, [connectState, loading]);
+
+  const handleCloseModal = React.useCallback(() => {
+    setShowModal(false);
+    if (restoreLoadingAfterModalRef.current && connectState !== CONNECTED) {
+      setLoading(true);
+    }
+    restoreLoadingAfterModalRef.current = false;
+  }, [connectState]);
+
   React.useEffect(() => {
     const beforeRemoveSubscription = navigation.addListener(
       'beforeRemove',
@@ -650,7 +670,7 @@ function NativeStreamScreen({navigation, route}) {
           return;
         }
         event.preventDefault();
-        setShowModal(true);
+        handleOpenModal();
       },
     );
 
@@ -658,9 +678,9 @@ function NativeStreamScreen({navigation, route}) {
       'hardwareBackPress',
       () => {
         if (showModal) {
-          setShowModal(false);
+          handleCloseModal();
         } else {
-          setShowModal(true);
+          handleOpenModal();
         }
         return true;
       },
@@ -670,7 +690,7 @@ function NativeStreamScreen({navigation, route}) {
       beforeRemoveSubscription();
       backSubscription.remove();
     };
-  }, [navigation, showModal]);
+  }, [handleCloseModal, handleOpenModal, navigation, showModal]);
 
   React.useEffect(() => {
     if (showModal) {
@@ -716,16 +736,16 @@ function NativeStreamScreen({navigation, route}) {
 
   const handleTogglePerformance = React.useCallback(() => {
     setShowPerformance(!showPerformance);
-    setShowModal(false);
-  }, [showPerformance]);
+    handleCloseModal();
+  }, [handleCloseModal, showPerformance]);
 
   const handleToggleVirtualGamepad = React.useCallback(() => {
     if (showVirtualGamepad) {
       clearGamepadState();
     }
     setShowVirtualGamepad(!showVirtualGamepad);
-    setShowModal(false);
-  }, [clearGamepadState, showVirtualGamepad]);
+    handleCloseModal();
+  }, [clearGamepadState, handleCloseModal, showVirtualGamepad]);
 
   const handleNexusPress = React.useCallback(durationMs => {
     if (nexusTimerRef.current) {
@@ -741,7 +761,7 @@ function NativeStreamScreen({navigation, route}) {
     };
     lastGamepadStateRef.current = pressState;
     webrtcClientRef.current?.setGamepadState(pressState);
-    setShowModal(false);
+    handleCloseModal();
 
     nexusTimerRef.current = setTimeout(() => {
       nexusPressedRef.current = false;
@@ -754,9 +774,10 @@ function NativeStreamScreen({navigation, route}) {
       webrtcClientRef.current?.setGamepadState(releaseState);
       nexusTimerRef.current = null;
     }, durationMs);
-  }, []);
+  }, [handleCloseModal]);
 
   const handleDisconnectFromMenu = React.useCallback(() => {
+    restoreLoadingAfterModalRef.current = false;
     setShowModal(false);
     handleExit();
   }, [handleExit]);
@@ -778,20 +799,24 @@ function NativeStreamScreen({navigation, route}) {
       <Portal>
         <Modal
           visible={showModal}
-          onDismiss={() => setShowModal(false)}
+          onDismiss={handleCloseModal}
           contentContainerStyle={styles.modal}>
           <Card>
             <Card.Content>
               <ScrollView style={styles.modalList}>
                 <List.Section>
-                  <List.Item
-                    title={t('Toggle Performance')}
-                    onPress={handleTogglePerformance}
-                  />
-                  <List.Item
-                    title={t('Toggle Virtual Controller')}
-                    onPress={handleToggleVirtualGamepad}
-                  />
+                  {connectState === CONNECTED ? (
+                    <List.Item
+                      title={t('Toggle Performance')}
+                      onPress={handleTogglePerformance}
+                    />
+                  ) : null}
+                  {connectState === CONNECTED ? (
+                    <List.Item
+                      title={t('Toggle Virtual Controller')}
+                      onPress={handleToggleVirtualGamepad}
+                    />
+                  ) : null}
                   {connectState === CONNECTED ? (
                     <List.Item
                       title={t('Press Nexus')}
@@ -809,12 +834,19 @@ function NativeStreamScreen({navigation, route}) {
                     title={t('Disconnect')}
                     onPress={handleDisconnectFromMenu}
                   />
+                  <List.Item title={t('Cancel')} onPress={handleCloseModal} />
                 </List.Section>
               </ScrollView>
             </Card.Content>
           </Card>
         </Modal>
       </Portal>
+
+      {settings.show_menu && !showModal ? (
+        <View style={styles.quickMenu}>
+          <QuickMenuButton onPress={handleOpenModal} />
+        </View>
+      ) : null}
 
       <View style={styles.videoContainer}>
         <RTCView
@@ -848,7 +880,10 @@ function NativeStreamScreen({navigation, route}) {
 
       {loading ? (
         <View style={styles.loadingPanel} pointerEvents="none">
-          <Spinner loading={loading} text={loadingText} />
+          <Wander size={50} color={LOADING_COLOR} />
+          {loadingText ? (
+            <Text style={styles.loadingText}>{loadingText}</Text>
+          ) : null}
         </View>
       ) : null}
     </View>
@@ -873,6 +908,12 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
     zIndex: 12,
   },
+  quickMenu: {
+    position: 'absolute',
+    right: 16,
+    bottom: 16,
+    zIndex: 30,
+  },
   modal: {
     marginLeft: '28%',
     marginRight: '28%',
@@ -885,10 +926,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 24,
+    zIndex: 20,
   },
   loadingText: {
     marginTop: 16,
-    color: '#fff',
+    color: LOADING_COLOR,
     textAlign: 'center',
   },
   stateText: {

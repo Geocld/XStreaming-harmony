@@ -30,6 +30,7 @@ import WebApi from '../web';
 import Spinner from '../components/Spinner';
 import PerfPanel from '../components/PerfPanel';
 import NativeVirtualGamepad from '../components/NativeVirtualGamepad';
+import QuickMenuButton from '../components/QuickMenuButton';
 // import Display from '../components/Display';
 // import FSRDisplay from '../components/FSRDisplay';
 
@@ -937,17 +938,17 @@ function StreamScreen({navigation, route}) {
         </Modal>
       </Portal>
 
-      {/* {settings.show_menu && (
+      {settings.show_menu && !showModal ? (
         <View style={styles.quickMenu}>
-          <IconButton
-            icon="menu"
-            size={28}
+          <QuickMenuButton
             onPress={() => {
+              Vibration.cancel();
+              RTNXal?.sendCommand(0, 0, 0, 0);
               setShowModal(true);
             }}
           />
         </View>
-      )} */}
+      ) : null}
 
       <View style={{flex: 1}}>
         {showWebview && (
@@ -1012,10 +1013,9 @@ const styles = StyleSheet.create({
   },
   quickMenu: {
     position: 'absolute',
-    right: 5,
-    bottom: 5,
-    zIndex: 10,
-    opacity: 0.8,
+    right: 16,
+    bottom: 16,
+    zIndex: 30,
   },
   nativeGamepad: {
     ...StyleSheet.absoluteFillObject,

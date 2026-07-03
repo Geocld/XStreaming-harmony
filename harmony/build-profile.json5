@@ -32,7 +32,7 @@
       {
         "name": "default",
         "signingConfig": "default",
-//                "signingConfig": "Release", // 如果需要发布测试需要修改为Release
+                "signingConfig": "Release", // 如果需要发布测试需要修改为Release
         "targetSdkVersion": "5.1.1(19)",
         "compatibleSdkVersion": "5.1.1(19)",
         "runtimeOS": "HarmonyOS",
