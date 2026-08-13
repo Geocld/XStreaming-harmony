@@ -5,6 +5,7 @@ import {
 const EVENT_NAME: string = 'NativeVirtualGamepadReport';
 const GAMEPAD_INDEX: number = 0;
 const STICK_RADIUS: number = 150;
+const STICK_INPUT_RADIUS: number = 42;
 const LEFT_VISUAL_STICK_RADIUS: number = 58;
 const RIGHT_VISUAL_STICK_RADIUS: number = 66;
 const LEFT_VISUAL_HANDLE_RADIUS: number = 28;
@@ -105,6 +106,69 @@ class ButtonZone {
 
   contains(x: number, y: number): boolean {
     return x >= this.x && x <= this.x + this.width && y >= this.y && y <= this.y + this.height;
+  }
+}
+
+@Component
+struct NativeStickVisual {
+  @Prop originX: number = 0;
+  @Prop originY: number = 0;
+  @Prop handleX: number = 0;
+  @Prop handleY: number = 0;
+  @Prop visualRadius: number = LEFT_VISUAL_STICK_RADIUS;
+  @Prop handleRadius: number = LEFT_VISUAL_HANDLE_RADIUS;
+  @Prop opacityValue: number = 1;
+  @Prop label: string = '';
+
+  build() {
+    Stack() {
+      Ellipse()
+        .width(this.visualRadius * 2)
+        .height(this.visualRadius * 2)
+        .fill('transparent')
+        .stroke('rgba(255, 255, 255, 0.42)')
+        .strokeWidth(1.5)
+        .position({ x: 0, y: 0 })
+      Ellipse()
+        .width(this.visualRadius * 2 * 0.15)
+        .height(this.visualRadius * 2 * 0.15)
+        .fill('transparent')
+        .stroke('rgba(255, 255, 255, 0.24)')
+        .strokeWidth(0.5)
+        .position({
+          x: this.visualRadius - this.visualRadius * 0.15,
+          y: this.visualRadius - this.visualRadius * 0.15,
+        })
+      Ellipse()
+        .width(this.handleRadius * 2)
+        .height(this.handleRadius * 2)
+        .fill(CONTROL_PRESSED)
+        .stroke(CONTROL_ACCENT)
+        .strokeWidth(1.5)
+        .strokeOpacity(0.72)
+        .position({
+          x: this.visualRadius - this.handleRadius,
+          y: this.visualRadius - this.handleRadius,
+        })
+        .translate({ x: this.handleX, y: this.handleY })
+      Text(this.label)
+        .fontSize(11)
+        .fontColor('rgba(255, 255, 255, 0.72)')
+        .fontWeight(FontWeight.Medium)
+        .textAlign(TextAlign.Center)
+        .width(this.handleRadius * 2)
+        .height(this.handleRadius * 2)
+        .position({
+          x: this.visualRadius - this.handleRadius,
+          y: this.visualRadius - this.handleRadius,
+        })
+        .translate({ x: this.handleX, y: this.handleY })
+    }
+    .width(this.visualRadius * 2)
+    .height(this.visualRadius * 2)
+    .opacity(this.opacityValue)
+    .clip(false)
+    .position({ x: this.originX - this.visualRadius, y: this.originY - this.visualRadius })
   }
 }
 
@@ -504,11 +568,11 @@ export struct NativeVirtualGamepadView {
   }
 
   private getDpadX(): number {
-    return 50;
+    return 18;
   }
 
   private getDpadY(): number {
-    return this.viewHeight - 196;
+    return this.viewHeight - DPAD_SIZE - 18;
   }
 
   private appendDpadState(state: NativeGamepadReport, point: TouchPoint): string {
@@ -546,7 +610,7 @@ export struct NativeVirtualGamepadView {
       return new StickFrame(0, 0, 0, 0);
     }
 
-    const strength = length > STICK_RADIUS ? 1 : length / STICK_RADIUS;
+    const strength = length > STICK_INPUT_RADIUS ? 1 : length / STICK_INPUT_RADIUS;
     const normalizedX = dx / length;
     const normalizedY = dy / length;
     let axisX = 0;
@@ -573,16 +637,6 @@ export struct NativeVirtualGamepadView {
     if (!origin) {
       origin = new StickOrigin(point.x, point.y);
       this.stickOrigins.set(id, origin);
-    }
-    if (this.joystickMode === 1) {
-      const dx = point.x - origin.x;
-      const dy = point.y - origin.y;
-      const length = Math.sqrt(dx * dx + dy * dy);
-      if (length > STICK_RADIUS) {
-        origin.x = point.x - (dx / length) * STICK_RADIUS;
-        origin.y = point.y - (dy / length) * STICK_RADIUS;
-        this.stickOrigins.set(id, origin);
-      }
     }
     const frame = this.getStickFrame(point, origin);
     if (isRight) {
@@ -669,6 +723,24 @@ export struct NativeVirtualGamepadView {
         this.stickOrigins.delete(touch.id);
       }
     } else {
+      if (event.type === TouchType.Move && event.touches.length > 0) {
+        const currentTouchIds: Set<number> = new Set<number>();
+        for (let i = 0; i < event.touches.length; i++) {
+          currentTouchIds.add(event.touches[i].id);
+        }
+        const staleTouchIds: Array<number> = new Array<number>();
+        this.activeTouches.forEach((_point: TouchPoint, id: number) => {
+          if (!currentTouchIds.has(id)) {
+            staleTouchIds.push(id);
+          }
+        });
+        for (let i = 0; i < staleTouchIds.length; i++) {
+          const id = staleTouchIds[i];
+          this.activeTouches.delete(id);
+          this.activeTargets.delete(id);
+          this.stickOrigins.delete(id);
+        }
+      }
       for (let i = 0; i < event.touches.length; i++) {
         const touch = event.touches[i];
         const point = new TouchPoint(touch.id, touch.x, touch.y);
@@ -926,63 +998,6 @@ export struct NativeVirtualGamepadView {
   }
 
   @Builder
-  private stickVisual(
-    originX: number,
-    originY: number,
-    handleX: number,
-    handleY: number,
-    visualRadius: number,
-    handleRadius: number,
-  ) {
-    Stack() {
-      Ellipse()
-        .width(visualRadius * 2)
-        .height(visualRadius * 2)
-        .fill('transparent')
-        .stroke('rgba(255, 255, 255, 0.42)')
-        .strokeWidth(1.5)
-        .position({ x: 0, y: 0 })
-      Ellipse()
-        .width(visualRadius * 2 * 0.15)
-        .height(visualRadius * 2 * 0.15)
-        .fill('transparent')
-        .stroke('rgba(255, 255, 255, 0.24)')
-        .strokeWidth(0.5)
-        .position({
-          x: visualRadius - visualRadius * 0.15,
-          y: visualRadius - visualRadius * 0.15,
-        })
-      Ellipse()
-        .width(handleRadius * 2)
-        .height(handleRadius * 2)
-        .fill(CONTROL_PRESSED)
-        .stroke(CONTROL_ACCENT)
-        .strokeWidth(1.5)
-        .strokeOpacity(0.72)
-        .position({
-          x: visualRadius - handleRadius + handleX,
-          y: visualRadius - handleRadius + handleY,
-        })
-      Text(visualRadius === LEFT_VISUAL_STICK_RADIUS ? 'L' : 'R')
-        .fontSize(11)
-        .fontColor('rgba(255, 255, 255, 0.72)')
-        .fontWeight(FontWeight.Medium)
-        .textAlign(TextAlign.Center)
-        .width(handleRadius * 2)
-        .height(handleRadius * 2)
-        .position({
-          x: visualRadius - handleRadius + handleX,
-          y: visualRadius - handleRadius + handleY,
-        })
-    }
-    .width(visualRadius * 2)
-    .height(visualRadius * 2)
-    .opacity(this.opacityValue)
-    .clip(false)
-    .position({ x: originX - visualRadius, y: originY - visualRadius })
-  }
-
-  @Builder
   private idleStickHint(centerX: number, centerY: number, size: number) {
     Stack() {
       Ellipse()
@@ -1016,24 +1031,28 @@ export struct NativeVirtualGamepadView {
             this.idleStickHint(this.viewWidth - 222, this.viewHeight - 154, 132)
           }
           if (this.leftStickVisible) {
-            this.stickVisual(
-              this.leftStickOriginX,
-              this.leftStickOriginY,
-              (this.leftStickHandleX / STICK_RADIUS) * LEFT_VISUAL_STICK_RADIUS,
-              (this.leftStickHandleY / STICK_RADIUS) * LEFT_VISUAL_STICK_RADIUS,
-              LEFT_VISUAL_STICK_RADIUS,
-              LEFT_VISUAL_HANDLE_RADIUS,
-            )
+            NativeStickVisual({
+              originX: this.leftStickOriginX,
+              originY: this.leftStickOriginY,
+              handleX: (this.leftStickHandleX / STICK_RADIUS) * LEFT_VISUAL_STICK_RADIUS,
+              handleY: (this.leftStickHandleY / STICK_RADIUS) * LEFT_VISUAL_STICK_RADIUS,
+              visualRadius: LEFT_VISUAL_STICK_RADIUS,
+              handleRadius: LEFT_VISUAL_HANDLE_RADIUS,
+              opacityValue: this.opacityValue,
+              label: 'L',
+            })
           }
           if (this.rightStickVisible) {
-            this.stickVisual(
-              this.rightStickOriginX,
-              this.rightStickOriginY,
-              (this.rightStickHandleX / STICK_RADIUS) * RIGHT_VISUAL_STICK_RADIUS,
-              (this.rightStickHandleY / STICK_RADIUS) * RIGHT_VISUAL_STICK_RADIUS,
-              RIGHT_VISUAL_STICK_RADIUS,
-              RIGHT_VISUAL_HANDLE_RADIUS,
-            )
+            NativeStickVisual({
+              originX: this.rightStickOriginX,
+              originY: this.rightStickOriginY,
+              handleX: (this.rightStickHandleX / STICK_RADIUS) * RIGHT_VISUAL_STICK_RADIUS,
+              handleY: (this.rightStickHandleY / STICK_RADIUS) * RIGHT_VISUAL_STICK_RADIUS,
+              visualRadius: RIGHT_VISUAL_STICK_RADIUS,
+              handleRadius: RIGHT_VISUAL_HANDLE_RADIUS,
+              opacityValue: this.opacityValue,
+              label: 'R',
+            })
           }
           this.gamepadButton('LeftTrigger', 'LT', 30, 40, 60, 60, '')
           this.gamepadButton('RightTrigger', 'RT', this.viewWidth - 90, 30, 60, 60, '')
