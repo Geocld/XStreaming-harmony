@@ -327,6 +327,9 @@ export struct RTCVideoView {
 }
 
 function convertObjectFitToScalingMode(objectFit: string): ScalingMode {
+  if (objectFit === 'fill') {
+    return ScalingMode.Fill;
+  }
   if (objectFit === 'contain') {
     return ScalingMode.AspectFit;
   }

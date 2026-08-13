@@ -153,7 +153,6 @@ const normalizeSettings = (settings: Settings): Settings => {
   const totalSettings = Object.assign({}, defaultSettings, settings);
   if (totalSettings.native_touch) {
     totalSettings.render_engine = 'native';
-    totalSettings.video_format = '';
   }
   return totalSettings;
 };

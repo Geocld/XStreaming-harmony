@@ -7,11 +7,11 @@
         "material": {
           "certpath": "/Users/lijiahao/.ohos/config/default_harmony_PbUwGZX-OgtC9Wv9N6pNPi_cXFabpwzK2NT6IQfVEtE=.cer",
           "keyAlias": "debugKey",
-          "keyPassword": "0000001B3DF16348ECD3D1DC08F60F79D15F02EC63A6AC642317D3A65D26538A9F7F30050F4C27F527D470",
+          "keyPassword": "0000001B04019D4BADAB8C78BCCF15A13D8E0DC37B5F64824C635637CE9AD0C00E702588D195A1922F25C4",
           "profile": "/Users/lijiahao/.ohos/config/default_harmony_PbUwGZX-OgtC9Wv9N6pNPi_cXFabpwzK2NT6IQfVEtE=.p7b",
           "signAlg": "SHA256withECDSA",
           "storeFile": "/Users/lijiahao/.ohos/config/default_harmony_PbUwGZX-OgtC9Wv9N6pNPi_cXFabpwzK2NT6IQfVEtE=.p12",
-          "storePassword": "0000001BDBE160607BCEA47BF41271196C600C064D9715F5344BACA911AAE3973EF88C2D287416E2A56E6E"
+          "storePassword": "0000001B0B2B5B6FE84D4161C21E9C4C9975A2ED36A9234476CA3276D1C1498E8DE47058940B5EB42BEFA5"
         }
       },
       {
@@ -32,7 +32,7 @@
       {
         "name": "default",
         "signingConfig": "default",
-                "signingConfig": "Release", // 如果需要发布测试需要修改为Release
+        //                "signingConfig": "Release", // 如果需要发布测试需要修改为Release
         "targetSdkVersion": "5.1.1(19)",
         "compatibleSdkVersion": "5.1.1(19)",
         "runtimeOS": "HarmonyOS",

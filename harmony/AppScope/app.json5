@@ -3,7 +3,7 @@
     "bundleName": "com.lijiahao.xstreamingoh",
     "vendor": "xstreaming",
     "versionCode": 10000022,
-    "versionName": "1.1.0",
+    "versionName": "1.2.0",
     "icon": "$media:layered_image",
     "label": "$string:app_name"
   }

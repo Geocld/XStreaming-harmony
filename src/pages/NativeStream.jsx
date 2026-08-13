@@ -37,6 +37,7 @@ const FAILED = 'failed';
 const STOP_STREAM_TIMEOUT_MS = 5000;
 const DEFAULT_SUPPORTED_SYSTEM_UIS = [10, 19, 31, 27, 32, -44, 40, 41, -43];
 const LOADING_COLOR = '#107C10';
+const DEFAULT_VIDEO_ASPECT_RATIO = 16 / 9;
 
 const createGamepadState = () => ({
   GamepadIndex: 0,
@@ -72,6 +73,51 @@ const handleNoopStreamingMessage = message => {
 
 const logNativeStream = (...args) => {
   console.log('xstreamingLog [NativeStream]', ...args);
+};
+
+const getRTCObjectFit = videoFormat => {
+  if (videoFormat === 'Stretch' || videoFormat?.includes?.(':')) {
+    return 'fill';
+  }
+  if (videoFormat === 'Zoom') {
+    return 'cover';
+  }
+  return 'contain';
+};
+
+const getVideoAspectRatio = videoFormat => {
+  if (typeof videoFormat !== 'string' || !videoFormat.includes(':')) {
+    return DEFAULT_VIDEO_ASPECT_RATIO;
+  }
+
+  const [ratioWidth, ratioHeight] = videoFormat
+    .split(':')
+    .map(value => Number.parseFloat(value));
+  if (ratioWidth > 0 && ratioHeight > 0) {
+    return ratioWidth / ratioHeight;
+  }
+
+  return DEFAULT_VIDEO_ASPECT_RATIO;
+};
+
+const resolveVideoStyle = (layout, videoFormat) => {
+  if (
+    !videoFormat ||
+    videoFormat === 'Stretch' ||
+    videoFormat === 'Zoom' ||
+    !layout.width ||
+    !layout.height
+  ) {
+    return styles.video;
+  }
+
+  const videoAspect = getVideoAspectRatio(videoFormat);
+  const containerAspect = layout.width / layout.height;
+  if (videoAspect > containerAspect) {
+    return [styles.video, {height: layout.width / videoAspect}];
+  }
+
+  return [styles.video, {width: layout.height * videoAspect}];
 };
 
 const setCodec = (sdp, settings) => {
@@ -164,6 +210,7 @@ function NativeStreamScreen({navigation, route}) {
   const [showModal, setShowModal] = React.useState(false);
   const [showVirtualGamepad, setShowVirtualGamepad] = React.useState(false);
   const [performance, setPerformance] = React.useState({});
+  const [videoLayout, setVideoLayout] = React.useState({width: 0, height: 0});
   const [showPerformance, setShowPerformance] = React.useState(false);
   const [settings, setSettings] = React.useState(
     route.params?.settings || getSettings(),
@@ -747,34 +794,37 @@ function NativeStreamScreen({navigation, route}) {
     handleCloseModal();
   }, [clearGamepadState, handleCloseModal, showVirtualGamepad]);
 
-  const handleNexusPress = React.useCallback(durationMs => {
-    if (nexusTimerRef.current) {
-      clearTimeout(nexusTimerRef.current);
-      nexusTimerRef.current = null;
-    }
+  const handleNexusPress = React.useCallback(
+    durationMs => {
+      if (nexusTimerRef.current) {
+        clearTimeout(nexusTimerRef.current);
+        nexusTimerRef.current = null;
+      }
 
-    nexusPressedRef.current = true;
-    const pressState = {
-      ...createGamepadState(),
-      ...lastGamepadStateRef.current,
-      Nexus: 1,
-    };
-    lastGamepadStateRef.current = pressState;
-    webrtcClientRef.current?.setGamepadState(pressState);
-    handleCloseModal();
-
-    nexusTimerRef.current = setTimeout(() => {
-      nexusPressedRef.current = false;
-      const releaseState = {
+      nexusPressedRef.current = true;
+      const pressState = {
         ...createGamepadState(),
         ...lastGamepadStateRef.current,
-        Nexus: 0,
+        Nexus: 1,
       };
-      lastGamepadStateRef.current = releaseState;
-      webrtcClientRef.current?.setGamepadState(releaseState);
-      nexusTimerRef.current = null;
-    }, durationMs);
-  }, [handleCloseModal]);
+      lastGamepadStateRef.current = pressState;
+      webrtcClientRef.current?.setGamepadState(pressState);
+      handleCloseModal();
+
+      nexusTimerRef.current = setTimeout(() => {
+        nexusPressedRef.current = false;
+        const releaseState = {
+          ...createGamepadState(),
+          ...lastGamepadStateRef.current,
+          Nexus: 0,
+        };
+        lastGamepadStateRef.current = releaseState;
+        webrtcClientRef.current?.setGamepadState(releaseState);
+        nexusTimerRef.current = null;
+      }, durationMs);
+    },
+    [handleCloseModal],
+  );
 
   const handleDisconnectFromMenu = React.useCallback(() => {
     restoreLoadingAfterModalRef.current = false;
@@ -793,6 +843,11 @@ function NativeStreamScreen({navigation, route}) {
   }, []);
 
   const videoFormat = settings.native_touch ? '' : settings.video_format;
+  const rtcObjectFit = getRTCObjectFit(videoFormat);
+  const videoStyle = React.useMemo(
+    () => resolveVideoStyle(videoLayout, videoFormat),
+    [videoFormat, videoLayout],
+  );
 
   return (
     <View style={styles.container}>
@@ -848,20 +903,28 @@ function NativeStreamScreen({navigation, route}) {
         </View>
       ) : null}
 
-      <View style={styles.videoContainer}>
+      <View
+        style={styles.videoContainer}
+        onLayout={event => {
+          const {width, height} = event.nativeEvent.layout;
+          setVideoLayout(prev =>
+            prev.width === width && prev.height === height
+              ? prev
+              : {width, height},
+          );
+        }}>
         <RTCView
-          style={styles.video}
-          objectFit="contain"
+          style={videoStyle}
+          objectFit={rtcObjectFit}
           streamURL={remote}
           zOrder={0}
-          videoFormat={videoFormat}
           onDimensionsChange={event => {
             logNativeStream('RTCView dimensionsChange:', event?.nativeEvent);
           }}
         />
         <NativeTouchOverlay
           enabled={!!settings.native_touch && connectState === CONNECTED}
-          videoFormat={videoFormat}
+          videoFormat=""
           onPointerInput={handleNativePointerInput}
         />
       </View>
@@ -902,7 +965,9 @@ const styles = StyleSheet.create({
   },
   videoContainer: {
     ...StyleSheet.absoluteFillObject,
+    alignItems: 'center',
     backgroundColor: '#000',
+    justifyContent: 'center',
   },
   nativeGamepad: {
     ...StyleSheet.absoluteFillObject,

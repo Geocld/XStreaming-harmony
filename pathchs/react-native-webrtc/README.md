@@ -14,6 +14,7 @@
   - `setupVideoTrack no stream`
   - `setupVideoTrack no video track`
   - `setVideoTrack`
+- `RTCVideoView` 支持 `objectFit="fill"` 映射到 `ScalingMode.Fill`，用于 NativeStream 的 Stretch 和自定义画面比例。
 - `PeerConnectionManager` 创建自定义 `AudioDeviceModule`：
   - `rendererUsage` 从 `@ohos/webrtc` 默认的 `STREAM_USAGE_VOICE_COMMUNICATION` 改为 `STREAM_USAGE_GAME`，避免 NativeStream 音频走通话/听筒链路。
   - 开启 `useLowLatency` 并使用 48kHz 立体声输出，降低串流音频延迟。
