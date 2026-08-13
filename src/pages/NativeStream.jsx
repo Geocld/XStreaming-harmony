@@ -6,9 +6,10 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   View,
 } from 'react-native';
-import {Card, List, Modal, Portal} from 'react-native-paper';
+import {Button, Card, List, Modal, Portal} from 'react-native-paper';
 import {MediaStream, RTCView, RTCRtpReceiver} from 'react-native-webrtc';
 import {Wander} from 'react-native-animated-spinkit';
 import Orientation from 'react-native-orientation-locker';
@@ -35,9 +36,15 @@ const CONNECTED = 'connected';
 const CLOSED = 'closed';
 const FAILED = 'failed';
 const STOP_STREAM_TIMEOUT_MS = 5000;
-const DEFAULT_SUPPORTED_SYSTEM_UIS = [10, 19, 31, 27, 32, -44, 40, 41, -43];
+const SYSTEM_UI_TARGET_SHOW_MESSAGE_DIALOG =
+  '/streaming/systemUi/messages/ShowMessageDialog';
+const SYSTEM_UI_TARGET_SHOW_VIRTUAL_KEYBOARD =
+  '/streaming/systemUi/messages/ShowVirtualKeyboard';
+const DEFAULT_SUPPORTED_SYSTEM_UIS = [10, 19];
 const LOADING_COLOR = '#107C10';
 const DEFAULT_VIDEO_ASPECT_RATIO = 16 / 9;
+const SENSOR_AXIS_MAX = 32767;
+const SENSOR_LOG_INTERVAL_MS = 2000;
 
 const createGamepadState = () => ({
   GamepadIndex: 0,
@@ -118,6 +125,72 @@ const resolveVideoStyle = (layout, videoFormat) => {
   }
 
   return [styles.video, {width: layout.height * videoAspect}];
+};
+
+const clampAxis = value => Math.max(-1, Math.min(1, Number(value) || 0));
+
+const roundAxis = value => Number(clampAxis(value).toFixed(3));
+
+const isRightStickMoving = state =>
+  Math.abs(Number(state?.RightThumbXAxis) || 0) > 0 ||
+  Math.abs(Number(state?.RightThumbYAxis) || 0) > 0;
+
+const shouldApplySensor = (settings, state) => {
+  switch (settings?.sensor_type) {
+    case 1:
+      return (Number(state?.LeftTrigger) || 0) >= (settings?.dead_zone || 0);
+    case 2:
+      return (Number(state?.LeftShoulder) || 0) > 0;
+    case 3:
+      return (
+        (Number(state?.LeftTrigger) || 0) >= (settings?.dead_zone || 0) ||
+        (Number(state?.LeftShoulder) || 0) > 0
+      );
+    case 4:
+      return true;
+    default:
+      return false;
+  }
+};
+
+const resolveSensorStick = (settings, sensorState) => {
+  let stickX = (Number(sensorState?.x) || 0) / SENSOR_AXIS_MAX;
+  let stickY = (Number(sensorState?.y) || 0) / SENSOR_AXIS_MAX;
+
+  switch (settings?.sensor_invert) {
+    case 1:
+      stickX = -stickX;
+      break;
+    case 2:
+      stickY = -stickY;
+      break;
+    case 3:
+      stickX = -stickX;
+      stickY = -stickY;
+      break;
+    case 4: {
+      const temp = stickX;
+      stickX = stickY;
+      stickY = temp;
+      break;
+    }
+    default:
+      break;
+  }
+
+  const scaleX =
+    settings?.sensor_sensitivity_x > 10000
+      ? settings.sensor_sensitivity_x / 10000
+      : 1;
+  const scaleY =
+    settings?.sensor_sensitivity_y > 10000
+      ? settings.sensor_sensitivity_y / 10000
+      : 1;
+
+  return {
+    x: roundAxis(stickX * scaleX),
+    y: roundAxis(stickY * scaleY),
+  };
 };
 
 const setCodec = (sdp, settings) => {
@@ -212,6 +285,10 @@ function NativeStreamScreen({navigation, route}) {
   const [performance, setPerformance] = React.useState({});
   const [videoLayout, setVideoLayout] = React.useState({width: 0, height: 0});
   const [showPerformance, setShowPerformance] = React.useState(false);
+  const [systemKeyboardVisible, setSystemKeyboardVisible] =
+    React.useState(false);
+  const [systemKeyboardPayload, setSystemKeyboardPayload] = React.useState({});
+  const [systemKeyboardText, setSystemKeyboardText] = React.useState('');
   const [settings, setSettings] = React.useState(
     route.params?.settings || getSettings(),
   );
@@ -228,24 +305,103 @@ function NativeStreamScreen({navigation, route}) {
   const nexusTimerRef = React.useRef(null);
   const nexusPressedRef = React.useRef(false);
   const lastGamepadStateRef = React.useRef(createGamepadState());
+  const baseGamepadStateRef = React.useRef(createGamepadState());
+  const sensorStateRef = React.useRef({x: 0, y: 0});
+  const sensorEventCountRef = React.useRef(0);
+  const lastSensorLogAtRef = React.useRef(0);
+  const lastSensorApplyLogAtRef = React.useRef(0);
+  const isRightStickMovingRef = React.useRef(false);
   const exitStartedRef = React.useRef(false);
   const startStartedRef = React.useRef(false);
   const settingsRef = React.useRef(settings);
   const restoreLoadingAfterModalRef = React.useRef(false);
+  const systemKeyboardTransactionRef = React.useRef(null);
 
-  const sendGamepadState = React.useCallback(state => {
-    const nextState = {
-      ...createGamepadState(),
-      ...(state || {}),
-      Nexus: nexusPressedRef.current ? 1 : state?.Nexus || 0,
+  const applySensorToState = React.useCallback(state => {
+    const settings = settingsRef.current;
+    if (!settings?.sensor) {
+      return state;
+    }
+
+    const now = Date.now();
+    const shouldLogApply =
+      now - lastSensorApplyLogAtRef.current >= SENSOR_LOG_INTERVAL_MS;
+
+    if (isRightStickMovingRef.current) {
+      if (shouldLogApply) {
+        lastSensorApplyLogAtRef.current = now;
+        logNativeStream('sensor skipped: right stick is already moving', {
+          rightX: state?.RightThumbXAxis,
+          rightY: state?.RightThumbYAxis,
+        });
+      }
+      return state;
+    }
+
+    if (!shouldApplySensor(settings, state)) {
+      if (shouldLogApply) {
+        lastSensorApplyLogAtRef.current = now;
+        logNativeStream('sensor skipped: trigger condition not met', {
+          sensorType: settings?.sensor_type,
+          leftTrigger: state?.LeftTrigger,
+          leftShoulder: state?.LeftShoulder,
+          deadZone: settings?.dead_zone,
+        });
+      }
+      return {
+        ...state,
+        RightThumbXAxis: 0,
+        RightThumbYAxis: 0,
+      };
+    }
+
+    const sensorStick = resolveSensorStick(settings, sensorStateRef.current);
+    if (shouldLogApply) {
+      lastSensorApplyLogAtRef.current = now;
+      logNativeStream('sensor applied to right stick', {
+        sensorType: settings?.sensor_type,
+        rawX: sensorStateRef.current.x,
+        rawY: sensorStateRef.current.y,
+        rightX: sensorStick.x,
+        rightY: sensorStick.y,
+      });
+    }
+    return {
+      ...state,
+      RightThumbXAxis: sensorStick.x,
+      RightThumbYAxis: sensorStick.y,
     };
-    lastGamepadStateRef.current = nextState;
-    webrtcClientRef.current?.setGamepadState(nextState);
   }, []);
+
+  const sendGamepadState = React.useCallback(
+    state => {
+      baseGamepadStateRef.current = {
+        ...createGamepadState(),
+        ...(state || {}),
+        Nexus: nexusPressedRef.current ? 1 : state?.Nexus || 0,
+      };
+      isRightStickMovingRef.current = isRightStickMoving(
+        baseGamepadStateRef.current,
+      );
+      const nextState = {
+        ...createGamepadState(),
+        ...applySensorToState(baseGamepadStateRef.current),
+      };
+      lastGamepadStateRef.current = nextState;
+      webrtcClientRef.current?.setGamepadState(nextState);
+    },
+    [applySensorToState],
+  );
 
   const clearGamepadState = React.useCallback(() => {
     const nextState = createGamepadState();
+    baseGamepadStateRef.current = nextState;
     lastGamepadStateRef.current = nextState;
+    sensorStateRef.current = {x: 0, y: 0};
+    sensorEventCountRef.current = 0;
+    lastSensorLogAtRef.current = 0;
+    lastSensorApplyLogAtRef.current = 0;
+    isRightStickMovingRef.current = false;
     webrtcClientRef.current?.setGamepadState(nextState);
   }, []);
 
@@ -255,6 +411,12 @@ function NativeStreamScreen({navigation, route}) {
       nexusTimerRef.current = null;
     }
     nexusPressedRef.current = false;
+    sensorStateRef.current = {x: 0, y: 0};
+    sensorEventCountRef.current = 0;
+    lastSensorLogAtRef.current = 0;
+    lastSensorApplyLogAtRef.current = 0;
+    isRightStickMovingRef.current = false;
+    baseGamepadStateRef.current = createGamepadState();
     lastGamepadStateRef.current = createGamepadState();
     if (keepaliveTimerRef.current) {
       clearInterval(keepaliveTimerRef.current);
@@ -281,9 +443,13 @@ function NativeStreamScreen({navigation, route}) {
     webrtcClientRef.current = null;
     remoteStreamRef.current = null;
     isConnectedRef.current = false;
+    systemKeyboardTransactionRef.current = null;
     setShowVirtualGamepad(false);
     setShowPerformance(false);
     setPerformance({});
+    setSystemKeyboardVisible(false);
+    setSystemKeyboardPayload({});
+    setSystemKeyboardText('');
 
     const streamApi = streamApiRef.current;
     streamApiRef.current = null;
@@ -303,6 +469,7 @@ function NativeStreamScreen({navigation, route}) {
     }
 
     RTNXal?.sendCommand(0, 0, 0, 0);
+    RTNXal?.stopSensor?.();
     RTNXal?.setNativeGamepadMode?.(false);
     RTNXal?.setKeepScreenOn?.(false);
     if (settingsRef.current?.bind_usb_device) {
@@ -322,6 +489,235 @@ function NativeStreamScreen({navigation, route}) {
     await cleanup();
     navigation.navigate('Home', {needRefresh: true});
   }, [cleanup, clearGamepadState, navigation, t]);
+
+  const closeSystemKeyboardDialog = React.useCallback(() => {
+    logNativeStream('system keyboard dialog closed');
+    systemKeyboardTransactionRef.current = null;
+    setSystemKeyboardVisible(false);
+    setSystemKeyboardPayload({});
+    setSystemKeyboardText('');
+  }, []);
+
+  const completeSystemKeyboard = React.useCallback(
+    text => {
+      const transaction = systemKeyboardTransactionRef.current;
+      logNativeStream('system keyboard complete:', {
+        transactionId: transaction?.id,
+        isTransaction: !!transaction?.isTransaction,
+        textLength: String(text || '').length,
+      });
+      if (
+        transaction &&
+        transaction.isTransaction &&
+        transaction.completion &&
+        typeof transaction.completion.complete === 'function'
+      ) {
+        transaction.completion.complete(
+          JSON.stringify({
+            Text: text,
+          }),
+        );
+      }
+      closeSystemKeyboardDialog();
+    },
+    [closeSystemKeyboardDialog],
+  );
+
+  const cancelSystemKeyboard = React.useCallback(() => {
+    const transaction = systemKeyboardTransactionRef.current;
+    logNativeStream('system keyboard cancel:', {
+      transactionId: transaction?.id,
+      isTransaction: !!transaction?.isTransaction,
+    });
+    if (
+      transaction &&
+      transaction.isTransaction &&
+      transaction.completion &&
+      typeof transaction.completion.cancel === 'function'
+    ) {
+      transaction.completion.cancel();
+    }
+    closeSystemKeyboardDialog();
+  }, [closeSystemKeyboardDialog]);
+
+  const openSystemKeyboardDialog = React.useCallback(
+    (event, payload) => {
+      logNativeStream('system keyboard open:', {
+        transactionId: event?.id,
+        isTransaction: !!event?.isTransaction,
+        title: payload?.TitleText || '',
+        maxLength: payload?.MaxLength,
+        inputScope: payload?.InputScope,
+      });
+
+      systemKeyboardTransactionRef.current = {
+        id: event.id,
+        isTransaction: event.isTransaction,
+        completion: event.completion,
+      };
+
+      if (
+        event.isTransaction &&
+        event.completion &&
+        typeof event.completion.setOnRemoteCancellation === 'function'
+      ) {
+        const transactionId = event.id;
+        event.completion.setOnRemoteCancellation(() => {
+          if (systemKeyboardTransactionRef.current?.id !== transactionId) {
+            return;
+          }
+          logNativeStream('system keyboard remote cancellation:', {
+            transactionId,
+          });
+          closeSystemKeyboardDialog();
+        });
+      }
+
+      setSystemKeyboardPayload(payload || {});
+      setSystemKeyboardText(String(payload?.DefaultText || ''));
+      setSystemKeyboardVisible(true);
+    },
+    [closeSystemKeyboardDialog],
+  );
+
+  const handleSystemUiEvent = React.useCallback(
+    event => {
+      if (!event || !event.target) {
+        return false;
+      }
+
+      logNativeStream('system ui event:', {
+        target: event.target,
+        transactionId: event.id,
+        isTransaction: !!event.isTransaction,
+        payloadKeys: event.payload ? Object.keys(event.payload) : [],
+      });
+
+      if (exitStartedRef.current) {
+        logNativeStream('system ui canceled: exit already started', {
+          target: event.target,
+          transactionId: event.id,
+        });
+        if (
+          event.isTransaction &&
+          event.completion &&
+          typeof event.completion.cancel === 'function'
+        ) {
+          event.completion.cancel();
+        }
+        return true;
+      }
+
+      if (event.target === SYSTEM_UI_TARGET_SHOW_MESSAGE_DIALOG) {
+        const payload = event.payload || {};
+        const title = payload.TitleText || '';
+        const content = payload.ContentText || '';
+        const commandButtons = [
+          {
+            label: payload.CommandLabel1,
+            result: 0,
+          },
+          {
+            label: payload.CommandLabel2,
+            result: 1,
+          },
+          {
+            label: payload.CommandLabel3,
+            result: 2,
+          },
+        ];
+        let hasResponded = false;
+
+        const completeWithResult = result => {
+          if (hasResponded) {
+            return;
+          }
+          hasResponded = true;
+          logNativeStream('system message dialog complete:', {
+            transactionId: event.id,
+            result,
+          });
+          if (
+            event.isTransaction &&
+            event.completion &&
+            typeof event.completion.complete === 'function'
+          ) {
+            event.completion.complete(
+              JSON.stringify({
+                Result: result,
+              }),
+            );
+          }
+        };
+
+        const buttons = [];
+        commandButtons.forEach(({label, result}) => {
+          if (!label) {
+            return;
+          }
+          const buttonText = String(label);
+          buttons.push({
+            text: buttonText,
+            onPress: () => {
+              completeWithResult(result);
+              setTimeout(() => {
+                if (buttonText.toUpperCase().indexOf('QUIT') !== -1) {
+                  handleExit();
+                }
+              }, 500);
+            },
+          });
+        });
+
+        if (!buttons.length) {
+          buttons.push({
+            text: t('Confirm'),
+            onPress: () => {
+              const fallbackIndex =
+                typeof payload.DefaultIndex === 'number'
+                  ? payload.DefaultIndex
+                  : 0;
+              completeWithResult(fallbackIndex);
+            },
+          });
+        }
+
+        Alert.alert(title, content, buttons, {
+          cancelable: true,
+          onDismiss: () => {
+            if (!event.isTransaction) {
+              return;
+            }
+
+            const dismissIndex =
+              typeof payload.CancelIndex === 'number'
+                ? payload.CancelIndex
+                : typeof payload.DefaultIndex === 'number'
+                ? payload.DefaultIndex
+                : 0;
+
+            setTimeout(() => {
+              completeWithResult(dismissIndex);
+            }, 0);
+          },
+        });
+
+        return true;
+      }
+
+      if (event.target === SYSTEM_UI_TARGET_SHOW_VIRTUAL_KEYBOARD) {
+        openSystemKeyboardDialog(event, event.payload || {});
+        return true;
+      }
+
+      logNativeStream('system ui event not handled:', {
+        target: event.target,
+        transactionId: event.id,
+      });
+      return false;
+    },
+    [handleExit, openSystemKeyboardDialog, t],
+  );
 
   const startKeepalive = React.useCallback(streamApi => {
     if (keepaliveTimerRef.current) {
@@ -411,7 +807,7 @@ function NativeStreamScreen({navigation, route}) {
       client.setPollRate(settings.polling_rate);
       client.setMaxTouchPoints(settings.native_touch ? 10 : 0);
       client.setSupportedSystemUis(DEFAULT_SUPPORTED_SYSTEM_UIS);
-      client.setSystemUiHandler(handleNoopStreamingMessage);
+      client.setSystemUiHandler(handleSystemUiEvent);
       client.setMessageHandler(handleNoopStreamingMessage);
       client.setRumbleHandler(createRumbleHandler(settings, RTNXal));
 
@@ -537,7 +933,14 @@ function NativeStreamScreen({navigation, route}) {
 
       return client;
     },
-    [handleExit, sendFrameMetadata, startKeepalive, startKeyframeRequests, t],
+    [
+      handleExit,
+      handleSystemUiEvent,
+      sendFrameMetadata,
+      startKeepalive,
+      startKeyframeRequests,
+      t,
+    ],
   );
 
   const startNativeStream = React.useCallback(async () => {
@@ -556,6 +959,24 @@ function NativeStreamScreen({navigation, route}) {
       RTNXal?.setNativeGamepadMode?.(true);
       if (settings.bind_usb_device) {
         RTNXal?.startUsb();
+      }
+      if (settings.sensor) {
+        logNativeStream('starting sensor input:', {
+          sensor: settings.sensor,
+          sensorType: settings.sensor_type,
+          sensitivityX: settings.sensor_sensitivity_x,
+          sensitivityY: settings.sensor_sensitivity_y,
+          invert: settings.sensor_invert,
+        });
+        try {
+          RTNXal?.startSensor?.(
+            settings.sensor_sensitivity_x,
+            settings.sensor_sensitivity_y,
+          );
+          logNativeStream('startSensor invoked');
+        } catch (error) {
+          log.error('startSensor failed:', error);
+        }
       }
       RTNXal?.focus?.();
       if (!focusTimerRef.current) {
@@ -687,11 +1108,48 @@ function NativeStreamScreen({navigation, route}) {
       },
     );
 
+    const sensorSubscription = DeviceEventEmitter.addListener(
+      'SensorData',
+      event => {
+        const params = event?.params || event;
+        if (
+          !params ||
+          !webrtcClientRef.current ||
+          !settingsRef.current?.sensor
+        ) {
+          return;
+        }
+        sensorStateRef.current = {
+          x: Number(params.x) || 0,
+          y: Number(params.y) || 0,
+        };
+        sensorEventCountRef.current += 1;
+        const now = Date.now();
+        if (
+          sensorEventCountRef.current === 1 ||
+          now - lastSensorLogAtRef.current >= SENSOR_LOG_INTERVAL_MS
+        ) {
+          lastSensorLogAtRef.current = now;
+          logNativeStream('sensor event received:', {
+            count: sensorEventCountRef.current,
+            x: sensorStateRef.current.x,
+            y: sensorStateRef.current.y,
+            hasClient: !!webrtcClientRef.current,
+            sensorEnabled: !!settingsRef.current?.sensor,
+          });
+        }
+        const nextState = applySensorToState(baseGamepadStateRef.current);
+        lastGamepadStateRef.current = nextState;
+        webrtcClientRef.current?.setGamepadState(nextState);
+      },
+    );
+
     return () => {
       physicalGamepadSubscription.remove();
       nativeGamepadSubscription.remove();
+      sensorSubscription.remove();
     };
-  }, [sendGamepadState, showVirtualGamepad]);
+  }, [applySensorToState, sendGamepadState, showVirtualGamepad]);
 
   const handleOpenModal = React.useCallback(() => {
     restoreLoadingAfterModalRef.current = loading && connectState !== CONNECTED;
@@ -804,26 +1262,24 @@ function NativeStreamScreen({navigation, route}) {
       nexusPressedRef.current = true;
       const pressState = {
         ...createGamepadState(),
-        ...lastGamepadStateRef.current,
+        ...baseGamepadStateRef.current,
         Nexus: 1,
       };
-      lastGamepadStateRef.current = pressState;
-      webrtcClientRef.current?.setGamepadState(pressState);
+      sendGamepadState(pressState);
       handleCloseModal();
 
       nexusTimerRef.current = setTimeout(() => {
         nexusPressedRef.current = false;
         const releaseState = {
           ...createGamepadState(),
-          ...lastGamepadStateRef.current,
+          ...baseGamepadStateRef.current,
           Nexus: 0,
         };
-        lastGamepadStateRef.current = releaseState;
-        webrtcClientRef.current?.setGamepadState(releaseState);
+        sendGamepadState(releaseState);
         nexusTimerRef.current = null;
       }, durationMs);
     },
-    [handleCloseModal],
+    [handleCloseModal, sendGamepadState],
   );
 
   const handleDisconnectFromMenu = React.useCallback(() => {
@@ -852,6 +1308,47 @@ function NativeStreamScreen({navigation, route}) {
   return (
     <View style={styles.container}>
       <Portal>
+        <Modal
+          visible={systemKeyboardVisible}
+          onDismiss={cancelSystemKeyboard}
+          contentContainerStyle={styles.modal}>
+          <Card>
+            <Card.Content>
+              {systemKeyboardPayload?.TitleText ? (
+                <Text style={styles.systemKeyboardTitle}>
+                  {systemKeyboardPayload.TitleText}
+                </Text>
+              ) : null}
+              {systemKeyboardPayload?.DescriptionText ? (
+                <Text style={styles.systemKeyboardDescription}>
+                  {systemKeyboardPayload.DescriptionText}
+                </Text>
+              ) : null}
+              <TextInput
+                autoFocus
+                style={styles.systemKeyboardInput}
+                value={systemKeyboardText}
+                onChangeText={setSystemKeyboardText}
+                placeholder={t('Text')}
+                maxLength={
+                  typeof systemKeyboardPayload?.MaxLength === 'number' &&
+                  systemKeyboardPayload.MaxLength > 0
+                    ? systemKeyboardPayload.MaxLength
+                    : undefined
+                }
+              />
+              <View style={styles.systemKeyboardActions}>
+                <Button onPress={cancelSystemKeyboard}>{t('Cancel')}</Button>
+                <Button
+                  mode="contained"
+                  style={styles.systemKeyboardConfirm}
+                  onPress={() => completeSystemKeyboard(systemKeyboardText)}>
+                  {t('Confirm')}
+                </Button>
+              </View>
+            </Card.Content>
+          </Card>
+        </Modal>
         <Modal
           visible={showModal}
           onDismiss={handleCloseModal}
@@ -985,6 +1482,32 @@ const styles = StyleSheet.create({
   },
   modalList: {
     maxHeight: 320,
+  },
+  systemKeyboardTitle: {
+    color: '#111',
+    fontSize: 16,
+    marginBottom: 8,
+  },
+  systemKeyboardDescription: {
+    color: '#333',
+    marginBottom: 12,
+  },
+  systemKeyboardInput: {
+    backgroundColor: '#fff',
+    borderColor: '#999',
+    borderRadius: 4,
+    borderWidth: 1,
+    color: '#000',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+  },
+  systemKeyboardActions: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    marginTop: 12,
+  },
+  systemKeyboardConfirm: {
+    marginLeft: 8,
   },
   loadingPanel: {
     ...StyleSheet.absoluteFillObject,

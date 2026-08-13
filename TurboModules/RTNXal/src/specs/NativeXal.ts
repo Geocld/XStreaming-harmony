@@ -9,6 +9,8 @@ export interface Spec extends TurboModule {
   setKeepScreenOn(enabled: boolean): void;
   getBatteryLevel(): Promise<number>;
   stopUsb(): void;
+  startSensor(sensitivityX: number, sensitivityY: number): void;
+  stopSensor(): void;
   sendCommand(
     lowFreqMotor: number,
     highFreqMotor: number,

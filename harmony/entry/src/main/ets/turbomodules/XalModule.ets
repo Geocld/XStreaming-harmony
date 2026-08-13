@@ -4,6 +4,7 @@ import { batteryInfo } from '@kit.BasicServicesKit';
 
 import BleControllerManager from '../core/controller/BleControllerManager';
 import { gamepadManager } from '../service/input/GamepadManager';
+import { sensorInputService } from '../service/input/SensorInputService';
 
 import { XalManager, createXalManager } from 'libxal_oh_rs.so';
 
@@ -73,6 +74,14 @@ export class XalModule extends AnyThreadTurboModule implements TM.RTNXal.Spec {
   stopUsb() {
     gamepadManager.stopAllVibration();
     gamepadManager.stopUsbDriver();
+  }
+
+  startSensor(sensitivityX: number, sensitivityY: number) {
+    sensorInputService.start(this.ctx.rnInstance, sensitivityX, sensitivityY);
+  }
+
+  stopSensor() {
+    sensorInputService.stop();
   }
 
   // USB发送指令

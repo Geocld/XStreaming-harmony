@@ -12,7 +12,6 @@ const sensor = [
     data: [
       {value: 0, text: t('Disable')},
       {value: 1, text: t('Device')},
-      {value: 2, text: t('Controller')},
     ],
   },
   {
@@ -57,6 +56,7 @@ const sensor = [
       {value: 1, text: t('x_axies')},
       {value: 2, text: t('y_axies')},
       {value: 3, text: t('all_axies')},
+      {value: 4, text: t('xy_axies')},
     ],
   },
 ];

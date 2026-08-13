@@ -24,6 +24,7 @@ import display from '../common/settings/display';
 import gamepad from '../common/settings/gamepad';
 import audio from '../common/settings/audio';
 import vgamepad from '../common/settings/vgamepad';
+import sensor from '../common/settings/sensor';
 import xhome from '../common/settings/xhome';
 import xcloud from '../common/settings/xcloud';
 import server from '../common/settings/server';
@@ -258,6 +259,25 @@ function SettingsScreen({navigation}) {
               navigation.navigate('VirtualGamepadSettings');
             }}
           /> */}
+        </View>
+
+        <View>
+          <View style={styles.contentTitle}>
+            <Text variant="titleLarge" style={styles.titleText}>
+              {t('SensorSettings')}
+            </Text>
+          </View>
+
+          {sensor.map((meta, idx) => {
+            return (
+              <SettingItem
+                key={meta.name || idx}
+                title={meta.title}
+                description={meta.description}
+                onPress={() => handleItemPress(meta.name)}
+              />
+            );
+          })}
         </View>
 
         <View>

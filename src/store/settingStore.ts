@@ -154,6 +154,16 @@ const normalizeSettings = (settings: Settings): Settings => {
   if (totalSettings.native_touch) {
     totalSettings.render_engine = 'native';
   }
+  totalSettings.sensor = Number(totalSettings.sensor) || 0;
+  totalSettings.sensor_type = Number(totalSettings.sensor_type) || 1;
+  totalSettings.sensor_sensitivity_x =
+    Number(totalSettings.sensor_sensitivity_x) || defaultSettings.sensor_sensitivity_x;
+  totalSettings.sensor_sensitivity_y =
+    Number(totalSettings.sensor_sensitivity_y) || defaultSettings.sensor_sensitivity_y;
+  totalSettings.sensor_invert = Number(totalSettings.sensor_invert) || 0;
+  if (totalSettings.sensor === 2) {
+    totalSettings.sensor = 1;
+  }
   return totalSettings;
 };
 

@@ -133,13 +133,14 @@ export default {
     Exit: 'Exit',
     gyroTitle: 'Enable Gyroscope',
     gyroDesc:
-      'Whether to force the use of the device’s gyroscope. The gyroscope simulates the right stick.',
-    gyroTips: 'Controller gyroscope is supported in Android 12+',
+      'Use the device gyroscope to simulate the right stick.',
+    gyroTips: 'Uses the phone/tablet gyroscope.',
     gyroTypeTitle: 'Gyroscope Trigger Type',
     gyroTypeDesc:
-      'Set the gyroscope trigger to activate on LT/LB press or globally',
+      'Set gyroscope trigger to LT/LB press or global.',
     'LT press': 'LT Press',
     'LB press': 'LB Press',
+    'LT/LB press': 'LT or LB press',
     Global: 'Global',
     gyroSenTitleX: 'Gyroscope X-axis Sensitivity',
     gyroSenDescX: 'Adjust gyroscope X-axis sensitivity',
@@ -155,9 +156,10 @@ export default {
     sensorInvertTitle: 'Invert Gyroscope Simulated Joystick',
     sensorInvertDesc:
       'The gyroscope direction on some devices may be opposite to the actual direction. you can invert the direction here.',
-    x_axies: 'X Axis',
-    y_axies: 'Y Axis',
-    all_axies: 'All Axes',
+    x_axies: 'X axis',
+    y_axies: 'Y axis',
+    all_axies: 'All axes',
+    xy_axies: 'Swap X/Y',
     DualSense_adaptive_trigger_left: 'Set DualSense Left Trigger',
     DualSense_adaptive_trigger_left_desc:
       'You can set the DualSense left trigger to resistance/trigger/automatic trigger (to enable this feature, you need to turn on Android overlay driver (Settings - Overlay Android Controller Support - Enable), and connect the DualSense controller via cable)',

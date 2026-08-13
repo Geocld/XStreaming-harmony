@@ -236,8 +236,8 @@ export default {
     Reset: '恢復預設值',
     Exit: '退出',
     gyroTitle: '啟用陀螺儀',
-    gyroDesc: '是否強制使用設備陀螺儀，陀螺儀模擬右搖杆',
-    gyroTips: '手把陀螺儀只支持Android12+',
+    gyroDesc: '使用設備陀螺儀模擬右搖桿',
+    gyroTips: '使用手機/平板陀螺儀',
     gyroTypeTitle: '陀螺儀觸發類型',
     gyroTypeDesc: '設置陀螺儀觸發為LT/LB按下觸發或全局',
     'LT press': 'LT按下',
@@ -247,7 +247,7 @@ export default {
     gyroSenTitleX: '陀螺儀X軸靈敏度',
     gyroSenDescX: '調節陀螺儀X軸靈敏度',
     gyroSenTitleY: '陀螺儀Y軸靈敏度',
-    gyroSenDescY: '調節陀螺儀X軸靈敏度',
+    gyroSenDescY: '調節陀螺儀Y軸靈敏度',
     byorg: '該遊戲屬於自購遊戲，非XGPU庫遊戲，如需遊玩，請保證已購買此遊戲。',
     compatibleWarn:
       '該遊戲在第三方串流應用上存在相容性問題，建議通過官方途徑遊玩此遊戲。',
@@ -258,6 +258,7 @@ export default {
     x_axies: 'X軸',
     y_axies: 'Y軸',
     all_axies: '全部軸',
+    xy_axies: 'X/Y對調',
     DualSense_adaptive_trigger_left: '設定DualSense左扳機',
     DualSense_adaptive_trigger_left_desc:
       '可以將DualSense左扳機設定為阻尼/扳機/自動步槍扳機(開啟此功能需打開安卓覆蓋驅動(設定-覆蓋安卓手柄支持-開啟)，並將DualSense控制器有線連接)',

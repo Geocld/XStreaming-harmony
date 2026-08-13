@@ -21,6 +21,8 @@ RTNXal::RTNXal(const ArkTSTurboModule::Context ctx, const std::string name) : Ar
         ARK_METHOD_METADATA(setKeepScreenOn, 1),
         ARK_ASYNC_METHOD_METADATA(getBatteryLevel, 0),
         ARK_METHOD_METADATA(stopUsb, 0),
+        ARK_METHOD_METADATA(startSensor, 2),
+        ARK_METHOD_METADATA(stopSensor, 0),
         ARK_METHOD_METADATA(sendCommand, 4),
         ARK_METHOD_METADATA(initXal, 0),
         ARK_ASYNC_METHOD_METADATA(nextUuid, 0),

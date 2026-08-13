@@ -269,8 +269,8 @@ export default {
     Connected: '连接成功',
     'Update Warning': '新版本提示',
     gyroTitle: '启用陀螺仪',
-    gyroDesc: '是否强制使用设备/控制器陀螺仪，使用陀螺仪模拟右摇杆',
-    gyroTips: '控制器陀螺仪只支持Android12+',
+    gyroDesc: '使用设备陀螺仪模拟右摇杆',
+    gyroTips: '使用手机/平板陀螺仪',
     gyroTypeTitle: '陀螺仪触发类型',
     gyroTypeDesc: '设置陀螺仪触发为LT/LB按下触发或全局',
     'LT press': 'LT按下',
@@ -293,6 +293,7 @@ export default {
     x_axies: 'X轴',
     y_axies: 'Y轴',
     all_axies: '全部',
+    xy_axies: 'X/Y对调',
     DualSense_adaptive_trigger_left: '设置DualSense左扳机',
     DualSense_adaptive_trigger_left_desc:
       '可以将DualSense左扳机设置为阻尼/扳机/自动步枪扳机(开启此功能需打开安卓覆盖驱动(设置-覆盖安卓控制器支持-开启)，并将DualSense控制器有线连接)',
