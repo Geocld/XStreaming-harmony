@@ -45,6 +45,7 @@ const LOADING_COLOR = '#107C10';
 const DEFAULT_VIDEO_ASPECT_RATIO = 16 / 9;
 const SENSOR_AXIS_MAX = 32767;
 const SENSOR_LOG_INTERVAL_MS = 2000;
+const NEXUS_MIN_PRESS_MS = 200;
 
 const createGamepadState = () => ({
   GamepadIndex: 0,
@@ -303,7 +304,11 @@ function NativeStreamScreen({navigation, route}) {
   const streamApiRef = React.useRef(null);
   const keepaliveTimerRef = React.useRef(null);
   const nexusTimerRef = React.useRef(null);
+  const virtualNexusReleaseTimerRef = React.useRef(null);
+  const virtualNexusReleaseStateRef = React.useRef(null);
   const nexusPressedRef = React.useRef(false);
+  const virtualNexusPressedRef = React.useRef(false);
+  const virtualNexusPressedAtRef = React.useRef(0);
   const lastGamepadStateRef = React.useRef(createGamepadState());
   const baseGamepadStateRef = React.useRef(createGamepadState());
   const sensorStateRef = React.useRef({x: 0, y: 0});
@@ -375,10 +380,12 @@ function NativeStreamScreen({navigation, route}) {
 
   const sendGamepadState = React.useCallback(
     state => {
+      const forceNexusPressed =
+        nexusPressedRef.current || virtualNexusPressedRef.current;
       baseGamepadStateRef.current = {
         ...createGamepadState(),
         ...(state || {}),
-        Nexus: nexusPressedRef.current ? 1 : state?.Nexus || 0,
+        Nexus: forceNexusPressed ? 1 : state?.Nexus || 0,
       };
       isRightStickMovingRef.current = isRightStickMoving(
         baseGamepadStateRef.current,
@@ -394,6 +401,13 @@ function NativeStreamScreen({navigation, route}) {
   );
 
   const clearGamepadState = React.useCallback(() => {
+    if (virtualNexusReleaseTimerRef.current) {
+      clearTimeout(virtualNexusReleaseTimerRef.current);
+      virtualNexusReleaseTimerRef.current = null;
+    }
+    virtualNexusPressedRef.current = false;
+    virtualNexusPressedAtRef.current = 0;
+    virtualNexusReleaseStateRef.current = null;
     const nextState = createGamepadState();
     baseGamepadStateRef.current = nextState;
     lastGamepadStateRef.current = nextState;
@@ -405,12 +419,86 @@ function NativeStreamScreen({navigation, route}) {
     webrtcClientRef.current?.setGamepadState(nextState);
   }, []);
 
+  const handleVirtualGamepadState = React.useCallback(
+    state => {
+      const nexusDown = Number(state?.Nexus) > 0;
+      if (nexusDown) {
+        if (virtualNexusReleaseTimerRef.current) {
+          clearTimeout(virtualNexusReleaseTimerRef.current);
+          virtualNexusReleaseTimerRef.current = null;
+        }
+        if (!virtualNexusPressedRef.current) {
+          virtualNexusPressedAtRef.current = Date.now();
+          logNativeStream('virtual nexus pressed');
+        }
+        virtualNexusPressedRef.current = true;
+        sendGamepadState(state);
+        return;
+      }
+
+      if (!virtualNexusPressedRef.current) {
+        sendGamepadState(state);
+        return;
+      }
+
+      const elapsedMs = Date.now() - virtualNexusPressedAtRef.current;
+      const releaseDelayMs = Math.max(0, NEXUS_MIN_PRESS_MS - elapsedMs);
+      virtualNexusReleaseStateRef.current = {
+        ...state,
+        Nexus: 0,
+      };
+
+      const releaseNexus = () => {
+        const releaseState =
+          virtualNexusReleaseStateRef.current || {
+            ...createGamepadState(),
+            ...baseGamepadStateRef.current,
+            Nexus: 0,
+          };
+        virtualNexusReleaseTimerRef.current = null;
+        virtualNexusPressedRef.current = false;
+        virtualNexusPressedAtRef.current = 0;
+        virtualNexusReleaseStateRef.current = null;
+        logNativeStream('virtual nexus released:', {
+          elapsedMs,
+          delayedMs: releaseDelayMs,
+        });
+        sendGamepadState(releaseState);
+      };
+
+      if (releaseDelayMs > 0) {
+        if (!virtualNexusReleaseTimerRef.current) {
+          logNativeStream('virtual nexus release delayed:', {
+            elapsedMs,
+            delayMs: releaseDelayMs,
+          });
+          virtualNexusReleaseTimerRef.current = setTimeout(
+            releaseNexus,
+            releaseDelayMs,
+          );
+        }
+        sendGamepadState(state);
+        return;
+      }
+
+      releaseNexus();
+    },
+    [sendGamepadState],
+  );
+
   const cleanup = React.useCallback(async () => {
     if (nexusTimerRef.current) {
       clearTimeout(nexusTimerRef.current);
       nexusTimerRef.current = null;
     }
+    if (virtualNexusReleaseTimerRef.current) {
+      clearTimeout(virtualNexusReleaseTimerRef.current);
+      virtualNexusReleaseTimerRef.current = null;
+    }
     nexusPressedRef.current = false;
+    virtualNexusPressedRef.current = false;
+    virtualNexusPressedAtRef.current = 0;
+    virtualNexusReleaseStateRef.current = null;
     sensorStateRef.current = {x: 0, y: 0};
     sensorEventCountRef.current = 0;
     lastSensorLogAtRef.current = 0;
@@ -1254,6 +1342,7 @@ function NativeStreamScreen({navigation, route}) {
 
   const handleNexusPress = React.useCallback(
     durationMs => {
+      const holdDurationMs = Math.max(NEXUS_MIN_PRESS_MS, durationMs || 0);
       if (nexusTimerRef.current) {
         clearTimeout(nexusTimerRef.current);
         nexusTimerRef.current = null;
@@ -1277,7 +1366,7 @@ function NativeStreamScreen({navigation, route}) {
         };
         sendGamepadState(releaseState);
         nexusTimerRef.current = null;
-      }, durationMs);
+      }, holdDurationMs);
     },
     [handleCloseModal, sendGamepadState],
   );
